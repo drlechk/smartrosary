@@ -1,14 +1,32 @@
-window.SmartRosaryAppVersion = "v1.0.33";
-window.SmartRosaryAppBuild = "34";
+window.SmartRosaryAppVersion = "v1.0.34";
+window.SmartRosaryAppBuild = "35";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.33.apk",
-  "size": "67 MB",
-  "buildDate": "2026-09-06",
-  "sha256": "41ece6dfb8b20b368c432d85e53c85fa52403c925314446fcbc4479cab8cb851"
+  "versioned": "downloads/smartrosary-companion-v1.0.34.apk",
+  "size": "64.4 MB",
+  "buildDate": "2026-09-14",
+  "sha256": "553380c637d64c467c1dfe32a2d56c2cbfdae3781c0b33fcc839004fc1e82f4e"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.34",
+  "date": "2026-09-14",
+  "changes": [
+    {
+      "type": "Fixed",
+      "text": "Rectangular S3 rosaries recover hardware and firmware identity from truncated settings on first connection, restoring detection and firmware update notices."
+    },
+    {
+      "type": "Fixed",
+      "text": "When older firmware omits hardware identity, Updates & Data offers a model and orientation selector to install the correct firmware. Switching devices clears the selection, and detected hardware takes precedence."
+    },
+    {
+      "type": "Changed",
+      "text": "Intention editor transfers are clearly labeled Upload changes to rosary and use an upload icon."
+    }
+  ]
+},
 {
   "version": "v1.0.33",
   "date": "2026-09-06",
