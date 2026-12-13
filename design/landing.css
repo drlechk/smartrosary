@@ -46,7 +46,7 @@ a{text-decoration:none;color:inherit}
  .sr-tile>svg{display:block}.sr-tile b{font-size:17px}.sr-tile small{margin-top:4px;font-size:13px}
  .sr-head{width:100%;gap:10px;flex-wrap:wrap}.sr-logo{font-size:18px;gap:7px}.sr-logo img{width:32px}.sr-tools{gap:7px}#lang{max-width:112px}
  .sr-hero{background:var(--sr-sky) top center/auto 330px no-repeat,var(--sr-page)}
- .sr-inside{flex-direction:column-reverse;padding:69px 0 28px;gap:77px}
+ .sr-inside{flex-direction:column-reverse;padding:76px 0 28px;gap:86px}
  .sr-copy{width:100%;text-align:center}.sr-over{display:none}
  .sr-product{margin:0;width:min(49vw,194px)}
  .sr-copy h1{font-size:clamp(39px,12vw,60px);margin:0}
