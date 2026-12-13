@@ -5,6 +5,8 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 
 ## Components and external services
 
+- Product photograph `design/waveshare-amoled-18.jpg` from [Waveshare](https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm), [original image](https://www.waveshare.com/media/catalog/product/cache/1/image/560x560/9df78eab33525d08d6e5fb8d27136e95/e/s/esp32-s3-touch-amoled-1.8-1.jpg). Rights remain with the manufacturer. The SmartRosary license does not apply to this photograph.
+
 - [Lucide](https://lucide.dev/) supplies the inline navigation icons. See [the ISC and MIT notices](design/Lucide-LICENSE.txt).
 - The device illustration uses the SmartRosary mockup and its Fátima wallpaper. The included APKs have their own in-app acknowledgements and version history. See the app repository for Flutter packages.
 

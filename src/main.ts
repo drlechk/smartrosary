@@ -1,3 +1,4 @@
+import { hardware } from './hardware';
 import { companion } from './companion';
 import './language-links';
 import { mobileMenu } from './mobile-menu';
@@ -133,9 +134,11 @@ addEventListener('DOMContentLoaded', () => {
     const target = document.getElementById(link.dataset.destination ?? '');
     if (!(target instanceof HTMLAnchorElement)) continue;
     link.href = target.href;
-    link.addEventListener('click', event => { event.preventDefault(); target.click(); });
+    link.target = target.target;
+    link.rel = target.rel;
   }
   translated(lang => {
+    hardware(lang);
     document.querySelectorAll<HTMLElement>('[data-history]').forEach(node => {
       node.textContent = (historyLabels[lang] ?? historyLabels.en!)[Number(node.dataset.history)] ?? '';
     });

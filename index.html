@@ -75,6 +75,23 @@
         </article>
       </div>
     </section>
+    <section class="sr-story sr-hardware" aria-labelledby="hardware-title">
+      <figure>
+        <img loading="lazy" src="design/waveshare-amoled-18.jpg" width="560" height="560" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
+        <figcaption data-hardware="credit"></figcaption>
+      </figure>
+      <div>
+        <h2 id="hardware-title" data-hardware="title"></h2>
+        <p data-hardware="project"></p>
+        <h3>Waveshare ESP32-S3-Touch-AMOLED-1.8 · V2</h3>
+        <p data-hardware="ready"></p>
+        <div class="sr-hardware-links">
+          <a data-hardware="details" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer"></a>
+          <a data-hardware="flash" href="https://drlechk.github.io/smartrosary-web-installer/"></a>
+        </div>
+        <p data-hardware="custom"></p>
+      </div>
+    </section>
     <section class="sr-story sr-companion" aria-labelledby="app-heading">
       <div>
         <div class="sr-over">Smart Rosary Companion</div>
@@ -101,7 +118,11 @@
       <a class="sr-tile" id="history-editor" href="https://drlechk.github.io/smartrosary-history-editor/"><i><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l3 2"/></svg></i><span><b data-history="0">Edytor historii</b><small data-history="1">Przeglądaj i edytuj historię modlitwy</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
       <a class="sr-tile" id="howto" href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html?lang=pl" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></i><span><b data-i18n="howto"></b><small data-i18n="howtoNote"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
-    <div id="compat-notice" class="sr-alert" role="status" aria-live="polite"></div>
+    <section class="sr-story sr-contribute" aria-labelledby="contribute-title">
+      <h2 id="contribute-title" data-hardware="join"></h2>
+      <p data-hardware="contribute"></p>
+      <a data-hardware="github" href="https://github.com/drlechk/smartrosary"></a>
+    </section>
   </main>
 
   <footer class="sr-foot">
@@ -130,12 +151,6 @@
           privacy: 'Polityka prywatności',
           deployLabel: 'Ostatnie wdrożenie',
           labelLanguage: 'Język:',
-          promptChrome: 'Ta funkcja wymaga Google Chrome. Przejść do pobrania Chrome?',
-          promptBluefy: 'Ta funkcja wymaga przeglądarki Bluefy na iOS. Otworzyć App Store?',
-          installChrome: 'Zainstaluj Chrome',
-          installBluefy: 'Zainstaluj Bluefy',
-          unsupportedChrome: 'Twoja przeglądarka nie jest obsługiwana. Użyj Google Chrome na tym urządzeniu.',
-          unsupportedBluefy: 'Twoja przeglądarka nie jest obsługiwana. Użyj przeglądarki Bluefy na iOS.'
         },
         en: {
           description: 'Smart Rosary – an intelligent rosary. Dashboard and firmware installer.',
@@ -151,12 +166,6 @@
           privacy: 'Privacy policy',
           deployLabel: 'Last deploy',
           labelLanguage: 'Language:',
-          promptChrome: 'This feature requires Google Chrome. Go to download Chrome?',
-          promptBluefy: 'This feature requires the Bluefy browser on iOS. Open the App Store?',
-          installChrome: 'Install Chrome',
-          installBluefy: 'Install Bluefy',
-          unsupportedChrome: 'Your current browser is not supported. Please use Google Chrome on this device.',
-          unsupportedBluefy: 'Your current browser is not supported. Please use the Bluefy browser on iOS.'
         },
         de: {
           description: 'Smart Rosary – intelligenter Rosenkranz. Dashboard und Firmware-Installer.',
@@ -172,12 +181,6 @@
           privacy: 'Datenschutz',
           deployLabel: 'Letztes Deployment',
           labelLanguage: 'Sprache:',
-          promptChrome: 'Diese Funktion erfordert Google Chrome. Zur Chrome-Downloadseite gehen?',
-          promptBluefy: 'Diese Funktion erfordert den Bluefy-Browser auf iOS. App Store öffnen?',
-          installChrome: 'Chrome installieren',
-          installBluefy: 'Bluefy installieren',
-          unsupportedChrome: 'Ihr aktueller Browser wird nicht unterstützt. Bitte verwenden Sie Google Chrome auf diesem Gerät.',
-          unsupportedBluefy: 'Ihr aktueller Browser wird nicht unterstützt. Bitte verwenden Sie den Bluefy-Browser auf iOS.'
         },
         fr: {
           description: 'Smart Rosary – chapelet intelligent. Tableau de bord et installateur du firmware.',
@@ -193,12 +196,6 @@
           privacy: 'Politique de confidentialité',
           deployLabel: 'Dernier déploiement',
           labelLanguage: 'Langue :',
-          promptChrome: 'Cette fonction nécessite Google Chrome. Accéder à la page de téléchargement de Chrome ?',
-          promptBluefy: 'Cette fonction nécessite le navigateur Bluefy sur iOS. Ouvrir l’App Store ?',
-          installChrome: 'Installer Chrome',
-          installBluefy: 'Installer Bluefy',
-          unsupportedChrome: 'Votre navigateur actuel n’est pas pris en charge. Veuillez utiliser Google Chrome sur cet appareil.',
-          unsupportedBluefy: 'Votre navigateur actuel n’est pas pris en charge. Veuillez utiliser le navigateur Bluefy sur iOS.'
         },
         es: {
           description: 'Smart Rosary – rosario inteligente. Panel e instalador de firmware.',
@@ -214,12 +211,6 @@
           privacy: 'Política de privacidad',
           deployLabel: 'Último despliegue',
           labelLanguage: 'Idioma:',
-          promptChrome: 'Esta función requiere Google Chrome. ¿Ir a la página de descarga de Chrome?',
-          promptBluefy: 'Esta función requiere el navegador Bluefy en iOS. ¿Abrir el App Store?',
-          installChrome: 'Instalar Chrome',
-          installBluefy: 'Instalar Bluefy',
-          unsupportedChrome: 'Tu navegador actual no es compatible. Utiliza Google Chrome en este dispositivo.',
-          unsupportedBluefy: 'Tu navegador actual no es compatible. Utiliza el navegador Bluefy en iOS.'
         },
         pt: {
           description: 'Smart Rosary – rosário inteligente. Painel e instalador de firmware.',
@@ -235,12 +226,6 @@
           privacy: 'Política de privacidade',
           deployLabel: 'Última publicação',
           labelLanguage: 'Idioma:',
-          promptChrome: 'Esta função requer o Google Chrome. Abrir a página de transferência do Chrome?',
-          promptBluefy: 'Esta função requer o navegador Bluefy no iOS. Abrir a App Store?',
-          installChrome: 'Instalar o Chrome',
-          installBluefy: 'Instalar o Bluefy',
-          unsupportedChrome: 'O seu navegador atual não é suportado. Utilize o Google Chrome neste dispositivo.',
-          unsupportedBluefy: 'O seu navegador atual não é suportado. Utilize o navegador Bluefy no iOS.'
         }
       };
 
@@ -297,308 +282,8 @@
         const value = langSelect.value;
         try { localStorage.setItem('sr_lang', value); } catch { /* Keep selection in memory. */ }
         applyLang(value);
-        showCompatInfoIfNeeded();
       });
 
-      // Platform and browser detection
-      function detectEnv() {
-        const ua = navigator.userAgent || '';
-        const uaL = ua.toLowerCase();
-        const vendor = (navigator.vendor || '').toLowerCase();
-        const platform = (navigator.platform || '').toLowerCase();
-
-        // OS
-        let os = 'unknown';
-        if (/android/.test(uaL)) os = 'android';
-        else if (/iphone|ipad|ipod/.test(uaL)) os = 'ios';
-        else if (/mac/.test(platform)) os = 'mac';
-        else if (/win/.test(platform)) os = 'windows';
-        else if (/linux/.test(platform)) os = 'linux';
-
-        // iPadOS can masquerade as macOS in UA; detect via touch support
-        if (os === 'mac' && /macintosh/i.test(ua) && 'ontouchend' in document) {
-          os = 'ios';
-        }
-
-        // Browser
-        let browser = 'unknown';
-        if (/bluefy/i.test(ua)) browser = 'bluefy';
-        else if (/edg\//i.test(ua)) browser = 'edge';
-        else if (/opr\//i.test(ua)) browser = 'opera';
-        else if (/samsungbrowser\//i.test(ua)) browser = 'samsung';
-        else if (/brave\//i.test(ua)) browser = 'brave';
-        else if (/firefox\//i.test(ua)) browser = 'firefox';
-        else if (/crios/i.test(ua)) browser = 'chrome'; // Chrome on iOS identifies as CriOS
-        else if (/chrome\//i.test(ua) && /google inc/.test(vendor)) browser = 'chrome';
-        else if (/safari\//i.test(ua) && /apple/.test(vendor)) browser = 'safari';
-
-        const isSafari = browser === 'safari';
-        return { os, browser, isSafari, ua };
-      }
-
-      function isSupported(env) {
-        const { os, browser } = env;
-        if (os === 'android' && browser === 'chrome') return true;
-        if (os === 'ios' && browser === 'bluefy') return true;
-        if ((os === 'windows' || os === 'mac' || os === 'linux') && browser === 'chrome') return true;
-        return false;
-      }
-
-      const STORE = {
-        chrome_android: 'https://play.google.com/store/apps/details?id=com.android.chrome',
-        chrome_desktop: 'https://www.google.com/chrome/',
-        bluefy_ios: 'https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055'
-      };
-
-      function redirectToStore(env, dict) {
-        const { os } = env;
-        if (os === 'ios') {
-          if (confirm(dict.promptBluefy)) window.open(STORE.bluefy_ios, '_blank');
-        } else if (os === 'android') {
-          if (confirm(dict.promptChrome)) window.open(STORE.chrome_android, '_blank');
-        } else {
-          if (confirm(dict.promptChrome)) window.open(STORE.chrome_desktop, '_blank');
-        }
-      }
-
-      // Try to launch Chrome if installed using URL schemes/intent
-      function buildChromeScheme(url) {
-        try {
-          const u = new URL(url);
-          const scheme = u.protocol === 'https:' ? 'googlechromes' : 'googlechrome';
-          return scheme + '://' + u.host + u.pathname + u.search + u.hash;
-        } catch (_) { return null; }
-      }
-
-      function buildAndroidIntent(url) {
-        try {
-          const u = new URL(url);
-          const scheme = u.protocol.replace(':', '');
-          return 'intent://' + u.host + u.pathname + u.search + u.hash + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end;';
-        } catch (_) { return null; }
-      }
-
-      function attemptLaunch(url, onFail, timeout = 1600) {
-        let navigated = false;
-        const cleanup = () => {
-          window.removeEventListener('blur', onBlur, true);
-          window.removeEventListener('pagehide', onHide, true);
-          document.removeEventListener('visibilitychange', onVis, true);
-        };
-        const onBlur = () => { navigated = true; cleanup(); };
-        const onHide = () => { navigated = true; cleanup(); };
-        const onVis = () => { if (document.visibilityState === 'hidden') { navigated = true; cleanup(); } };
-        window.addEventListener('blur', onBlur, true);
-        window.addEventListener('pagehide', onHide, true);
-        document.addEventListener('visibilitychange', onVis, true);
-
-        try { window.location.href = url; } catch (_) {}
-        setTimeout(() => { if (!navigated && typeof onFail === 'function') onFail(); cleanup(); }, timeout);
-      }
-
-      function attemptIframe(url, onFail, timeout = 1600) {
-        if (!url) return typeof onFail === 'function' ? onFail() : undefined;
-        let navigated = false;
-        const onVis = () => { if (document.visibilityState === 'hidden') navigated = true; cleanup(); };
-        const cleanup = () => { document.removeEventListener('visibilitychange', onVis, true); if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe); };
-        document.addEventListener('visibilitychange', onVis, true);
-        const iframe = document.createElement('iframe');
-        iframe.style.display = 'none';
-        iframe.src = url;
-        document.body.appendChild(iframe);
-        setTimeout(() => { if (!navigated && typeof onFail === 'function') onFail(); cleanup(); }, timeout);
-      }
-
-      function setButtonsDisabled(disabled, dict, reason) {
-        const ids = ['dashboard', 'installer', 'intentions-editor'];
-        ids.forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          if (disabled) {
-            el.classList.add('disabled');
-            el.setAttribute('aria-disabled', 'true');
-            if (reason) el.title = reason;
-          } else {
-            el.classList.remove('disabled');
-            el.removeAttribute('aria-disabled');
-            el.removeAttribute('title');
-          }
-        });
-      }
-
-      function showCompatInfoIfNeeded() {
-        const env = detectEnv();
-        const lang = langSelect.value || DEFAULT;
-        const dict = strings[lang] || strings[DEFAULT];
-        const box = document.getElementById('compat-notice');
-        if (!box) return;
-        const supported = isSupported(env);
-        if (supported) {
-          setButtonsDisabled(false, dict);
-          box.classList.remove('show');
-          box.innerHTML = '';
-          return;
-        }
-        // Build message and store link depending on platform
-        const msg = (env.os === 'ios') ? dict.unsupportedBluefy : dict.unsupportedChrome;
-        const linkHref = (env.os === 'ios') ? STORE.bluefy_ios : (env.os === 'android' ? STORE.chrome_android : STORE.chrome_desktop);
-        const linkText = (env.os === 'ios') ? dict.installBluefy : dict.installChrome;
-
-        box.innerHTML = '';
-        const p = document.createElement('p');
-        p.textContent = msg;
-        const actions = document.createElement('div');
-        actions.className = 'actions';
-        const a = document.createElement('a');
-        a.className = 'btn';
-        a.href = linkHref;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = linkText;
-        actions.appendChild(a);
-        box.appendChild(p);
-        box.appendChild(actions);
-        box.classList.add('show');
-        setButtonsDisabled(true, dict, msg);
-      }
-
-      function showSafariHelp(targetUrl, dict) {
-        const box = document.getElementById('compat-notice');
-        if (!box) return;
-        const texts = {
-          pl: {
-            msg: 'Safari nie może otworzyć specjalnego łącza. Otwórz Chrome ręcznie i wklej poniższy adres, lub zainstaluj Chrome.',
-            copy: 'Kopiuj adres',
-            copied: 'Skopiowano!',
-            openChrome: 'Strona Chrome',
-            openDirect: 'Otwórz w Chrome',
-            openAlt: 'Spróbuj alternatywnego łącza'
-          },
-          en: {
-            msg: 'Safari cannot open the special link. Open Chrome manually and paste the address below, or install Chrome.',
-            copy: 'Copy address',
-            copied: 'Copied!',
-            openChrome: 'Chrome site',
-            openDirect: 'Open in Chrome',
-            openAlt: 'Try alternate link'
-          },
-          de: {
-            msg: 'Safari kann den speziellen Link nicht öffnen. Öffnen Sie Chrome manuell und fügen Sie die Adresse unten ein oder installieren Sie Chrome.',
-            copy: 'Adresse kopieren',
-            copied: 'Kopiert!',
-            openChrome: 'Chrome-Website',
-            openDirect: 'In Chrome öffnen',
-            openAlt: 'Alternativen Link versuchen'
-          },
-          fr: {
-            msg: 'Safari ne peut pas ouvrir le lien spécial. Ouvrez Chrome manuellement et collez l’adresse ci-dessous, ou installez Chrome.',
-            copy: 'Copier l’adresse',
-            copied: 'Copié !',
-            openChrome: 'Site de Chrome',
-            openDirect: 'Ouvrir dans Chrome',
-            openAlt: 'Essayer l’autre lien'
-          },
-          es: {
-            msg: 'Safari no puede abrir el enlace especial. Abre Chrome manualmente y pega la dirección siguiente, o instala Chrome.',
-            copy: 'Copiar dirección',
-            copied: '¡Copiada!',
-            openChrome: 'Sitio de Chrome',
-            openDirect: 'Abrir en Chrome',
-            openAlt: 'Probar enlace alternativo'
-          },
-          pt: {
-            msg: 'O Safari não consegue abrir a ligação especial. Abra o Chrome manualmente e cole o endereço abaixo, ou instale o Chrome.',
-            copy: 'Copiar endereço',
-            copied: 'Copiado!',
-            openChrome: 'Site do Chrome',
-            openDirect: 'Abrir no Chrome',
-            openAlt: 'Tentar ligação alternativa'
-          }
-        };
-        const locale = (langSelect.value || DEFAULT);
-        const t = texts[locale] || texts.en;
-        box.innerHTML = '';
-        const p = document.createElement('p');
-        p.textContent = t.msg;
-        const code = document.createElement('code');
-        code.style.display = 'block';
-        code.style.marginTop = '0.5rem';
-        code.style.wordBreak = 'break-all';
-        code.textContent = targetUrl;
-        const actions = document.createElement('div');
-        actions.className = 'actions';
-        // Build direct Chrome scheme links
-        const httpsScheme = buildChromeScheme(targetUrl.replace(/^http:/, 'https:'));
-        const httpScheme = buildChromeScheme(targetUrl.replace(/^https:/, 'http:'));
-        const directBtn = document.createElement('a');
-        directBtn.className = 'btn';
-        directBtn.href = httpsScheme || '#';
-        directBtn.textContent = t.openDirect;
-        directBtn.target = '_self';
-        const altBtn = document.createElement('a');
-        altBtn.className = 'btn';
-        altBtn.href = httpScheme || '#';
-        altBtn.textContent = t.openAlt;
-        altBtn.target = '_self';
-        const copyBtn = document.createElement('button');
-        copyBtn.className = 'btn';
-        copyBtn.type = 'button';
-        copyBtn.textContent = t.copy;
-        copyBtn.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText(targetUrl); copyBtn.textContent = t.copied; setTimeout(()=> copyBtn.textContent = t.copy, 1500); } catch(_) {}
-        });
-        const chromeBtn = document.createElement('a');
-        chromeBtn.className = 'btn';
-        chromeBtn.href = STORE.chrome_desktop;
-        chromeBtn.target = '_blank';
-        chromeBtn.rel = 'noopener';
-        chromeBtn.textContent = t.openChrome;
-        actions.appendChild(directBtn);
-        actions.appendChild(altBtn);
-        actions.appendChild(copyBtn);
-        actions.appendChild(chromeBtn);
-        box.appendChild(p);
-        box.appendChild(code);
-        box.appendChild(actions);
-        box.classList.add('show');
-      }
-
-      function attachSmartOpen(id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          const env = detectEnv();
-          const lang = langSelect.value || DEFAULT;
-          const dict = strings[lang] || strings[DEFAULT];
-          if (isSupported(env)) {
-            window.open(el.href, '_blank', 'noopener');
-          } else {
-            if (env.os === 'android') {
-              const intentUrl = buildAndroidIntent(el.href);
-              return attemptLaunch(intentUrl, () => redirectToStore(env, dict));
-            }
-            if (env.os === 'mac' || env.os === 'windows' || env.os === 'linux') {
-              const httpsScheme = buildChromeScheme(el.href.replace(/^http:/, 'https:'));
-              const httpScheme = buildChromeScheme(el.href.replace(/^https:/, 'http:'));
-              if (env.isSafari) {
-                // Avoid top-level navigation to prevent "invalid address" page
-                return attemptIframe(httpsScheme, () => attemptIframe(httpScheme, () => showSafariHelp(el.href, dict)));
-              }
-              const trySecond = () => attemptLaunch(httpScheme, () => redirectToStore(env, dict));
-              return attemptLaunch(httpsScheme, trySecond);
-            }
-            // iOS and others → store guidance per rules
-            redirectToStore(env, dict);
-          }
-        });
-      }
-
-      attachSmartOpen('dashboard');
-      attachSmartOpen('installer');
-      attachSmartOpen('intentions-editor');
-      // On load, set initial compatibility state and notice
-      showCompatInfoIfNeeded();
     })();
   </script>
 </body>

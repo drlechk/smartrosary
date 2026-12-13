@@ -94,3 +94,11 @@ test('the gallery ships every localised light and dark App view', () => {
     }
   }
 });
+
+test('hardware and contribution links work without a browser gate', () => {
+  const html = readFileSync('dist/index.html','utf8');
+  assert.doesNotMatch(html,/Chrome|Bluefy|compat-notice|navigator\.userAgent/i);
+  assert.match(html,/esp32-s3-touch-amoled-1\.8\.htm/);
+  assert.match(html,/data-hardware="github" href="https:\/\/github.com\/drlechk\/smartrosary"/);
+  assert.ok(existsSync('dist/design/waveshare-amoled-18.jpg'));
+});

@@ -1,6 +1,88 @@
 // Generated from src/main.ts. Run npm run compile after editing.
 "use strict";
 (() => {
+  // src/hardware.ts
+  var copy = {
+    de: {
+      title: "Welches Ger\xE4t passt zu dir?",
+      project: "Smart Rosary ist ein kostenloses, nicht kommerzielles Projekt. Wir verkaufen keine Hardware.",
+      ready: "Mit der Variante im Geh\xE4use (1.8-EN) kannst du direkt loslegen. Pr\xFCfe auf der R\xFCckseite, ob du Version V2 hast. Schlie\xDFe das Ger\xE4t per USB an und w\xE4hle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.",
+      custom: "Die meisten anderen Modelle verwenden eigens entwickelte Hardware und brauchen ein 3D-gedrucktes Geh\xE4use. Die Druckdateien stellen wir nach und nach bereit.",
+      credit: "Produktfoto von Waveshare",
+      details: "Ger\xE4t bei Waveshare ansehen",
+      flash: "Firmware installieren",
+      join: "Smart Rosary mitgestalten",
+      contribute: "Eine Idee, eine bessere \xDCbersetzung oder ein Fehler, den du entdeckt hast? Auf GitHub ist jeder Beitrag willkommen. Den Quellcode der Firmware ver\xF6ffentlichen wir dort demn\xE4chst.",
+      github: "Auf GitHub mitmachen"
+    },
+    en: {
+      title: "Choosing your device",
+      project: "Smart Rosary is a free, non-commercial project. We do not sell hardware.",
+      ready: "The enclosed model (1.8-EN) is ready to flash. Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.",
+      custom: "Most other models use custom hardware and need a 3D-printed enclosure. We will publish the print files as they become available.",
+      credit: "Product photo by Waveshare",
+      details: "View device at Waveshare",
+      flash: "Install firmware",
+      join: "Help improve Smart Rosary",
+      contribute: "Ideas, translations and bug reports are welcome on GitHub. We will publish the firmware source code there soon.",
+      github: "Contribute on GitHub"
+    },
+    pl: {
+      title: "Jakie urz\u0105dzenie wybra\u0107?",
+      project: "Smart Rosary to bezp\u0142atny projekt niekomercyjny. Nie sprzedajemy sprz\u0119tu.",
+      ready: "Wersja z obudow\u0105 (1.8-EN) jest gotowa do wgrania oprogramowania. Sprawd\u017A oznaczenie V2 z ty\u0142u urz\u0105dzenia, pod\u0142\u0105cz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.",
+      custom: "Wi\u0119kszo\u015B\u0107 pozosta\u0142ych modeli wykorzystuje autorsk\u0105 elektronik\u0119 i wymaga obudowy wydrukowanej w 3D. Pliki do druku b\u0119dziemy udost\u0119pnia\u0107 stopniowo.",
+      credit: "Zdj\u0119cie produktu udost\u0119pnia Waveshare",
+      details: "Zobacz urz\u0105dzenie w Waveshare",
+      flash: "Zainstaluj oprogramowanie",
+      join: "Rozwijaj z nami Smart Rosary",
+      contribute: "Masz pomys\u0142, lepsze t\u0142umaczenie lub chcesz zg\u0142osi\u0107 b\u0142\u0105d? Zapraszamy do wsp\xF3\u0142pracy na GitHubie. Wkr\xF3tce opublikujemy tam kod \u017Ar\xF3d\u0142owy oprogramowania urz\u0105dzenia.",
+      github: "Do\u0142\u0105cz na GitHubie"
+    },
+    fr: {
+      title: "Quel appareil choisir ?",
+      project: "Smart Rosary est un projet gratuit et non commercial. Nous ne vendons pas de mat\xE9riel.",
+      ready: "La version avec bo\xEEtier (1.8-EN) est pr\xEAte \xE0 recevoir le micrologiciel. V\xE9rifiez la mention V2 au dos, branchez l\u2019appareil en USB et s\xE9lectionnez le mod\xE8le 1,8 pouce en mode portrait ou paysage dans l\u2019installateur web.",
+      custom: "La plupart des autres mod\xE8les utilisent une \xE9lectronique sur mesure et n\xE9cessitent un bo\xEEtier imprim\xE9 en 3D. Nous publierons les fichiers d\u2019impression au fur et \xE0 mesure.",
+      credit: "Photo du produit par Waveshare",
+      details: "Voir l\u2019appareil chez Waveshare",
+      flash: "Installer le micrologiciel",
+      join: "Participez \xE0 Smart Rosary",
+      contribute: "Vos id\xE9es, traductions et signalements de bugs sont les bienvenus sur GitHub. Nous y publierons prochainement le code source du micrologiciel.",
+      github: "Contribuer sur GitHub"
+    },
+    es: {
+      title: "\xBFQu\xE9 dispositivo elegir?",
+      project: "Smart Rosary es un proyecto gratuito y sin fines comerciales. No vendemos dispositivos.",
+      ready: "La versi\xF3n con carcasa (1.8-EN) est\xE1 lista para instalar el firmware. Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientaci\xF3n vertical u horizontal en el instalador web.",
+      custom: "La mayor\xEDa de los dem\xE1s modelos usan electr\xF3nica a medida y necesitan una carcasa impresa en 3D. Publicaremos los archivos de impresi\xF3n poco a poco.",
+      credit: "Foto del producto de Waveshare",
+      details: "Ver dispositivo en Waveshare",
+      flash: "Instalar firmware",
+      join: "Ayuda a mejorar Smart Rosary",
+      contribute: "Tus ideas, traducciones y avisos de errores son bienvenidos en GitHub. Pronto publicaremos all\xED el c\xF3digo fuente del firmware.",
+      github: "Colaborar en GitHub"
+    },
+    pt: {
+      title: "Qual \xE9 o dispositivo certo para si?",
+      project: "O Smart Rosary \xE9 um projeto gratuito e sem fins comerciais. N\xE3o vendemos equipamentos.",
+      ready: "A vers\xE3o com caixa (1.8-EN) est\xE1 pronta para instalar o firmware. Confirme a indica\xE7\xE3o V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.",
+      custom: "A maioria dos outros modelos usa eletr\xF3nica feita \xE0 medida e requer uma caixa impressa em 3D. Vamos publicar os ficheiros de impress\xE3o gradualmente.",
+      credit: "Fotografia do produto da Waveshare",
+      details: "Ver dispositivo na Waveshare",
+      flash: "Instalar firmware",
+      join: "Ajude a melhorar o Smart Rosary",
+      contribute: "Partilhe ideias, melhore tradu\xE7\xF5es ou comunique erros no GitHub. Em breve publicaremos a\xED o c\xF3digo-fonte do firmware.",
+      github: "Colaborar no GitHub"
+    }
+  };
+  function hardware(locale2) {
+    const labels = copy[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    for (const element of document.querySelectorAll("[data-hardware]")) {
+      element.textContent = labels[element.dataset.hardware];
+    }
+  }
+
   // src/theme.ts
   var modes = {
     en: ["Light mode", "Dark mode"],
@@ -310,12 +392,11 @@
       const target = document.getElementById(link.dataset.destination ?? "");
       if (!(target instanceof HTMLAnchorElement)) continue;
       link.href = target.href;
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        target.click();
-      });
+      link.target = target.target;
+      link.rel = target.rel;
     }
     translated((lang) => {
+      hardware(lang);
       document.querySelectorAll("[data-history]").forEach((node) => {
         node.textContent = (historyLabels[lang] ?? historyLabels.en)[Number(node.dataset.history)] ?? "";
       });
