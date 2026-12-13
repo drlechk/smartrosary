@@ -205,6 +205,8 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   .sr-road > div {grid-row:1}
 }
 
+.sr-marian, .sr-product::after { transform:scale(.9); }
+
 /* A satin reflection on the large emblem only. */
 .sr-product::after {
   content:""; position:absolute; inset:.92%; border-radius:50%; pointer-events:none;
