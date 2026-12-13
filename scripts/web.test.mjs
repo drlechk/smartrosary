@@ -115,7 +115,7 @@ test('hardware and contribution links work without a browser gate', () => {
 
 test('each language supplies its own motto, mission and device caption', async () => {
   const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
-  const nodes = ['motto','mission','credit'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['motto','mission','credit','road','spoken','voice','safety','example'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const context = {document:{querySelectorAll:() => nodes,querySelector:() => screen}};
   runInNewContext(bundle.outputFiles[0].text,context);

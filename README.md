@@ -65,3 +65,5 @@ Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-i
 ## License and credits
 
 Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).
+
+The Marian emblem represents the project across hardware variants. The vehicle scene illustrates spoken prayer with the 1.8 V2. Keep the localized safety note below it and the link to the voice chapter. For German road safety guidance see [StVO § 23](https://www.gesetze-im-internet.de/stvo_2013/__23.html).

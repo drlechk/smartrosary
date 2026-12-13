@@ -4,6 +4,11 @@
   // src/hardware.ts
   var copy = {
     de: {
+      road: "Ein Gebet f\xFCr unterwegs",
+      spoken: "Das Waveshare 1.8 V2 kann dir den Rosenkranz vorbeten. W\xE4hle im geparkten Auto die Lautst\xE4rke und lass beim Wechselgebet Zeit f\xFCr deine Antwort.",
+      voice: "Sprachausgabe einrichten",
+      example: "Waveshare mit Rosenkranz auf einer L\xFCftungshalterung im geparkten Auto, Beispielansicht",
+      safety: "Beachte die Verkehrsregeln vor Ort und die aktuelle Verkehrslage. Du bist f\xFCr die sichere Befestigung und Nutzung verantwortlich. Bediene das Ger\xE4t nur, wenn du sicher geparkt hast. Sch\xFCtze dich und alle anderen. Sicht, Geh\xF6r und Aufmerksamkeit m\xFCssen frei bleiben.",
       motto: "Ein Ave Maria mehr.",
       mission: "Wenn du mit Smart Rosary auch nur ein einziges Gebet mehr sprichst, haben wir unser Ziel erreicht.",
       title: "Welches Ger\xE4t passt zu dir?",
@@ -19,6 +24,11 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      road: "A prayer for the journey",
+      spoken: "The Waveshare 1.8 V2 can lead you through the Rosary aloud. Set the volume while parked and use response mode to leave time for your part.",
+      voice: "Set up spoken prayer",
+      example: "Illustration of the Waveshare on an air vent mount in a parked car",
+      safety: "Follow local traffic laws and adapt to road conditions. You are responsible for safe mounting and use. Only operate the device when safely parked. Protect yourself and others by keeping your view, hearing and attention clear.",
       motto: "One more Hail Mary.",
       mission: "If Smart Rosary helps you say even one more prayer, we\u2019ve reached our goal.",
       title: "Choosing your device",
@@ -34,6 +44,11 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      road: "Modlitwa w drodze",
+      spoken: "Waveshare 1.8 V2 mo\u017Ce prowadzi\u0107 r\xF3\u017Caniec na g\u0142os. W zaparkowanym samochodzie ustaw g\u0142o\u015Bno\u015B\u0107 i w\u0142\u0105cz tryb naprzemienny, aby mie\u0107 czas na odpowied\u017A.",
+      voice: "Skonfiguruj g\u0142os",
+      example: "Wizualizacja urz\u0105dzenia Waveshare w uchwycie na kratce wentylacyjnej zaparkowanego auta",
+      safety: "Przestrzegaj miejscowych przepis\xF3w i uwzgl\u0119dniaj warunki na drodze. Odpowiadasz za bezpieczne mocowanie i korzystanie z urz\u0105dzenia. Obs\u0142uguj je tylko po bezpiecznym zaparkowaniu. Dla bezpiecze\u0144stwa swojego i innych zadbaj o widoczno\u015B\u0107, s\u0142yszalno\u015B\u0107 i pe\u0142n\u0105 uwag\u0119 na drodze.",
       motto: "Jedno \u201EZdrowa\u015B Maryjo\u201D wi\u0119cej.",
       mission: "Je\u015Bli dzi\u0119ki Smart Rosary pomodlisz si\u0119 cho\u0107 raz wi\u0119cej, osi\u0105gn\u0119li\u015Bmy nasz cel.",
       title: "Jakie urz\u0105dzenie wybra\u0107?",
@@ -49,6 +64,11 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      road: "Une pri\xE8re en chemin",
+      spoken: "Le Waveshare 1.8 V2 peut r\xE9citer le chapelet \xE0 voix haute. Une fois gar\xE9, r\xE9glez le volume et choisissez la pri\xE8re altern\xE9e pour avoir le temps de r\xE9pondre.",
+      voice: "Configurer la voix",
+      example: "Illustration du Waveshare sur une grille d\u2019a\xE9ration dans une voiture en stationnement",
+      safety: "Respectez le code de la route local et les conditions de circulation. Vous \xEAtes responsable de la fixation et de l\u2019utilisation de l\u2019appareil. Manipulez-le uniquement apr\xE8s avoir stationn\xE9 en s\xE9curit\xE9. Pour votre s\xE9curit\xE9 et celle de tous, pr\xE9servez votre visibilit\xE9, votre \xE9coute et votre attention.",
       motto: "Un \xAB Je vous salue, Marie \xBB de plus.",
       mission: "Si Smart Rosary vous aide \xE0 dire ne serait-ce qu\u2019une pri\xE8re de plus, nous avons atteint notre but.",
       title: "Quel appareil choisir ?",
@@ -64,6 +84,11 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      road: "Una oraci\xF3n en el camino",
+      spoken: "El Waveshare 1.8 V2 puede guiarte en el rezo del rosario en voz alta. Con el coche aparcado, ajusta el volumen y elige el modo alternado para tener tiempo de responder.",
+      voice: "Configurar la voz",
+      example: "Ilustraci\xF3n del Waveshare en la rejilla de ventilaci\xF3n de un coche aparcado",
+      safety: "Respeta las normas de tr\xE1fico locales y las condiciones de la v\xEDa. Eres responsable de la fijaci\xF3n y del uso seguro del dispositivo. Man\xE9jalo solo cuando est\xE9s aparcado en un lugar seguro. Por tu seguridad y la de los dem\xE1s, evita que limite tu visi\xF3n, audici\xF3n o atenci\xF3n.",
       motto: "Un avemar\xEDa m\xE1s.",
       mission: "Si Smart Rosary te ayuda a rezar aunque sea una oraci\xF3n m\xE1s, habremos cumplido nuestro prop\xF3sito.",
       title: "\xBFQu\xE9 dispositivo elegir?",
@@ -79,6 +104,11 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      road: "Uma ora\xE7\xE3o a caminho",
+      spoken: "O Waveshare 1.8 V2 pode guiar a ora\xE7\xE3o do ter\xE7o em voz alta. Com o carro estacionado, ajuste o volume e escolha o modo alternado para ter tempo de responder.",
+      voice: "Configurar a voz",
+      example: "Ilustra\xE7\xE3o do Waveshare na grelha de ventila\xE7\xE3o de um carro estacionado",
+      safety: "Respeite as regras de tr\xE2nsito locais e as condi\xE7\xF5es da estrada. \xC9 respons\xE1vel pela fixa\xE7\xE3o e utiliza\xE7\xE3o segura do dispositivo. Manuseie-o apenas depois de estacionar em seguran\xE7a. Para sua prote\xE7\xE3o e a dos outros, mantenha a visibilidade, a audi\xE7\xE3o e a aten\xE7\xE3o na estrada.",
       motto: "Uma Ave-Maria a mais.",
       mission: "Se o Smart Rosary ajudar a rezar nem que seja mais uma ora\xE7\xE3o, j\xE1 alcan\xE7\xE1mos o nosso objetivo.",
       title: "Qual \xE9 o dispositivo certo para si?",
@@ -97,6 +127,8 @@
   function hardware(locale2) {
     const labels = copy[locale2 === "it" || locale2 === "la" ? "en" : locale2];
     const screen = document.querySelector(".sr-display");
+    const example = document.querySelector(".sr-road img");
+    if (example) example.alt = labels.example;
     if (screen) screen.alt = labels.display;
     for (const element of document.querySelectorAll("[data-hardware]")) {
       element.textContent = labels[element.dataset.hardware];

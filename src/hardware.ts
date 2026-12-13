@@ -2,6 +2,11 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    road: 'Ein Gebet für unterwegs',
+    spoken: 'Das Waveshare 1.8 V2 kann dir den Rosenkranz vorbeten. Wähle im geparkten Auto die Lautstärke und lass beim Wechselgebet Zeit für deine Antwort.',
+    voice: 'Sprachausgabe einrichten',
+    example: 'Waveshare mit Rosenkranz auf einer Lüftungshalterung im geparkten Auto, Beispielansicht',
+    safety: 'Beachte die Verkehrsregeln vor Ort und die aktuelle Verkehrslage. Du bist für die sichere Befestigung und Nutzung verantwortlich. Bediene das Gerät nur, wenn du sicher geparkt hast. Schütze dich und alle anderen. Sicht, Gehör und Aufmerksamkeit müssen frei bleiben.',
     motto: 'Ein Ave Maria mehr.',
     mission: 'Wenn du mit Smart Rosary auch nur ein einziges Gebet mehr sprichst, haben wir unser Ziel erreicht.',
     title: 'Welches Gerät passt zu dir?',
@@ -15,6 +20,11 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    road: 'A prayer for the journey',
+    spoken: 'The Waveshare 1.8 V2 can lead you through the Rosary aloud. Set the volume while parked and use response mode to leave time for your part.',
+    voice: 'Set up spoken prayer',
+    example: 'Illustration of the Waveshare on an air vent mount in a parked car',
+    safety: 'Follow local traffic laws and adapt to road conditions. You are responsible for safe mounting and use. Only operate the device when safely parked. Protect yourself and others by keeping your view, hearing and attention clear.',
     motto: 'One more Hail Mary.',
     mission: 'If Smart Rosary helps you say even one more prayer, we’ve reached our goal.',
     title: 'Choosing your device',
@@ -28,6 +38,11 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    road: 'Modlitwa w drodze',
+    spoken: 'Waveshare 1.8 V2 może prowadzić różaniec na głos. W zaparkowanym samochodzie ustaw głośność i włącz tryb naprzemienny, aby mieć czas na odpowiedź.',
+    voice: 'Skonfiguruj głos',
+    example: 'Wizualizacja urządzenia Waveshare w uchwycie na kratce wentylacyjnej zaparkowanego auta',
+    safety: 'Przestrzegaj miejscowych przepisów i uwzględniaj warunki na drodze. Odpowiadasz za bezpieczne mocowanie i korzystanie z urządzenia. Obsługuj je tylko po bezpiecznym zaparkowaniu. Dla bezpieczeństwa swojego i innych zadbaj o widoczność, słyszalność i pełną uwagę na drodze.',
     motto: 'Jedno „Zdrowaś Maryjo” więcej.',
     mission: 'Jeśli dzięki Smart Rosary pomodlisz się choć raz więcej, osiągnęliśmy nasz cel.',
     title: 'Jakie urządzenie wybrać?',
@@ -41,6 +56,11 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    road: 'Une prière en chemin',
+    spoken: 'Le Waveshare 1.8 V2 peut réciter le chapelet à voix haute. Une fois garé, réglez le volume et choisissez la prière alternée pour avoir le temps de répondre.',
+    voice: 'Configurer la voix',
+    example: 'Illustration du Waveshare sur une grille d’aération dans une voiture en stationnement',
+    safety: 'Respectez le code de la route local et les conditions de circulation. Vous êtes responsable de la fixation et de l’utilisation de l’appareil. Manipulez-le uniquement après avoir stationné en sécurité. Pour votre sécurité et celle de tous, préservez votre visibilité, votre écoute et votre attention.',
     motto: 'Un « Je vous salue, Marie » de plus.',
     mission: 'Si Smart Rosary vous aide à dire ne serait-ce qu’une prière de plus, nous avons atteint notre but.',
     title: 'Quel appareil choisir ?',
@@ -54,6 +74,11 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    road: 'Una oración en el camino',
+    spoken: 'El Waveshare 1.8 V2 puede guiarte en el rezo del rosario en voz alta. Con el coche aparcado, ajusta el volumen y elige el modo alternado para tener tiempo de responder.',
+    voice: 'Configurar la voz',
+    example: 'Ilustración del Waveshare en la rejilla de ventilación de un coche aparcado',
+    safety: 'Respeta las normas de tráfico locales y las condiciones de la vía. Eres responsable de la fijación y del uso seguro del dispositivo. Manéjalo solo cuando estés aparcado en un lugar seguro. Por tu seguridad y la de los demás, evita que limite tu visión, audición o atención.',
     motto: 'Un avemaría más.',
     mission: 'Si Smart Rosary te ayuda a rezar aunque sea una oración más, habremos cumplido nuestro propósito.',
     title: '¿Qué dispositivo elegir?',
@@ -67,6 +92,11 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    road: 'Uma oração a caminho',
+    spoken: 'O Waveshare 1.8 V2 pode guiar a oração do terço em voz alta. Com o carro estacionado, ajuste o volume e escolha o modo alternado para ter tempo de responder.',
+    voice: 'Configurar a voz',
+    example: 'Ilustração do Waveshare na grelha de ventilação de um carro estacionado',
+    safety: 'Respeite as regras de trânsito locais e as condições da estrada. É responsável pela fixação e utilização segura do dispositivo. Manuseie-o apenas depois de estacionar em segurança. Para sua proteção e a dos outros, mantenha a visibilidade, a audição e a atenção na estrada.',
     motto: 'Uma Ave-Maria a mais.',
     mission: 'Se o Smart Rosary ajudar a rezar nem que seja mais uma oração, já alcançámos o nosso objetivo.',
     title: 'Qual é o dispositivo certo para si?',
@@ -84,6 +114,8 @@ const copy = {
 export function hardware(locale: Locale) {
   const labels = copy[locale === 'it' || locale === 'la' ? 'en' : locale];
   const screen = document.querySelector<HTMLImageElement>('.sr-display');
+  const example = document.querySelector<HTMLImageElement>('.sr-road img');
+  if (example) example.alt = labels.example;
   if (screen) screen.alt = labels.display;
   for (const element of document.querySelectorAll<HTMLElement>('[data-hardware]')) {
     element.textContent = labels[element.dataset.hardware as keyof typeof labels];
