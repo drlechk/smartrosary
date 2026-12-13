@@ -22,7 +22,7 @@ a{text-decoration:none;color:inherit}
 .btn{justify-content:center;gap:9px;font-size:15px;min-height:52px;padding:12px 19px;font-weight:750;border-radius:13px;border:1px solid var(--sr-line);background:var(--sr-card)}
 .btn.primary{background:var(--sr-blue);color:var(--sr-on);border-color:transparent;box-shadow:0 6px 16px #035aaf20}
 .sr-product{position:relative;width:min(27%,314px);margin-right:13%;isolation:isolate;flex-shrink:0}
-.sr-product .halo{width:152%;position:absolute;inset:-26%;color:var(--sr-gold);pointer-events:none}
+.sr-product .halo{width:132%;position:absolute;inset:-16%;color:var(--sr-gold);pointer-events:none}
 .sr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:32px 0}
 .sr-tile{background:var(--sr-card);border:1px solid var(--sr-line);border-radius:18px;box-shadow:var(--sr-shadow);padding:26px 22px;display:grid;grid-template-columns:auto 1fr auto;align-content:start;gap:16px}
 .sr-tile>i{background:var(--sr-soft);border-radius:15px;width:50px;height:50px;display:grid;place-items:center}
