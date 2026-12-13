@@ -84,3 +84,5 @@ html[data-site] body .panel .hero .summary{border-radius:12px}
 html[data-site] body .card a.btn.primary{background:var(--sr-blue);color:var(--sr-on)}
 html[data-site] body header label{color:var(--sr-muted)}
 html[data-site] .card h1{color:var(--sr-ink)}
+
+html[data-site] body .deploy-info { opacity:1; color:var(--sr-muted); }
