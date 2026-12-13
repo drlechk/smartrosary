@@ -107,6 +107,98 @@
   }
 
   // src/main.ts
+  var product = {
+    de: [
+      "Ein digitaler Rosenkranz f\xFCr die Hand. W\xE4hle ein Geheimnis und gehe mit jedem Tastendruck eine Perle weiter. Dein Smartphone kann in der Tasche bleiben.",
+      "Beten im eigenen Rhythmus",
+      "Den Faden behalten",
+      "Auf dem Display siehst du die aktuelle Perle und das Geheimnis. Nach einer Pause kannst du beim letzten Stand weiterbeten.",
+      "Das erste Gebet",
+      "F\xFCr jemanden beten",
+      "Hinterlege ein pers\xF6nliches Anliegen oder lade einen gemeinsamen Gebetsplan. Mit einem Startdatum erscheint das passende Anliegen zur richtigen Zeit.",
+      "Anliegen entdecken",
+      "Eine Stimme, die begleitet",
+      "Auf Modellen mit Tonausgabe kannst du mit einer Stimme beten. Beim Wechselgebet bleibt Zeit f\xFCr deine Antwort.",
+      "Stimmen anh\xF6ren",
+      "Einrichten und verwalten",
+      "Zum Ger\xE4tehandbuch"
+    ],
+    en: [
+      "A digital rosary that fits in your hand. Choose a mystery and press the button to move one bead at a time. Your phone can stay in your pocket.",
+      "Pray at your own pace",
+      "Keep your place",
+      "The display shows your current bead and mystery. After a pause, you can pick up where you left off.",
+      "Your first prayer",
+      "Pray for someone",
+      "Add a personal intention or load a shared prayer plan. A start date brings each intention to the screen at the right time.",
+      "Explore intentions",
+      "A voice to pray with",
+      "On models with audio, choose a voice to accompany you. In call and response, the recording pauses for your reply.",
+      "Listen to voices",
+      "Set up and manage",
+      "Open the device manual"
+    ],
+    pl: [
+      "Cyfrowy r\xF3\u017Caniec, kt\xF3ry mie\u015Bci si\u0119 w d\u0142oni. Wybierz tajemnic\u0119 i przechod\u017A do kolejnych paciork\xF3w jednym naci\u015Bni\u0119ciem przycisku. Telefon mo\u017Ce zosta\u0107 w kieszeni.",
+      "M\xF3dl si\u0119 we w\u0142asnym rytmie",
+      "Nie zgub miejsca",
+      "Na ekranie widzisz aktualny paciorek i tajemnic\u0119. Po przerwie mo\u017Cesz wr\xF3ci\u0107 do miejsca, w kt\xF3rym ko\u0144czysz modlitw\u0119.",
+      "Pierwsza modlitwa",
+      "M\xF3dl si\u0119 za kogo\u015B",
+      "Zapisz w\u0142asn\u0105 intencj\u0119 lub wczytaj wsp\xF3lny plan modlitwy. Dzi\u0119ki dacie rozpocz\u0119cia w\u0142a\u015Bciwa intencja pojawi si\u0119 w odpowiednim czasie.",
+      "Poznaj intencje",
+      "G\u0142os do wsp\xF3lnej modlitwy",
+      "W modelach z d\u017Awi\u0119kiem wybierz g\u0142os, kt\xF3ry b\u0119dzie Ci towarzyszy\u0142. Modlitwa naprzemienna zostawia czas na Twoj\u0105 odpowied\u017A.",
+      "Pos\u0142uchaj g\u0142os\xF3w",
+      "Konfiguracja i narz\u0119dzia",
+      "Otw\xF3rz instrukcj\u0119 urz\u0105dzenia"
+    ],
+    fr: [
+      "Un chapelet num\xE9rique au creux de la main. Choisissez un myst\xE8re et avancez d\u2019un grain \xE0 chaque pression. Votre t\xE9l\xE9phone peut rester dans votre poche.",
+      "Priez \xE0 votre rythme",
+      "Gardez le fil",
+      "L\u2019\xE9cran indique le grain et le myst\xE8re en cours. Apr\xE8s une pause, reprenez l\xE0 o\xF9 vous vous \xEAtes arr\xEAt\xE9.",
+      "Votre premi\xE8re pri\xE8re",
+      "Priez pour quelqu\u2019un",
+      "Ajoutez une intention personnelle ou chargez un programme de pri\xE8re partag\xE9. La date de d\xE9but permet d\u2019afficher chaque intention le jour voulu.",
+      "D\xE9couvrir les intentions",
+      "Une voix pour vous accompagner",
+      "Sur les mod\xE8les avec son, choisissez une voix pour prier avec vous. Dans la pri\xE8re altern\xE9e, une pause vous laisse le temps de r\xE9pondre.",
+      "\xC9couter les voix",
+      "Configuration et outils",
+      "Consulter le manuel"
+    ],
+    es: [
+      "Un rosario digital en la palma de tu mano. Elige un misterio y avanza una cuenta con cada pulsaci\xF3n. El tel\xE9fono puede quedarse en el bolsillo.",
+      "Reza a tu ritmo",
+      "Retoma tu oraci\xF3n",
+      "La pantalla muestra la cuenta y el misterio actuales. Despu\xE9s de una pausa, puedes continuar donde lo dejaste.",
+      "Tu primera oraci\xF3n",
+      "Reza por alguien",
+      "A\xF1ade una intenci\xF3n personal o carga un plan de oraci\xF3n compartido. La fecha de inicio permite que cada intenci\xF3n aparezca el d\xEDa previsto.",
+      "Descubre las intenciones",
+      "Una voz que te acompa\xF1a",
+      "En los modelos con sonido, elige una voz para rezar contigo. La oraci\xF3n alternada deja tiempo para tu respuesta.",
+      "Escucha las voces",
+      "Configuraci\xF3n y herramientas",
+      "Abrir el manual"
+    ],
+    pt: [
+      "Um ros\xE1rio digital na palma da m\xE3o. Escolha um mist\xE9rio e avance uma conta de cada vez com o bot\xE3o. O telem\xF3vel pode ficar no bolso.",
+      "Reze ao seu ritmo",
+      "Retome a ora\xE7\xE3o",
+      "O ecr\xE3 mostra a conta e o mist\xE9rio atuais. Depois de uma pausa, pode continuar onde ficou.",
+      "A primeira ora\xE7\xE3o",
+      "Reze por algu\xE9m",
+      "Adicione uma inten\xE7\xE3o pessoal ou carregue um plano de ora\xE7\xE3o partilhado. Com uma data de in\xEDcio, cada inten\xE7\xE3o aparece no dia previsto.",
+      "Descobrir inten\xE7\xF5es",
+      "Uma voz que acompanha",
+      "Nos modelos com som, escolha uma voz para rezar consigo. A ora\xE7\xE3o alternada deixa tempo para a sua resposta.",
+      "Ouvir as vozes",
+      "Configura\xE7\xE3o e ferramentas",
+      "Abrir o manual"
+    ]
+  };
   var welcome = {
     de: ["Ein Moment", "f\xFCr dein Gebet.", "Smart Rosary begleitet dich beim Rosenkranzgebet \u2013 zu Hause und unterwegs.", "Dashboard \xF6ffnen", "Web-Installer", "Firmware installieren und aktualisieren.", "Gebetsanliegen", "Anliegen schreiben und \xFCbertragen.", "Startseite"],
     en: ["A moment", "for prayer.", "Smart Rosary accompanies you as you pray the Rosary at home or on the go.", "Open dashboard", "Web installer", "Install and update firmware.", "Prayer intentions", "Write and transfer your intentions.", "Home"],
@@ -151,6 +243,17 @@
       document.querySelectorAll("[data-history]").forEach((node) => {
         node.textContent = (historyLabels[lang] ?? historyLabels.en)[Number(node.dataset.history)] ?? "";
       });
+      const story = product[lang] ?? product.en;
+      document.querySelectorAll("[data-product]").forEach((node) => {
+        node.textContent = story[Number(node.dataset.product)] ?? "";
+        if (node instanceof HTMLAnchorElement) {
+          const url = new URL(node.href);
+          url.searchParams.set("lang", lang);
+          if (node.dataset.product === "10") url.searchParams.set("ui", lang);
+          node.href = url.href;
+        }
+      });
+      document.querySelector('meta[name="description"]').content = story[0];
       const labels = welcome[lang] ?? welcome.en;
       document.querySelectorAll("[data-welcome]").forEach((node) => {
         node.textContent = labels[Number(node.dataset.welcome)] ?? "";

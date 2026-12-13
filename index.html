@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smart Rosary</title>
-  <meta name="description" content="Smart Rosary – inteligentny różaniec. Dashboard i instalator firmware.">
+  <meta name="description" content="Smart Rosary – cyfrowy różaniec z tajemnicami, intencjami i modlitwą głosową na wybranych modelach.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="design/landing.css">
   <link rel="stylesheet" href="design/base.css">
   <script defer src="design/site.js"></script>
 </head>
 <body>
-  <header>
+  <header class="sr-mast">
     <div class="sr-head">
-      <a class="sr-logo" href="https://drlechk.github.io/smartrosary-dashboard/" aria-label="Smart Rosary Dashboard"><img src="favicon.svg" alt="">Smart Rosary</a>
+      <a class="sr-logo sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt="">Smart Rosary</a>
       <nav class="sr-nav">
         <a data-welcome="8" href="./">Start</a>
         <a data-destination="dashboard" data-i18n="dashboard">Dashboard</a>
@@ -23,13 +23,13 @@
       </nav>
       <div class="sr-tools">
         <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
-        <label id="language-label" for="lang" class="sr-visually-hidden">Język</label><select id="lang" aria-labelledby="language-label">
-        <option value="pl">Polski</option>
-        <option value="en">English</option>
-        <option value="de">Deutsch</option>
-        <option value="fr">Français</option>
-        <option value="es">Español</option>
-        <option value="pt">Português</option>
+        <label id="language-label" for="lang" class="sr-visually-hidden">Język</label><select class="sr-language" id="lang" aria-labelledby="language-label">
+        <option value="pl" title="Polski">PL</option>
+        <option value="en" title="English">EN</option>
+        <option value="de" title="Deutsch">DE</option>
+        <option value="fr" title="Français">FR</option>
+        <option value="es" title="Español">ES</option>
+        <option value="pt" title="Português">PT</option>
       </select>
       </div>
     </div>
@@ -40,7 +40,7 @@
         <div class="sr-copy">
           <div class="sr-over">Smart Rosary</div>
           <h1><span data-welcome="0">Chwila</span> <em data-welcome="1">na modlitwę.</em></h1>
-          <p data-welcome="2" data-i18n="tagline"></p>
+          <p data-product="0">Cyfrowy różaniec, który mieści się w dłoni.</p>
           <div class="sr-actions">
             <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span data-welcome="3" data-i18n="dashboard"></span></a>
             <a class="btn" id="companion-app" href="app.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp"></span></a>
@@ -52,6 +52,30 @@
         </div>
       </div>
     </section>
+    <section class="sr-story" aria-labelledby="product-heading">
+      <h2 id="product-heading" data-product="1"></h2>
+      <div class="sr-highlights">
+        <article>
+          <h3 data-product="2"></h3>
+          <p data-product="3"></p>
+          <a data-product="4" href="https://drlechk.github.io/smartrosary-howto/howto/guide.html#rosary"></a>
+        </article>
+        <article>
+          <h3 data-product="5"></h3>
+          <p data-product="6"></p>
+          <a data-product="7" href="https://drlechk.github.io/smartrosary-intentions/"></a>
+        </article>
+        <article>
+          <h3 data-product="8"></h3>
+          <p data-product="9"></p>
+          <a data-product="10" href="https://drlechk.github.io/smartrosary-audio/"></a>
+        </article>
+      </div>
+    </section>
+    <div class="sr-directory">
+      <h2 data-product="11"></h2>
+      <a data-product="12" href="https://drlechk.github.io/smartrosary-howto/howto/guide.html"></a>
+    </div>
     <div class="sr-tiles">
       <a class="sr-tile" id="installer" href="https://drlechk.github.io/smartrosary-web-installer/" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-download"><path d="M12 13v8l-4-4"></path><path d="m12 21 4-4"></path><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"></path></svg></i><span><b data-welcome="4" data-i18n="installer"></b><small data-welcome="5"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
       <a class="sr-tile" id="intentions-editor" href="https://drlechk.github.io/smartrosary-intentions-editor/" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></i><span><b data-welcome="6" data-i18n="intentionsEditor"></b><small data-welcome="7"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
@@ -245,7 +269,8 @@
       // Initialize language from localStorage or default (pl)
       let saved = null;
       try { saved = localStorage.getItem('sr_lang'); } catch { /* Storage is optional. */ }
-      const startLang = (saved && strings[saved]) ? saved : DEFAULT;
+      const requested = new URLSearchParams(location.search).get('lang');
+      const startLang = [requested, saved, navigator.language.split('-')[0]].find(code => Object.hasOwn(strings,code)) || DEFAULT;
       langSelect.value = startLang;
       applyLang(startLang);
 

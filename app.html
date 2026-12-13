@@ -286,21 +286,18 @@
   <script defer src="design/site.js"></script>
 </head>
 <body>
-  <header>
-    <a class="home-link" href="https://drlechk.github.io/smartrosary-dashboard/" aria-label="Smart Rosary Dashboard">
-      <img src="favicon.svg" alt="" role="presentation">
-      <span>Smart Rosary</span>
-    </a>
+  <header class="sr-mast">
+    <a class="home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt="" role="presentation">Smart Rosary</a>
     <div class="lang">
         <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
       <label id="language-label" for="lang">Język:</label>
-      <select id="lang" aria-labelledby="language-label">
-        <option value="pl">Polski</option>
-        <option value="en">English</option>
-        <option value="de">Deutsch</option>
-        <option value="fr">Français</option>
-        <option value="es">Español</option>
-        <option value="pt">Português</option>
+      <select class="sr-language" id="lang" aria-labelledby="language-label">
+        <option value="pl" title="Polski">PL</option>
+        <option value="en" title="English">EN</option>
+        <option value="de" title="Deutsch">DE</option>
+        <option value="fr" title="Français">FR</option>
+        <option value="es" title="Español">ES</option>
+        <option value="pt" title="Português">PT</option>
       </select>
     </div>
   </header>
