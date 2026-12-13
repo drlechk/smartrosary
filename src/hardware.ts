@@ -2,6 +2,9 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    handTitle: 'Eine Hand genügt',
+    handText: 'Auch mit der Einkaufstüte am Handgelenk kannst du weiterbeten. Ein kurzer Druck mit dem Daumen auf die Seitentaste zählt eine Perle weiter, ohne dass du aufs Display schauen musst.',
+    handAlt: 'Eine Hand hält den Smart Rosary, der Daumen liegt auf der Seitentaste. Am Handgelenk hängt eine Einkaufstüte.',
     mount: 'Die abgebildete Lüftungshalterung ist noch nicht erhältlich. Eine Vorlage für den 3D-Druck zu Hause könnte demnächst folgen.',
     pageTitle: 'Smart Rosary – Digitaler Rosenkranz mit Sprachausgabe',
     description: 'Entdecke den digitalen Rosenkranz mit Sprachausgabe, Gebetsanliegen und Companion-App. Kostenloses Projekt mit Anleitung und Firmware für Waveshare AMOLED 1.8 V2.',
@@ -23,6 +26,9 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    handTitle: 'One hand is enough',
+    handText: 'Even with a shopping bag on your wrist, you can keep praying. A quick press of the side button with your thumb moves you to the next bead without looking at the screen.',
+    handAlt: 'A hand holds Smart Rosary with the thumb resting on the side button and a shopping bag hanging from the wrist.',
     mount: 'The vent mount shown is not yet available. A file for 3D printing at home may follow soon.',
     pageTitle: 'Smart Rosary – Digital rosary with spoken prayers',
     description: 'Pray with spoken guidance, personal intentions and the companion app. Explore this free project, the user guide and firmware for Waveshare AMOLED 1.8 V2.',
@@ -44,6 +50,9 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    handTitle: 'Wystarczy jedna ręka',
+    handText: 'Możesz modlić się dalej, nawet z torbą zakupów na nadgarstku. Wystarczy krótko nacisnąć kciukiem boczny przycisk, aby przejść do następnego paciorka bez patrzenia na ekran.',
+    handAlt: 'Dłoń trzyma Smart Rosary, a kciuk spoczywa na bocznym przycisku. Na nadgarstku wisi torba z zakupami.',
     mount: 'Pokazany uchwyt do kratki nawiewu nie jest jeszcze dostępny. Wkrótce może pojawić się plik do samodzielnego wydruku 3D.',
     pageTitle: 'Smart Rosary – Cyfrowy różaniec z modlitwą głosową',
     description: 'Poznaj cyfrowy różaniec z modlitwą głosową, intencjami i aplikacją mobilną. Bezpłatny projekt, instrukcja i oprogramowanie dla Waveshare AMOLED 1.8 V2.',
@@ -65,6 +74,9 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    handTitle: 'Une seule main suffit',
+    handText: 'Même avec un sac de courses au poignet, vous pouvez continuer à prier. Une brève pression du pouce sur le bouton latéral suffit pour passer au grain suivant sans regarder l’écran.',
+    handAlt: 'Une main tient le Smart Rosary, le pouce posé sur le bouton latéral. Un sac de courses est suspendu au poignet.',
     mount: 'Le support de grille d’aération illustré n’est pas encore disponible. Un fichier à imprimer en 3D chez soi pourrait bientôt être proposé.',
     pageTitle: 'Smart Rosary – Chapelet numérique avec prières audio',
     description: 'Découvrez le chapelet numérique avec prières audio, intentions et application mobile. Projet gratuit, guide et micrologiciel pour Waveshare AMOLED 1.8 V2.',
@@ -86,6 +98,9 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    handTitle: 'Basta una mano',
+    handText: 'Puedes seguir rezando incluso con la bolsa de la compra colgada de la muñeca. Pulsa brevemente el botón lateral con el pulgar para pasar a la siguiente cuenta sin mirar la pantalla.',
+    handAlt: 'Una mano sostiene el Smart Rosary con el pulgar sobre el botón lateral y una bolsa de la compra colgada de la muñeca.',
     mount: 'El soporte para la rejilla de ventilación aún no está disponible. Es posible que pronto se publique un archivo para imprimirlo en 3D en casa.',
     pageTitle: 'Smart Rosary – Rosario digital con oraciones en audio',
     description: 'Descubre el rosario digital con oraciones en audio, intenciones y aplicación móvil. Proyecto gratuito con guía y firmware para Waveshare AMOLED 1.8 V2.',
@@ -107,6 +122,9 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    handTitle: 'Basta uma mão',
+    handText: 'Mesmo com o saco das compras no pulso, pode continuar a rezar. Prima brevemente o botão lateral com o polegar para passar à conta seguinte sem olhar para o ecrã.',
+    handAlt: 'Uma mão segura o Smart Rosary com o polegar sobre o botão lateral. Um saco de compras está pendurado no pulso.',
     mount: 'O suporte para a grelha de ventilação ainda não está disponível. Em breve poderá ser publicado um ficheiro para impressão 3D em casa.',
     pageTitle: 'Smart Rosary – Terço digital com orações em áudio',
     description: 'Conheça o terço digital com orações em áudio, intenções e aplicação móvel. Projeto gratuito com guia e firmware para Waveshare AMOLED 1.8 V2.',
@@ -139,6 +157,8 @@ export function hardware(locale: Locale) {
   }
   const screen = document.querySelector<HTMLImageElement>('.sr-display');
   const example = document.querySelector<HTMLImageElement>('.sr-road img');
+  const hand = document.querySelector<HTMLImageElement>('.sr-hand img');
+  if (hand) hand.alt = labels.handAlt;
   if (example) example.alt = labels.example;
   if (screen) screen.alt = labels.display;
   for (const element of document.querySelectorAll<HTMLElement>('[data-hardware]')) {

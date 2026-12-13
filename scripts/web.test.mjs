@@ -101,7 +101,7 @@ test('hardware and contribution links work without a browser gate', () => {
   assert.match(html,/esp32-s3-touch-amoled-1\.8\.htm/);
   assert.match(html,/data-hardware="github" href="https:\/\/github.com\/drlechk\/smartrosary"/);
   assert.doesNotMatch(html,/waveshare-amoled-18\.jpg/);
-  for (const file of ['waveshare-case', 'rosary-portrait']) {
+  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand']) {
     assert.ok(html.includes('src="design/' + file + '.webp"'));
     const bytes = readFileSync('dist/design/' + file + '.webp');
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
@@ -115,15 +115,17 @@ test('hardware and contribution links work without a browser gate', () => {
 
 test('each language supplies its own motto, mission and device caption', async () => {
   const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
-  const nodes = ['motto','mission','credit','road','mount','spoken','voice','safety','example'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
-  const context = {document:{querySelectorAll:() => nodes,querySelector:() => screen}};
+  const hand = {};
+  const context = {document:{querySelectorAll:() => nodes,querySelector:selector => selector === '.sr-hand img' ? hand : screen}};
   runInNewContext(bundle.outputFiles[0].text,context);
   const seen = new Set();
   for (const lang of ['de','en','pl','es','fr','pt']) {
     for (const node of nodes) node.textContent = '';
     screen.alt = '';
     context.ui.hardware(lang);
+    assert.equal(hand.alt, nodes.find(node => node.dataset.hardware === 'handAlt').textContent);
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
     for (const node of nodes) {
       assert.ok(node.textContent.trim());
