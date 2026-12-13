@@ -143,3 +143,10 @@ test('the public landing page and sitemap use one canonical project address', ()
   for(const name of ['', 'app.html', 'privacy.html'])assert.ok(sitemap.includes('<loc>'+url+name+'</loc>'));
   assert.ok(page.includes('esp32-s3-touch-amoled-1-8-portrait#installation'));
 });
+
+test('the published site preserves the Google Search Console verification file', () => {
+  const name = 'google9a3c2cd464231675.html';
+  const expected = 'google-site-verification: ' + name;
+  assert.equal(readFileSync(name, 'utf8'), expected);
+  assert.equal(readFileSync(join('dist', name), 'utf8'), expected);
+});

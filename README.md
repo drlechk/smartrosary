@@ -70,6 +70,8 @@ The Marian emblem represents the project across hardware variants. The vehicle s
 
 ## Search and previews
 
+Keep `google9a3c2cd464231675.html` unchanged next to `index.html` in both the repository and the release build so Google Search Console can recheck ownership of the project URL prefix.
+
 Use [the sitemap](https://drlechk.github.io/smartrosary/sitemap.xml) in Google Search Console for the project URL prefix. The project lives below the domain root. Crawler directives for the entire host belong at its root. Keep the canonical homepage independent of language and UI preferences.
 
 The centre phone uses the Flutter Live View with a simulated Waveshare 1.8 V2 portrait profile. Capture all six locales in both themes. Keep the vehicle illustration together with the safety notice and mount availability note.
