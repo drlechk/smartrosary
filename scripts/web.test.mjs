@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join, normalize } from 'node:path';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { basename, dirname, join, normalize } from 'node:path';
 import { Script } from 'node:vm';
 
 test('release includes the theme, license, local dependencies and all entry points', () => {
@@ -101,7 +102,7 @@ test('hardware and contribution links work without a browser gate', () => {
   assert.match(html,/esp32-s3-touch-amoled-1\.8\.htm/);
   assert.match(html,/data-hardware="github" href="https:\/\/github.com\/drlechk\/smartrosary"/);
   assert.doesNotMatch(html,/waveshare-amoled-18\.jpg/);
-  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand']) {
+  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-train', 'waveshare-evening']) {
     assert.ok(html.includes('src="design/' + file + '.webp"'));
     const bytes = readFileSync('dist/design/' + file + '.webp');
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
@@ -115,17 +116,19 @@ test('hardware and contribution links work without a browser gate', () => {
 
 test('each language supplies its own motto, mission and device caption', async () => {
   const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
-  const nodes = ['motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
-  const hand = {};
-  const context = {document:{querySelectorAll:() => nodes,querySelector:selector => selector === '.sr-hand img' ? hand : screen}};
+  const images = {'.sr-hand img': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
+  const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
   runInNewContext(bundle.outputFiles[0].text,context);
   const seen = new Set();
   for (const lang of ['de','en','pl','es','fr','pt']) {
     for (const node of nodes) node.textContent = '';
     screen.alt = '';
     context.ui.hardware(lang);
-    assert.equal(hand.alt, nodes.find(node => node.dataset.hardware === 'handAlt').textContent);
+    for (const [selector,key] of [['.sr-hand img','handAlt'],['.sr-train','trainAlt'],['.sr-evening','eveningAlt'],['.sr-road img','example']]) {
+      assert.equal(images[selector].alt, nodes.find(node => node.dataset.hardware === key).textContent);
+    }
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
     for (const node of nodes) {
       assert.ok(node.textContent.trim());
@@ -151,4 +154,56 @@ test('the published site preserves the Google Search Console verification file',
   const expected = 'google-site-verification: ' + name;
   assert.equal(readFileSync(name, 'utf8'), expected);
   assert.equal(readFileSync(join('dist', name), 'utf8'), expected);
+});
+
+test('the APK download, both binaries and all release notes describe the same release', () => {
+  const { SmartRosaryAppVersion: version, SmartRosaryAppBuild: buildNumber,
+    SmartRosaryAppApk: apk, SmartRosaryAppChangelog: changes } = releaseData();
+  const html = readFileSync('dist/app.html','utf8');
+  assert.match(buildNumber, /^\d+$/);
+  assert.equal(changes[0].version,version);
+  assert.equal(changes[0].date,apk.buildDate);
+  assert.equal(apk.versioned, 'downloads/smartrosary-companion-' + version + '.apk');
+  assert.ok(html.includes('id="apkDownload" href="' + apk.versioned + '"'));
+  assert.ok(html.includes('app-changelog.js?v=' + version.slice(1)));
+  for (const [id, value] of Object.entries({appVersion:version,apkSize:apk.size,apkBuildDate:apk.buildDate,apkSha:apk.sha256})) {
+    assert.ok(html.includes('id="' + id + '">' + value + '<'), id);
+  }
+  for (const file of [apk.versioned,apk.latest]) {
+    const bytes = readFileSync(join('dist', file));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),apk.sha256);
+    assert.equal((bytes.length/1048576).toFixed(1)+' MiB',apk.size);
+  }
+  for (const change of changes[0].changes) {
+    for (const lang of ['en','pl','de','fr','es','pt']) {
+      const row = lang === 'en' ? change : change.translations[lang];
+      assert.ok(row.type.trim() && row.text.trim(), lang);
+    }
+  }
+});
+
+function releaseData() {
+  const window = {};
+  runInNewContext(readFileSync('dist/app-changelog.js','utf8'), {window});
+  return window;
+}
+
+test('Pages includes the active downloads and limits the number of historical APKs', () => {
+  const config = readFileSync('_config.yml','utf8');
+  const published = readdirSync('downloads').filter(file =>
+    file.endsWith('.apk') && !config.split('\n').includes('  - downloads/' + file));
+  const apk = releaseData().SmartRosaryAppApk;
+  assert.ok(published.length <= 3);
+  assert.ok(published.includes(basename(apk.latest)));
+  assert.ok(published.includes(basename(apk.versioned)));
+});
+
+test('the three daily prayer scenes precede the parked-car example', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const car = page.indexOf('src="design/waveshare-car.webp"');
+  for(const name of ['hand', 'train', 'evening']) {
+    const pos = page.indexOf('src="design/waveshare-' + name + '.webp"');
+    assert.ok(pos > 0 && pos < car);
+  }
+  assert.ok(page.indexOf('id="mount-note"') > car);
 });

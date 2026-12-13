@@ -1,14 +1,124 @@
-window.SmartRosaryAppVersion = "v1.0.34";
-window.SmartRosaryAppBuild = "35";
+window.SmartRosaryAppVersion = "v1.0.35";
+window.SmartRosaryAppBuild = "36";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.34.apk",
-  "size": "64.4 MB",
-  "buildDate": "2026-09-14",
-  "sha256": "553380c637d64c467c1dfe32a2d56c2cbfdae3781c0b33fcc839004fc1e82f4e"
+  "versioned": "downloads/smartrosary-companion-v1.0.35.apk",
+  "size": "65.5 MiB",
+  "buildDate": "2026-12-13",
+  "sha256": "07e9432a8baba0911ac3d058246a02adecd2996c47608049ee9d0c6bdd0f7179"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.35",
+  "date": "2026-12-13",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "Edit prayer history and save a separate backup without changing the rosary.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Bearbeite den Gebetsverlauf und speichere eine eigene Sicherung. Der Verlauf auf dem Rosenkranz bleibt unverändert."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Edytuj historię modlitwy i zapisz osobną kopię zapasową bez zmiany historii na różańcu."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Edita el historial de oración y guarda una copia de seguridad independiente sin modificar el rosario."
+        },
+        "fr": {
+          "type": "Ajout",
+          "text": "Modifiez l’historique des prières et enregistrez une sauvegarde séparée sans modifier le chapelet."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Edite o histórico de oração e guarde uma cópia de segurança separada sem alterar o terço."
+        }
+      }
+    },
+    {
+      "type": "Changed",
+      "text": "Updated Marian design, navigation and Live View for round and rectangular displays.",
+      "translations": {
+        "de": {
+          "type": "Geändert",
+          "text": "Neues Marien-Design, überarbeitete Navigation und Live-Ansicht für runde und rechteckige Displays."
+        },
+        "pl": {
+          "type": "Zmiany",
+          "text": "Nowy wygląd z motywem maryjnym, odświeżona nawigacja i podgląd na żywo dla ekranów okrągłych i prostokątnych."
+        },
+        "es": {
+          "type": "Cambios",
+          "text": "Nuevo diseño mariano, navegación renovada y vista en directo para pantallas redondas y rectangulares."
+        },
+        "fr": {
+          "type": "Changement",
+          "text": "Nouveau thème marial, navigation revue et aperçu en direct pour les écrans ronds et rectangulaires."
+        },
+        "pt": {
+          "type": "Alteração",
+          "text": "Novo tema mariano, navegação revista e vista em direto para ecrãs redondos e retangulares."
+        }
+      }
+    },
+    {
+      "type": "Fixed",
+      "text": "Installation confirmations stay tied to the selected device. If the model is unknown, choose it before a firmware update.",
+      "translations": {
+        "de": {
+          "type": "Behoben",
+          "text": "Installationsbestätigungen gelten nur für das gewählte Gerät. Bei unbekannter Hardware wählst du vor dem Firmware-Update das Modell aus."
+        },
+        "pl": {
+          "type": "Poprawki",
+          "text": "Potwierdzenie instalacji dotyczy tylko wybranego urządzenia. Jeśli model nie został rozpoznany, wybierz go przed aktualizacją."
+        },
+        "es": {
+          "type": "Correcciones",
+          "text": "La confirmación de instalación solo se aplica al dispositivo elegido. Si no se reconoce el modelo, selecciónalo antes de actualizar el firmware."
+        },
+        "fr": {
+          "type": "Correction",
+          "text": "La confirmation d’installation reste liée à l’appareil choisi. Si le modèle est inconnu, sélectionnez-le avant la mise à jour du micrologiciel."
+        },
+        "pt": {
+          "type": "Correção",
+          "text": "A confirmação da instalação aplica-se apenas ao dispositivo escolhido. Se o modelo for desconhecido, selecione-o antes de atualizar o firmware."
+        }
+      }
+    },
+    {
+      "type": "Fixed",
+      "text": "History follows local calendar days through clock changes. The editor checks date limits and invalid times.",
+      "translations": {
+        "de": {
+          "type": "Behoben",
+          "text": "Der Verlauf berücksichtigt Zeitumstellungen. Der Editor prüft Datumsgrenzen und ungültige Uhrzeiten."
+        },
+        "pl": {
+          "type": "Poprawki",
+          "text": "Historia uwzględnia zmianę czasu. Edytor sprawdza zakres dat i poprawność godziny."
+        },
+        "es": {
+          "type": "Correcciones",
+          "text": "El historial respeta los cambios de hora. El editor comprueba las fechas y las horas no válidas."
+        },
+        "fr": {
+          "type": "Correction",
+          "text": "L’historique tient compte des changements d’heure. L’éditeur vérifie les dates et les heures non valides."
+        },
+        "pt": {
+          "type": "Correção",
+          "text": "O histórico respeita as mudanças de hora. O editor verifica os limites das datas e as horas inválidas."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.34",
   "date": "2026-09-14",

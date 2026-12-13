@@ -2,6 +2,12 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    trainTitle: 'Zwischen zwei Haltestellen',
+    trainText: 'Im Zug bleibt das Handy in der Tasche. Schalte die Sprachausgabe aus und bete in Stille, Perle für Perle.',
+    trainAlt: 'Smart Rosary auf einem blauen Notizbuch am Zugfenster. Draußen ziehen Hügel vorbei.',
+    eveningTitle: 'Ein Gebet am Abend',
+    eveningText: 'Für wen möchtest du heute beten? Wähle ein Gebetsanliegen und lass den Tag mit einem Gesätz ausklingen.',
+    eveningAlt: 'Smart Rosary neben einem aufgeschlagenen Gebetbuch, einem Holzkreuz und einer Tasse Tee.',
     handTitle: 'Eine Hand genügt',
     handText: 'Auch mit der Einkaufstüte am Handgelenk kannst du weiterbeten. Ein kurzer Druck mit dem Daumen auf die Seitentaste zählt eine Perle weiter, ohne dass du aufs Display schauen musst.',
     handAlt: 'Eine Hand hält den Smart Rosary, der Daumen liegt auf der Seitentaste. Am Handgelenk hängt eine Einkaufstüte.',
@@ -26,6 +32,12 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    trainTitle: 'Between stops',
+    trainText: 'On the train, leave your phone in your pocket. Turn off spoken prayers and pray in silence, one bead at a time.',
+    trainAlt: 'Smart Rosary on a blue notebook by a train window overlooking rolling hills.',
+    eveningTitle: 'An evening prayer',
+    eveningText: 'Who would you like to pray for today? Choose an intention and end the day with a decade of the Rosary.',
+    eveningAlt: 'Smart Rosary beside an open prayer book, a wooden cross and a cup of tea.',
     handTitle: 'One hand is enough',
     handText: 'Even with a shopping bag on your wrist, you can keep praying. A quick press of the side button with your thumb moves you to the next bead without looking at the screen.',
     handAlt: 'A hand holds Smart Rosary with the thumb resting on the side button and a shopping bag hanging from the wrist.',
@@ -50,6 +62,12 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    trainTitle: 'Między stacjami',
+    trainText: 'W pociągu telefon może zostać w kieszeni. Wyłącz głos i módl się w ciszy, paciorek po paciorku.',
+    trainAlt: 'Smart Rosary na niebieskim notesie przy oknie pociągu. Za oknem widać wzgórza.',
+    eveningTitle: 'Wieczorna modlitwa',
+    eveningText: 'Za kogo chcesz się dziś pomodlić? Wybierz intencję i zakończ dzień dziesiątką różańca.',
+    eveningAlt: 'Smart Rosary obok otwartego modlitewnika, drewnianego krzyżyka i filiżanki herbaty.',
     handTitle: 'Wystarczy jedna ręka',
     handText: 'Możesz modlić się dalej, nawet z torbą zakupów na nadgarstku. Wystarczy krótko nacisnąć kciukiem boczny przycisk, aby przejść do następnego paciorka bez patrzenia na ekran.',
     handAlt: 'Dłoń trzyma Smart Rosary, a kciuk spoczywa na bocznym przycisku. Na nadgarstku wisi torba z zakupami.',
@@ -74,6 +92,12 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    trainTitle: 'Entre deux gares',
+    trainText: 'Dans le train, gardez votre téléphone dans votre poche. Désactivez la voix et priez en silence, grain après grain.',
+    trainAlt: 'Le Smart Rosary repose sur un carnet bleu près de la fenêtre du train. Des collines défilent au loin.',
+    eveningTitle: 'La prière du soir',
+    eveningText: 'Pour qui aimeriez-vous prier ce soir ? Choisissez une intention et terminez la journée par une dizaine de chapelet.',
+    eveningAlt: 'Le Smart Rosary à côté d’un livre de prières ouvert, d’une croix en bois et d’une tasse de thé.',
     handTitle: 'Une seule main suffit',
     handText: 'Même avec un sac de courses au poignet, vous pouvez continuer à prier. Une brève pression du pouce sur le bouton latéral suffit pour passer au grain suivant sans regarder l’écran.',
     handAlt: 'Une main tient le Smart Rosary, le pouce posé sur le bouton latéral. Un sac de courses est suspendu au poignet.',
@@ -98,6 +122,12 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    trainTitle: 'Entre dos estaciones',
+    trainText: 'En el tren, deja el móvil en el bolsillo. Desactiva la voz y reza en silencio, cuenta a cuenta.',
+    trainAlt: 'Smart Rosary sobre un cuaderno azul junto a la ventana del tren, con colinas al fondo.',
+    eveningTitle: 'Una oración al anochecer',
+    eveningText: '¿Por quién te gustaría rezar hoy? Elige una intención y termina el día con una decena del rosario.',
+    eveningAlt: 'Smart Rosary junto a un libro de oraciones abierto, una cruz de madera y una taza de té.',
     handTitle: 'Basta una mano',
     handText: 'Puedes seguir rezando incluso con la bolsa de la compra colgada de la muñeca. Pulsa brevemente el botón lateral con el pulgar para pasar a la siguiente cuenta sin mirar la pantalla.',
     handAlt: 'Una mano sostiene el Smart Rosary con el pulgar sobre el botón lateral y una bolsa de la compra colgada de la muñeca.',
@@ -122,6 +152,12 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    trainTitle: 'Entre duas estações',
+    trainText: 'No comboio, deixe o telemóvel no bolso. Desative a voz e reze em silêncio, conta a conta.',
+    trainAlt: 'Smart Rosary sobre um caderno azul junto à janela do comboio, com colinas ao fundo.',
+    eveningTitle: 'Uma oração ao fim do dia',
+    eveningText: 'Por quem gostaria de rezar hoje? Escolha uma intenção e termine o dia com uma dezena do terço.',
+    eveningAlt: 'Smart Rosary junto a um livro de orações aberto, uma cruz de madeira e uma chávena de chá.',
     handTitle: 'Basta uma mão',
     handText: 'Mesmo com o saco das compras no pulso, pode continuar a rezar. Prima brevemente o botão lateral com o polegar para passar à conta seguinte sem olhar para o ecrã.',
     handAlt: 'Uma mão segura o Smart Rosary com o polegar sobre o botão lateral. Um saco de compras está pendurado no pulso.',
@@ -159,6 +195,10 @@ export function hardware(locale: Locale) {
   const example = document.querySelector<HTMLImageElement>('.sr-road img');
   const hand = document.querySelector<HTMLImageElement>('.sr-hand img');
   if (hand) hand.alt = labels.handAlt;
+  const train = document.querySelector<HTMLImageElement>('.sr-train');
+  const evening = document.querySelector<HTMLImageElement>('.sr-evening');
+  if (train) train.alt = labels.trainAlt;
+  if (evening) evening.alt = labels.eveningAlt;
   if (example) example.alt = labels.example;
   if (screen) screen.alt = labels.display;
   for (const element of document.querySelectorAll<HTMLElement>('[data-hardware]')) {

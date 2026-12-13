@@ -239,7 +239,7 @@
     }
     .changelog-list li {
       display: grid;
-      grid-template-columns: 90px minmax(0, 1fr);
+      grid-template-columns: 120px minmax(0, 1fr);
       gap: 10px;
       padding: 8px 0;
       border-top: 1px solid var(--border);
@@ -324,21 +324,21 @@
           </h2>
           <span class="status" data-i18n="available">Dostępne</span>
           <p class="meta" data-i18n="androidText">Pobierz aktualny plik APK i zainstaluj go na telefonie z Androidem.</p>
-          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-latest.apk" download data-i18n="downloadApk">Pobierz APK</a>
+          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.35.apk" download data-i18n="downloadApk">Pobierz APK</a>
           <p class="meta">
             <span data-i18n="versionLabel">Wersja</span>:
-            <strong id="appVersion">v1.0.8</strong>
+            <strong id="appVersion">v1.0.35</strong>
             ·
             <span data-i18n="sizeLabel">Rozmiar</span>:
-            <span id="apkSize">59 MB</span>
+            <span id="apkSize">65.5 MiB</span>
           </p>
           <p class="meta">
             <span data-i18n="buildDateLabel">Data kompilacji</span>:
-            <span id="apkBuildDate">2026-07-19</span>
+            <span id="apkBuildDate">2026-12-13</span>
           </p>
           <p class="meta">
             <span data-i18n="shaLabel">SHA-256</span>:
-            <code id="apkSha">9d510e6f8f9abcf1aadaf82216dde2f922edbe5af1f0d78b770e044a2919d981</code>
+            <code id="apkSha">07e9432a8baba0911ac3d058246a02adecd2996c47608049ee9d0c6bdd0f7179</code>
           </p>
         </article>
 
@@ -377,7 +377,7 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script src="app-changelog.js"></script>
+  <script src="app-changelog.js?v=1.0.35"></script>
   <script>
     (function () {
       const DEFAULT = 'pl';
@@ -612,9 +612,9 @@
       function populateReleaseMeta() {
         const apk = window.SmartRosaryAppApk || {};
         const download = $('#apkDownload');
-        if (download && apk.latest) download.href = apk.latest;
+        if (download && apk.versioned) download.href = apk.versioned;
         const version = $('#appVersion');
-        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.8';
+        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.35';
         const size = $('#apkSize');
         if (size && apk.size) size.textContent = apk.size;
         const buildDate = $('#apkBuildDate');
@@ -660,10 +660,11 @@
           const item = document.createElement('li');
           const type = document.createElement('span');
           type.className = 'change-type';
-          type.textContent = change.type;
+          const translated = change.translations?.[langSelect.value] ?? change;
+          type.textContent = translated.type;
           const text = document.createElement('span');
           text.className = 'change-text';
-          text.textContent = change.text;
+          text.textContent = translated.text;
           item.appendChild(type);
           item.appendChild(text);
           list.appendChild(item);

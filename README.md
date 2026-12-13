@@ -51,7 +51,7 @@ Check `index.html`, `app.html`, and `privacy.html` in a browser after changes. R
 
 ## Web release
 
-Use Node.js 22 or newer and npm. The build includes the current versioned APK and its latest alias. Older downloads remain in the repository.
+Use Node.js 22 or newer and npm. The build includes the current versioned APK and its latest alias. Older downloads remain in the repository. Branch-based GitHub Pages also keeps the previous version for cached links. On release, add the next retired APK to the exclusions in `_config.yml`. Keep the versioned download, fallback HTML metadata and cache key in `app.html` in sync with `app-changelog.js`. Include translations for all six languages. The release tests verify both APK digests and the current changelog.
 
 ```sh
 npm ci

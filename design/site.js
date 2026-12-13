@@ -4,6 +4,12 @@
   // src/hardware.ts
   var copy = {
     de: {
+      trainTitle: "Zwischen zwei Haltestellen",
+      trainText: "Im Zug bleibt das Handy in der Tasche. Schalte die Sprachausgabe aus und bete in Stille, Perle f\xFCr Perle.",
+      trainAlt: "Smart Rosary auf einem blauen Notizbuch am Zugfenster. Drau\xDFen ziehen H\xFCgel vorbei.",
+      eveningTitle: "Ein Gebet am Abend",
+      eveningText: "F\xFCr wen m\xF6chtest du heute beten? W\xE4hle ein Gebetsanliegen und lass den Tag mit einem Ges\xE4tz ausklingen.",
+      eveningAlt: "Smart Rosary neben einem aufgeschlagenen Gebetbuch, einem Holzkreuz und einer Tasse Tee.",
       handTitle: "Eine Hand gen\xFCgt",
       handText: "Auch mit der Einkaufst\xFCte am Handgelenk kannst du weiterbeten. Ein kurzer Druck mit dem Daumen auf die Seitentaste z\xE4hlt eine Perle weiter, ohne dass du aufs Display schauen musst.",
       handAlt: "Eine Hand h\xE4lt den Smart Rosary, der Daumen liegt auf der Seitentaste. Am Handgelenk h\xE4ngt eine Einkaufst\xFCte.",
@@ -30,6 +36,12 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      trainTitle: "Between stops",
+      trainText: "On the train, leave your phone in your pocket. Turn off spoken prayers and pray in silence, one bead at a time.",
+      trainAlt: "Smart Rosary on a blue notebook by a train window overlooking rolling hills.",
+      eveningTitle: "An evening prayer",
+      eveningText: "Who would you like to pray for today? Choose an intention and end the day with a decade of the Rosary.",
+      eveningAlt: "Smart Rosary beside an open prayer book, a wooden cross and a cup of tea.",
       handTitle: "One hand is enough",
       handText: "Even with a shopping bag on your wrist, you can keep praying. A quick press of the side button with your thumb moves you to the next bead without looking at the screen.",
       handAlt: "A hand holds Smart Rosary with the thumb resting on the side button and a shopping bag hanging from the wrist.",
@@ -56,6 +68,12 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      trainTitle: "Mi\u0119dzy stacjami",
+      trainText: "W poci\u0105gu telefon mo\u017Ce zosta\u0107 w kieszeni. Wy\u0142\u0105cz g\u0142os i m\xF3dl si\u0119 w ciszy, paciorek po paciorku.",
+      trainAlt: "Smart Rosary na niebieskim notesie przy oknie poci\u0105gu. Za oknem wida\u0107 wzg\xF3rza.",
+      eveningTitle: "Wieczorna modlitwa",
+      eveningText: "Za kogo chcesz si\u0119 dzi\u015B pomodli\u0107? Wybierz intencj\u0119 i zako\u0144cz dzie\u0144 dziesi\u0105tk\u0105 r\xF3\u017Ca\u0144ca.",
+      eveningAlt: "Smart Rosary obok otwartego modlitewnika, drewnianego krzy\u017Cyka i fili\u017Canki herbaty.",
       handTitle: "Wystarczy jedna r\u0119ka",
       handText: "Mo\u017Cesz modli\u0107 si\u0119 dalej, nawet z torb\u0105 zakup\xF3w na nadgarstku. Wystarczy kr\xF3tko nacisn\u0105\u0107 kciukiem boczny przycisk, aby przej\u015B\u0107 do nast\u0119pnego paciorka bez patrzenia na ekran.",
       handAlt: "D\u0142o\u0144 trzyma Smart Rosary, a kciuk spoczywa na bocznym przycisku. Na nadgarstku wisi torba z zakupami.",
@@ -82,6 +100,12 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      trainTitle: "Entre deux gares",
+      trainText: "Dans le train, gardez votre t\xE9l\xE9phone dans votre poche. D\xE9sactivez la voix et priez en silence, grain apr\xE8s grain.",
+      trainAlt: "Le Smart Rosary repose sur un carnet bleu pr\xE8s de la fen\xEAtre du train. Des collines d\xE9filent au loin.",
+      eveningTitle: "La pri\xE8re du soir",
+      eveningText: "Pour qui aimeriez-vous prier ce soir ? Choisissez une intention et terminez la journ\xE9e par une dizaine de chapelet.",
+      eveningAlt: "Le Smart Rosary \xE0 c\xF4t\xE9 d\u2019un livre de pri\xE8res ouvert, d\u2019une croix en bois et d\u2019une tasse de th\xE9.",
       handTitle: "Une seule main suffit",
       handText: "M\xEAme avec un sac de courses au poignet, vous pouvez continuer \xE0 prier. Une br\xE8ve pression du pouce sur le bouton lat\xE9ral suffit pour passer au grain suivant sans regarder l\u2019\xE9cran.",
       handAlt: "Une main tient le Smart Rosary, le pouce pos\xE9 sur le bouton lat\xE9ral. Un sac de courses est suspendu au poignet.",
@@ -108,6 +132,12 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      trainTitle: "Entre dos estaciones",
+      trainText: "En el tren, deja el m\xF3vil en el bolsillo. Desactiva la voz y reza en silencio, cuenta a cuenta.",
+      trainAlt: "Smart Rosary sobre un cuaderno azul junto a la ventana del tren, con colinas al fondo.",
+      eveningTitle: "Una oraci\xF3n al anochecer",
+      eveningText: "\xBFPor qui\xE9n te gustar\xEDa rezar hoy? Elige una intenci\xF3n y termina el d\xEDa con una decena del rosario.",
+      eveningAlt: "Smart Rosary junto a un libro de oraciones abierto, una cruz de madera y una taza de t\xE9.",
       handTitle: "Basta una mano",
       handText: "Puedes seguir rezando incluso con la bolsa de la compra colgada de la mu\xF1eca. Pulsa brevemente el bot\xF3n lateral con el pulgar para pasar a la siguiente cuenta sin mirar la pantalla.",
       handAlt: "Una mano sostiene el Smart Rosary con el pulgar sobre el bot\xF3n lateral y una bolsa de la compra colgada de la mu\xF1eca.",
@@ -134,6 +164,12 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      trainTitle: "Entre duas esta\xE7\xF5es",
+      trainText: "No comboio, deixe o telem\xF3vel no bolso. Desative a voz e reze em sil\xEAncio, conta a conta.",
+      trainAlt: "Smart Rosary sobre um caderno azul junto \xE0 janela do comboio, com colinas ao fundo.",
+      eveningTitle: "Uma ora\xE7\xE3o ao fim do dia",
+      eveningText: "Por quem gostaria de rezar hoje? Escolha uma inten\xE7\xE3o e termine o dia com uma dezena do ter\xE7o.",
+      eveningAlt: "Smart Rosary junto a um livro de ora\xE7\xF5es aberto, uma cruz de madeira e uma ch\xE1vena de ch\xE1.",
       handTitle: "Basta uma m\xE3o",
       handText: "Mesmo com o saco das compras no pulso, pode continuar a rezar. Prima brevemente o bot\xE3o lateral com o polegar para passar \xE0 conta seguinte sem olhar para o ecr\xE3.",
       handAlt: "Uma m\xE3o segura o Smart Rosary com o polegar sobre o bot\xE3o lateral. Um saco de compras est\xE1 pendurado no pulso.",
@@ -172,6 +208,10 @@
     const example = document.querySelector(".sr-road img");
     const hand = document.querySelector(".sr-hand img");
     if (hand) hand.alt = labels.handAlt;
+    const train = document.querySelector(".sr-train");
+    const evening = document.querySelector(".sr-evening");
+    if (train) train.alt = labels.trainAlt;
+    if (evening) evening.alt = labels.eveningAlt;
     if (example) example.alt = labels.example;
     if (screen) screen.alt = labels.display;
     for (const element of document.querySelectorAll("[data-hardware]")) {

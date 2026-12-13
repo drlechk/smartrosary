@@ -10,6 +10,7 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 - Reference photograph `design/waveshare-amoled-18.jpg` from [Waveshare](https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm), [original image](https://www.waveshare.com/media/catalog/product/cache/1/image/560x560/9df78eab33525d08d6e5fb8d27136e95/e/s/esp32-s3-touch-amoled-1.8-1.jpg). Rights remain with the manufacturer. The SmartRosary license does not apply to this photograph.
 
 - [Lucide](https://lucide.dev/) supplies the inline navigation icons. See [the ISC and MIT notices](design/Lucide-LICENSE.txt).
+- The train and bedside illustrations in `design/waveshare-train.webp` and `design/waveshare-evening.webp` were generated with AI using the same product and Fátima references as the shopping scene. The accessories are illustrative.
 - The one-handed shopping scene in `design/waveshare-hand.webp` is an AI illustration based on the Waveshare reference photograph, the Fátima portrait preview and the air vent scene.
 - The air vent scene in `design/waveshare-car.webp` is an AI illustration based on the Waveshare case and Fátima portrait preview. It does not show a tested mounting accessory. The included APKs have their own in-app acknowledgements and version history. See the app repository for Flutter packages.
 
