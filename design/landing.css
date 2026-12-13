@@ -151,9 +151,47 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   .sr-intro-actions p {font-size:16px}
 }
 
+.sr-motto {
+  width:min(1180px,90%); margin:auto; text-align:center;
+  padding:clamp(36px,5vw,68px) 0; border-bottom:1px solid var(--sr-line);
+}
+.sr-motto-mark {
+  display:flex; align-items:center; justify-content:center;
+  gap:16px; color:var(--sr-gold); margin-bottom:16px;
+}
+.sr-motto-mark::before,.sr-motto-mark::after {
+  content:""; width:clamp(44px,7vw,92px); height:1px;
+  background:linear-gradient(to right,transparent,currentColor);
+}
+.sr-motto-mark::after {transform:scaleX(-1)}
+.sr-motto h2 {
+  margin:0; color:var(--sr-blue); text-wrap:balance;
+  font:italic clamp(34px,4.6vw,64px)/1.1 Baskerville,Georgia,serif; letter-spacing:-.03em;
+}
+.sr-motto p {
+  margin:16px auto 0; max-width:56ch; line-height:1.6;
+  font-size:clamp(16px,1.35vw,19px); text-wrap:balance;
+}
+
 .sr-hardware {display:grid; grid-template-columns:minmax(240px, .75fr) 1.4fr; align-items:center; gap:clamp(24px,6vw,78px)}
 .sr-hardware figure {margin:0; text-align:center}
-.sr-hardware img {display:block; width:100%; height:auto; border:1px solid var(--sr-line); border-radius:20px; box-shadow:var(--sr-shadow)}
+/* The screen stays independent of the case so it can follow firmware changes. */
+.sr-waveshare {
+  width:min(91%,326px); aspect-ratio:1086 / 1320; margin:auto;
+  position:relative; isolation:isolate;
+}
+.sr-waveshare::before {
+  content:""; position:absolute; inset:0 -10%; z-index:-1;
+  background:radial-gradient(ellipse closest-side, var(--sr-soft) 46%, transparent);
+}
+.sr-case {
+  display:block; width:100%; height:100%;
+  filter:drop-shadow(0 16px 13px rgb(3 23 49 / 21%));
+}
+.sr-display {
+  position:absolute; left:16.5%; top:16.5%; width:50.4%; height:64.2%;
+  transform-origin:top left; transform:skewY(4deg); border-radius:18% / 13%;
+}
 .sr-hardware figcaption {margin-top:10px; font-size:13px; color:var(--sr-muted)}
 .sr-hardware h3 {font-size:clamp(17px,2vw,21px); letter-spacing:-.02em; margin:24px 0 0; overflow-wrap:anywhere}
 .sr-hardware p,.sr-contribute p {line-height:1.65; color:var(--sr-muted); max-width:68ch; margin:12px 0 8px}
@@ -161,5 +199,5 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 .sr-contribute {border-top:1px solid var(--sr-line);border-bottom:0}
 @media(max-width:760px) {
   .sr-hardware {grid-template-columns:1fr; gap:18px}
-  .sr-hardware figure {width:min(230px,80%); justify-self:center}
+  .sr-hardware figure {width:min(270px,85%); justify-self:center}
 }

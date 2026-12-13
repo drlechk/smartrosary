@@ -10,6 +10,8 @@ The Smart Rosary logo opens the [product home page](https://drlechk.github.io/sm
 
 Links pass the chosen language using `lang` (the audio catalogue uses `ui` for the interface). The Companion gallery contains three Flutter views with sample data in each of the six languages and both themes. When updating them, check the selected week contains sample records and keep the filenames under `design/companion/` in sync with `src/companion.ts`.
 
+The project motto and device caption follow the selected landing page language in `src/hardware.ts`. The transparent Waveshare mockup uses two separate local WebP files. Replace `design/rosary-portrait.webp` with a 368 × 448 portrait render when the firmware UI changes. The enclosing glass and perspective are handled by `design/landing.css`.
+
 The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8), the CO5300/CST820 revision used by the portrait and landscape firmware. Check the linked installer profiles on updates. Smart Rosary does not sell hardware. Browser capability notices belong to the device tools.
 
 ## What is in this repository

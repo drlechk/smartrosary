@@ -4,11 +4,14 @@
   // src/hardware.ts
   var copy = {
     de: {
+      motto: "Ein Ave Maria mehr.",
+      mission: "Wenn du mit Smart Rosary auch nur ein einziges Gebet mehr sprichst, haben wir unser Ziel erreicht.",
       title: "Welches Ger\xE4t passt zu dir?",
       project: "Smart Rosary ist ein kostenloses, nicht kommerzielles Projekt. Wir verkaufen keine Hardware.",
       ready: "Mit der Variante im Geh\xE4use (1.8-EN) kannst du direkt loslegen. Pr\xFCfe auf der R\xFCckseite, ob du Version V2 hast. Schlie\xDFe das Ger\xE4t per USB an und w\xE4hle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.",
       custom: "Die meisten anderen Modelle verwenden eigens entwickelte Hardware und brauchen ein 3D-gedrucktes Geh\xE4use. Die Druckdateien stellen wir nach und nach bereit.",
-      credit: "Produktfoto von Waveshare",
+      display: "Rosenkranz mit leuchtenden Perlen um das Bild der Muttergottes von F\xE1tima",
+      credit: "Smart Rosary auf dem Waveshare \xB7 Hochformat",
       details: "Ger\xE4t bei Waveshare ansehen",
       flash: "Firmware installieren",
       join: "Smart Rosary mitgestalten",
@@ -16,11 +19,14 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      motto: "One more Hail Mary.",
+      mission: "If Smart Rosary helps you say even one more prayer, we\u2019ve reached our goal.",
       title: "Choosing your device",
       project: "Smart Rosary is a free, non-commercial project. We do not sell hardware.",
       ready: "The enclosed model (1.8-EN) is ready to flash. Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.",
       custom: "Most other models use custom hardware and need a 3D-printed enclosure. We will publish the print files as they become available.",
-      credit: "Product photo by Waveshare",
+      display: "Rosary with glowing beads framing Our Lady of F\xE1tima",
+      credit: "Smart Rosary on Waveshare \xB7 Portrait mode",
       details: "View device at Waveshare",
       flash: "Install firmware",
       join: "Help improve Smart Rosary",
@@ -28,11 +34,14 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      motto: "Jedno \u201EZdrowa\u015B Maryjo\u201D wi\u0119cej.",
+      mission: "Je\u015Bli dzi\u0119ki Smart Rosary pomodlisz si\u0119 cho\u0107 raz wi\u0119cej, osi\u0105gn\u0119li\u015Bmy nasz cel.",
       title: "Jakie urz\u0105dzenie wybra\u0107?",
       project: "Smart Rosary to bezp\u0142atny projekt niekomercyjny. Nie sprzedajemy sprz\u0119tu.",
       ready: "Wersja z obudow\u0105 (1.8-EN) jest gotowa do wgrania oprogramowania. Sprawd\u017A oznaczenie V2 z ty\u0142u urz\u0105dzenia, pod\u0142\u0105cz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.",
       custom: "Wi\u0119kszo\u015B\u0107 pozosta\u0142ych modeli wykorzystuje autorsk\u0105 elektronik\u0119 i wymaga obudowy wydrukowanej w 3D. Pliki do druku b\u0119dziemy udost\u0119pnia\u0107 stopniowo.",
-      credit: "Zdj\u0119cie produktu udost\u0119pnia Waveshare",
+      display: "R\xF3\u017Caniec ze \u015Bwiec\u0105cymi paciorkami wok\xF3\u0142 wizerunku Matki Bo\u017Cej Fatimskiej",
+      credit: "Smart Rosary na urz\u0105dzeniu Waveshare \xB7 Widok pionowy",
       details: "Zobacz urz\u0105dzenie w Waveshare",
       flash: "Zainstaluj oprogramowanie",
       join: "Rozwijaj z nami Smart Rosary",
@@ -40,11 +49,14 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      motto: "Un \xAB Je vous salue, Marie \xBB de plus.",
+      mission: "Si Smart Rosary vous aide \xE0 dire ne serait-ce qu\u2019une pri\xE8re de plus, nous avons atteint notre but.",
       title: "Quel appareil choisir ?",
       project: "Smart Rosary est un projet gratuit et non commercial. Nous ne vendons pas de mat\xE9riel.",
       ready: "La version avec bo\xEEtier (1.8-EN) est pr\xEAte \xE0 recevoir le micrologiciel. V\xE9rifiez la mention V2 au dos, branchez l\u2019appareil en USB et s\xE9lectionnez le mod\xE8le 1,8 pouce en mode portrait ou paysage dans l\u2019installateur web.",
       custom: "La plupart des autres mod\xE8les utilisent une \xE9lectronique sur mesure et n\xE9cessitent un bo\xEEtier imprim\xE9 en 3D. Nous publierons les fichiers d\u2019impression au fur et \xE0 mesure.",
-      credit: "Photo du produit par Waveshare",
+      display: "Chapelet aux grains lumineux autour de Notre-Dame de F\xE1tima",
+      credit: "Smart Rosary sur Waveshare \xB7 Mode portrait",
       details: "Voir l\u2019appareil chez Waveshare",
       flash: "Installer le micrologiciel",
       join: "Participez \xE0 Smart Rosary",
@@ -52,11 +64,14 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      motto: "Un avemar\xEDa m\xE1s.",
+      mission: "Si Smart Rosary te ayuda a rezar aunque sea una oraci\xF3n m\xE1s, habremos cumplido nuestro prop\xF3sito.",
       title: "\xBFQu\xE9 dispositivo elegir?",
       project: "Smart Rosary es un proyecto gratuito y sin fines comerciales. No vendemos dispositivos.",
       ready: "La versi\xF3n con carcasa (1.8-EN) est\xE1 lista para instalar el firmware. Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientaci\xF3n vertical u horizontal en el instalador web.",
       custom: "La mayor\xEDa de los dem\xE1s modelos usan electr\xF3nica a medida y necesitan una carcasa impresa en 3D. Publicaremos los archivos de impresi\xF3n poco a poco.",
-      credit: "Foto del producto de Waveshare",
+      display: "Rosario con cuentas luminosas alrededor de la Virgen de F\xE1tima",
+      credit: "Smart Rosary en Waveshare \xB7 Modo vertical",
       details: "Ver dispositivo en Waveshare",
       flash: "Instalar firmware",
       join: "Ayuda a mejorar Smart Rosary",
@@ -64,11 +79,14 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      motto: "Uma Ave-Maria a mais.",
+      mission: "Se o Smart Rosary ajudar a rezar nem que seja mais uma ora\xE7\xE3o, j\xE1 alcan\xE7\xE1mos o nosso objetivo.",
       title: "Qual \xE9 o dispositivo certo para si?",
       project: "O Smart Rosary \xE9 um projeto gratuito e sem fins comerciais. N\xE3o vendemos equipamentos.",
       ready: "A vers\xE3o com caixa (1.8-EN) est\xE1 pronta para instalar o firmware. Confirme a indica\xE7\xE3o V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.",
       custom: "A maioria dos outros modelos usa eletr\xF3nica feita \xE0 medida e requer uma caixa impressa em 3D. Vamos publicar os ficheiros de impress\xE3o gradualmente.",
-      credit: "Fotografia do produto da Waveshare",
+      display: "Ter\xE7o com contas luminosas \xE0 volta de Nossa Senhora de F\xE1tima",
+      credit: "Smart Rosary no Waveshare \xB7 Modo vertical",
       details: "Ver dispositivo na Waveshare",
       flash: "Instalar firmware",
       join: "Ajude a melhorar o Smart Rosary",
@@ -78,6 +96,8 @@
   };
   function hardware(locale2) {
     const labels = copy[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    const screen = document.querySelector(".sr-display");
+    if (screen) screen.alt = labels.display;
     for (const element of document.querySelectorAll("[data-hardware]")) {
       element.textContent = labels[element.dataset.hardware];
     }
