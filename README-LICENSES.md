@@ -22,3 +22,5 @@ Manrope is served locally under the [SIL Open Font License](design/Manrope-LICEN
 | --- | --- | --- |
 | [esbuild](https://www.npmjs.com/package/esbuild) | 0.25.12 | MIT |
 | [typescript](https://www.npmjs.com/package/typescript) | 5.9.3 | Apache-2.0 |
+
+The `design/companion/*-device.webp` images are Flutter Live View screenshots with simulated device data from Smart Rosary Companion.

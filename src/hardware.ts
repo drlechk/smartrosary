@@ -2,6 +2,9 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    mount: 'Die abgebildete Lüftungshalterung ist noch nicht erhältlich. Eine Vorlage für den 3D-Druck zu Hause könnte demnächst folgen.',
+    pageTitle: 'Smart Rosary – Digitaler Rosenkranz mit Sprachausgabe',
+    description: 'Entdecke den digitalen Rosenkranz mit Sprachausgabe, Gebetsanliegen und Companion-App. Kostenloses Projekt mit Anleitung und Firmware für Waveshare AMOLED 1.8 V2.',
     road: 'Ein Gebet für unterwegs',
     spoken: 'Das Waveshare 1.8 V2 kann dir den Rosenkranz vorbeten. Wähle im geparkten Auto die Lautstärke und lass beim Wechselgebet Zeit für deine Antwort.',
     voice: 'Sprachausgabe einrichten',
@@ -20,6 +23,9 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    mount: 'The vent mount shown is not yet available. A file for 3D printing at home may follow soon.',
+    pageTitle: 'Smart Rosary – Digital rosary with spoken prayers',
+    description: 'Pray with spoken guidance, personal intentions and the companion app. Explore this free project, the user guide and firmware for Waveshare AMOLED 1.8 V2.',
     road: 'A prayer for the journey',
     spoken: 'The Waveshare 1.8 V2 can lead you through the Rosary aloud. Set the volume while parked and use response mode to leave time for your part.',
     voice: 'Set up spoken prayer',
@@ -38,6 +44,9 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    mount: 'Pokazany uchwyt do kratki nawiewu nie jest jeszcze dostępny. Wkrótce może pojawić się plik do samodzielnego wydruku 3D.',
+    pageTitle: 'Smart Rosary – Cyfrowy różaniec z modlitwą głosową',
+    description: 'Poznaj cyfrowy różaniec z modlitwą głosową, intencjami i aplikacją mobilną. Bezpłatny projekt, instrukcja i oprogramowanie dla Waveshare AMOLED 1.8 V2.',
     road: 'Modlitwa w drodze',
     spoken: 'Waveshare 1.8 V2 może prowadzić różaniec na głos. W zaparkowanym samochodzie ustaw głośność i włącz tryb naprzemienny, aby mieć czas na odpowiedź.',
     voice: 'Skonfiguruj głos',
@@ -56,6 +65,9 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    mount: 'Le support de grille d’aération illustré n’est pas encore disponible. Un fichier à imprimer en 3D chez soi pourrait bientôt être proposé.',
+    pageTitle: 'Smart Rosary – Chapelet numérique avec prières audio',
+    description: 'Découvrez le chapelet numérique avec prières audio, intentions et application mobile. Projet gratuit, guide et micrologiciel pour Waveshare AMOLED 1.8 V2.',
     road: 'Une prière en chemin',
     spoken: 'Le Waveshare 1.8 V2 peut réciter le chapelet à voix haute. Une fois garé, réglez le volume et choisissez la prière alternée pour avoir le temps de répondre.',
     voice: 'Configurer la voix',
@@ -74,6 +86,9 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    mount: 'El soporte para la rejilla de ventilación aún no está disponible. Es posible que pronto se publique un archivo para imprimirlo en 3D en casa.',
+    pageTitle: 'Smart Rosary – Rosario digital con oraciones en audio',
+    description: 'Descubre el rosario digital con oraciones en audio, intenciones y aplicación móvil. Proyecto gratuito con guía y firmware para Waveshare AMOLED 1.8 V2.',
     road: 'Una oración en el camino',
     spoken: 'El Waveshare 1.8 V2 puede guiarte en el rezo del rosario en voz alta. Con el coche aparcado, ajusta el volumen y elige el modo alternado para tener tiempo de responder.',
     voice: 'Configurar la voz',
@@ -92,6 +107,9 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    mount: 'O suporte para a grelha de ventilação ainda não está disponível. Em breve poderá ser publicado um ficheiro para impressão 3D em casa.',
+    pageTitle: 'Smart Rosary – Terço digital com orações em áudio',
+    description: 'Conheça o terço digital com orações em áudio, intenções e aplicação móvel. Projeto gratuito com guia e firmware para Waveshare AMOLED 1.8 V2.',
     road: 'Uma oração a caminho',
     spoken: 'O Waveshare 1.8 V2 pode guiar a oração do terço em voz alta. Com o carro estacionado, ajuste o volume e escolha o modo alternado para ter tempo de responder.',
     voice: 'Configurar a voz',
@@ -113,6 +131,12 @@ const copy = {
 
 export function hardware(locale: Locale) {
   const labels = copy[locale === 'it' || locale === 'la' ? 'en' : locale];
+  document.title = labels.pageTitle;
+  const socialTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+  if (socialTitle) socialTitle.content = labels.pageTitle;
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name=description],meta[property="og:description"]')) {
+    meta.content = labels.description;
+  }
   const screen = document.querySelector<HTMLImageElement>('.sr-display');
   const example = document.querySelector<HTMLImageElement>('.sr-road img');
   if (example) example.alt = labels.example;

@@ -4,6 +4,9 @@
   // src/hardware.ts
   var copy = {
     de: {
+      mount: "Die abgebildete L\xFCftungshalterung ist noch nicht erh\xE4ltlich. Eine Vorlage f\xFCr den 3D-Druck zu Hause k\xF6nnte demn\xE4chst folgen.",
+      pageTitle: "Smart Rosary \u2013 Digitaler Rosenkranz mit Sprachausgabe",
+      description: "Entdecke den digitalen Rosenkranz mit Sprachausgabe, Gebetsanliegen und Companion-App. Kostenloses Projekt mit Anleitung und Firmware f\xFCr Waveshare AMOLED 1.8 V2.",
       road: "Ein Gebet f\xFCr unterwegs",
       spoken: "Das Waveshare 1.8 V2 kann dir den Rosenkranz vorbeten. W\xE4hle im geparkten Auto die Lautst\xE4rke und lass beim Wechselgebet Zeit f\xFCr deine Antwort.",
       voice: "Sprachausgabe einrichten",
@@ -24,6 +27,9 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      mount: "The vent mount shown is not yet available. A file for 3D printing at home may follow soon.",
+      pageTitle: "Smart Rosary \u2013 Digital rosary with spoken prayers",
+      description: "Pray with spoken guidance, personal intentions and the companion app. Explore this free project, the user guide and firmware for Waveshare AMOLED 1.8 V2.",
       road: "A prayer for the journey",
       spoken: "The Waveshare 1.8 V2 can lead you through the Rosary aloud. Set the volume while parked and use response mode to leave time for your part.",
       voice: "Set up spoken prayer",
@@ -44,6 +50,9 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      mount: "Pokazany uchwyt do kratki nawiewu nie jest jeszcze dost\u0119pny. Wkr\xF3tce mo\u017Ce pojawi\u0107 si\u0119 plik do samodzielnego wydruku 3D.",
+      pageTitle: "Smart Rosary \u2013 Cyfrowy r\xF3\u017Caniec z modlitw\u0105 g\u0142osow\u0105",
+      description: "Poznaj cyfrowy r\xF3\u017Caniec z modlitw\u0105 g\u0142osow\u0105, intencjami i aplikacj\u0105 mobiln\u0105. Bezp\u0142atny projekt, instrukcja i oprogramowanie dla Waveshare AMOLED 1.8 V2.",
       road: "Modlitwa w drodze",
       spoken: "Waveshare 1.8 V2 mo\u017Ce prowadzi\u0107 r\xF3\u017Caniec na g\u0142os. W zaparkowanym samochodzie ustaw g\u0142o\u015Bno\u015B\u0107 i w\u0142\u0105cz tryb naprzemienny, aby mie\u0107 czas na odpowied\u017A.",
       voice: "Skonfiguruj g\u0142os",
@@ -64,6 +73,9 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      mount: "Le support de grille d\u2019a\xE9ration illustr\xE9 n\u2019est pas encore disponible. Un fichier \xE0 imprimer en 3D chez soi pourrait bient\xF4t \xEAtre propos\xE9.",
+      pageTitle: "Smart Rosary \u2013 Chapelet num\xE9rique avec pri\xE8res audio",
+      description: "D\xE9couvrez le chapelet num\xE9rique avec pri\xE8res audio, intentions et application mobile. Projet gratuit, guide et micrologiciel pour Waveshare AMOLED 1.8 V2.",
       road: "Une pri\xE8re en chemin",
       spoken: "Le Waveshare 1.8 V2 peut r\xE9citer le chapelet \xE0 voix haute. Une fois gar\xE9, r\xE9glez le volume et choisissez la pri\xE8re altern\xE9e pour avoir le temps de r\xE9pondre.",
       voice: "Configurer la voix",
@@ -84,6 +96,9 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      mount: "El soporte para la rejilla de ventilaci\xF3n a\xFAn no est\xE1 disponible. Es posible que pronto se publique un archivo para imprimirlo en 3D en casa.",
+      pageTitle: "Smart Rosary \u2013 Rosario digital con oraciones en audio",
+      description: "Descubre el rosario digital con oraciones en audio, intenciones y aplicaci\xF3n m\xF3vil. Proyecto gratuito con gu\xEDa y firmware para Waveshare AMOLED 1.8 V2.",
       road: "Una oraci\xF3n en el camino",
       spoken: "El Waveshare 1.8 V2 puede guiarte en el rezo del rosario en voz alta. Con el coche aparcado, ajusta el volumen y elige el modo alternado para tener tiempo de responder.",
       voice: "Configurar la voz",
@@ -104,6 +119,9 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      mount: "O suporte para a grelha de ventila\xE7\xE3o ainda n\xE3o est\xE1 dispon\xEDvel. Em breve poder\xE1 ser publicado um ficheiro para impress\xE3o 3D em casa.",
+      pageTitle: "Smart Rosary \u2013 Ter\xE7o digital com ora\xE7\xF5es em \xE1udio",
+      description: "Conhe\xE7a o ter\xE7o digital com ora\xE7\xF5es em \xE1udio, inten\xE7\xF5es e aplica\xE7\xE3o m\xF3vel. Projeto gratuito com guia e firmware para Waveshare AMOLED 1.8 V2.",
       road: "Uma ora\xE7\xE3o a caminho",
       spoken: "O Waveshare 1.8 V2 pode guiar a ora\xE7\xE3o do ter\xE7o em voz alta. Com o carro estacionado, ajuste o volume e escolha o modo alternado para ter tempo de responder.",
       voice: "Configurar a voz",
@@ -126,6 +144,12 @@
   };
   function hardware(locale2) {
     const labels = copy[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    document.title = labels.pageTitle;
+    const socialTitle = document.querySelector('meta[property="og:title"]');
+    if (socialTitle) socialTitle.content = labels.pageTitle;
+    for (const meta of document.querySelectorAll('meta[name=description],meta[property="og:description"]')) {
+      meta.content = labels.description;
+    }
     const screen = document.querySelector(".sr-display");
     const example = document.querySelector(".sr-road img");
     if (example) example.alt = labels.example;
@@ -207,12 +231,12 @@
 
   // src/companion.ts
   var captions = {
-    de: ["Dein Gebetsverlauf auf dem Smartphone", "Verbinde deinen Rosenkranz per Bluetooth. Sieh nach, welche Geheimnisse du diese Woche gebetet hast und wie viel Zeit du dir daf\xFCr genommen hast.", "Startseite", "Gebetsverlauf", "Statistik", "Vorschau schlie\xDFen"],
-    en: ["Your prayer history on your phone", "Connect your rosary via Bluetooth. See which mysteries you prayed this week and how much time you spent in prayer.", "Home", "Prayer history", "Statistics", "Close preview"],
-    pl: ["Historia modlitwy w telefonie", "Po\u0142\u0105cz r\xF3\u017Caniec przez Bluetooth. Zobacz, kt\xF3re tajemnice rozwa\u017Casz w tym tygodniu i ile czasu po\u015Bwi\u0119casz na modlitw\u0119.", "Start", "Historia modlitwy", "Statystyki", "Zamknij podgl\u0105d"],
-    fr: ["Votre historique de pri\xE8re sur votre t\xE9l\xE9phone", "Connectez votre chapelet par Bluetooth. Retrouvez les myst\xE8res m\xE9dit\xE9s cette semaine et le temps consacr\xE9 \xE0 la pri\xE8re.", "Accueil", "Historique de pri\xE8re", "Statistiques", "Fermer l\u2019aper\xE7u"],
-    es: ["Tu historial de oraci\xF3n en el m\xF3vil", "Conecta tu rosario por Bluetooth. Consulta qu\xE9 misterios has rezado esta semana y cu\xE1nto tiempo has dedicado a la oraci\xF3n.", "Inicio", "Historial de oraci\xF3n", "Estad\xEDsticas", "Cerrar vista previa"],
-    pt: ["O seu hist\xF3rico de ora\xE7\xE3o no telem\xF3vel", "Ligue o ros\xE1rio por Bluetooth. Veja os mist\xE9rios que rezou esta semana e quanto tempo dedicou \xE0 ora\xE7\xE3o.", "In\xEDcio", "Hist\xF3rico de ora\xE7\xE3o", "Estat\xEDsticas", "Fechar pr\xE9-visualiza\xE7\xE3o"]
+    de: ["Dein Gebetsverlauf auf dem Smartphone", "Verbinde deinen Rosenkranz per Bluetooth. Sieh nach, welche Geheimnisse du diese Woche gebetet hast und wie viel Zeit du dir daf\xFCr genommen hast.", "Waveshare AMOLED 1.8 V2 \xB7 Live-Ansicht im Hochformat", "Gebetsverlauf", "Statistik", "Vorschau schlie\xDFen"],
+    en: ["Your prayer history on your phone", "Connect your rosary via Bluetooth. See which mysteries you prayed this week and how much time you spent in prayer.", "Waveshare AMOLED 1.8 V2 \xB7 Portrait live view", "Prayer history", "Statistics", "Close preview"],
+    pl: ["Historia modlitwy w telefonie", "Po\u0142\u0105cz r\xF3\u017Caniec przez Bluetooth. Zobacz, kt\xF3re tajemnice rozwa\u017Casz w tym tygodniu i ile czasu po\u015Bwi\u0119casz na modlitw\u0119.", "Waveshare AMOLED 1.8 V2 \xB7 Podgl\u0105d na \u017Cywo w pionie", "Historia modlitwy", "Statystyki", "Zamknij podgl\u0105d"],
+    fr: ["Votre historique de pri\xE8re sur votre t\xE9l\xE9phone", "Connectez votre chapelet par Bluetooth. Retrouvez les myst\xE8res m\xE9dit\xE9s cette semaine et le temps consacr\xE9 \xE0 la pri\xE8re.", "Waveshare AMOLED 1.8 V2 \xB7 Vue en direct au format portrait", "Historique de pri\xE8re", "Statistiques", "Fermer l\u2019aper\xE7u"],
+    es: ["Tu historial de oraci\xF3n en el m\xF3vil", "Conecta tu rosario por Bluetooth. Consulta qu\xE9 misterios has rezado esta semana y cu\xE1nto tiempo has dedicado a la oraci\xF3n.", "Waveshare AMOLED 1.8 V2 \xB7 Vista en directo en vertical", "Historial de oraci\xF3n", "Estad\xEDsticas", "Cerrar vista previa"],
+    pt: ["O seu hist\xF3rico de ora\xE7\xE3o no telem\xF3vel", "Ligue o ros\xE1rio por Bluetooth. Veja os mist\xE9rios que rezou esta semana e quanto tempo dedicou \xE0 ora\xE7\xE3o.", "Waveshare AMOLED 1.8 V2 \xB7 Vista em direto na vertical", "Hist\xF3rico de ora\xE7\xE3o", "Estat\xEDsticas", "Fechar pr\xE9-visualiza\xE7\xE3o"]
   };
   function companion() {
     const dialog = document.querySelector("#app-preview");
@@ -242,7 +266,7 @@
     function refresh() {
       const mode = document.documentElement.dataset.srTheme;
       images.forEach((image, i) => {
-        const view = ["home", "history", "statistics"][i];
+        const view = ["device", "history", "statistics"][i];
         const file = `design/companion/${image.dataset.lang}-${mode}-${view}.webp`;
         if (image.getAttribute("src") !== file) image.src = file;
       });
@@ -462,7 +486,6 @@
           node.href = url.href;
         }
       });
-      document.querySelector('meta[name="description"]').content = story[0];
       const labels = welcome[lang] ?? welcome.en;
       document.querySelectorAll("[data-welcome]").forEach((node) => {
         node.textContent = labels[Number(node.dataset.welcome)] ?? "";

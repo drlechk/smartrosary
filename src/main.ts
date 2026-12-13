@@ -152,7 +152,6 @@ addEventListener('DOMContentLoaded', () => {
         node.href = url.href;
       }
     });
-    document.querySelector<HTMLMetaElement>('meta[name="description"]')!.content = story[0];
     const labels = welcome[lang] ?? welcome.en!;
     document.querySelectorAll<HTMLElement>('[data-welcome]').forEach(node => {
       node.textContent = labels[Number(node.dataset.welcome)] ?? '';

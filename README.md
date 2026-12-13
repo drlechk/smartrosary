@@ -67,3 +67,9 @@ Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-i
 Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).
 
 The Marian emblem represents the project across hardware variants. The vehicle scene illustrates spoken prayer with the 1.8 V2. Keep the localized safety note below it and the link to the voice chapter. For German road safety guidance see [StVO § 23](https://www.gesetze-im-internet.de/stvo_2013/__23.html).
+
+## Search and previews
+
+Use [the sitemap](https://drlechk.github.io/smartrosary/sitemap.xml) in Google Search Console for the project URL prefix. The project lives below the domain root. Crawler directives for the entire host belong at its root. Keep the canonical homepage independent of language and UI preferences.
+
+The centre phone uses the Flutter Live View with a simulated Waveshare 1.8 V2 portrait profile. Capture all six locales in both themes. Keep the vehicle illustration together with the safety notice and mount availability note.

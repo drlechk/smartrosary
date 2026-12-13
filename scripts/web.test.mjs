@@ -87,7 +87,7 @@ test('saved choice wins over system settings and translated labels track the nex
 test('the gallery ships every localised light and dark App view', () => {
   for (const language of ['de','en','pl','fr','es','pt']) {
     for (const mode of ['light','dark']) {
-      for (const view of ['home','history','statistics']) {
+      for (const view of ['home','device','history','statistics']) {
         const image = readFileSync(`dist/design/companion/${language}-${mode}-${view}.webp`);
         assert.equal(image.toString('ascii',8,12),'WEBP');
       }
@@ -115,7 +115,7 @@ test('hardware and contribution links work without a browser gate', () => {
 
 test('each language supplies its own motto, mission and device caption', async () => {
   const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
-  const nodes = ['motto','mission','credit','road','spoken','voice','safety','example'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['motto','mission','credit','road','mount','spoken','voice','safety','example'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const context = {document:{querySelectorAll:() => nodes,querySelector:() => screen}};
   runInNewContext(bundle.outputFiles[0].text,context);
@@ -131,4 +131,15 @@ test('each language supplies its own motto, mission and device caption', async (
       seen.add(node.textContent);
     }
   }
+});
+
+test('the public landing page and sitemap use one canonical project address', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const url = 'https://drlechk.github.io/smartrosary/';
+  const site = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(site.url,url);
+  assert.ok(page.includes('rel="canonical" href="'+url+'"'));
+  const sitemap = readFileSync('dist/sitemap.xml','utf8');
+  for(const name of ['', 'app.html', 'privacy.html'])assert.ok(sitemap.includes('<loc>'+url+name+'</loc>'));
+  assert.ok(page.includes('esp32-s3-touch-amoled-1-8-portrait#installation'));
 });

@@ -7,7 +7,7 @@ const out = join(temp,'site');
 try {
   await mkdir(out);
 
-  const files = ["package.json", "package-lock.json", "LICENSE", "README-LICENSES.md", "design", "index.html", "app.html", "privacy.html", "favicon.svg", "app-changelog.js"];
+  const files = ["sitemap.xml", "package.json", "package-lock.json", "LICENSE", "README-LICENSES.md", "design", "index.html", "app.html", "privacy.html", "favicon.svg", "app-changelog.js"];
   for (const name of files) {
     await cp(name, join(out,name), { recursive:true, filter: path => !path.split('/').some(s => s.startsWith('.')) });
   }
