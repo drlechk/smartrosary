@@ -1,6 +1,12 @@
 # SmartRosary Landing Page
 
-Static public entry point for SmartRosary links, downloads, privacy information, and user-facing navigation to the dashboard, installer, intentions editor, and how-to pages.
+Static public entry point for SmartRosary links, downloads, privacy information, and user-facing navigation to the dashboard, installer, intentions editor, history editor, and how-to pages.
+
+[Open website](https://drlechk.github.io/smartrosary/)
+
+Use the mobile menu or the History Editor tile to open the editor. Editing a local history file works without Web Bluetooth.
+
+The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
 
 ## What is in this repository
 
@@ -28,6 +34,7 @@ The site links to hosted SmartRosary services such as:
 - Dashboard: `https://drlechk.github.io/smartrosary-dashboard/`
 - Web installer: `https://drlechk.github.io/smartrosary-web-installer/`
 - Intentions editor: `https://drlechk.github.io/smartrosary-intentions-editor/`
+- History editor: `https://drlechk.github.io/smartrosary-history-editor/`
 - How-to pages: `https://drlechk.github.io/smartrosary-howto/`
 
 When publishing a new Android APK, update `downloads/`, `app-changelog.js`, and the latest APK alias together.
