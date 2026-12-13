@@ -83,3 +83,14 @@ test('saved choice wins over system settings and translated labels track the nex
   render();
   assert.equal(button.title, 'Dark mode');
 });
+
+test('the gallery ships every localised light and dark App view', () => {
+  for (const language of ['de','en','pl','fr','es','pt']) {
+    for (const mode of ['light','dark']) {
+      for (const view of ['home','history','statistics']) {
+        const image = readFileSync(`dist/design/companion/${language}-${mode}-${view}.webp`);
+        assert.equal(image.toString('ascii',8,12),'WEBP');
+      }
+    }
+  }
+});

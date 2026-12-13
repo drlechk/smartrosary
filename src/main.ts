@@ -1,3 +1,5 @@
+import { companion } from './companion';
+import './language-links';
 import { mobileMenu } from './mobile-menu';
 import { enableTheme, translated, type Locale } from './theme';
 
@@ -116,7 +118,7 @@ const historyLabels: Partial<Record<Locale, [string,string]>> = {
 };
 
 addEventListener('DOMContentLoaded', () => {
-  enableTheme();
+  enableTheme(); companion();
   const nav = document.querySelector<HTMLElement>('.sr-nav');
   const tools = document.querySelector<HTMLElement>('.sr-tools');
   if (nav && tools) {

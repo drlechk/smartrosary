@@ -8,6 +8,8 @@ Use the mobile menu or the History Editor tile to open the editor. Editing a loc
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
+Links pass the chosen language using `lang` (the audio catalogue uses `ui` for the interface). The Companion gallery contains three Flutter views with sample data in each of the six languages and both themes. When updating them, check the selected week contains sample records and keep the filenames under `design/companion/` in sync with `src/companion.ts`.
+
 ## What is in this repository
 
 - `index.html` - main SmartRosary landing page.

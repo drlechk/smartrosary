@@ -308,8 +308,10 @@
         <img class="hero-icon" src="favicon.svg" alt="" role="presentation">
         <div>
           <h1>SmartRosary Companion</h1>
-          <p class="lead" data-i18n="lead">Aplikacja mobilna dla urządzenia Smart Rosary. Łączy się z różańcem przez Bluetooth i pomaga zarządzać ustawieniami, intencjami, historią modlitwy, statystykami oraz aktualizacjami.</p>
         </div>
+      </div>
+      <div class="sr-intro">
+        <p class="lead" data-i18n="lead">Aplikacja mobilna dla urządzenia Smart Rosary. Łączy się z różańcem przez Bluetooth i pomaga zarządzać ustawieniami, intencjami, historią modlitwy, statystykami oraz aktualizacjami.</p>
       </div>
 
       <div class="platforms">
@@ -670,7 +672,8 @@
 
       let saved = null;
       try { saved = localStorage.getItem('sr_lang'); } catch { /* Storage is optional. */ }
-      const startLang = (saved && strings[saved]) ? saved : DEFAULT;
+      const requested = new URLSearchParams(location.search).get('lang');
+      const startLang = [requested, saved].find(code => code && Object.hasOwn(strings,code)) || DEFAULT;
       langSelect.value = startLang;
       populateReleaseMeta();
       populateChangelog();

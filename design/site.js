@@ -71,6 +71,81 @@
     });
   }
 
+  // src/companion.ts
+  var captions = {
+    de: ["Dein Gebetsverlauf auf dem Smartphone", "Verbinde deinen Rosenkranz per Bluetooth. Sieh nach, welche Geheimnisse du diese Woche gebetet hast und wie viel Zeit du dir daf\xFCr genommen hast.", "Startseite", "Gebetsverlauf", "Statistik", "Vorschau schlie\xDFen"],
+    en: ["Your prayer history on your phone", "Connect your rosary via Bluetooth. See which mysteries you prayed this week and how much time you spent in prayer.", "Home", "Prayer history", "Statistics", "Close preview"],
+    pl: ["Historia modlitwy w telefonie", "Po\u0142\u0105cz r\xF3\u017Caniec przez Bluetooth. Zobacz, kt\xF3re tajemnice rozwa\u017Casz w tym tygodniu i ile czasu po\u015Bwi\u0119casz na modlitw\u0119.", "Start", "Historia modlitwy", "Statystyki", "Zamknij podgl\u0105d"],
+    fr: ["Votre historique de pri\xE8re sur votre t\xE9l\xE9phone", "Connectez votre chapelet par Bluetooth. Retrouvez les myst\xE8res m\xE9dit\xE9s cette semaine et le temps consacr\xE9 \xE0 la pri\xE8re.", "Accueil", "Historique de pri\xE8re", "Statistiques", "Fermer l\u2019aper\xE7u"],
+    es: ["Tu historial de oraci\xF3n en el m\xF3vil", "Conecta tu rosario por Bluetooth. Consulta qu\xE9 misterios has rezado esta semana y cu\xE1nto tiempo has dedicado a la oraci\xF3n.", "Inicio", "Historial de oraci\xF3n", "Estad\xEDsticas", "Cerrar vista previa"],
+    pt: ["O seu hist\xF3rico de ora\xE7\xE3o no telem\xF3vel", "Ligue o ros\xE1rio por Bluetooth. Veja os mist\xE9rios que rezou esta semana e quanto tempo dedicou \xE0 ora\xE7\xE3o.", "In\xEDcio", "Hist\xF3rico de ora\xE7\xE3o", "Estat\xEDsticas", "Fechar pr\xE9-visualiza\xE7\xE3o"]
+  };
+  function companion() {
+    const dialog = document.querySelector("#app-preview");
+    if (!dialog) return;
+    const preview = dialog.querySelector("img");
+    const images = document.querySelectorAll(".sr-phones img");
+    images.forEach((image) => {
+      image.parentElement.onclick = () => {
+        preview.src = image.src;
+        preview.alt = image.alt;
+        dialog.setAttribute("aria-label", image.alt);
+        dialog.showModal();
+      };
+    });
+    dialog.onclick = () => dialog.close();
+    translated((lang) => {
+      const labels = captions[lang] ?? captions.en;
+      document.querySelector("#app-heading").textContent = labels[0];
+      document.querySelector("#app-description").textContent = labels[1];
+      dialog.querySelector("button").setAttribute("aria-label", labels[5]);
+      images.forEach((image, i) => {
+        image.alt = labels[2 + i];
+        image.dataset.lang = captions[lang] ? lang : "en";
+      });
+      refresh();
+    });
+    function refresh() {
+      const mode = document.documentElement.dataset.srTheme;
+      images.forEach((image, i) => {
+        const view = ["home", "history", "statistics"][i];
+        const file = `design/companion/${image.dataset.lang}-${mode}-${view}.webp`;
+        if (image.getAttribute("src") !== file) image.src = file;
+      });
+    }
+    document.addEventListener("sr-theme", refresh);
+  }
+
+  // src/language-links.ts
+  function localizeLinks() {
+    const root = document.documentElement;
+    const lang = root.lang.split("-")[0];
+    if (!lang || !/^(de|en|pl|es|fr|pt|it|la)$/.test(lang)) return;
+    for (const anchor of document.querySelectorAll("a[href]:not([download])")) {
+      if (anchor.getAttribute("href")?.startsWith("#")) continue;
+      const url = new URL(anchor.href, location.href);
+      const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
+      const local = root.dataset.site === "landing-page" && url.origin === location.origin;
+      if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
+      url.searchParams.set(url.pathname.includes("/smartrosary-audio/") ? "ui" : "lang", lang);
+      if (anchor.href !== url.href) anchor.href = url.href;
+    }
+    const current = new URL(location.href);
+    const parameter = root.dataset.site === "audio" ? "ui" : "lang";
+    if (current.searchParams.has(parameter) && current.searchParams.get(parameter) !== lang) {
+      current.searchParams.set(parameter, lang);
+      try {
+        history.replaceState(history.state, "", current);
+      } catch {
+      }
+    }
+  }
+  window.addEventListener("DOMContentLoaded", () => setTimeout(() => {
+    new MutationObserver(localizeLinks).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    localizeLinks();
+  }, 0));
+  window.addEventListener("pageshow", localizeLinks);
+
   // src/mobile-menu.ts
   function mobileMenu(nav, tools) {
     const button = document.createElement("button");
@@ -217,6 +292,7 @@
   };
   addEventListener("DOMContentLoaded", () => {
     enableTheme();
+    companion();
     const nav = document.querySelector(".sr-nav");
     const tools = document.querySelector(".sr-tools");
     if (nav && tools) {

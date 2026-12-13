@@ -11,7 +11,7 @@ a{text-decoration:none;color:inherit}
 .sr-tools{gap:12px}
 #lang{padding:9px 13px;border-radius:20px;font-size:14px}
 .sr-hero{background:var(--sr-sky) center/100% 100%}
-.sr-inside{min-height:548px;gap:14px;padding-block:38px}
+.sr-inside{min-height:504px;gap:14px;padding-block:38px}
 .sr-copy{width:52%}
 .sr-over{font-size:12px;text-transform:uppercase;letter-spacing:.21em;color:var(--sr-blue);font-weight:800;gap:14px}
 .sr-over:before{content:'';width:40px;height:2px;background:var(--sr-gold)}
@@ -114,4 +114,43 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   .sr-highlights h3::before {margin-bottom:10px}
   .sr-story {padding-block:26px}
   .sr-directory {padding-top:26px}
+}
+
+.sr-intro-actions {
+  width:min(1180px,90%); display:flex; gap:24px; align-items:center; justify-content:space-between;
+  margin:22px auto 0; padding:22px 26px; border:1px solid var(--sr-line); border-radius:18px;
+  background:var(--sr-card); box-shadow:var(--sr-shadow);
+}
+.sr-intro-actions p {font-size:17px; line-height:1.6; margin:0; max-width:60ch}
+.sr-intro-actions .sr-actions {flex:none}
+.sr-companion {display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:5%}
+.sr-companion h2 {margin-top:16px}
+.sr-companion p {line-height:1.7; color:var(--sr-muted); max-width:40ch}
+.sr-phones {display:flex; align-items:center; justify-content:space-between; padding-block:16px}
+.sr-phones button, #app-preview button {
+  padding:0; margin:0; display:block; border:0; background:none; cursor:zoom-in;
+}
+.sr-phones button {width:30%; border-radius:12% / 6%; transition:transform .18s ease}
+.sr-phones button:first-child {width:34%; order:1}
+.sr-phones button:last-child {order:2}
+.sr-phones img, #app-preview img {
+  width:100%; height:auto; display:block; border:clamp(3px,.45vw,7px) solid #102039;
+  outline:1px solid #8195ac; border-radius:12% / 6%; box-shadow:0 12px 26px #041e4029;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .sr-phones button:hover {transform:translateY(-6px)}
+}
+#app-preview {padding:2px; margin:auto; width:min(91vw,42dvh,490px); background:none; border:none}
+#app-preview::backdrop {background:#04172dd9}
+#app-preview button {cursor:zoom-out; width:100%}
+@media(max-width:1020px) {
+  .sr-intro-actions {flex-direction:column; text-align:center; gap:16px; padding:18px}
+  .sr-intro-actions .sr-actions {justify-content:center}
+}
+@media(max-width:820px) {
+  .sr-companion {grid-template-columns:1fr; gap:14px}
+  .sr-companion p {max-width:60ch; margin-bottom:6px}
+  .sr-phones {width:min(100%,560px); margin:auto}
+  .sr-intro-actions {margin-top:8px}
+  .sr-intro-actions p {font-size:16px}
 }
