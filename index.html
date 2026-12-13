@@ -1,310 +1,28 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html data-site="landing-page" lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smart Rosary</title>
   <meta name="description" content="Smart Rosary – inteligentny różaniec. Dashboard i instalator firmware.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <style>
-    :root {
-      /* Palette aligned with favicon blue (#0974cc), darker background */
-      --bg: linear-gradient(180deg, #0f5aa0 0%, #0b4f8f 55%, #09457e 100%);
-      --text: #14223d; /* deep navy for contrast on white card */
-      --muted: #5b6b86;
-      --card: #ffffffcc;
-      --border: #b7d6f5; /* slightly deeper tint */
-      --accent: #0974cc; /* match logo blue */
-      --accent-contrast: #ffffff;
-    }
-
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--bg); }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      color: var(--text);
-      background: var(--bg);
-      min-height: 100vh; /* fallback */
-      min-height: 100dvh; /* fill dynamic viewport on mobile */
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end; /* align language selector to the right */
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    /* removed round badge/logo in header */
-
-    .lang {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #fff; /* make label text white */
-      font-size: 0.9rem;
-    }
-
-    select {
-      padding: 0.4rem 0.6rem;
-      border: 1px solid rgba(255,255,255,0.6);
-      border-radius: 8px;
-      background: transparent;
-      color: #fff; /* white text in the control */
-      font-size: 0.95rem;
-    }
-    select:focus { outline: 2px solid rgba(255,255,255,0.85); outline-offset: 2px; }
-    select option { color: #111; }
-
-    main {
-      display: grid;
-      place-items: center;
-      padding: 2rem 1.25rem 3rem;
-      flex: 1;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 960px;
-      background: var(--card);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 10px 30px #00000014;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-    .hero .site-title {
-      font-size: 2rem;
-      margin: 0 0 0.5rem 0;
-    }
-    .hero .hero-icon {
-      display: inline-block;
-      width: 80px;
-      height: 80px;
-      margin-bottom: 0.5rem;
-    }
-    .hero .tagline {
-      margin: 0.25rem 0 0 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .actions {
-      margin-top: 1.75rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      align-items: start;
-      gap: 0.75rem;
-    }
-
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      min-width: 0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      padding: 0.85rem 1rem;
-      min-height: 48px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--text);
-      font-weight: 600;
-      transition: transform 0.06s ease, box-shadow 0.2s ease;
-      box-shadow: 0 2px 8px #0000000a;
-    }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px #00000014; }
-    .btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
-    .btn.disabled { background: #f9fafb; color: #9ca3af; border-style: dashed; cursor: not-allowed; pointer-events: none; }
-
-    .howto-note {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.35;
-      text-align: center;
-    }
-
-    .notice {
-      margin-top: 1rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff7ed;
-      color: #7c2d12;
-      display: none;
-    }
-    .notice.show { display: block; }
-    .notice .actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
-    .notice .actions .btn { padding: 0.55rem 0.8rem; font-weight: 500; }
-
-    footer {
-      padding: 1rem 1.25rem;
-      text-align: center;
-      color: rgba(255,255,255,0.88);
-      font-size: 0.9rem;
-    }
-    .deploy-info {
-      margin-top: 0.35rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.02em;
-      opacity: 0.78;
-    }
-    footer a {
-      color: inherit;
-      margin-left: 0.75rem;
-      text-underline-offset: 0.2em;
-    }
-    footer a:hover { color: #fff; }
-
-    @media (max-width: 640px) {
-      header {
-        padding: 0.65rem 0.9rem;
-      }
-
-      main {
-        padding: 1.85rem 0.85rem 0;
-        place-items: start center;
-      }
-
-      .card {
-        padding: 1rem;
-        border-radius: 12px;
-      }
-
-      .hero {
-        margin-bottom: 0.85rem;
-      }
-
-      .hero .site-title {
-        font-size: 1.55rem;
-        margin-bottom: 0.3rem;
-      }
-
-      .hero .hero-icon {
-        width: 52px;
-        height: 52px;
-        margin-bottom: 0.25rem;
-      }
-
-      .hero .tagline {
-        font-size: 0.92rem;
-        line-height: 1.25;
-      }
-
-      .actions {
-        grid-template-columns: 1fr;
-        margin-top: 0.85rem;
-        gap: 0.48rem;
-      }
-
-      .action-stack {
-        gap: 0.28rem;
-      }
-
-      .btn {
-        min-height: 40px;
-        padding: 0.55rem 0.8rem;
-        font-size: 0.92rem;
-      }
-
-      .howto-note {
-        font-size: 0.72rem;
-        line-height: 1.18;
-      }
-
-      footer {
-        padding: 0.55rem 0.9rem;
-        font-size: 0.78rem;
-      }
-
-      .deploy-info {
-        display: none;
-      }
-    }
-
-    @media (max-width: 640px) and (max-height: 720px) and (orientation: portrait) {
-      header {
-        padding-block: 0.45rem;
-      }
-
-      main {
-        padding-block: 1.2rem 0;
-      }
-
-      .card {
-        padding: 0.75rem;
-      }
-
-      .hero {
-        margin-bottom: 0.55rem;
-      }
-
-      .hero .site-title {
-        font-size: 1.35rem;
-        margin-bottom: 0.2rem;
-      }
-
-      .hero .hero-icon {
-        width: 38px;
-        height: 38px;
-        margin-bottom: 0.15rem;
-      }
-
-      .hero .tagline {
-        font-size: 0.82rem;
-      }
-
-      .actions {
-        margin-top: 0.55rem;
-        gap: 0.35rem;
-      }
-
-      .btn {
-        min-height: 36px;
-        padding-block: 0.42rem;
-      }
-
-      .howto-note {
-        font-size: 0.68rem;
-      }
-
-      footer {
-        padding-block: 0.35rem;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .card { max-width: 1120px; }
-      .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .actions .btn { white-space: nowrap; }
-    }
-  </style>
+  <link rel="stylesheet" href="design/landing.css">
+  <link rel="stylesheet" href="design/base.css">
+  <script defer src="design/site.js"></script>
 </head>
 <body>
   <header>
-    <div class="lang">
-      <label id="language-label" for="lang">Language:</label>
-      <select id="lang" aria-labelledby="language-label">
+    <div class="sr-head">
+      <a class="sr-logo" href="./"><img src="favicon.svg" alt="">Smart Rosary</a>
+      <nav class="sr-nav">
+        <a data-welcome="8" href="./">Start</a>
+        <a data-destination="dashboard" data-i18n="dashboard">Dashboard</a>
+        <a data-destination="installer" data-welcome="4">Instalator</a>
+        <a data-destination="howto" data-i18n="howto">Instrukcje</a>
+      </nav>
+      <div class="sr-tools">
+        <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
+        <label id="language-label" for="lang" class="sr-visually-hidden">Język</label><select id="lang" aria-labelledby="language-label">
         <option value="pl">Polski</option>
         <option value="en">English</option>
         <option value="de">Deutsch</option>
@@ -312,31 +30,36 @@
         <option value="es">Español</option>
         <option value="pt">Português</option>
       </select>
+      </div>
     </div>
   </header>
-
   <main>
-    <section class="card">
-      <div class="hero">
-        <h1 class="site-title">Smart Rosary</h1>
-        <img class="hero-icon" src="favicon.svg" alt="" role="presentation">
-        <p class="tagline" data-i18n="tagline">Nowy wymiar modlitwy wspierany technologią.</p>
-      </div>
-      <div class="actions">
-        <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener" data-i18n="dashboard">Panel (Dashboard)</a>
-        <a class="btn" id="companion-app" href="app.html" data-i18n="companionApp">Aplikacja mobilna</a>
-        <a class="btn" id="installer" href="https://drlechk.github.io/smartrosary-web-installer/" target="_blank" rel="noopener" data-i18n="installer">Instalator / Aktualizacje FW</a>
-        <a class="btn" id="intentions-editor" href="https://drlechk.github.io/smartrosary-intentions-editor/" target="_blank" rel="noopener" data-i18n="intentionsEditor">Edytor intencji</a>
-        <div class="action-stack">
-          <a class="btn" id="howto" href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html?lang=pl" target="_blank" rel="noopener" data-i18n="howto">Instrukcje</a>
-          <p class="howto-note" data-i18n="howtoNote">Instrukcje nie są jeszcze kompletne i są nadal rozwijane.</p>
+    <section class="sr-hero">
+      <div class="sr-inside">
+        <div class="sr-copy">
+          <div class="sr-over">Smart Rosary</div>
+          <h1><span data-welcome="0">Chwila</span> <em data-welcome="1">na modlitwę.</em></h1>
+          <p data-welcome="2" data-i18n="tagline"></p>
+          <div class="sr-actions">
+            <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span data-welcome="3" data-i18n="dashboard"></span></a>
+            <a class="btn" id="companion-app" href="app.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp"></span></a>
+          </div>
+        </div>
+        <div class="sr-product" aria-hidden="true">
+          <svg class="halo ring3" viewBox="-260 -260 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(0)"><path d="M32.57 -231.72 A234 234 0 0 1 231.72 -32.57" stroke="currentColor" stroke-width="1.05" fill="none"/><circle transform="translate(68.41 -223.78)" r="2.85" fill="currentColor" /><circle transform="translate(120.52 -200.58)" r="2.85" fill="currentColor" /><circle transform="translate(165.46 -165.46)" r="2.85" fill="currentColor" /><circle transform="translate(200.58 -120.52)" r="2.85" fill="currentColor" /><circle transform="translate(223.78 -68.41)" r="2.85" fill="currentColor" /><circle transform="translate(32.57 -231.72)" r="1.45" fill="currentColor" /><circle transform="translate(231.72 -32.57)" r="1.45" fill="currentColor" /></g><g transform="rotate(90)"><path d="M32.57 -231.72 A234 234 0 0 1 231.72 -32.57" stroke="currentColor" stroke-width="1.05" fill="none"/><circle transform="translate(68.41 -223.78)" r="2.85" fill="currentColor" /><circle transform="translate(120.52 -200.58)" r="2.85" fill="currentColor" /><circle transform="translate(165.46 -165.46)" r="2.85" fill="currentColor" /><circle transform="translate(200.58 -120.52)" r="2.85" fill="currentColor" /><circle transform="translate(223.78 -68.41)" r="2.85" fill="currentColor" /><circle transform="translate(32.57 -231.72)" r="1.45" fill="currentColor" /><circle transform="translate(231.72 -32.57)" r="1.45" fill="currentColor" /></g><g transform="rotate(180)"><path d="M32.57 -231.72 A234 234 0 0 1 231.72 -32.57" stroke="currentColor" stroke-width="1.05" fill="none"/><circle transform="translate(68.41 -223.78)" r="2.85" fill="currentColor" /><circle transform="translate(120.52 -200.58)" r="2.85" fill="currentColor" /><circle transform="translate(165.46 -165.46)" r="2.85" fill="currentColor" /><circle transform="translate(200.58 -120.52)" r="2.85" fill="currentColor" /><circle transform="translate(223.78 -68.41)" r="2.85" fill="currentColor" /><circle transform="translate(32.57 -231.72)" r="1.45" fill="currentColor" /><circle transform="translate(231.72 -32.57)" r="1.45" fill="currentColor" /></g><g transform="rotate(270)"><path d="M32.57 -231.72 A234 234 0 0 1 231.72 -32.57" stroke="currentColor" stroke-width="1.05" fill="none"/><circle transform="translate(68.41 -223.78)" r="2.85" fill="currentColor" /><circle transform="translate(120.52 -200.58)" r="2.85" fill="currentColor" /><circle transform="translate(165.46 -165.46)" r="2.85" fill="currentColor" /><circle transform="translate(200.58 -120.52)" r="2.85" fill="currentColor" /><circle transform="translate(223.78 -68.41)" r="2.85" fill="currentColor" /><circle transform="translate(32.57 -231.72)" r="1.45" fill="currentColor" /><circle transform="translate(231.72 -32.57)" r="1.45" fill="currentColor" /></g><g transform="translate(0 -234)"><g transform="scale(0.88)" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -21 L2.1 -4.5 10 -10 4.5 -2.1 17 0 4.5 2.1 10 10 2.1 4.5 0 21 -2.1 4.5 -10 10 -4.5 2.1 -17 0 -4.5 -2.1 -10 -10 -2.1 -4.5Z" fill="currentColor"/></g></g><g transform="translate(234 0)"><g transform="scale(0.88)" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle r="8" cy="-11"/><path d="M0 -15v8m-3 -5h6M-11 0H11C10 13 -10 13 -11 0ZM0 10V16L-7 19H7L0 16"/></g></g><g transform="translate(0 234)"><g transform="scale(0.88)" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -18V20M-12 -7H12" stroke-width="3"/></g></g><g transform="translate(-234 0)"><g transform="scale(0.88)" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 -6L-11 11H11L15 -6 6 1 0 -9 -6 1ZM-10 15H10M0 -20v10m-4 -6h8"/></g></g></svg>
+          <div class="watch"><i></i><div><img src="design/rosary.webp" width="720" height="720" alt=""></div></div>
         </div>
       </div>
-      <div id="compat-notice" class="notice" role="status" aria-live="polite"></div>
     </section>
+    <div class="sr-tiles">
+      <a class="sr-tile" id="installer" href="https://drlechk.github.io/smartrosary-web-installer/" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-download"><path d="M12 13v8l-4-4"></path><path d="m12 21 4-4"></path><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"></path></svg></i><span><b data-welcome="4" data-i18n="installer"></b><small data-welcome="5"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="sr-tile" id="intentions-editor" href="https://drlechk.github.io/smartrosary-intentions-editor/" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></i><span><b data-welcome="6" data-i18n="intentionsEditor"></b><small data-welcome="7"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="sr-tile" id="howto" href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html?lang=pl" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></i><span><b data-i18n="howto"></b><small data-i18n="howtoNote"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+    </div>
+    <div id="compat-notice" class="sr-alert" role="status" aria-live="polite"></div>
   </main>
 
-  <footer>
+  <footer class="sr-foot">
     <span data-i18n="copyright">© 2026 SmartRosary</span>
     <a id="privacy-link" href="privacy.html?lang=pl" data-i18n="privacy">Polityka prywatności</a>
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
@@ -518,14 +241,15 @@
       }
 
       // Initialize language from localStorage or default (pl)
-      const saved = localStorage.getItem('sr_lang');
+      let saved = null;
+      try { saved = localStorage.getItem('sr_lang'); } catch { /* Storage is optional. */ }
       const startLang = (saved && strings[saved]) ? saved : DEFAULT;
       langSelect.value = startLang;
       applyLang(startLang);
 
       langSelect.addEventListener('change', () => {
         const value = langSelect.value;
-        localStorage.setItem('sr_lang', value);
+        try { localStorage.setItem('sr_lang', value); } catch { /* Keep selection in memory. */ }
         applyLang(value);
         showCompatInfoIfNeeded();
       });

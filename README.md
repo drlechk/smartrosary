@@ -13,7 +13,7 @@ Static public entry point for SmartRosary links, downloads, privacy information,
 
 ## Local development
 
-There is no package install or build step documented. Open the HTML files directly in a browser, or serve the directory locally:
+Open the HTML files directly in a browser, or serve the directory locally:
 
 ```sh
 python3 -m http.server 8000
@@ -34,8 +34,21 @@ When publishing a new Android APK, update `downloads/`, `app-changelog.js`, and 
 
 ## Validation
 
-Check `index.html`, `app.html`, and `privacy.html` in a browser after changes. There is no automated test command documented for this repository.
+Check `index.html`, `app.html`, and `privacy.html` in a browser after changes. Run the automated checks described under Web release.
 
-## License
+## Web release
 
-This repository is licensed under the PolyForm Noncommercial License 1.0.0. See `LICENSE`.
+Use Node.js 22 or newer and npm. The build includes the current versioned APK and its latest alias. Older downloads remain in the repository.
+
+```sh
+npm ci
+npm run build
+npm test
+python3 -m http.server 8080 --directory dist
+```
+
+Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry for direct source hosting. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. CI uploads the static web artifact. The existing hosting configuration remains independent of this workflow.
+
+## License and credits
+
+Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).

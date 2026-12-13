@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html data-site="landing-page" lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,6 +149,8 @@
       .lang select { width: 8.5rem; max-width: calc(100vw - 6rem); }
     }
   </style>
+  <link rel="stylesheet" href="design/base.css">
+  <script defer src="design/site.js"></script>
 </head>
 <body>
   <header>
@@ -157,6 +159,7 @@
       <span>Smart Rosary</span>
     </a>
     <div class="lang">
+        <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
       <label id="language-label" for="lang">Język:</label>
       <select id="lang" aria-labelledby="language-label">
         <option value="pl">Polski</option>
@@ -348,8 +351,8 @@
           '<div class="summary"><p>' + t.summary + '</p></div>' +
           sections;
 
-        localStorage.setItem('sr_privacy_lang', lang);
-        if (['pl', 'en', 'de'].includes(lang)) localStorage.setItem('sr_lang', lang);
+        try { localStorage.setItem('sr_privacy_lang', lang); } catch { /* Keep selection in memory. */ }
+        try { localStorage.setItem('sr_lang', lang); } catch { /* Storage is optional. */ }
         if (updateUrl) {
           const url = new URL(window.location.href);
           url.searchParams.set('lang', lang);
@@ -376,7 +379,8 @@
       }
 
       const requested = supportedLanguage(new URLSearchParams(location.search).get('lang'));
-      const saved = supportedLanguage(localStorage.getItem('sr_privacy_lang'));
+      let saved = null;
+      try { saved = supportedLanguage(localStorage.getItem('sr_privacy_lang')); } catch { /* Storage is optional. */ }
       const browserLanguage = supportedLanguage((navigator.language || '').slice(0, 2).toLowerCase());
       render(requested || saved || browserLanguage || 'pl', false);
 
