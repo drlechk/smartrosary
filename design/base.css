@@ -143,7 +143,7 @@ html[data-site] body header.sr-mast #sr-mode {margin:0; position:static; flex:no
 }
 @media(max-width:500px) {
   html[data-site] body header.sr-mast a.sr-home {font-size:16px; gap:5px}
-  html[data-site] body header.sr-mast :is(#sr-mode,.sr-burger) {width:36px;min-width:36px}
+  html[data-site] body header.sr-mast .sr-burger {width:36px;min-width:36px}
   html[data-site] body header.sr-mast select.sr-language {width:49px; padding:0 2px; font-size:13px}
 }
 @media(max-width:380px) {
