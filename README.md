@@ -42,7 +42,7 @@ The site links to hosted SmartRosary services such as:
 - Dashboard: `https://drlechk.github.io/smartrosary-dashboard/`
 - Web installer: `https://drlechk.github.io/smartrosary-web-installer/`
 - Intentions editor: `https://drlechk.github.io/smartrosary-intentions-editor/`
-- History editor: `https://drlechk.github.io/smartrosary-history-editor/`
+- History editor: `https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle`
 - How-to pages: `https://drlechk.github.io/smartrosary-howto/`
 
 When publishing a new Android APK, update `downloads/`, `app-changelog.js`, and the latest APK alias together.
