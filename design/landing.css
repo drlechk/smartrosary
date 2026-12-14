@@ -251,3 +251,24 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
 }
 .sr-road h2 sup {font:600 .55em Manrope,system-ui; vertical-align:super; margin-left:.15em}
 .sr-road #mount-note {display:block; margin-top:.6em; font-size:13px}
+
+/* Visible project directory, separate from the search engine sitemap. */
+.sr-sitemap {width:min(1180px,90%); margin:auto; padding-block:28px 32px; border-top:1px solid var(--sr-line)}
+.sr-map-heading {display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px}
+.sr-map-heading h2 {margin:0; font:normal clamp(26px,3vw,34px)/1.15 Baskerville,Georgia,serif; color:var(--sr-ink)}
+.sr-map-groups {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px clamp(16px,3vw,42px)}
+.sr-map-groups h3 {margin:0 0 6px; font-size:15px; color:var(--sr-ink); line-height:1.45}
+.sr-map-groups ul {list-style:none; padding:0; margin:0}
+.sr-sitemap a {display:inline-flex; align-items:center; min-height:36px; gap:6px; padding-block:6px;
+  font-size:14px; color:var(--sr-muted); line-height:1.5; overflow-wrap:anywhere; max-width:100%}
+.sr-map-heading a,.sr-sitemap a:is(:hover,:focus-visible) {color:var(--sr-blue)}
+.sr-sitemap a:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:4px}
+@media (max-width:900px) {
+  .sr-map-groups {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sr-sitemap a {min-height:44px}
+}
+@media (max-width:470px) {
+  .sr-map-groups {grid-template-columns:1fr; gap:18px}
+  .sr-map-groups ul {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px}
+  .sr-map-groups li {display:flex; align-items:center}
+}

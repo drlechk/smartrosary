@@ -212,6 +212,51 @@
     </section>
   </main>
 
+  <nav class="sr-sitemap" aria-labelledby="sitemap-title">
+    <div class="sr-map-heading">
+      <h2 id="sitemap-title" data-i18n="mapTitle">Mapa strony</h2>
+      <a href="https://github.com/drlechk/smartrosary">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="sr-map-groups">
+      <div>
+        <h3 data-i18n="startGroup">Pierwsze kroki</h3>
+        <ul>
+          <li><a href="./" data-i18n="home">Strona główna</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/guide.html#installation" data-i18n="installationGuide">Instrukcja instalacji</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-web-installer/" data-i18n="webInstaller">Instalator internetowy</a></li>
+          <li><a href="app.html" data-i18n="mobileApp">Aplikacja mobilna</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="deviceGroup">Obsługa</h3>
+        <ul>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/guide.html" data-i18n="deviceManual">Instrukcja obsługi</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html" data-i18n="power">Włączanie i wyłączanie</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/011_charging.html" data-i18n="charging">Ładowanie</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/020_nav.html" data-i18n="navigation">Nawigacja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="prayerGroup">Modlitwa i dźwięk</h3>
+        <ul>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/030_praying.html" data-i18n="howToPray">Jak się modlić</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-audio/" data-i18n="previewVoices">Posłuchaj głosów</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-howto/howto/guide.html?device=esp32-s3-touch-amoled-1-8-portrait#voice" data-i18n="voiceSetup">Ustawienia głosu</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-web-installer/#otaAudioBox" data-i18n="installVoice">Zainstaluj lub zmień głos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="toolsGroup">Narzędzia</h3>
+        <ul>
+          <li><a href="https://drlechk.github.io/smartrosary-dashboard/" data-i18n="dashboard">Panel</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle" data-history="0">Edytor historii</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-intentions/" data-i18n="intentionsLibrary">Katalog intencji</a></li>
+          <li><a href="https://drlechk.github.io/smartrosary-intentions-editor/" data-i18n="intentionsEditor">Edytor intencji</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
   <footer class="sr-foot">
     <span data-i18n="copyright">© 2026 SmartRosary</span>
     <a id="privacy-link" href="privacy.html?lang=pl" data-i18n="privacy">Polityka prywatności</a>
@@ -224,6 +269,24 @@
 
       const strings = {
         pl: {
+          mapTitle: "Mapa strony",
+          startGroup: "Pierwsze kroki",
+          home: "Strona główna",
+          installationGuide: "Instrukcja instalacji",
+          webInstaller: "Instalator internetowy",
+          mobileApp: "Aplikacja mobilna",
+          deviceGroup: "Obsługa",
+          deviceManual: "Instrukcja obsługi",
+          power: "Włączanie i wyłączanie",
+          charging: "Ładowanie",
+          navigation: "Nawigacja",
+          prayerGroup: "Modlitwa i dźwięk",
+          howToPray: "Jak się modlić",
+          previewVoices: "Posłuchaj głosów",
+          voiceSetup: "Ustawienia głosu",
+          installVoice: "Zainstaluj lub zmień głos",
+          toolsGroup: "Narzędzia",
+          intentionsLibrary: "Katalog intencji",
           description: 'Smart Rosary – inteligentny różaniec. Panel i instalator firmware.',
           headline: 'Inteligentny różaniec',
           tagline: 'Twój inteligentny asystent modlitwy.',
@@ -239,6 +302,24 @@
           labelLanguage: 'Język:',
         },
         en: {
+          mapTitle: "Sitemap",
+          startGroup: "Getting started",
+          home: "Home",
+          installationGuide: "Installation guide",
+          webInstaller: "Web installer",
+          mobileApp: "Mobile app",
+          deviceGroup: "Using the device",
+          deviceManual: "Device manual",
+          power: "Power on and off",
+          charging: "Charging",
+          navigation: "Navigation",
+          prayerGroup: "Prayer and audio",
+          howToPray: "How to pray",
+          previewVoices: "Preview voices",
+          voiceSetup: "Voice settings",
+          installVoice: "Install or change a voice",
+          toolsGroup: "Tools",
+          intentionsLibrary: "Prayer intentions",
           description: 'Smart Rosary – an intelligent rosary. Dashboard and firmware installer.',
           headline: 'Smart Rosary',
           tagline: 'Your smart prayer assistant.',
@@ -254,6 +335,24 @@
           labelLanguage: 'Language:',
         },
         de: {
+          mapTitle: "Sitemap",
+          startGroup: "Einstieg",
+          home: "Startseite",
+          installationGuide: "Installationsanleitung",
+          webInstaller: "Web-Installer",
+          mobileApp: "Mobile App",
+          deviceGroup: "Bedienung",
+          deviceManual: "Gerätehandbuch",
+          power: "Ein- und Ausschalten",
+          charging: "Aufladen",
+          navigation: "Navigation",
+          prayerGroup: "Gebet und Audio",
+          howToPray: "Beten mit Smart Rosary",
+          previewVoices: "Stimmen anhören",
+          voiceSetup: "Sprachausgabe einrichten",
+          installVoice: "Stimme installieren oder wechseln",
+          toolsGroup: "Werkzeuge",
+          intentionsLibrary: "Gebetsanliegen entdecken",
           description: 'Smart Rosary – intelligenter Rosenkranz. Dashboard und Firmware-Installer.',
           headline: 'Intelligenter Rosenkranz',
           tagline: 'Ihr intelligenter Gebetsassistent.',
@@ -269,6 +368,24 @@
           labelLanguage: 'Sprache:',
         },
         fr: {
+          mapTitle: "Plan du site",
+          startGroup: "Premiers pas",
+          home: "Accueil",
+          installationGuide: "Guide d’installation",
+          webInstaller: "Installateur web",
+          mobileApp: "Application mobile",
+          deviceGroup: "Utilisation",
+          deviceManual: "Manuel de l’appareil",
+          power: "Allumer et éteindre",
+          charging: "Recharge",
+          navigation: "Navigation",
+          prayerGroup: "Prière et audio",
+          howToPray: "Comment prier",
+          previewVoices: "Écouter les voix",
+          voiceSetup: "Réglages de la voix",
+          installVoice: "Installer ou changer de voix",
+          toolsGroup: "Outils",
+          intentionsLibrary: "Intentions de prière",
           description: 'Smart Rosary – chapelet intelligent. Tableau de bord et installateur du firmware.',
           headline: 'Chapelet intelligent',
           tagline: 'Votre assistant de prière intelligent.',
@@ -284,6 +401,24 @@
           labelLanguage: 'Langue :',
         },
         es: {
+          mapTitle: "Mapa del sitio",
+          startGroup: "Primeros pasos",
+          home: "Inicio",
+          installationGuide: "Guía de instalación",
+          webInstaller: "Instalador web",
+          mobileApp: "Aplicación móvil",
+          deviceGroup: "Uso del dispositivo",
+          deviceManual: "Manual del dispositivo",
+          power: "Encender y apagar",
+          charging: "Carga",
+          navigation: "Navegación",
+          prayerGroup: "Oración y audio",
+          howToPray: "Cómo rezar",
+          previewVoices: "Escuchar las voces",
+          voiceSetup: "Ajustes de voz",
+          installVoice: "Instalar o cambiar la voz",
+          toolsGroup: "Herramientas",
+          intentionsLibrary: "Intenciones de oración",
           description: 'Smart Rosary – rosario inteligente. Panel e instalador de firmware.',
           headline: 'Rosario inteligente',
           tagline: 'Tu asistente inteligente de oración.',
@@ -299,6 +434,24 @@
           labelLanguage: 'Idioma:',
         },
         pt: {
+          mapTitle: "Mapa do site",
+          startGroup: "Primeiros passos",
+          home: "Início",
+          installationGuide: "Guia de instalação",
+          webInstaller: "Instalador web",
+          mobileApp: "Aplicação móvel",
+          deviceGroup: "Utilização",
+          deviceManual: "Manual do dispositivo",
+          power: "Ligar e desligar",
+          charging: "Carregamento",
+          navigation: "Navegação",
+          prayerGroup: "Oração e áudio",
+          howToPray: "Como rezar",
+          previewVoices: "Ouvir as vozes",
+          voiceSetup: "Definições de voz",
+          installVoice: "Instalar ou mudar a voz",
+          toolsGroup: "Ferramentas",
+          intentionsLibrary: "Intenções de oração",
           description: 'Smart Rosary – rosário inteligente. Painel e instalador de firmware.',
           headline: 'Rosário inteligente',
           tagline: 'O seu assistente inteligente de oração.',

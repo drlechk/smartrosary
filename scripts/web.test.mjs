@@ -237,7 +237,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'product-heading', 'train-title', 'evening-title',
-    'road-title', 'app-heading', '11', 'motto-title', 'contribute-title'
+    'road-title', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -253,4 +253,22 @@ test('the three daily prayer scenes precede the parked-car example', () => {
     assert.ok(pos > 0 && pos < car);
   }
   assert.ok(page.indexOf('id="mount-note"') > car);
+});
+
+test('visible project directory precedes the legal footer and offers localized deep links', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const start = page.indexOf('<nav class="sr-sitemap"');
+  const end = page.indexOf('<footer class="sr-foot">');
+  assert.ok(start > page.indexOf('</main>') && end > start);
+  const map = page.slice(start,end);
+  const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(links).size,17);
+  for(const path of ['app.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+    'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
+    'intentions/','intentions-editor/','audio/','#voice']){
+    assert.ok(links.some(link=>link.endsWith(path)),path);
+  }
+  for(const [,key] of map.matchAll(/data-i18n="([^"]+)"/g)){
+    assert.equal(page.split('          '+key+': ').length-1,6,key);
+  }
 });
