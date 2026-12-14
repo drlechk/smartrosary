@@ -4,6 +4,7 @@
   // src/hardware.ts
   var copy = {
     de: {
+      requirements: "Was brauche ich daf\xFCr?",
       languagesTitle: "Mehrsprachig",
       languagesText: "Die Ger\xE4temen\xFCs und die gesprochenen Gebete gibt es in acht Sprachen.",
       trainTitle: "Zwischen zwei Haltestellen",
@@ -39,6 +40,7 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      requirements: "What do I need?",
       languagesTitle: "Multilingual",
       languagesText: "Device menus and spoken prayers are available in eight languages.",
       trainTitle: "Between stops",
@@ -74,6 +76,7 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      requirements: "Czego potrzebuj\u0119?",
       languagesTitle: "Wiele j\u0119zyk\xF3w",
       languagesText: "Menu urz\u0105dzenia i nagrania modlitw s\u0105 dost\u0119pne w o\u015Bmiu j\u0119zykach.",
       trainTitle: "Mi\u0119dzy stacjami",
@@ -109,6 +112,7 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      requirements: "De quoi ai-je besoin\u202F?",
       languagesTitle: "Multilingue",
       languagesText: "Les menus de l\u2019appareil et les pri\xE8res audio sont disponibles en huit langues.",
       trainTitle: "Entre deux gares",
@@ -144,6 +148,7 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      requirements: "\xBFQu\xE9 necesito?",
       languagesTitle: "Multiling\xFCe",
       languagesText: "Los men\xFAs del dispositivo y las oraciones en audio est\xE1n disponibles en ocho idiomas.",
       trainTitle: "Entre dos estaciones",
@@ -179,6 +184,7 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      requirements: "Do que preciso?",
       languagesTitle: "Multilingue",
       languagesText: "Os menus do dispositivo e as ora\xE7\xF5es em \xE1udio est\xE3o dispon\xEDveis em oito idiomas.",
       trainTitle: "Entre duas esta\xE7\xF5es",

@@ -65,20 +65,48 @@
       </div>
     </section>
     <div class="sr-intro-actions">
-          <p data-product="0">Cyfrowy różaniec, który mieści się w dłoni. Wybierz tajemnicę i przechodź do kolejnych paciorków jednym naciśnięciem przycisku. Telefon może zostać w kieszeni.</p>
+          <p><span data-product="0">Cyfrowy różaniec, który mieści się w dłoni. Wybierz tajemnicę i przechodź do kolejnych paciorków jednym naciśnięciem przycisku. Telefon może zostać w kieszeni.</span> <a href="#hardware-title" data-hardware="requirements">Czego potrzebuję?</a></p>
           <div class="sr-actions">
             <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span data-welcome="3" data-i18n="dashboard"></span></a>
             <a class="btn" id="companion-app" href="app.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp"></span></a>
           </div>
     </div>
-    <section class="sr-motto" aria-labelledby="motto-title">
-      <div class="sr-motto-mark" aria-hidden="true">
-        <svg width="20" height="26" viewBox="0 0 20 26" fill="currentColor">
-          <path d="M8.5 0h3v7.5H19v3h-7.5V26h-3V10.5H1v-3h7.5z"/>
-        </svg>
+    <section class="sr-story sr-scene sr-hand" aria-labelledby="hand-title">
+      <div>
+        <h2 id="hand-title" data-hardware="handTitle">Wystarczy jedna ręka</h2>
+        <p data-hardware="handText">Możesz modlić się dalej, nawet z torbą zakupów na nadgarstku. Wystarczy krótko nacisnąć kciukiem boczny przycisk, aby przejść do następnego paciorka bez patrzenia na ekran.</p>
       </div>
-      <h2 id="motto-title" data-hardware="motto">Jedno „Zdrowaś Maryjo” więcej.</h2>
-      <p data-hardware="mission">Jeśli dzięki Smart Rosary pomodlisz się choć raz więcej, osiągnęliśmy nasz cel.</p>
+      <img loading="lazy" decoding="async" src="design/waveshare-hand.webp" width="1536" height="1024" alt="Dłoń trzyma Smart Rosary, a kciuk spoczywa na bocznym przycisku. Na nadgarstku wisi torba z zakupami.">
+    </section>
+    <section class="sr-story sr-hardware" aria-labelledby="hardware-title">
+      <figure>
+        <div class="sr-waveshare">
+          <img class="sr-case" loading="lazy" src="design/waveshare-case.webp" width="1086" height="1448" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
+          <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp" width="368" height="448" alt="">
+        </div>
+        <figcaption data-hardware="credit">Smart Rosary na urządzeniu Waveshare · Widok pionowy</figcaption>
+      </figure>
+      <div>
+        <h2 id="hardware-title" data-hardware="title">Ty wybierasz sprzęt. My dostarczamy oprogramowanie.</h2>
+        <p data-hardware="project">Smart Rosary jest bezpłatny, a instalacja zajmuje tylko kilka kroków. Projekt jest niekomercyjny. Nie sprzedajemy sprzętu.</p>
+        <h3>Waveshare ESP32-S3-Touch-AMOLED-1.8 · V2</h3>
+        <div class="sr-battery-note" id="waveshare-battery" role="note">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <rect x="1" y="6" width="18" height="12" rx="3"/>
+            <path d="M22 10v4M5 10v4m4-4v4m4-4v4"/>
+          </svg>
+          <div>
+            <strong data-hardware="battery">W sklepie Waveshare koniecznie wybierz wersję z obudową (1.8-EN) i akumulatorem.</strong>
+            <span lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b></span>
+          </div>
+        </div>
+        <div class="sr-hardware-links">
+          <a data-hardware="details" aria-describedby="waveshare-battery" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer">Zobacz urządzenie w Waveshare</a>
+          <a data-hardware="flash" href="https://drlechk.github.io/smartrosary-web-installer/?device=esp32-s3-touch-amoled-1-8-portrait#installation">Zainstaluj oprogramowanie</a>
+        </div>
+        <p data-hardware="ready">Sprawdź oznaczenie V2 z tyłu urządzenia, podłącz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.</p>
+        <p data-hardware="custom">Większość pozostałych modeli wykorzystuje autorską elektronikę i wymaga obudowy wydrukowanej w 3D. Pliki do druku będziemy udostępniać stopniowo.</p>
+      </div>
     </section>
     <section class="sr-story" aria-labelledby="product-heading">
       <h2 id="product-heading" data-product="1">Módl się we własnym rytmie</h2>
@@ -116,13 +144,6 @@
         </ul>
       </section>
     </section>
-    <section class="sr-story sr-scene sr-hand" aria-labelledby="hand-title">
-      <div>
-        <h2 id="hand-title" data-hardware="handTitle">Wystarczy jedna ręka</h2>
-        <p data-hardware="handText">Możesz modlić się dalej, nawet z torbą zakupów na nadgarstku. Wystarczy krótko nacisnąć kciukiem boczny przycisk, aby przejść do następnego paciorka bez patrzenia na ekran.</p>
-      </div>
-      <img loading="lazy" decoding="async" src="design/waveshare-hand.webp" width="1536" height="1024" alt="Dłoń trzyma Smart Rosary, a kciuk spoczywa na bocznym przycisku. Na nadgarstku wisi torba z zakupami.">
-    </section>
     <div class="sr-story sr-scene sr-moments">
       <article aria-labelledby="train-title">
         <img class="sr-train" loading="lazy" decoding="async" src="design/waveshare-train.webp" width="1536" height="1024" alt="Smart Rosary na niebieskim notesie przy oknie pociągu. Za oknem widać wzgórza.">
@@ -147,36 +168,6 @@
         <h2 id="road-title"><span data-hardware="road">Modlitwa w drodze</span><sup aria-describedby="mount-note">*</sup></h2>
         <p data-hardware="spoken">Waveshare 1.8 V2 może prowadzić różaniec na głos. W zaparkowanym samochodzie ustaw głośność i włącz tryb naprzemienny, aby mieć czas na odpowiedź.</p>
         <a data-hardware="voice" href="https://drlechk.github.io/smartrosary-howto/howto/guide.html?device=esp32-s3-touch-amoled-1-8-portrait#voice">Skonfiguruj głos</a>
-      </div>
-    </section>
-    <section class="sr-story sr-hardware" aria-labelledby="hardware-title">
-      <figure>
-        <div class="sr-waveshare">
-          <img class="sr-case" loading="lazy" src="design/waveshare-case.webp" width="1086" height="1448" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
-          <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp" width="368" height="448" alt="">
-        </div>
-        <figcaption data-hardware="credit">Smart Rosary na urządzeniu Waveshare · Widok pionowy</figcaption>
-      </figure>
-      <div>
-        <h2 id="hardware-title" data-hardware="title">Ty wybierasz sprzęt. My dostarczamy oprogramowanie.</h2>
-        <p data-hardware="project">Smart Rosary jest bezpłatny, a instalacja zajmuje tylko kilka kroków. Projekt jest niekomercyjny. Nie sprzedajemy sprzętu.</p>
-        <h3>Waveshare ESP32-S3-Touch-AMOLED-1.8 · V2</h3>
-        <div class="sr-battery-note" id="waveshare-battery" role="note">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <rect x="1" y="6" width="18" height="12" rx="3"/>
-            <path d="M22 10v4M5 10v4m4-4v4m4-4v4"/>
-          </svg>
-          <div>
-            <strong data-hardware="battery">W sklepie Waveshare koniecznie wybierz wersję z obudową (1.8-EN) i akumulatorem.</strong>
-            <span lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b></span>
-          </div>
-        </div>
-        <div class="sr-hardware-links">
-          <a data-hardware="details" aria-describedby="waveshare-battery" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer">Zobacz urządzenie w Waveshare</a>
-          <a data-hardware="flash" href="https://drlechk.github.io/smartrosary-web-installer/?device=esp32-s3-touch-amoled-1-8-portrait#installation">Zainstaluj oprogramowanie</a>
-        </div>
-        <p data-hardware="ready">Sprawdź oznaczenie V2 z tyłu urządzenia, podłącz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.</p>
-        <p data-hardware="custom">Większość pozostałych modeli wykorzystuje autorską elektronikę i wymaga obudowy wydrukowanej w 3D. Pliki do druku będziemy udostępniać stopniowo.</p>
       </div>
     </section>
     <section class="sr-story sr-companion" aria-labelledby="app-heading">
@@ -205,6 +196,15 @@
       <a class="sr-tile" id="history-editor" href="https://drlechk.github.io/smartrosary-history-editor/"><i><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l3 2"/></svg></i><span><b data-history="0">Edytor historii</b><small data-history="1">Przeglądaj i edytuj historię modlitwy</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
       <a class="sr-tile" id="howto" href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html?lang=pl" target="_blank" rel="noopener"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></i><span><b data-i18n="howto"></b><small data-i18n="howtoNote"></small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
+    <section class="sr-motto" aria-labelledby="motto-title">
+      <div class="sr-motto-mark" aria-hidden="true">
+        <svg width="20" height="26" viewBox="0 0 20 26" fill="currentColor">
+          <path d="M8.5 0h3v7.5H19v3h-7.5V26h-3V10.5H1v-3h7.5z"/>
+        </svg>
+      </div>
+      <h2 id="motto-title" data-hardware="motto">Jedno „Zdrowaś Maryjo” więcej.</h2>
+      <p data-hardware="mission">Jeśli dzięki Smart Rosary pomodlisz się choć raz więcej, osiągnęliśmy nasz cel.</p>
+    </section>
     <section class="sr-story sr-contribute" aria-labelledby="contribute-title">
       <h2 id="contribute-title" data-hardware="join">Rozwijaj z nami Smart Rosary</h2>
       <p data-hardware="contribute">Masz pomysł, lepsze tłumaczenie lub chcesz zgłosić błąd? Zapraszamy do współpracy na GitHubie. Wkrótce opublikujemy tam kod źródłowy oprogramowania urządzenia.</p>

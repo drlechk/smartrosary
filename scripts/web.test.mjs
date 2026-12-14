@@ -143,7 +143,7 @@ test('each website language supplies localized highlights, motto, mission and ca
     de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
     es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
   };
-  const nodes = ['battery','ready','languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['requirements','battery','ready','languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const images = {'.sr-hand img': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
@@ -229,6 +229,20 @@ test('Pages includes the active downloads and limits the number of historical AP
   assert.ok(published.length <= 3);
   assert.ok(published.includes(basename(apk.latest)));
   assert.ok(published.includes(basename(apk.versioned)));
+});
+
+test('new visitors can see the rosary and find the required hardware before the features', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  assert.match(page, /<a href="#hardware-title" data-hardware="requirements">[^<]+<\/a>/);
+  const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
+  assert.deepEqual(headings.map(match => match[1]), [
+    'hand-title', 'hardware-title', 'product-heading', 'train-title', 'evening-title',
+    'road-title', 'app-heading', '11', 'motto-title', 'contribute-title'
+  ]);
+  const intro = page.slice(0, headings[0].index);
+  for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
+    assert.ok(intro.includes(link), link);
+  }
 });
 
 test('the three daily prayer scenes precede the parked-car example', () => {

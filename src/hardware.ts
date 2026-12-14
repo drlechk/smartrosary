@@ -2,6 +2,7 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    requirements: 'Was brauche ich dafür?',
     languagesTitle: 'Mehrsprachig',
     languagesText: 'Die Gerätemenüs und die gesprochenen Gebete gibt es in acht Sprachen.',
     trainTitle: 'Zwischen zwei Haltestellen',
@@ -35,6 +36,7 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    requirements: 'What do I need?',
     languagesTitle: 'Multilingual',
     languagesText: 'Device menus and spoken prayers are available in eight languages.',
     trainTitle: 'Between stops',
@@ -68,6 +70,7 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    requirements: 'Czego potrzebuję?',
     languagesTitle: 'Wiele języków',
     languagesText: 'Menu urządzenia i nagrania modlitw są dostępne w ośmiu językach.',
     trainTitle: 'Między stacjami',
@@ -101,6 +104,7 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    requirements: 'De quoi ai-je besoin ?',
     languagesTitle: 'Multilingue',
     languagesText: 'Les menus de l’appareil et les prières audio sont disponibles en huit langues.',
     trainTitle: 'Entre deux gares',
@@ -134,6 +138,7 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    requirements: '¿Qué necesito?',
     languagesTitle: 'Multilingüe',
     languagesText: 'Los menús del dispositivo y las oraciones en audio están disponibles en ocho idiomas.',
     trainTitle: 'Entre dos estaciones',
@@ -167,6 +172,7 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    requirements: 'Do que preciso?',
     languagesTitle: 'Multilingue',
     languagesText: 'Os menus do dispositivo e as orações em áudio estão disponíveis em oito idiomas.',
     trainTitle: 'Entre duas estações',

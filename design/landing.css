@@ -124,6 +124,11 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   background:var(--sr-card); box-shadow:var(--sr-shadow);
 }
 .sr-intro-actions p {font-size:17px; line-height:1.6; margin:0; max-width:60ch}
+.sr-intro-actions p a {
+  display:inline-block; color:var(--sr-blue); font-weight:600;
+  text-decoration:underline; text-underline-offset:.2em;
+}
+#hardware-title {scroll-margin-top:5.5rem}
 .sr-intro-actions .sr-actions {flex:none}
 .sr-companion {display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:5%}
 .sr-companion h2 {margin-top:16px}
@@ -213,7 +218,7 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 .sr-battery-note b {white-space:nowrap; font-weight:800}
 html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; border-color:#f4c450}
 .sr-hardware-links {display:flex; gap:0 24px; flex-wrap:wrap}
-.sr-contribute {border-top:1px solid var(--sr-line);border-bottom:0}
+.sr-contribute {border-bottom:0}
 @media(max-width:760px) {
   .sr-hardware {grid-template-columns:1fr; gap:18px}
   .sr-hardware figure {width:min(270px,85%); justify-self:center}
