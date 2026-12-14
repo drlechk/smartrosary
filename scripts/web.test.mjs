@@ -96,6 +96,14 @@ test('the gallery ships every localised light and dark App view', () => {
   }
 });
 
+test('the Waveshare link points readers to the exact battery option in the shop', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const note = page.match(/id="waveshare-battery"[\s\S]*?<\/span>/)[0];
+  assert.ok(note.includes('data-hardware="battery"'));
+  assert.ok(note.includes('lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b>'));
+  assert.match(page, /<a [^>]*aria-describedby="waveshare-battery"[^>]*href="https:\/\/www\.waveshare\.com\//);
+});
+
 test('hardware and contribution links work without a browser gate', () => {
   const html = readFileSync('dist/index.html','utf8');
   assert.doesNotMatch(html,/Chrome|Bluefy|compat-notice|navigator\.userAgent/i);
@@ -135,7 +143,7 @@ test('each website language supplies localized highlights, motto, mission and ca
     de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
     es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
   };
-  const nodes = ['languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['battery','ready','languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const images = {'.sr-hand img': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
@@ -151,6 +159,8 @@ test('each website language supplies localized highlights, motto, mission and ca
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
     for (const node of nodes) {
       assert.ok(node.textContent.trim());
+      if (node.dataset.hardware === 'battery') assert.ok(node.textContent.includes('1.8-EN'));
+      if (node.dataset.hardware === 'ready') assert.ok(node.textContent.includes('V2'));
       if (node.dataset.hardware === 'languagesTitle') {
         assert.equal(node.textContent,languageTitles[lang]);
         continue;

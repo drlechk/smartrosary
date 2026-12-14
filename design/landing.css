@@ -199,8 +199,19 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   transform-origin:top left; transform:skewY(4deg); border-radius:18% / 13%;
 }
 .sr-hardware figcaption {margin-top:10px; font-size:13px; color:var(--sr-muted)}
-.sr-hardware h3 {font-size:clamp(17px,2vw,21px); letter-spacing:-.02em; margin:24px 0 0; overflow-wrap:anywhere}
+.sr-hardware h3 {font-size:clamp(17px,2vw,21px); letter-spacing:-.02em; margin:24px 0 0; overflow-wrap:anywhere; text-wrap:balance}
 .sr-hardware p,.sr-contribute p {line-height:1.65; color:var(--sr-muted); max-width:68ch; margin:12px 0 8px}
+.sr-battery-note {
+  scroll-margin-top:10rem;
+  display:flex; align-items:flex-start; gap:12px; margin:16px 0 8px; padding:14px 16px;
+  background:#fff5d5; color:#533800; border-inline-start:4px solid #dfa510; border-radius:8px;
+  font-size:15px; line-height:1.55;
+}
+.sr-battery-note svg {flex:none}
+.sr-battery-note strong {display:block; text-wrap:balance}
+.sr-battery-note span {display:block; margin-top:4px}
+.sr-battery-note b {white-space:nowrap; font-weight:800}
+html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; border-color:#f4c450}
 .sr-hardware-links {display:flex; gap:0 24px; flex-wrap:wrap}
 .sr-contribute {border-top:1px solid var(--sr-line);border-bottom:0}
 @media(max-width:760px) {
