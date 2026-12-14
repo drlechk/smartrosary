@@ -324,21 +324,21 @@
           </h2>
           <span class="status" data-i18n="available">Dostępne</span>
           <p class="meta" data-i18n="androidText">Pobierz aktualny plik APK i zainstaluj go na telefonie z Androidem.</p>
-          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.35.apk" download data-i18n="downloadApk">Pobierz APK</a>
+          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.36.apk" download data-i18n="downloadApk">Pobierz APK</a>
           <p class="meta">
             <span data-i18n="versionLabel">Wersja</span>:
-            <strong id="appVersion">v1.0.35</strong>
+            <strong id="appVersion">v1.0.36</strong>
             ·
             <span data-i18n="sizeLabel">Rozmiar</span>:
-            <span id="apkSize">65.5 MiB</span>
+            <span id="apkSize">65.9 MiB</span>
           </p>
           <p class="meta">
             <span data-i18n="buildDateLabel">Data kompilacji</span>:
-            <span id="apkBuildDate">2026-12-13</span>
+            <span id="apkBuildDate">2026-12-14</span>
           </p>
           <p class="meta">
             <span data-i18n="shaLabel">SHA-256</span>:
-            <code id="apkSha">07e9432a8baba0911ac3d058246a02adecd2996c47608049ee9d0c6bdd0f7179</code>
+            <code id="apkSha">f22a3ef7e30fb30466c2689d6e45fb1c3d78ea56a0d1197f29dfc72fed521c34</code>
           </p>
         </article>
 
@@ -377,7 +377,7 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script src="app-changelog.js?v=1.0.35"></script>
+  <script src="app-changelog.js?v=1.0.36"></script>
   <script>
     (function () {
       const DEFAULT = 'pl';
@@ -614,7 +614,7 @@
         const download = $('#apkDownload');
         if (download && apk.versioned) download.href = apk.versioned;
         const version = $('#appVersion');
-        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.35';
+        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.36';
         const size = $('#apkSize');
         if (size && apk.size) size.textContent = apk.size;
         const buildDate = $('#apkBuildDate');

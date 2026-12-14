@@ -1,14 +1,46 @@
-window.SmartRosaryAppVersion = "v1.0.35";
-window.SmartRosaryAppBuild = "36";
+window.SmartRosaryAppVersion = "v1.0.36";
+window.SmartRosaryAppBuild = "37";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.35.apk",
-  "size": "65.5 MiB",
-  "buildDate": "2026-12-13",
-  "sha256": "07e9432a8baba0911ac3d058246a02adecd2996c47608049ee9d0c6bdd0f7179"
+  "versioned": "downloads/smartrosary-companion-v1.0.36.apk",
+  "size": "65.9 MiB",
+  "buildDate": "2026-12-14",
+  "sha256": "f22a3ef7e30fb30466c2689d6e45fb1c3d78ea56a0d1197f29dfc72fed521c34"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.36",
+  "date": "2026-12-14",
+  "changes": [
+    {
+      "type": "Changed",
+      "text": "Sort compact history rows by date, prayer, part or intention. Filter by date range, undated entries, mystery set and intention. Backups keep their original order.",
+      "translations": {
+        "de": {
+          "type": "Geändert",
+          "text": "Im kompakten Verlaufseditor kannst du nach Datum, Gebet, Teil oder Anliegen sortieren und nach Zeitraum, fehlendem Datum, Geheimnissen und Anliegen filtern. Die Reihenfolge in der Sicherung bleibt erhalten."
+        },
+        "fr": {
+          "type": "Modification",
+          "text": "Triez les lignes compactes de l’historique par date, prière, partie ou intention. Filtrez par période, entrées sans date, mystères et intentions. La sauvegarde conserve l’ordre d’origine."
+        },
+        "es": {
+          "type": "Cambio",
+          "text": "Ordena las filas compactas del historial por fecha, oración, parte o intención. Filtra por intervalo de fechas, entradas sin fecha, misterios e intenciones. La copia conserva el orden original."
+        },
+        "pl": {
+          "type": "Zmiana",
+          "text": "W kompaktowym edytorze historii sortuj według daty, modlitwy, części lub intencji. Filtruj według zakresu dat, braku daty, tajemnic i intencji. Kopia zachowuje pierwotną kolejność."
+        },
+        "pt": {
+          "type": "Alteração",
+          "text": "Ordene as linhas compactas do histórico por data, oração, parte ou intenção. Filtre por período, registos sem data, mistérios e intenções. A cópia mantém a ordem original."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.35",
   "date": "2026-12-13",
