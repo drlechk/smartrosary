@@ -4,6 +4,8 @@
   // src/hardware.ts
   var copy = {
     de: {
+      languagesTitle: "Mehrsprachig",
+      languagesText: "Die Ger\xE4temen\xFCs und die gesprochenen Gebete gibt es in acht Sprachen.",
       trainTitle: "Zwischen zwei Haltestellen",
       trainText: "Im Zug bleibt das Handy in der Tasche. Schalte die Sprachausgabe aus und bete in Stille, Perle f\xFCr Perle.",
       trainAlt: "Smart Rosary auf einem blauen Notizbuch am Zugfenster. Drau\xDFen ziehen H\xFCgel vorbei.",
@@ -36,6 +38,8 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      languagesTitle: "Multilingual",
+      languagesText: "Device menus and spoken prayers are available in eight languages.",
       trainTitle: "Between stops",
       trainText: "On the train, leave your phone in your pocket. Turn off spoken prayers and pray in silence, one bead at a time.",
       trainAlt: "Smart Rosary on a blue notebook by a train window overlooking rolling hills.",
@@ -68,6 +72,8 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      languagesTitle: "Wiele j\u0119zyk\xF3w",
+      languagesText: "Menu urz\u0105dzenia i nagrania modlitw s\u0105 dost\u0119pne w o\u015Bmiu j\u0119zykach.",
       trainTitle: "Mi\u0119dzy stacjami",
       trainText: "W poci\u0105gu telefon mo\u017Ce zosta\u0107 w kieszeni. Wy\u0142\u0105cz g\u0142os i m\xF3dl si\u0119 w ciszy, paciorek po paciorku.",
       trainAlt: "Smart Rosary na niebieskim notesie przy oknie poci\u0105gu. Za oknem wida\u0107 wzg\xF3rza.",
@@ -100,6 +106,8 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      languagesTitle: "Multilingue",
+      languagesText: "Les menus de l\u2019appareil et les pri\xE8res audio sont disponibles en huit langues.",
       trainTitle: "Entre deux gares",
       trainText: "Dans le train, gardez votre t\xE9l\xE9phone dans votre poche. D\xE9sactivez la voix et priez en silence, grain apr\xE8s grain.",
       trainAlt: "Le Smart Rosary repose sur un carnet bleu pr\xE8s de la fen\xEAtre du train. Des collines d\xE9filent au loin.",
@@ -132,6 +140,8 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      languagesTitle: "Multiling\xFCe",
+      languagesText: "Los men\xFAs del dispositivo y las oraciones en audio est\xE1n disponibles en ocho idiomas.",
       trainTitle: "Entre dos estaciones",
       trainText: "En el tren, deja el m\xF3vil en el bolsillo. Desactiva la voz y reza en silencio, cuenta a cuenta.",
       trainAlt: "Smart Rosary sobre un cuaderno azul junto a la ventana del tren, con colinas al fondo.",
@@ -164,6 +174,8 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      languagesTitle: "Multilingue",
+      languagesText: "Os menus do dispositivo e as ora\xE7\xF5es em \xE1udio est\xE3o dispon\xEDveis em oito idiomas.",
       trainTitle: "Entre duas esta\xE7\xF5es",
       trainText: "No comboio, deixe o telem\xF3vel no bolso. Desative a voz e reze em sil\xEAncio, conta a conta.",
       trainAlt: "Smart Rosary sobre um caderno azul junto \xE0 janela do comboio, com colinas ao fundo.",

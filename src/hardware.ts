@@ -2,6 +2,8 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    languagesTitle: 'Mehrsprachig',
+    languagesText: 'Die Gerätemenüs und die gesprochenen Gebete gibt es in acht Sprachen.',
     trainTitle: 'Zwischen zwei Haltestellen',
     trainText: 'Im Zug bleibt das Handy in der Tasche. Schalte die Sprachausgabe aus und bete in Stille, Perle für Perle.',
     trainAlt: 'Smart Rosary auf einem blauen Notizbuch am Zugfenster. Draußen ziehen Hügel vorbei.',
@@ -32,6 +34,8 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    languagesTitle: 'Multilingual',
+    languagesText: 'Device menus and spoken prayers are available in eight languages.',
     trainTitle: 'Between stops',
     trainText: 'On the train, leave your phone in your pocket. Turn off spoken prayers and pray in silence, one bead at a time.',
     trainAlt: 'Smart Rosary on a blue notebook by a train window overlooking rolling hills.',
@@ -62,6 +66,8 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    languagesTitle: 'Wiele języków',
+    languagesText: 'Menu urządzenia i nagrania modlitw są dostępne w ośmiu językach.',
     trainTitle: 'Między stacjami',
     trainText: 'W pociągu telefon może zostać w kieszeni. Wyłącz głos i módl się w ciszy, paciorek po paciorku.',
     trainAlt: 'Smart Rosary na niebieskim notesie przy oknie pociągu. Za oknem widać wzgórza.',
@@ -92,6 +98,8 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    languagesTitle: 'Multilingue',
+    languagesText: 'Les menus de l’appareil et les prières audio sont disponibles en huit langues.',
     trainTitle: 'Entre deux gares',
     trainText: 'Dans le train, gardez votre téléphone dans votre poche. Désactivez la voix et priez en silence, grain après grain.',
     trainAlt: 'Le Smart Rosary repose sur un carnet bleu près de la fenêtre du train. Des collines défilent au loin.',
@@ -122,6 +130,8 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    languagesTitle: 'Multilingüe',
+    languagesText: 'Los menús del dispositivo y las oraciones en audio están disponibles en ocho idiomas.',
     trainTitle: 'Entre dos estaciones',
     trainText: 'En el tren, deja el móvil en el bolsillo. Desactiva la voz y reza en silencio, cuenta a cuenta.',
     trainAlt: 'Smart Rosary sobre un cuaderno azul junto a la ventana del tren, con colinas al fondo.',
@@ -152,6 +162,8 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    languagesTitle: 'Multilingue',
+    languagesText: 'Os menus do dispositivo e as orações em áudio estão disponíveis em oito idiomas.',
     trainTitle: 'Entre duas estações',
     trainText: 'No comboio, deixe o telemóvel no bolso. Desative a voz e reze em silêncio, conta a conta.',
     trainAlt: 'Smart Rosary sobre um caderno azul junto à janela do comboio, com colinas ao fundo.',

@@ -114,9 +114,28 @@ test('hardware and contribution links work without a browser gate', () => {
   }
 });
 
-test('each language supplies its own motto, mission and device caption', async () => {
+test('device language names and local flags cover menu and prayer audio packs', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const section = page.match(/<section class="sr-languages"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const flags = [...section.matchAll(/<li lang="(\w+)"><img src="design\/flags\/(\w+)\.svg"[^>]*alt="">([^<]+)<\/li>/g)];
+  assert.deepEqual(flags.map(([,lang,flag]) => [lang,flag]), [
+    ['de','de'], ['en','gb'], ['es','es'], ['fr','fr'],
+    ['it','it'], ['la','va'], ['pl','pl'], ['pt','pt']
+  ]);
+  for (const [,lang,flag,label] of flags) {
+    assert.ok(label.trim(), lang);
+    assert.ok(existsSync('dist/design/flags/'+flag+'.svg'),flag);
+  }
+  assert.ok(existsSync('dist/design/flags/LICENSE.txt'));
+});
+
+test('each website language supplies localized highlights, motto, mission and captions', async () => {
   const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
-  const nodes = ['motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
+  const languageTitles = {
+    de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
+    es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
+  };
+  const nodes = ['languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const images = {'.sr-hand img': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
@@ -132,6 +151,10 @@ test('each language supplies its own motto, mission and device caption', async (
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
     for (const node of nodes) {
       assert.ok(node.textContent.trim());
+      if (node.dataset.hardware === 'languagesTitle') {
+        assert.equal(node.textContent,languageTitles[lang]);
+        continue;
+      }
       assert.ok(!seen.has(node.textContent));
       seen.add(node.textContent);
     }
