@@ -1,14 +1,98 @@
-window.SmartRosaryAppVersion = "v1.0.36";
-window.SmartRosaryAppBuild = "37";
+window.SmartRosaryAppVersion = "v1.0.37";
+window.SmartRosaryAppBuild = "38";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.36.apk",
-  "size": "65.9 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.37.apk",
+  "size": "66.1 MiB",
   "buildDate": "2026-12-14",
-  "sha256": "f22a3ef7e30fb30466c2689d6e45fb1c3d78ea56a0d1197f29dfc72fed521c34"
+  "sha256": "46fc2dc280a4c1ab5c29c603a5f6d1ef72b9adf7ea7d0c8ec99410ea59ce2183"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.37",
+  "date": "2026-12-14",
+  "changes": [
+    {
+      "type": "Changed",
+      "text": "The launch screen follows your selected theme from the start. The Marian emblem has more space inside the ring, and Live View shows a larger rosary.",
+      "translations": {
+        "de": {
+          "type": "Geändert",
+          "text": "Der Startbildschirm folgt von Anfang an deinem gewählten Design. Das Marienzeichen hat mehr Platz im Kreis, und die Live-Ansicht zeigt den Rosenkranz größer."
+        },
+        "fr": {
+          "type": "Modification",
+          "text": "L’écran de démarrage reprend le thème choisi dès l’ouverture. L’emblème marial est mieux espacé dans le cercle et le chapelet apparaît en plus grand dans la vue en direct."
+        },
+        "es": {
+          "type": "Cambio",
+          "text": "La pantalla de inicio respeta el tema elegido desde el primer momento. El emblema mariano tiene más espacio dentro del círculo y el rosario se ve más grande en la vista en directo."
+        },
+        "pl": {
+          "type": "Zmiana",
+          "text": "Ekran startowy od razu uwzględnia wybrany motyw. Znak Maryi ma więcej miejsca w okręgu, a różaniec jest większy w widoku na żywo."
+        },
+        "pt": {
+          "type": "Alteração",
+          "text": "O ecrã de arranque usa o tema escolhido desde o início. O símbolo mariano tem mais espaço dentro do círculo e o rosário aparece maior na vista em direto."
+        }
+      }
+    },
+    {
+      "type": "Changed",
+      "text": "History Editor uses colored dots and subtle shading to identify prayers, matching the web editor.",
+      "translations": {
+        "de": {
+          "type": "Geändert",
+          "text": "Farbpunkte und dezente Verläufe kennzeichnen die Gebete im Verlaufseditor mit denselben Farben wie im Web."
+        },
+        "fr": {
+          "type": "Modification",
+          "text": "Dans l’éditeur d’historique, des pastilles et des dégradés discrets reprennent les couleurs des prières de l’éditeur web."
+        },
+        "es": {
+          "type": "Cambio",
+          "text": "El editor del historial identifica las oraciones con puntos de color y degradados suaves, como en la versión web."
+        },
+        "pl": {
+          "type": "Zmiana",
+          "text": "W edytorze historii kolorowe kropki i delikatne cieniowanie wyróżniają modlitwy tak jak w wersji internetowej."
+        },
+        "pt": {
+          "type": "Alteração",
+          "text": "No editor do histórico, pontos de cor e sombreados suaves identificam as orações com as mesmas cores da versão web."
+        }
+      }
+    },
+    {
+      "type": "Fixed",
+      "text": "Install detected firmware updates after synchronization without searching again. Transfer progress now appears in all seven app languages.",
+      "translations": {
+        "de": {
+          "type": "Behoben",
+          "text": "Nach der Synchronisierung kannst du gefundene Firmware-Updates ohne erneute Suche installieren. Fortschrittsmeldungen sind in allen sieben App-Sprachen verfügbar."
+        },
+        "fr": {
+          "type": "Correction",
+          "text": "Après la synchronisation, installez les mises à jour du micrologiciel détectées sans relancer la recherche. La progression du transfert s’affiche dans les sept langues de l’application."
+        },
+        "es": {
+          "type": "Corrección",
+          "text": "Tras la sincronización, puedes instalar las actualizaciones de firmware detectadas sin repetir la búsqueda. El progreso de la transferencia se muestra en los siete idiomas de la aplicación."
+        },
+        "pl": {
+          "type": "Poprawka",
+          "text": "Po synchronizacji możesz zainstalować wykrytą aktualizację oprogramowania bez ponownego wyszukiwania. Komunikaty o postępie przesyłania są dostępne we wszystkich siedmiu językach aplikacji."
+        },
+        "pt": {
+          "type": "Correção",
+          "text": "Após a sincronização, pode instalar as atualizações de firmware detetadas sem voltar a pesquisar. O progresso da transferência aparece nos sete idiomas da aplicação."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.36",
   "date": "2026-12-14",
