@@ -517,12 +517,12 @@
     ]
   };
   var welcome = {
-    de: ["Ein Moment", "f\xFCr dein Gebet.", "Smart Rosary begleitet dich beim Rosenkranzgebet \u2013 zu Hause und unterwegs.", "Dashboard \xF6ffnen", "Web-Installer", "Firmware installieren und aktualisieren.", "Gebetsanliegen", "Anliegen schreiben und \xFCbertragen.", "Startseite"],
-    en: ["A moment", "for prayer.", "Smart Rosary accompanies you as you pray the Rosary at home or on the go.", "Open dashboard", "Web installer", "Install and update firmware.", "Prayer intentions", "Write and transfer your intentions.", "Home"],
-    pl: ["Chwila", "na modlitw\u0119.", "Smart Rosary towarzyszy Ci w modlitwie r\xF3\u017Ca\u0144cowej w domu i w podr\xF3\u017Cy.", "Otw\xF3rz panel", "Instalator", "Zainstaluj lub zaktualizuj oprogramowanie.", "Intencje modlitewne", "Zapisz i prze\u015Blij swoje intencje.", "Strona g\u0142\xF3wna"],
-    fr: ["Un moment", "pour prier.", "Smart Rosary vous accompagne dans la pri\xE8re du rosaire, chez vous et en d\xE9placement.", "Tableau de bord", "Installation web", "Installer et mettre \xE0 jour le micrologiciel.", "Intentions de pri\xE8re", "R\xE9diger et transf\xE9rer vos intentions.", "Accueil"],
-    es: ["Un momento", "para rezar.", "Smart Rosary te acompa\xF1a al rezar el rosario, en casa y fuera de ella.", "Abrir el panel", "Instalador web", "Instala y actualiza el firmware.", "Intenciones de oraci\xF3n", "Escribe y transfiere tus intenciones.", "Inicio"],
-    pt: ["Um momento", "para rezar.", "O Smart Rosary acompanha voc\xEA na ora\xE7\xE3o do ros\xE1rio, em casa e em viagem.", "Abrir painel", "Instalador web", "Instale e atualize o firmware.", "Inten\xE7\xF5es de ora\xE7\xE3o", "Escreva e transfira as suas inten\xE7\xF5es.", "In\xEDcio"]
+    de: ["Ein Moment", "f\xFCr dein Gebet.", "Smart Rosary begleitet dich beim Rosenkranzgebet \u2013 zu Hause und unterwegs.", "Dashboard \xF6ffnen", "Web-Installer", "Firmware installieren und aktualisieren.", "Gebetsanliegen", "Anliegen schreiben und \xFCbertragen."],
+    en: ["A moment", "for prayer.", "Smart Rosary accompanies you as you pray the Rosary at home or on the go.", "Open dashboard", "Web installer", "Install and update firmware.", "Prayer intentions", "Write and transfer your intentions."],
+    pl: ["Chwila", "na modlitw\u0119.", "Smart Rosary towarzyszy Ci w modlitwie r\xF3\u017Ca\u0144cowej w domu i w podr\xF3\u017Cy.", "Otw\xF3rz panel", "Instalator", "Zainstaluj lub zaktualizuj oprogramowanie.", "Intencje modlitewne", "Zapisz i prze\u015Blij swoje intencje."],
+    fr: ["Un moment", "pour prier.", "Smart Rosary vous accompagne dans la pri\xE8re du rosaire, chez vous et en d\xE9placement.", "Tableau de bord", "Installation web", "Installer et mettre \xE0 jour le micrologiciel.", "Intentions de pri\xE8re", "R\xE9diger et transf\xE9rer vos intentions."],
+    es: ["Un momento", "para rezar.", "Smart Rosary te acompa\xF1a al rezar el rosario, en casa y fuera de ella.", "Abrir el panel", "Instalador web", "Instala y actualiza el firmware.", "Intenciones de oraci\xF3n", "Escribe y transfiere tus intenciones."],
+    pt: ["Um momento", "para rezar.", "O Smart Rosary acompanha voc\xEA na ora\xE7\xE3o do ros\xE1rio, em casa e em viagem.", "Abrir painel", "Instalador web", "Instale e atualize o firmware.", "Inten\xE7\xF5es de ora\xE7\xE3o", "Escreva e transfira as suas inten\xE7\xF5es."]
   };
   var historyLabels = {
     en: ["History Editor", "Review and edit your prayer history"],

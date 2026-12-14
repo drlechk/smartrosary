@@ -255,6 +255,15 @@ test('the three daily prayer scenes precede the parked-car example', () => {
   assert.ok(page.indexOf('id="mount-note"') > car);
 });
 
+test('the header keeps three destinations and the editor tile remains available', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const nav = page.match(/<nav class="sr-nav">([\s\S]*?)<\/nav>/)[1];
+  assert.equal((nav.match(/<a\s/g) ?? []).length,3);
+  assert.deepEqual([...nav.matchAll(/data-destination="([^"]+)"/g)].map(m=>m[1]),
+    ['dashboard','installer','howto']);
+  assert.match(page,/id="history-editor" href="https:\/\/drlechk\.github\.io\/smartrosary-dashboard\/#historyEditorTitle"/);
+});
+
 test('visible project directory precedes the legal footer and offers localized deep links', () => {
   const page = readFileSync('dist/index.html','utf8');
   const start = page.indexOf('<nav class="sr-sitemap"');

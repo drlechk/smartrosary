@@ -4,7 +4,7 @@ Static public entry point for SmartRosary links, downloads, privacy information,
 
 [Open website](https://drlechk.github.io/smartrosary/)
 
-Use the mobile menu or the History Editor tile to open the editor. Editing a local history file works without Web Bluetooth.
+The header and mobile menu link to the dashboard, web installer and instructions. Open the History Editor from its tile, the sitemap or the dashboard menu. Editing a local history file works without Web Bluetooth.
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
