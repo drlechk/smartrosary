@@ -16,8 +16,12 @@
 #app-preview button {cursor:zoom-out; width:100%}
 
 .app-gallery {margin:32px 0; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2vw,24px)}
-html[data-site] .card .app-gallery button, html[data-site] .card #app-preview button {
+html[data-site] body .card :is(.app-gallery, #app-preview) button {
   width:100%; border:0; background:none; border-radius:12% / 6%;
+}
+.card :is(.app-gallery, #app-preview) img {outline:none}
+.app-gallery button:focus-visible, #app-preview button:focus-visible {
+  outline:3px solid var(--sr-blue); outline-offset:3px;
 }
 @media(max-width:640px) {.app-gallery {grid-template-columns:repeat(2,1fr)}}
 .sr-companion a {margin-right:20px}
