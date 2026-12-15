@@ -4,6 +4,8 @@ Static public entry point for SmartRosary links, downloads, privacy information,
 
 [Open website](https://drlechk.github.io/smartrosary/)
 
+☕ Enjoying Smart Rosary? [Buy me a coffee](https://buymeacoffee.com/drlechk) to support the project.
+
 The header and mobile menu link to the dashboard, web installer and instructions. The editor tiles and sitemap link to the History and Intentions sections of the dashboard. Expand the editor below the chart or scheduler to work offline. Editing a local history file works without Web Bluetooth.
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).

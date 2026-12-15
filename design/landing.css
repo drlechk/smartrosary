@@ -218,8 +218,16 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 .sr-battery-note b {white-space:nowrap; font-weight:800}
 html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; border-color:#f4c450}
 .sr-hardware-links {display:flex; gap:0 24px; flex-wrap:wrap}
-.sr-contribute {border-bottom:0}
+.sr-contribute {border-bottom:0; display:grid; grid-template-columns:2fr 1fr; gap:clamp(24px,5vw,64px); align-items:center}
+.sr-coffee {padding-inline-start:clamp(24px,4vw,48px); border-inline-start:1px solid var(--sr-line)}
+.sr-coffee p {margin:0 0 16px; text-wrap:pretty}
+.sr-coffee a {background:#ffdd00; color:#211b12; border-radius:12px; min-height:46px; padding:10px 18px; font-weight:800}
+.sr-coffee a::after {content:none}
+.sr-coffee a:hover {background:#ffe640}
+.sr-coffee a:focus-visible {outline:3px solid var(--sr-blue); outline-offset:4px}
 @media(max-width:760px) {
+  .sr-contribute {grid-template-columns:1fr; gap:16px}
+  .sr-coffee {border-inline-start:0; padding-inline-start:0}
   .sr-hardware {grid-template-columns:1fr; gap:18px}
   .sr-hardware figure {width:min(270px,85%); justify-self:center}
 }

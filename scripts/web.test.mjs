@@ -109,6 +109,9 @@ test('hardware and contribution links work without a browser gate', () => {
   assert.doesNotMatch(html,/Chrome|Bluefy|compat-notice|navigator\.userAgent/i);
   assert.match(html,/esp32-s3-touch-amoled-1\.8\.htm/);
   assert.match(html,/data-hardware="github" href="https:\/\/github.com\/drlechk\/smartrosary"/);
+  assert.ok(html.includes('href="https://buymeacoffee.com/drlechk" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(html.includes('Buy me a coffee'));
+  assert.equal(html.split('          coffeeInvite: ').length - 1, 6);
   assert.doesNotMatch(html,/waveshare-amoled-18\.jpg/);
   for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-train', 'waveshare-evening']) {
     assert.ok(html.includes('src="design/' + file + '.webp"'));
