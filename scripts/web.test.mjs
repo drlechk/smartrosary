@@ -262,6 +262,7 @@ test('the header keeps three destinations and the editor tile remains available'
   assert.deepEqual([...nav.matchAll(/data-destination="([^"]+)"/g)].map(m=>m[1]),
     ['dashboard','installer','howto']);
   assert.match(page,/id="history-editor" href="https:\/\/drlechk\.github\.io\/smartrosary-dashboard\/#historyEditorTitle"/);
+  assert.match(page,/id="intentions-editor" href="https:\/\/drlechk\.github\.io\/smartrosary-dashboard\/#intentionsEditorTitle"/);
 });
 
 test('visible project directory precedes the legal footer and offers localized deep links', () => {
@@ -274,7 +275,7 @@ test('visible project directory precedes the legal footer and offers localized d
   assert.equal(new Set(links).size,17);
   for(const path of ['app.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
-    'intentions/','intentions-editor/','audio/','#voice']){
+    'intentions/','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
   }
   for(const [,key] of map.matchAll(/data-i18n="([^"]+)"/g)){

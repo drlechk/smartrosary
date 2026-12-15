@@ -4,7 +4,7 @@ Static public entry point for SmartRosary links, downloads, privacy information,
 
 [Open website](https://drlechk.github.io/smartrosary/)
 
-The header and mobile menu link to the dashboard, web installer and instructions. Open the History Editor from its tile, the sitemap or the dashboard menu. Editing a local history file works without Web Bluetooth.
+The header and mobile menu link to the dashboard, web installer and instructions. The editor tiles and sitemap link to the History and Intentions sections of the dashboard. Expand the editor below the chart or scheduler to work offline. Editing a local history file works without Web Bluetooth.
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
@@ -18,7 +18,7 @@ The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP
 
 ## What is in this repository
 
-- `index.html` - main SmartRosary landing page with a six-language directory above the legal footer. Keep public project links and the dashboard History Editor bookmark in sync. The separate `sitemap.xml` lists only pages served from this site.
+- `index.html` - main SmartRosary landing page with a six-language directory above the legal footer. Keep public project links and both dashboard editor bookmarks in sync. The separate `sitemap.xml` lists only pages served from this site.
 - `app.html` - SmartRosary Companion APK download page with version metadata and changelog UI.
 - `privacy.html` - multilingual privacy policy page.
 - `app-changelog.js` - APK metadata and changelog entries consumed by `app.html`.
@@ -41,7 +41,7 @@ The site links to hosted SmartRosary services such as:
 
 - Dashboard: `https://drlechk.github.io/smartrosary-dashboard/`
 - Web installer: `https://drlechk.github.io/smartrosary-web-installer/`
-- Intentions editor: `https://drlechk.github.io/smartrosary-intentions-editor/`
+- Intentions editor: `https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle`
 - History editor: `https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle`
 - How-to pages: `https://drlechk.github.io/smartrosary-howto/`
 
