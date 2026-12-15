@@ -15,33 +15,43 @@ export function companion() {
   if (!dialog) return;
   const preview = dialog.querySelector('img')!;
   const images = document.querySelectorAll<HTMLImageElement>('.sr-phones img');
+  let active: HTMLImageElement | undefined;
+  function show(image: HTMLImageElement) {
+    preview.src = image.src;
+    preview.alt = image.alt;
+    dialog!.setAttribute('aria-label',image.alt);
+  }
   images.forEach(image => {
     image.parentElement!.onclick = () => {
-      preview.src = image.src;
-      preview.alt = image.alt;
-      dialog.setAttribute('aria-label',image.alt);
+      active = image;
+      show(image);
       dialog.showModal();
     };
   });
   dialog.onclick = () => dialog.close();
   translated(lang => {
     const labels = captions[lang] ?? captions.en!;
-    document.querySelector('#app-heading')!.textContent = labels[0];
-    document.querySelector('#app-description')!.textContent = labels[1];
+    const heading = document.querySelector('#app-heading');
+    const description = document.querySelector('#app-description');
+    if (heading) heading.textContent = labels[0];
+    if (description) description.textContent = labels[1];
+    const home = {de:'Startseite', en:'Home', pl:'Ekran główny', fr:'Accueil', es:'Inicio', pt:'Início', it:'Home', la:'Home'};
+    const alts:Record<string,string> = {home:home[lang],device:labels[2],history:labels[3],statistics:labels[4]};
     dialog.querySelector('button')!.setAttribute('aria-label',labels[5]);
-    images.forEach((image,i) => {
-      image.alt = labels[2+i]!;
+    images.forEach((image) => {
+      image.alt = alts[image.dataset.view!]!;
       image.dataset.lang = captions[lang] ? lang : 'en';
     });
     refresh();
   });
   function refresh() {
     const mode = document.documentElement.dataset.srTheme;
-    images.forEach((image,i) => {
-      const view = ['device','history','statistics'][i];
+    images.forEach((image) => {
+      const view = image.dataset.view;
       const file = `design/companion/${image.dataset.lang}-${mode}-${view}.webp`;
       if (image.getAttribute('src') !== file) image.src = file;
     });
+    if (active && dialog?.open) show(active);
   }
   document.addEventListener('sr-theme',refresh);
 }

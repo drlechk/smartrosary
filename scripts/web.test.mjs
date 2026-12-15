@@ -86,6 +86,12 @@ test('saved choice wins over system settings and translated labels track the nex
 });
 
 test('the gallery ships every localised light and dark App view', () => {
+  for (const file of ['app.html','index.html']) {
+    const html = readFileSync('dist/'+file,'utf8');
+    assert.ok(html.includes('href="https://drlechk.github.io/smartrosary-howto/howto/companion.html"'));
+    assert.equal(html.split('appGuide: ').length-1,6);
+    assert.equal(html.split('data-view="').length-1,file==='app.html'?4:3);
+  }
   for (const language of ['de','en','pl','fr','es','pt']) {
     for (const mode of ['light','dark']) {
       for (const view of ['home','device','history','statistics']) {
@@ -277,9 +283,9 @@ test('visible project directory precedes the legal footer and offers localized d
   assert.ok(start > page.indexOf('</main>') && end > start);
   const map = page.slice(start,end);
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(new Set(links).size,17);
+  assert.equal(new Set(links).size,18);
   assert.doesNotMatch(page, /smartrosary-intentions\//);
-  for(const path of ['app.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+  for(const path of ['app.html','companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
     'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);

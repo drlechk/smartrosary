@@ -1,0 +1,25 @@
+.sr-phones button, #app-preview button {
+  padding:0; margin:0; display:block; border:0; background:none; cursor:zoom-in;
+}
+.sr-phones button {width:30%; border-radius:12% / 6%; transition:transform .18s ease}
+.sr-companion .sr-phones button:first-child {width:34%; order:1}
+.sr-companion .sr-phones button:last-child {order:2}
+.sr-phones img, #app-preview img {
+  width:100%; height:auto; display:block; border:clamp(3px,.45vw,7px) solid #102039;
+  outline:1px solid #8195ac; border-radius:12% / 6%; box-shadow:0 12px 26px #041e4029;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .sr-companion .sr-phones button:hover {transform:translateY(-6px)}
+}
+#app-preview {padding:2px; margin:auto; width:min(91vw,42dvh,490px); background:none; border:none}
+#app-preview::backdrop {background:#04172dd9}
+#app-preview button {cursor:zoom-out; width:100%}
+
+.app-gallery {margin:32px 0; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2vw,24px)}
+html[data-site] .card .app-gallery button, html[data-site] .card #app-preview button {
+  width:100%; border:0; background:none; border-radius:12% / 6%;
+}
+@media(max-width:640px) {.app-gallery {grid-template-columns:repeat(2,1fr)}}
+.sr-companion a {margin-right:20px}
+.sr-intro a[data-i18n="appGuide"] {display:inline-block; margin-top:12px; font-weight:700}
+.sr-intro a[data-i18n="appGuide"]::after {content:" →"}
