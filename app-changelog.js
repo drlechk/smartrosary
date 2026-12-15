@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.37";
-window.SmartRosaryAppBuild = "38";
+window.SmartRosaryAppVersion = "v1.0.38";
+window.SmartRosaryAppBuild = "39";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.37.apk",
-  "size": "66.1 MiB",
-  "buildDate": "2026-12-14",
-  "sha256": "46fc2dc280a4c1ab5c29c603a5f6d1ef72b9adf7ea7d0c8ec99410ea59ce2183"
+  "versioned": "downloads/smartrosary-companion-v1.0.38.apk",
+  "size": "66.5 MiB",
+  "buildDate": "2026-12-15",
+  "sha256": "8fbcbcd997bac7f3bcea77804fc3fa174251dc6afc2c394de2215325dd43f9e7"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.38",
+  "date": "2026-12-15",
+  "changes": [
+    {
+      "type": "Changed",
+      "text": "Live View, intentions and wallpaper previews now show the case and display shape of your rosary. Long mystery descriptions scroll continuously.",
+      "translations": {
+        "de": {
+          "type": "Geändert",
+          "text": "Live-Ansicht, Anliegen und Hintergrundbilder zeigen jetzt das Gehäuse und die Displayform deines Rosenkranzes. Lange Beschreibungen der Geheimnisse laufen fortlaufend durch."
+        },
+        "es": {
+          "type": "Cambio",
+          "text": "La vista en directo y las vistas previas de intenciones y fondos muestran la carcasa y la forma de la pantalla de tu rosario. Las descripciones largas de los misterios se desplazan de forma continua."
+        },
+        "fr": {
+          "type": "Modification",
+          "text": "La vue en direct et les aperçus des intentions et des fonds d’écran reprennent le boîtier et la forme de l’écran de votre chapelet. Les longues descriptions des mystères défilent en continu."
+        },
+        "pl": {
+          "type": "Zmiana",
+          "text": "Podgląd na żywo oraz podglądy intencji i tapet pokazują teraz obudowę i kształt ekranu Twojego różańca. Długie opisy tajemnic przewijają się w sposób ciągły."
+        },
+        "pt": {
+          "type": "Alteração",
+          "text": "A vista em direto e as pré-visualizações das intenções e dos fundos mostram a caixa e o formato do ecrã do seu rosário. As descrições longas dos mistérios deslocam-se continuamente."
+        }
+      }
+    },
+    {
+      "type": "Changed",
+      "text": "Statistics and History charts now use the same softer colors as the dashboard. Five shades distinguish the parts of each mystery set.",
+      "translations": {
+        "de": {
+          "type": "Geändert",
+          "text": "Die Diagramme in Statistik und Verlauf verwenden die sanfteren Farben des Dashboards. Fünf Abstufungen unterscheiden die einzelnen Geheimnisse jeder Gruppe."
+        },
+        "es": {
+          "type": "Cambio",
+          "text": "Los gráficos de estadísticas e historial usan los mismos colores suaves que el panel. Cinco tonos distinguen los misterios de cada grupo."
+        },
+        "fr": {
+          "type": "Modification",
+          "text": "Les graphiques des statistiques et de l’historique reprennent les couleurs plus douces du tableau de bord. Cinq nuances distinguent les mystères de chaque série."
+        },
+        "pl": {
+          "type": "Zmiana",
+          "text": "Wykresy w statystykach i historii mają teraz te same łagodniejsze kolory co w panelu. Pięć odcieni pozwala rozróżnić tajemnice w każdej części różańca."
+        },
+        "pt": {
+          "type": "Alteração",
+          "text": "Os gráficos de estatísticas e do histórico usam as mesmas cores suaves do painel. Cinco tons distinguem os mistérios de cada conjunto."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.37",
   "date": "2026-12-14",
