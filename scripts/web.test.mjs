@@ -294,3 +294,33 @@ test('visible project directory precedes the legal footer and offers localized d
     assert.equal(page.split('          '+key+': ').length-1,6,key);
   }
 });
+
+test('cached landing markup still resolves real screenshots and accessible labels', async () => {
+  const bundle = await build({
+    entryPoints: ['src/companion.ts'], bundle: true, write: false, format: 'iife', globalName: 'gallery'
+  });
+  const views = ['device','history','statistics'];
+  const images = views.map(() => ({
+    dataset: {}, parentElement: {}, getAttribute(name) { return this[name]; }
+  }));
+  const root = { lang:'de', dataset:{} };
+  const dialog = { querySelector: () => ({ setAttribute() {} }) };
+  let refresh;
+  const context = {
+    document: {
+      documentElement: root,
+      querySelector: id => id === '#app-preview' ? dialog : null,
+      querySelectorAll: () => images,
+      addEventListener(name, fn) { if (name === 'sr-theme') refresh = fn; }
+    },
+    MutationObserver: class { observe() {} }
+  };
+  runInNewContext(bundle.outputFiles[0].text,context);
+  context.gallery.companion();
+  for (const mode of ['light','dark']) {
+    assert.deepEqual(images.map(image => image.src), views.map(view => `design/companion/de-${mode}-${view}.webp`));
+    assert.ok(images.every(image => image.alt && image.alt !== 'undefined'));
+    root.dataset.srTheme = 'dark';
+    refresh();
+  }
+});

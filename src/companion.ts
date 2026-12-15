@@ -1,5 +1,7 @@
 import { translated, type Locale } from './theme';
 
+const views = ['home','device','history','statistics'] as const;
+type View = typeof views[number];
 type Preview = [string,string,string,string,string,string];
 const captions: Partial<Record<Locale,Preview>> = {
   de: ['Dein Gebetsverlauf auf dem Smartphone','Verbinde deinen Rosenkranz per Bluetooth. Sieh nach, welche Geheimnisse du diese Woche gebetet hast und wie viel Zeit du dir dafür genommen hast.','Waveshare AMOLED 1.8 V2 · Live-Ansicht im Hochformat','Gebetsverlauf','Statistik','Vorschau schließen'],
@@ -15,6 +17,13 @@ export function companion() {
   if (!dialog) return;
   const preview = dialog.querySelector('img')!;
   const images = document.querySelectorAll<HTMLImageElement>('.sr-phones img');
+  // Earlier landing pages have three unlabelled images, starting with the device.
+  const defaults = images.length === 3 ? views.slice(1) : views;
+  const gallery = Array.from(images, (image, index) => ({
+    image,
+    view: views.find(key => key === image.dataset.view) ?? defaults[index] ?? 'device'
+  }));
+  let language: Locale = 'en';
   let active: HTMLImageElement | undefined;
   function show(image: HTMLImageElement) {
     preview.src = image.src;
@@ -36,19 +45,16 @@ export function companion() {
     if (heading) heading.textContent = labels[0];
     if (description) description.textContent = labels[1];
     const home = {de:'Startseite', en:'Home', pl:'Ekran główny', fr:'Accueil', es:'Inicio', pt:'Início', it:'Home', la:'Home'};
-    const alts:Record<string,string> = {home:home[lang],device:labels[2],history:labels[3],statistics:labels[4]};
+    const alts:Record<View,string> = {home:home[lang],device:labels[2],history:labels[3],statistics:labels[4]};
     dialog.querySelector('button')!.setAttribute('aria-label',labels[5]);
-    images.forEach((image) => {
-      image.alt = alts[image.dataset.view!]!;
-      image.dataset.lang = captions[lang] ? lang : 'en';
-    });
+    language = captions[lang] ? lang : 'en';
+    gallery.forEach(({image,view}) => { image.alt = alts[view]; });
     refresh();
   });
   function refresh() {
-    const mode = document.documentElement.dataset.srTheme;
-    images.forEach((image) => {
-      const view = image.dataset.view;
-      const file = `design/companion/${image.dataset.lang}-${mode}-${view}.webp`;
+    const mode = document.documentElement.dataset.srTheme === 'dark' ? 'dark' : 'light';
+    gallery.forEach(({image,view}) => {
+      const file = `design/companion/${language}-${mode}-${view}.webp`;
       if (image.getAttribute('src') !== file) image.src = file;
     });
     if (active && dialog?.open) show(active);
