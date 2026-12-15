@@ -6,7 +6,7 @@ Static public entry point for SmartRosary links, downloads, privacy information,
 
 <a href="https://buymeacoffee.com/drlechk"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
-The header and mobile menu link to the dashboard, web installer and instructions. The editor tiles and sitemap link to the History and Intentions sections of the dashboard. Expand the editor below the chart or scheduler to work offline. Editing a local history file works without Web Bluetooth.
+The header and mobile menu link to the dashboard, web installer and instructions. The editor tiles and sitemap link to the History and Intentions sections of the dashboard. The dashboard opens the requested section after Bluetooth synchronization. To edit local files without connecting, use the [standalone history editor](https://drlechk.github.io/smartrosary-history-editor/) or [standalone intentions editor](https://drlechk.github.io/smartrosary-intentions-editor/).
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
