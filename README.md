@@ -1,10 +1,31 @@
-# SmartRosary Landing Page
+# Smart Rosary
 
-Static public entry point for SmartRosary links, downloads, privacy information, and user-facing navigation to the dashboard, installer, intentions editor, history editor, and how-to pages.
+Smart Rosary is a handheld, touchscreen rosary for following prayers bead by bead. Choose a mystery or chaplet, pray silently or with spoken guidance on supported devices, and keep a personal prayer history. The device works on its own. Connect over Bluetooth to review statistics, manage intentions or change settings from a browser or phone.
 
-[Open website](https://drlechk.github.io/smartrosary/)
+[Explore Smart Rosary](https://drlechk.github.io/smartrosary/) · [Quick Start](https://drlechk.github.io/smartrosary-howto/) · [Install firmware](https://drlechk.github.io/smartrosary-web-installer/) · [Open the dashboard](https://drlechk.github.io/smartrosary-dashboard/) · [Get the Companion app](https://drlechk.github.io/smartrosary/app.html)
 
 <a href="https://buymeacoffee.com/drlechk"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
+
+## Repositories by feature
+
+| Feature | Repository | What it provides |
+| --- | --- | --- |
+| Device firmware | **Public repository coming soon** | Prayer sequences, touch and button controls, audio playback, display drivers, local storage and Bluetooth communication. |
+| Smart Rosary Companion | **Public repository coming soon** | Mobile pairing, live prayer view, settings, backups and updates. The Android app is already available from the Companion page. |
+| Website and downloads | [smartrosary](https://github.com/drlechk/smartrosary) | Product information, device comparisons, Companion downloads and privacy information. |
+| Setup and updates | [smartrosary-web-installer](https://github.com/drlechk/smartrosary-web-installer) | USB installation, Bluetooth updates and packages for each device model. |
+| Browser controls | [smartrosary-dashboard](https://github.com/drlechk/smartrosary-dashboard) | Live view, device settings, statistics, wallpaper management, backups and integrated history and intentions editors. |
+| Prayer log | [smartrosary-history-editor](https://github.com/drlechk/smartrosary-history-editor) | Standalone tools for opening and editing a local `history.bin` without pairing. |
+| Intentions | [smartrosary-intentions](https://github.com/drlechk/smartrosary-intentions) | Shared prayer intentions and package definitions. |
+| Intentions editor | [smartrosary-intentions-editor](https://github.com/drlechk/smartrosary-intentions-editor) | Prepare individual intentions and schedules, preview text and export device data. |
+| Languages | [smartrosary-language](https://github.com/drlechk/smartrosary-language) | Translated device menus, prayers and mystery texts used by the installer and instructional previews. |
+| Spoken prayer | [smartrosary-audio](https://github.com/drlechk/smartrosary-audio) | Speech text, recordings, voices and tools for building audio packages. |
+| Artwork | [smartrosary-wallpaper](https://github.com/drlechk/smartrosary-wallpaper) | Painted and graphic wallpapers, source images and package manifests for different screen shapes. |
+| Instructions | [smartrosary-howto](https://github.com/drlechk/smartrosary-howto) | Interactive Quick Start, device manual, Companion guide and dashboard help. |
+
+The language editor is used to prepare and validate device translations. The mockup project supplies device illustrations for the website and guides. These tools currently have no public source links.
+
+## Website maintenance
 
 The header and mobile menu link to the dashboard, web installer and instructions. The editor tiles and sitemap link to the History and Intentions sections of the dashboard. The dashboard opens the requested section after Bluetooth synchronization. To edit local files without connecting, use the [standalone history editor](https://drlechk.github.io/smartrosary-history-editor/) or [standalone intentions editor](https://drlechk.github.io/smartrosary-intentions-editor/).
 
@@ -14,13 +35,13 @@ Links pass the chosen language using `lang` (the audio catalogue uses `ui` for t
 
 The language list under the product highlights shows the eight device menu and prayer audio languages available in the installer. Language names are written in their own language. Flags are decorative, with the Vatican flag representing Latin. The website language selector remains separate.
 
-The project motto and device caption follow the selected landing page language in `src/hardware.ts`. The transparent Waveshare mockup uses two separate local WebP files. Replace `design/rosary-portrait.webp` with a 368 × 448 portrait render when the firmware UI changes. The enclosing glass and perspective are handled by `design/landing.css`.
+The project motto and device caption follow the selected website language in `src/hardware.ts`. The transparent Waveshare mockup uses two separate local WebP files. Replace `design/rosary-portrait.webp` with a 368 × 448 portrait render when the firmware UI changes. The enclosing glass and perspective are handled by `design/landing.css`.
 
 The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8), the CO5300/CST820 revision used by the portrait and landscape firmware. Check the linked installer profiles on updates. Smart Rosary does not sell hardware. Browser capability notices belong to the device tools.
 
 ## What is in this repository
 
-- `index.html` - main SmartRosary landing page with a six-language directory above the legal footer. Keep public project links and both dashboard editor bookmarks in sync. The separate `sitemap.xml` lists only pages served from this site.
+- `index.html` - main SmartRosary website with a six-language directory above the legal footer. Keep public project links and both dashboard editor bookmarks in sync. The separate `sitemap.xml` lists only pages served from this site.
 - `app.html` - SmartRosary Companion APK download page with version metadata and changelog UI.
 - `privacy.html` - multilingual privacy policy page.
 - `app-changelog.js` - APK metadata and changelog entries consumed by `app.html`.
