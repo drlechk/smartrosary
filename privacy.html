@@ -135,7 +135,6 @@
 
     @media (max-width: 560px) {
       header { align-items: center; }
-      .home-link span { display: none; }
       .lang { min-width: 0; }
       .lang label {
         position: absolute;
@@ -156,7 +155,7 @@
 </head>
 <body>
   <header class="sr-mast">
-    <a class="home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt="">Smart Rosary</a>
+    <a class="home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt=""><div class="sr-wordmark">Smart Rosary<span>Prywatność</span></div></a>
     <div class="lang">
         <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
       <label id="language-label" for="lang">Język:</label>
@@ -336,6 +335,7 @@
         const t = copy[lang];
         document.documentElement.lang = lang;
         document.title = t.pageTitle;
+        document.querySelector('.sr-wordmark span').textContent = t.title;
         description.setAttribute('content', t.description);
         label.textContent = t.language;
         selector.value = lang;

@@ -273,9 +273,10 @@ test('visible project directory precedes the legal footer and offers localized d
   const map = page.slice(start,end);
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(links).size,17);
+  assert.doesNotMatch(page, /smartrosary-intentions\//);
   for(const path of ['app.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
-    'intentions/','dashboard/#intentionsEditorTitle','audio/','#voice']){
+    'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
   }
   for(const [,key] of map.matchAll(/data-i18n="([^"]+)"/g)){
