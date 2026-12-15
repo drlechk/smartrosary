@@ -176,8 +176,8 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   position:relative; isolation:isolate;
 }
 .sr-case {
+  filter:grayscale(1);
   display:block; width:100%; height:100%;
-  filter:drop-shadow(0 11px 9px rgb(3 23 49 / 14%));
 }
 .sr-display {
   position:absolute; left:16.5%; top:16.5%; width:50.4%; height:64.2%;
@@ -234,7 +234,23 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
   display:block; width:100%; height:auto; border-radius:inherit;
   filter:saturate(.68) contrast(.94) brightness(1.025);
 }
+/* Display glass follows the position and perspective in each 1536 × 1024 photo. */
+.sr-photo::before {
+  content:""; position:absolute; z-index:1; pointer-events:none; transform-origin:0 0;
+  background:linear-gradient(150deg,#ebf6ff26,transparent 58%,#0110271a),
+    var(--sr-display,url("rosary-portrait.webp")) center / 100% 100% no-repeat;
+  border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
+}
+.sr-photo--hand::before {left:27.23%; top:21.38%; width:13%; height:26.15%; transform:matrix(1,.008,0,1,0,0)}
+.sr-photo--train::before {left:40.04%; top:42.1%; width:15.65%; height:32%; border-radius:17% 17% 15% 15% / 13% 13% 11% 11%; transform:matrix(1,.05,0,1,0,0)}
+.sr-photo--evening::before {
+  --sr-display:url("rosary-evening.webp");
+  left:52.78%; top:34.86%; width:14.75%; height:23.1%; border-radius:16% / 13%; transform:matrix(1,.18,-.204,1,0,0);
+}
+.sr-photo--car::before {left:36.45%; top:25.19%; width:25.55%; height:50.9%; border-radius:16% / 12%}
+html[data-sr-theme="dark"] .sr-photo::before {filter:saturate(.78) brightness(.93)}
 .sr-photo::after {
+  z-index:2;
   content:""; position:absolute; inset:0; pointer-events:none;
   background:radial-gradient(ellipse at var(--sr-focus), #97c3ef10 10%, #a7cdf228 66%, #e6f2ff55 112%);
 }
