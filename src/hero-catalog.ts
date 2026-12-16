@@ -33,8 +33,6 @@ export function catalogMotifs(entries:Entry[]):Motif[] {
     const meta=entry.hero;
     const source=entry.sources['466']??entry.sources['240']??entry.sources['368x448']??entry.sources['448x368'];
     if(!source)continue;
-    // The installer mirror omits the header metadata.
-    if(!meta && fallback && !source.startsWith(repository)){result.push(fallback); continue;}
     const image=typeof meta?.image==='string' && /^hero\/[\w-]+\.webp(?:\?v=[a-f0-9]+)?$/.test(meta.image)
       ?repository+meta.image:source;
     const text={} as Motif['text'];

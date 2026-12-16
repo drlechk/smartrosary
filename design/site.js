@@ -783,9 +783,10 @@
       const title2 = pic?.title ?? names2[id];
       const src = pic?.sources["368x448"] ?? "design/wallpapers/" + key + ".webp";
       if (img.getAttribute("src") !== src) {
-        img.onerror = pic ? () => {
+        const alternate = pic?.sources["466"] ?? pic?.sources["240"];
+        img.onerror = alternate ? () => {
           img.onerror = null;
-          img.src = src.startsWith("https://raw.githubusercontent.com/") ? "https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/" + key + ".png" : "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/" + (key.endsWith("-graphic") ? "graphic/" : "") + id + ".png";
+          img.src = alternate;
         } : null;
         img.src = src;
       }
@@ -979,7 +980,6 @@
     pmkdus: "PMK D\xFCsseldorf"
   };
   var sizes = ["368x448", "466", "448x368", "240"];
-  var installer = "https://drlechk.github.io/smartrosary-web-installer/";
   var repository = "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/";
   function collectImages(data, base2) {
     const entries = /* @__PURE__ */ new Map();
@@ -1016,27 +1016,19 @@
     return groups.length ? [local2[0], ...groups.map((g) => g.names[lang] || g.names.en)] : local2;
   }
   async function loadGallery() {
-    for (const [root, file] of [[repository, "manifest.json"], [installer, "wallpaper/gallery/catalog.json"]]) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 9e3);
-      try {
-        const options = { signal: controller.signal, cache: "no-cache" };
-        const [response, groups] = await Promise.all([
-          fetch(root + file, options),
-          fetch(root + file.replace(/[^/]+$/, "categories.json"), { ...options, signal: AbortSignal.timeout(4e3) }).then((r) => r.ok ? r.json() : null).then(categoryRows).catch(() => [])
-        ]);
-        if (!response.ok) continue;
-        const entries = collectImages(await response.json(), root);
-        if (entries.length) {
-          categories = groups;
-          return entries;
-        }
-      } catch {
-      } finally {
-        clearTimeout(timeout);
-      }
+    try {
+      const options = { cache: "no-cache", referrerPolicy: "no-referrer" };
+      const [response, groups] = await Promise.all([
+        fetch(repository + "manifest.json", { ...options, signal: AbortSignal.timeout(9e3) }),
+        fetch(repository + "categories.json", { ...options, signal: AbortSignal.timeout(4e3) }).then((r) => r.ok ? r.json() : null).then(categoryRows).catch(() => [])
+      ]);
+      if (!response.ok) return [];
+      const entries = collectImages(await response.json(), repository);
+      if (entries.length) categories = groups;
+      return entries;
+    } catch {
+      return [];
     }
-    return [];
   }
   function fold(input) {
     return input.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\u0142", "l").replaceAll("\u0111", "d");
@@ -1086,15 +1078,7 @@
   }
   function showImage(img, entry, size) {
     img.alt = entry.title;
-    const src = entry.sources[size];
-    img.onerror = () => {
-      img.onerror = null;
-      if (src.startsWith(installer)) {
-        const path = entry.id.replace(/-graphic$/, "") + ".png";
-        img.src = repository + "img-" + size + "-png/" + (entry.style === 2 ? "graphic/" : "") + path;
-      }
-    };
-    img.src = src;
+    img.src = entry.sources[size];
   }
   function view(pictures, index, t, lang) {
     const { dialog, title } = popup("sr-view", "", t.close);
@@ -2879,10 +2863,6 @@
       const meta = entry.hero;
       const source = entry.sources["466"] ?? entry.sources["240"] ?? entry.sources["368x448"] ?? entry.sources["448x368"];
       if (!source) continue;
-      if (!meta && fallback && !source.startsWith(repository)) {
-        result.push(fallback);
-        continue;
-      }
       const image = typeof meta?.image === "string" && /^hero\/[\w-]+\.webp(?:\?v=[a-f0-9]+)?$/.test(meta.image) ? repository + meta.image : source;
       const text = {};
       const opening = {};
@@ -3598,8 +3578,8 @@
     }
     const dialog = document.querySelector("#sr-purchase");
     const shop = document.querySelector('[data-hardware="details"]');
-    const installer2 = document.querySelector('[data-hardware="flash"]');
-    if (dialog?.showModal && shop && installer2) {
+    const installer = document.querySelector('[data-hardware="flash"]');
+    if (dialog?.showModal && shop && installer) {
       const video = document.querySelector('.sr-hardware [data-hardware="assembly"]');
       const close = dialog.querySelector("button");
       const proceed = dialog.querySelector('[data-hardware="purchaseShop"]');
@@ -3611,7 +3591,7 @@
         event.preventDefault();
         dialog.querySelector('[data-hardware="assembly"]').href = video.href;
         proceed.href = shop.href;
-        install.href = installer2.href;
+        install.href = installer.href;
         dialog.showModal();
       };
     }

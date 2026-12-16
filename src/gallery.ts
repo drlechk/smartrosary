@@ -61,7 +61,6 @@ type HeroData = false | {
 type Metadata=Biography & {hero?:HeroData,category?:string,name?:string,names?:Record<string,string>};
 type Row=Metadata & {id:string,label:string,url:string};
 export type Entry = Metadata & {id:string, label:string, sources:Partial<Record<Size,string>>};
-const installer='https://drlechk.github.io/smartrosary-web-installer/';
 export const repository='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
 
 export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
@@ -103,23 +102,18 @@ function groupLabels(lang:Language,groups=categories) {
 }
 
 async function loadGallery(){
-  for(const [root,file] of [[repository,'manifest.json'],[installer,'wallpaper/gallery/catalog.json']] as const){
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),9000);
-    try {
-      const options={signal:controller.signal,cache:'no-cache'} as const;
-      const [response,groups]=await Promise.all([
-        fetch(root+file,options),
-        fetch(root+file.replace(/[^/]+$/, 'categories.json'),{...options,signal:AbortSignal.timeout(4000)})
-          .then(r=>r.ok?r.json():null).then(categoryRows).catch(()=>[])
-      ]);
-      if(!response.ok) continue;
-      const entries=collectImages(await response.json(),root);
-      if(entries.length){categories=groups;return entries;}
-    } catch { /* Try the other public catalog. */ }
-    finally {clearTimeout(timeout);}
-  }
-  return [];
+  try {
+    const options={cache:'no-cache',referrerPolicy:'no-referrer'} as const;
+    const [response,groups]=await Promise.all([
+      fetch(repository+'manifest.json',{...options,signal:AbortSignal.timeout(9000)}),
+      fetch(repository+'categories.json',{...options,signal:AbortSignal.timeout(4000)})
+        .then(r=>r.ok?r.json():null).then(categoryRows).catch(()=>[])
+    ]);
+    if(!response.ok)return [];
+    const entries=collectImages(await response.json(),repository);
+    if(entries.length)categories=groups;
+    return entries;
+  } catch {return [];}
 }
 
 function fold(input:string) {
@@ -171,15 +165,7 @@ function popup(cls:string,heading:string,closeLabel:string) {
 
 function showImage(img:HTMLImageElement,entry:Picture,size:Size) {
   img.alt=entry.title;
-  const src=entry.sources[size]!;
-  img.onerror=()=>{
-    img.onerror=null;
-    if(src.startsWith(installer)){
-      const path=entry.id.replace(/-graphic$/,'')+'.png';
-      img.src=repository+'img-'+size+'-png/'+(entry.style===2?'graphic/':'')+path;
-    }
-  };
-  img.src=src;
+  img.src=entry.sources[size]!;
 }
 
 function view(pictures:Picture[],index:number,t:typeof strings[Language],lang:Language) {

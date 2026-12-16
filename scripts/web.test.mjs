@@ -608,8 +608,8 @@ test('sharing uses localized destinations, captions and the published artwork', 
 
 test('browse-only gallery joins sizes without dropping single-format images and searches across languages',async()=>{
   const { collectImages,describe }=await featureExports('gallery');
-  const base='https://drlechk.github.io/smartrosary-web-installer/';
-  const row=(id,size)=>({id,label:id,url:'wallpaper/gallery/'+size+'/'+id+'.png'});
+  const base='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
+  const row=(id,size)=>({id,label:id,url:'img-'+size+'-png/'+id+'.png'});
   const entries=collectImages({
     '240':[row('jp2','240'),row('zywyrozaniec','240'),{...row('akita','240'),category:'mary',name:'Akita'},{id:'bad',label:'',url:'https://example.org/a.png'}],
     '368x448':[row('jp2','368x448'),row('czestochowa-graphic','368x448')]

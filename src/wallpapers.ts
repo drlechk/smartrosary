@@ -18,7 +18,7 @@ const requests: Record<string, readonly [string,string,string]> = {
   es: ['¿Echas en falta a alguna santa o algún santo?', 'Propón una imagen en GitHub.', 'Intentaremos añadirla a la galería.'],
   pt: ['Falta alguma santa ou algum santo?', 'Sugere uma imagem no GitHub.', 'Vamos tentar incluí-la na galeria.'],
 };
-type Preview = Biography & {categoryTitles:string[], id:string, title:string, category:number, sources:{'368x448'?:string}};
+type Preview = Biography & {categoryTitles:string[], id:string, title:string, category:number, sources:Partial<Record<'368x448'|'466'|'240',string>>};
 
 export function sampleMotifs(pictures: Preview[], count: number) {
   // Select distinct subjects, independently of how many styles a subject has.
@@ -70,11 +70,10 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = [], fallback
     const title = pic?.title ?? names[id]!;
     const src = pic?.sources['368x448'] ?? 'design/wallpapers/'+key+'.webp';
     if (img.getAttribute('src') !== src) {
-      img.onerror = pic ? () => {
+      const alternate = pic?.sources['466'] ?? pic?.sources['240'];
+      img.onerror = alternate ? () => {
         img.onerror = null;
-        img.src = src.startsWith('https://raw.githubusercontent.com/')
-          ? 'https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/'+key+'.png'
-          : 'https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/'+(key.endsWith('-graphic')?'graphic/':'')+id+'.png';
+        img.src = alternate;
       } : null;
       img.src = src;
     }
