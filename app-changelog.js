@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.41";
-window.SmartRosaryAppBuild = "42";
+window.SmartRosaryAppVersion = "v1.0.42";
+window.SmartRosaryAppBuild = "43";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.41.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.42.apk",
   "size": "66.9 MiB",
   "buildDate": "2026-12-16",
-  "sha256": "be9876df6e2ad5b20950c7e0d9eba08d92a4e184d2c5fa7561e8cb5ec8c3b675"
+  "sha256": "205498a8d2118f764a0f37a33b3ec98507eed9956d5467d9cc06814ad85a97ee"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.42",
+  "date": "2026-12-16",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "Search the wallpaper gallery by name or place, even without accents. Category counts follow your search and style filters.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Durchsuche die Galerie nach Namen oder Orten, auch ohne Akzente. Die Bildanzahl passt sich der Suche und dem Stilfilter an."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Szukaj tapet według nazwy lub miejsca, również bez polskich znaków. Liczniki uwzględniają wyszukiwanie i filtr stylu."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Recherchez un nom ou un lieu dans la galerie, même sans accents. Les compteurs tiennent compte de la recherche et du style."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Busca por nombre o lugar en la galería, incluso sin tildes. Las cifras reflejan la búsqueda y el filtro de estilo."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Pesquise por nome ou local na galeria, mesmo sem acentos. As contagens refletem a pesquisa e o filtro de estilo."
+        }
+      }
+    },
+    {
+      "type": "Added",
+      "text": "Live view shows recognised wallpapers and the same solid colour badges for mysteries and chaplets as the rosary.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Die Live-Ansicht zeigt bekannte Hintergrundbilder und dieselben ausgefüllten Farbfelder für Geheimnisse und Kronen wie der Rosenkranz."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Podgląd na żywo pokazuje rozpoznane tapety i takie same wypełnione kolorem etykiety tajemnic i koronek jak na różańcu."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "La vue en direct affiche les fonds reconnus et les mêmes étiquettes de couleur pleine pour les mystères et les chapelets que sur le rosaire."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "La vista en directo muestra los fondos reconocidos y las mismas etiquetas de color sólido para los misterios y las coronillas que el rosario."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "A vista em direto mostra os fundos reconhecidos e as mesmas etiquetas de cor sólida dos mistérios e das coroas do rosário."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.41",
   "date": "2026-12-16",
