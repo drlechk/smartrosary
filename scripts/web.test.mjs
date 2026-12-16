@@ -803,3 +803,29 @@ test('search pages are localized before JavaScript, point back to each other and
     assert.equal(headings.size,6);
   }
 });
+
+test('the header consumes new subjects and multilingual prayers from the gallery request',async()=>{
+  const {collectImages,repository}=await featureExports('gallery');
+  const {catalogMotifs}=await featureExports('hero-catalog');
+  const {heroTitle,heroPlace}=await featureExports('hero-prayers');
+  const row=(id,category,hero)=>({id,category,label:id,url:'img-466-png/'+id+'.png',hero});
+  const catalog=collectImages({
+    '368x448':[row('new','martyrs')],
+    '466':[
+      row('new-graphic','martyrs'),
+      row('new','martyrs',{memorial:true,image:'hero/new.webp?v=03',text:{de:['Neuer Name','Ein kurzes Gebet.']}}),
+      row('future','apostles',{image:'https://example.org/foreign.webp'}),
+      row('place','mary',{place:'Ort',country:'DE'}),
+      row('pmkdus','community'),row('other','community'),row('skip','mary',false),
+      row('cross-graphic','jesus'),row('glorious','mysteries')
+    ]},repository);
+  const items=catalogMotifs(catalog);
+  assert.deepEqual([...items].map(x=>x.category),['saints','saints','mary','mary','jesus']);
+  const [martyr,apostle,place]=items;
+  assert.equal(martyr.image,repository+'hero/new.webp?v=03');
+  assert.equal(martyr.text.de[1],'Ein kurzes Gebet.');
+  assert.equal(heroTitle(martyr,'de').join(' '),'In Erinnerung an Neuer Name');
+  assert.ok(martyr.text.es[1]);
+  assert.equal(apostle.image,repository+'img-466-png/future.png');
+  assert.equal(heroPlace(place,'de'),'Ort · Deutschland');
+});

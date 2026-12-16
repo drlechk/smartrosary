@@ -10,7 +10,7 @@ export const headings = {
 
 export type Language = keyof typeof headings;
 type Prayers = Record<Language, [emphasis: string, prayer: string, afterHeading?: ',']>;
-export type Motif = { id: string, category: keyof typeof headings.en, place?: string, country?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
+export type Motif = { image?:string, source?:string, opening?:Partial<Record<Language,string>>, id: string, category: keyof typeof headings.en, place?: string, country?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
 const shrine = (id: string, place: string, country: string, text: Prayers): Motif =>
   ({id, category:'mary', place, country, text});
 
@@ -31,6 +31,8 @@ const christ = (id: string, text: Prayers): Motif => ({id, category:'jesus', tex
 export function heroTitle(motif: Motif, lang: Language) {
   const opening = headings[lang][motif.category];
   const [name, , afterHeading = ''] = motif.text[lang];
+  const custom = motif.opening?.[lang];
+  if (custom) return [custom, name] as const;
   if (motif.category !== 'saints') return [opening + afterHeading, name] as const;
   const female = motif.gender === 'f';
   const prefix = motif.blessed ? {
@@ -45,6 +47,7 @@ export function heroTitle(motif: Motif, lang: Language) {
   return [opening + article, prefix + '\u00a0' + name] as const;
 }
 
+// Frozen offline set. Online additions belong to the wallpaper manifest.
 export const motifs = [
   shrine('pmkdus', 'PMK Düsseldorf', 'DE', {
     de: ['Heimat', 'Maria, Königin der Polen im Ausland, lass uns in unserer Pfarrei füreinander da sein.'],

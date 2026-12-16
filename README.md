@@ -110,7 +110,7 @@ The six personal stories and their artwork live in the separate website reposito
 
 The welcome emblem stays for three seconds. The following eight-second views alternate between groups of Marian sites, saints and images of Jesus. The order is shuffled on page load. Previous and Next step through that same sequence and preserve the pause setting. Playback stops off screen. With reduced motion enabled the banner starts paused and visitors can still browse or start playback.
 
-Run `node scripts/sync-hero.mjs --check` to compare the six-language entries in `src/hero-prayers.ts` with the 466 px catalog in `../smartrosary-wallpaper`. Include the two-letter ISO country code with each Marian site so the banner can show the country in the selected language. Add localized titles and prayers for new subjects, then run `node scripts/sync-hero.mjs` with `cwebp` installed to import the painted illustrations. The circular header uses the first dedicated round original in the source index where available. The parish of PMK Düsseldorf joins the Marian prayers and has its own gallery filter. Check the crown, face and shrine inside the circle on phones and desktops. Run `npm run compile`, `npm run build` and `npm test` before publishing.
+The header shares the gallery request for the [wallpaper manifest](https://github.com/drlechk/smartrosary-wallpaper/blob/main/README.md#landing-page-slideshow). Publish new art and optional localized prayers there. No landing page update is needed. The local prayers and images are a fixed offline set. Check the header on phones and desktops after publication.
 
 ## License and credits
 

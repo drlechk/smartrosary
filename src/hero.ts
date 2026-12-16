@@ -1,3 +1,5 @@
+import { getCatalog } from './gallery';
+import { catalogMotifs } from './hero-catalog';
 import { heroPlace, heroTitle, motifs, type Language, type Motif } from './hero-prayers';
 import { translated } from './theme';
 
@@ -14,12 +16,12 @@ function shuffle<T>(values: T[]): T[] {
 }
 
 // Balance each set of visits so even the last saint has a full set of windows.
-export function itinerary(previous = '') {
-  const saints = motifs.filter(entry => entry.category === 'saints');
+export function itinerary(previous = '', catalog:Motif[] = motifs) {
+  const saints = catalog.filter(entry => entry.category === 'saints');
   const pools = shuffle([
-    motifs.filter(entry => entry.category === 'mary'),
+    catalog.filter(entry => entry.category === 'mary'),
     saints,
-    motifs.filter(entry => entry.category === 'jesus')
+    catalog.filter(entry => entry.category === 'jesus')
   ]);
   // Keep saint portraits in groups of three or four. Shorter pools can
   // skip a turn, with the Marian and saint groups still alternating.
@@ -79,11 +81,11 @@ async function prepare(visit: Visit, ring: SVGElement) {
   panel.append(art);
   const frame = element('div', 'sr-portrait');
   if (!windows) art.append(frame);
-  const images = group.map(({id, blessed}) => {
+  const images = group.map(({id, blessed, image}) => {
     const img = new Image();
     img.alt = '';
     const version = blessed ? '?v=portrait-2' : category === 'mary' || id === 'jezus' ? '?v=art-3' : '';
-    img.src = 'design/hero/' + id + '.webp' + version;
+    img.src = image ?? 'design/hero/' + id + '.webp' + version;
     if (windows) {
       const arch = element('div', 'sr-portrait');
       arch.append(img);
@@ -91,10 +93,21 @@ async function prepare(visit: Visit, ring: SVGElement) {
     } else frame.append(img);
     return img;
   });
-  await Promise.all(images.map(img => img.decode()));
+  await Promise.all(images.map(async (img,i) => {
+    const item=group[i]!;
+    const local=motifs.some(m=>m.id===item.id) ? 'design/hero/'+item.id+'.webp' : undefined;
+    const candidates=new Set([img.src,local,item.source]);
+    for (const alternative of candidates) {
+      if (!alternative) continue;
+      if (alternative!==img.src) img.src=alternative;
+      try { await img.decode(); return; } catch { /* try another rendition */ }
+    }
+    img.hidden=true;
+  }));
   let position = -1;
   function show(index: number, language: Language) {
     const motif = group[index]!;
+    panel.dataset.motif=motif.id;
     const [opening, word] = heroTitle(motif, language);
     // Replace the whole text layer so WebKit repaints even the margins of
     // a longer previous title. Only fade in when entering a new group.
@@ -122,7 +135,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
     images.forEach((img, i) => {
       if (windows) {
         const offset = (i - index + group.length) % group.length;
-        img.parentElement!.dataset.slot = offset === group.length - 1 ? 'left' : ['center','right','back'][offset]!;
+        img.parentElement!.dataset.slot = offset && offset === group.length - 1 ? 'left' : ['center','right','back'][offset]!;
       } else if (category === 'mary') {
         // Keep the incoming picture above the outgoing one. The two
         // overlap by one feather width, without scaling either painting.
@@ -137,7 +150,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
     });
     position = index;
   }
-  return {panel, group, show, translate: (lang: Language) => show(position, lang)};
+  return {panel, group, show, available:(i:number)=>!images[i]!.hidden, translate: (lang: Language) => show(position, lang)};
 }
 
 export const controlLabels = {
@@ -168,7 +181,8 @@ export function initHero() {
   let paused = reduced.matches;
   let language: Language = 'en';
   // Keep the shuffle stable while the page is open so Back always retraces Forward.
-  const order = withWelcome(itinerary());
+  let order = withWelcome(itinerary());
+  let pendingOrder:typeof order|undefined;
   let index = 0;
   let requested = 0;
   let current: Awaited<ReturnType<typeof prepare>> | undefined;
@@ -209,8 +223,14 @@ export function initHero() {
     timer = window.setTimeout(() => move(1, false), current ? prayerMs : introMs);
   };
 
-  const move = async (direction: -1 | 1, manual: boolean) => {
+  const move = async (direction: -1 | 1, manual: boolean):Promise<void> => {
     clearTimeout(timer);
+    if(!current && index===requested && pendingOrder) {
+      requested=index=0;
+      order=pendingOrder;
+      pendingOrder=undefined;
+      preload=undefined;
+    }
     const token = ++generation;
     requested = stepIndex(requested, direction, order.length);
     const visit = order[requested];
@@ -220,6 +240,8 @@ export function initHero() {
       requested = index;
       return;
     }
+    // Skip a failed file, not its neighbours. Each run ends at the welcome.
+    if (visit && (!slide || !slide.available(visit.position))) return move(direction,manual);
     if (!visit || slide) {
       // Rapid navigation must not leave several old captions fading together.
       fadingText?.cancel();
@@ -275,5 +297,17 @@ export function initHero() {
       schedule();
     }).observe(hero);
   }
+  // The gallery and header share one request. Keep the welcome visible while
+  // loading and never change the order halfway through a group of portraits.
+  void getCatalog().then(entries=>{
+    const catalog=catalogMotifs(entries);
+    if(!catalog.length)return;
+    const fresh=withWelcome(itinerary('',catalog));
+    if(generation===0){
+      order=fresh;
+      preload=undefined;
+    }else pendingOrder=fresh;
+    hero.dataset.catalogSize=String(catalog.length);
+  }).catch(()=>{ /* The local prayers remain usable offline. */ });
   schedule();
 }

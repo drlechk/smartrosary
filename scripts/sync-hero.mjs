@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 
 const repo = process.argv.slice(2).find(arg=>!arg.startsWith('--')) || '../smartrosary-wallpaper';
-const catalog = JSON.parse(readFileSync(join(repo,'manifest.json'),'utf8'))['466']
+let catalog = JSON.parse(readFileSync(join(repo,'manifest.json'),'utf8'))['466']
   .filter(entry=>(entry.id==='pmkdus' || ['mary','saints','jesus'].includes(entry.category)) && !entry.id.endsWith('-graphic'))
   // The parish keeps its own gallery filter and joins the Marian prayer rotation.
   .map(entry=>entry.id==='pmkdus' ? {...entry,category:'mary'} : entry);
@@ -16,9 +16,10 @@ const originals = JSON.parse(readFileSync(join(repo,'Originals/index.json'),'utf
 {
   const result = await build({entryPoints:['src/hero-prayers.ts'],bundle:true,format:'iife',globalName:'prayers',write:false});
   const motifs = runInNewContext(result.outputFiles[0].text+'\nprayers.motifs');
-  const expected = [...motifs].map(({id,category})=>category+':'+id);
-  assert.deepEqual(expected.sort(),catalog.map(row=>row.category+':'+row.id).sort(),
-    'Update the localized prayers before importing a changed catalog.');
+  // This script maintains only the frozen offline collection. New online
+  // subjects do not require a local illustration or a landing page change.
+  const snapshot = new Set([...motifs].map(m=>m.id));
+  catalog = catalog.filter(row=>snapshot.has(row.id));
 }
 const check = process.argv.includes('--check');
 if (!check) mkdirSync(output,{recursive:true});

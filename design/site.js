@@ -385,6 +385,920 @@
     });
   }
 
+  // src/biography.ts
+  var labels2 = {
+    de: ["Mehr erfahren", "\xDCber diese Gruppe"],
+    en: ["Learn more", "About this group"],
+    pl: ["Dowiedz si\u0119 wi\u0119cej", "O tej grupie"],
+    fr: ["En savoir plus", "\xC0 propos de ce groupe"],
+    es: ["M\xE1s informaci\xF3n", "Sobre este grupo"],
+    pt: ["Saber mais", "Sobre este grupo"],
+    it: ["Scopri di pi\xF9", "Su questo gruppo"]
+  };
+  function officialArticle(url) {
+    if (typeof url !== "string" || !/^https:\/\/(?:www\.causesanti\.va\/it\/santi-e-beati\/[a-z0-9-]+|www\.vaticannews\.va\/(?:it|en|de|es|fr|pt|pl)\/[a-z0-9\/-]+|www\.vatican\.va\/news_services\/liturgy\/saints\/[a-z0-9_-]+)\.html$/.test(url)) return;
+    const source = url.startsWith("https://www.vaticannews.va/") ? "Vatican News" : url.startsWith("https://www.causesanti.va/") ? "causesanti.va" : "vatican.va";
+    const lang = source === "vatican.va" ? "es" : url.split("/")[3];
+    return { url, source, lang };
+  }
+  function showBiography(img, link, entry, lang) {
+    const article = officialArticle(entry?.infoUrl);
+    link.hidden = !article;
+    img.classList.toggle("sr-linked-picture", !!article);
+    img.onclick = null;
+    link.removeAttribute("href");
+    link.textContent = "";
+    if (!article) return;
+    const text = labels2[lang] ?? labels2.en;
+    link.href = article.url;
+    link.hreflang = article.lang;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = (entry?.infoGroup ? text[1] : text[0]) + " \xB7 " + article.source + " (" + article.lang.toUpperCase() + ") \u2197";
+    link.setAttribute("aria-label", img.alt + " \xB7 " + link.textContent);
+    img.onclick = () => link.click();
+  }
+
+  // src/wallpaper-rotation.ts
+  var controls = {
+    de: ["Bildwechsel pausieren", "Bildwechsel fortsetzen"],
+    en: ["Pause wallpaper rotation", "Resume wallpaper rotation"],
+    pl: ["Wstrzymaj zmian\u0119 tapet", "Wzn\xF3w zmian\u0119 tapet"],
+    fr: ["Suspendre le d\xE9filement", "Reprendre le d\xE9filement"],
+    es: ["Pausar la rotaci\xF3n de fondos", "Reanudar la rotaci\xF3n de fondos"],
+    pt: ["Pausar a rota\xE7\xE3o de fundos", "Retomar a rota\xE7\xE3o de fundos"]
+  };
+  function rotateWallpapers(section, lang, prepare2, reveal) {
+    const grid = section.querySelector(".sr-motifs");
+    const cards2 = [...grid.querySelectorAll("[data-motif]")];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "sr-rotation";
+    section.querySelector(".sr-variants").append(toggle);
+    const labels3 = controls[lang] ?? controls.en;
+    let timer;
+    let generation = 0;
+    let visible = false;
+    let hovering = false;
+    const animations = /* @__PURE__ */ new Set();
+    function cancel() {
+      generation++;
+      clearTimeout(timer);
+      animations.forEach((a) => a.cancel());
+      animations.clear();
+    }
+    function schedule() {
+      cancel();
+      const paused = section.dataset.paused === "true";
+      toggle.hidden = reduced.matches;
+      toggle.dataset.paused = String(paused);
+      toggle.title = labels3[paused ? 1 : 0];
+      toggle.setAttribute("aria-label", toggle.title);
+      if (paused || reduced.matches || !visible || document.hidden || hovering || grid.matches(":focus-within")) return;
+      const token = generation;
+      timer = window.setTimeout(async () => {
+        if (document.querySelector("dialog[open]")) return schedule();
+        const next = await prepare2().catch(() => []);
+        if (token !== generation) return;
+        if (next.length !== cards2.length || document.querySelector("dialog[open]")) return schedule();
+        await Promise.all(cards2.map(async (card, i) => {
+          const turn = async (from, to, delay, easing) => {
+            const transform = (angle) => "perspective(650px) rotateY(" + angle + "deg)";
+            const animation = card.animate(
+              [{ transform: transform(from) }, { transform: transform(to) }],
+              { duration: 340, delay, easing }
+            );
+            animations.add(animation);
+            await animation.finished.catch(() => {
+            });
+            animations.delete(animation);
+          };
+          await turn(0, 90, i * 75, "ease-in");
+          if (token !== generation) return;
+          reveal(i, next[i]);
+          await turn(-90, 0, 0, "ease-out");
+        }));
+        if (token === generation) schedule();
+      }, 12e3);
+    }
+    toggle.onclick = () => {
+      const resume = section.dataset.paused === "true";
+      section.dataset.paused = String(!resume);
+      if (resume) delete section.dataset.selected;
+      schedule();
+    };
+    grid.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") {
+        hovering = true;
+        schedule();
+      }
+    }, options);
+    grid.addEventListener("pointerleave", () => {
+      hovering = false;
+      schedule();
+    }, options);
+    grid.addEventListener("focusin", cancel, options);
+    grid.addEventListener("focusout", () => queueMicrotask(() => {
+      if (!events.signal.aborted) schedule();
+    }), options);
+    document.addEventListener("visibilitychange", schedule, options);
+    reduced.addEventListener("change", schedule, options);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry || events.signal.aborted) return;
+      visible = entry.intersectionRatio >= 0.35;
+      schedule();
+    }, { threshold: 0.35 });
+    observer.observe(grid);
+    schedule();
+    return {
+      schedule,
+      dispose() {
+        events.abort();
+        observer.disconnect();
+        cancel();
+        toggle.remove();
+      }
+    };
+  }
+
+  // src/gallery-names.ts
+  var names = {
+    "de": {
+      "joyful": "Freudenreiche Geheimnisse",
+      "luminous": "Lichtreiche Geheimnisse",
+      "sorrowful": "Schmerzhafte Geheimnisse",
+      "glorious": "Glorreiche Geheimnisse",
+      "jezus": "Barmherziger Jesus",
+      "acutis": "Hl. Carlo Acutis",
+      "jp2": "Hl. Johannes Paul II.",
+      "faustina": "Hl. Faustina Kowalska",
+      "bernadette": "Hl. Bernadette Soubirous",
+      "therese": "Hl. Th\xE9r\xE8se von Lisieux",
+      "bosco": "Hl. Don Bosco",
+      "pio": "Hl. Pater Pio",
+      "teresa": "Hl. Mutter Teresa",
+      "kolbe": "Hl. Maximilian Kolbe",
+      "kolbe41": "Hl. Maximilian Kolbe \xB7 Auschwitz",
+      "joseph": "Hl. Josef von Nazaret",
+      "peter": "Hl. Petrus",
+      "paul": "Hl. Paulus",
+      "magdalene": "Hl. Maria Magdalena",
+      "augustine": "Hl. Augustinus von Hippo",
+      "nicholas": "Hl. Nikolaus von Myra",
+      "benedict": "Hl. Benedikt von Nursia",
+      "francis": "Hl. Franz von Assisi",
+      "anthony": "Hl. Antonius von Padua",
+      "clare": "Hl. Klara von Assisi",
+      "catherine": "Hl. Katharina von Siena",
+      "avila": "Hl. Teresa von \xC1vila",
+      "adalbert": "Hl. Adalbert von Prag",
+      "jadwiga": "Hl. Hedwig von Polen",
+      "stanislaus": "Hl. Stanislaus von Krakau"
+    },
+    "en": {
+      "joyful": "Joyful Mysteries",
+      "luminous": "Luminous Mysteries",
+      "sorrowful": "Sorrowful Mysteries",
+      "glorious": "Glorious Mysteries",
+      "jezus": "Divine Mercy",
+      "acutis": "St. Carlo Acutis",
+      "jp2": "St. John Paul II",
+      "faustina": "St. Faustina Kowalska",
+      "bernadette": "St. Bernadette Soubirous",
+      "therese": "St. Th\xE9r\xE8se of Lisieux",
+      "bosco": "St. John Bosco",
+      "pio": "St. Padre Pio",
+      "teresa": "St. Mother Teresa",
+      "kolbe": "St. Maximilian Kolbe",
+      "kolbe41": "St. Maximilian Kolbe \xB7 Auschwitz",
+      "joseph": "St. Joseph of Nazareth",
+      "peter": "St. Peter the Apostle",
+      "paul": "St. Paul the Apostle",
+      "magdalene": "St. Mary Magdalene",
+      "augustine": "St. Augustine of Hippo",
+      "nicholas": "St. Nicholas of Myra",
+      "benedict": "St. Benedict of Nursia",
+      "francis": "St. Francis of Assisi",
+      "anthony": "St. Anthony of Padua",
+      "clare": "St. Clare of Assisi",
+      "catherine": "St. Catherine of Siena",
+      "avila": "St. Teresa of \xC1vila",
+      "adalbert": "St. Adalbert of Prague",
+      "jadwiga": "St. Jadwiga of Poland",
+      "stanislaus": "St. Stanislaus of Krak\xF3w"
+    },
+    "pl": {
+      "joyful": "Tajemnice radosne",
+      "luminous": "Tajemnice \u015Bwiat\u0142a",
+      "sorrowful": "Tajemnice bolesne",
+      "glorious": "Tajemnice chwalebne",
+      "jezus": "Jezus Mi\u0142osierny",
+      "acutis": "\u015Bw. Carlo Acutis",
+      "jp2": "\u015Bw. Jan Pawe\u0142 II",
+      "faustina": "\u015Bw. Faustyna Kowalska",
+      "bernadette": "\u015Bw. Bernadetta Soubirous",
+      "therese": "\u015Bw. Teresa z Lisieux",
+      "bosco": "\u015Bw. Jan Bosko",
+      "pio": "\u015Bw. Ojciec Pio",
+      "teresa": "\u015Bw. Matka Teresa",
+      "kolbe": "\u015Bw. Maksymilian Kolbe",
+      "kolbe41": "\u015Bw. Maksymilian Kolbe \xB7 Auschwitz",
+      "joseph": "\u015Bw. J\xF3zef z Nazaretu",
+      "peter": "\u015Bw. Piotr Aposto\u0142",
+      "paul": "\u015Bw. Pawe\u0142 Aposto\u0142",
+      "magdalene": "\u015Bw. Maria Magdalena",
+      "augustine": "\u015Bw. Augustyn z Hippony",
+      "nicholas": "\u015Bw. Miko\u0142aj z Miry",
+      "benedict": "\u015Bw. Benedykt z Nursji",
+      "francis": "\u015Bw. Franciszek z Asy\u017Cu",
+      "anthony": "\u015Bw. Antoni z Padwy",
+      "clare": "\u015Bw. Klara z Asy\u017Cu",
+      "catherine": "\u015Bw. Katarzyna ze Sieny",
+      "avila": "\u015Bw. Teresa z \xC1vili",
+      "adalbert": "\u015Bw. Wojciech",
+      "jadwiga": "\u015Bw. Jadwiga Kr\xF3lowa",
+      "stanislaus": "\u015Bw. Stanis\u0142aw ze Szczepanowa"
+    },
+    "fr": {
+      "joyful": "Myst\xE8res joyeux",
+      "luminous": "Myst\xE8res lumineux",
+      "sorrowful": "Myst\xE8res douloureux",
+      "glorious": "Myst\xE8res glorieux",
+      "jezus": "J\xE9sus mis\xE9ricordieux",
+      "acutis": "St Carlo Acutis",
+      "jp2": "St Jean-Paul II",
+      "faustina": "Ste Faustine Kowalska",
+      "bernadette": "Ste Bernadette Soubirous",
+      "therese": "Ste Th\xE9r\xE8se de Lisieux",
+      "bosco": "St Jean Bosco",
+      "pio": "St Padre Pio",
+      "teresa": "Ste M\xE8re Teresa",
+      "kolbe": "St Maximilien Kolbe",
+      "kolbe41": "St Maximilien Kolbe \xB7 Auschwitz",
+      "joseph": "St Joseph de Nazareth",
+      "peter": "St Pierre ap\xF4tre",
+      "paul": "St Paul ap\xF4tre",
+      "magdalene": "Ste Marie Madeleine",
+      "augustine": "St Augustin d\u2019Hippone",
+      "nicholas": "St Nicolas de Myre",
+      "benedict": "St Beno\xEEt de Nursie",
+      "francis": "St Fran\xE7ois d\u2019Assise",
+      "anthony": "St Antoine de Padoue",
+      "clare": "Ste Claire d\u2019Assise",
+      "catherine": "Ste Catherine de Sienne",
+      "avila": "Ste Th\xE9r\xE8se d\u2019Avila",
+      "adalbert": "St Adalbert de Prague",
+      "jadwiga": "Ste Hedwige de Pologne",
+      "stanislaus": "St Stanislas de Cracovie"
+    },
+    "es": {
+      "joyful": "Misterios gozosos",
+      "luminous": "Misterios luminosos",
+      "sorrowful": "Misterios dolorosos",
+      "glorious": "Misterios gloriosos",
+      "jezus": "Jes\xFAs misericordioso",
+      "acutis": "S. Carlo Acutis",
+      "jp2": "S. Juan Pablo II",
+      "faustina": "Sta. Faustina Kowalska",
+      "bernadette": "Sta. Bernadette Soubirous",
+      "therese": "Sta. Teresa de Lisieux",
+      "bosco": "S. Juan Bosco",
+      "pio": "S. Padre P\xEDo",
+      "teresa": "Sta. Madre Teresa",
+      "kolbe": "S. Maximiliano Kolbe",
+      "kolbe41": "S. Maximiliano Kolbe \xB7 Auschwitz",
+      "joseph": "S. Jos\xE9 de Nazaret",
+      "peter": "S. Pedro ap\xF3stol",
+      "paul": "S. Pablo ap\xF3stol",
+      "magdalene": "Sta. Mar\xEDa Magdalena",
+      "augustine": "S. Agust\xEDn de Hipona",
+      "nicholas": "S. Nicol\xE1s de Mira",
+      "benedict": "S. Benito de Nursia",
+      "francis": "S. Francisco de As\xEDs",
+      "anthony": "S. Antonio de Padua",
+      "clare": "Sta. Clara de As\xEDs",
+      "catherine": "Sta. Catalina de Siena",
+      "avila": "Sta. Teresa de \xC1vila",
+      "adalbert": "S. Adalberto de Praga",
+      "jadwiga": "Sta. Eduviges de Polonia",
+      "stanislaus": "S. Estanislao de Cracovia"
+    },
+    "pt": {
+      "joyful": "Mist\xE9rios gozosos",
+      "luminous": "Mist\xE9rios luminosos",
+      "sorrowful": "Mist\xE9rios dolorosos",
+      "glorious": "Mist\xE9rios gloriosos",
+      "jezus": "Jesus misericordioso",
+      "acutis": "S. Carlo Acutis",
+      "jp2": "S. Jo\xE3o Paulo II",
+      "faustina": "Sta. Faustina Kowalska",
+      "bernadette": "Sta. Bernadette Soubirous",
+      "therese": "Sta. Teresa de Lisieux",
+      "bosco": "S. Jo\xE3o Bosco",
+      "pio": "S. Padre Pio",
+      "teresa": "Sta. Madre Teresa",
+      "kolbe": "S. Maximiliano Kolbe",
+      "kolbe41": "S. Maximiliano Kolbe \xB7 Auschwitz",
+      "joseph": "S. Jos\xE9 de Nazar\xE9",
+      "peter": "S. Pedro Ap\xF3stolo",
+      "paul": "S. Paulo Ap\xF3stolo",
+      "magdalene": "Sta. Maria Madalena",
+      "augustine": "S. Agostinho de Hipona",
+      "nicholas": "S. Nicolau de Mira",
+      "benedict": "S. Bento de N\xFArsia",
+      "francis": "S. Francisco de Assis",
+      "anthony": "S. Ant\xF3nio de P\xE1dua",
+      "clare": "Sta. Clara de Assis",
+      "catherine": "Sta. Catarina de Sena",
+      "avila": "Sta. Teresa de \xC1vila",
+      "adalbert": "S. Adalberto de Praga",
+      "jadwiga": "Sta. Jadwiga da Pol\xF3nia",
+      "stanislaus": "S. Estanislau de Crac\xF3via"
+    }
+  };
+
+  // src/wallpapers.ts
+  var copy2 = {
+    de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
+    pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
+    en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
+    fr: ["Une image pour votre pri\xE8re", "En p\xE8lerinage \xE0 Lourdes ou \xE0 F\xE1tima ? Choisissez le sanctuaire comme fond d\u2019\xE9cran. Si vous demandez \xE0 un saint d\u2019interc\xE9der pour vous, son image peut accompagner votre pri\xE8re.", "Peinture", "Graphique", "Jean-Paul II", "Choisir dans le tableau de bord", "Connectez votre chapelet et ouvrez la galerie de fonds. Votre image sera d\xE9j\xE0 s\xE9lectionn\xE9e."],
+    es: ["Una imagen para tu oraci\xF3n", "\xBFPeregrinas a Lourdes o F\xE1tima? Elige el santuario como fondo. Si pides la intercesi\xF3n de un santo, su imagen puede acompa\xF1arte al rezar.", "Pict\xF3rico", "Gr\xE1fico", "Juan Pablo II", "Elegir en el panel", "Conecta tu rosario y abre la galer\xEDa de fondos. Tu imagen ya estar\xE1 seleccionada."],
+    pt: ["Uma imagem para a tua ora\xE7\xE3o", "Vais em peregrina\xE7\xE3o a Lourdes ou F\xE1tima? Escolhe o santu\xE1rio como fundo. Se pedires a intercess\xE3o de um santo, a sua imagem pode acompanhar a tua ora\xE7\xE3o.", "Pintura", "Gr\xE1fico", "Jo\xE3o Paulo II", "Escolher no painel", "Liga o teu ros\xE1rio e abre a galeria de fundos. A tua imagem j\xE1 estar\xE1 selecionada."]
+  };
+  var requests = {
+    de: ["Fehlt dir eine Heilige oder ein Heiliger?", "Schlag uns auf GitHub ein Motiv vor.", "Wir versuchen, es in die Galerie aufzunehmen."],
+    en: ["Is a saint missing?", "Suggest a wallpaper on GitHub.", "We\u2019ll do our best to add it to the gallery."],
+    pl: ["Brakuje Ci wizerunku \u015Bwi\u0119tej lub \u015Bwi\u0119tego?", "Zaproponuj go na GitHubie.", "Postaramy si\u0119 doda\u0107 go do galerii."],
+    fr: ["Il manque une sainte ou un saint ?", "Proposez une illustration sur GitHub.", "Nous essaierons de l\u2019ajouter \xE0 la galerie."],
+    es: ["\xBFEchas en falta a alguna santa o alg\xFAn santo?", "Prop\xF3n una imagen en GitHub.", "Intentaremos a\xF1adirla a la galer\xEDa."],
+    pt: ["Falta alguma santa ou algum santo?", "Sugere uma imagem no GitHub.", "Vamos tentar inclu\xED-la na galeria."]
+  };
+  function sampleMotifs(pictures, count) {
+    const groups = /* @__PURE__ */ new Map();
+    for (const { id, category, sources } of pictures) {
+      if (!category || !sources["368x448"] || id.endsWith("-graphic")) continue;
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(id);
+    }
+    function draw(pool) {
+      return pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    }
+    const chosen = Array.from(groups.values(), draw);
+    const rest = [...groups.values()].flat();
+    while (chosen.length < count && rest.length) chosen.push(draw(rest));
+    return Array.from({ length: Math.min(count, chosen.length) }, () => draw(chosen));
+  }
+  var selection;
+  var rotation;
+  function wallpaperPreview(lang, pictures = [], fallbackLabels = []) {
+    const section = document.getElementById("wallpapers");
+    if (!section) return;
+    rotation?.dispose();
+    rotation = void 0;
+    const [title, body, painted, graphic, pope, action, help] = copy2[lang] ?? copy2.en;
+    section.querySelector("h2").textContent = title;
+    section.querySelector("p").textContent = body;
+    section.querySelector("small").textContent = help;
+    const request = requests[lang] ?? requests.en;
+    section.querySelectorAll(".sr-saint-request > *").forEach((el, i) => el.textContent = request[i]);
+    const preview = section.querySelector("figure img");
+    const link = section.querySelector(":scope > div > a");
+    const items = section.querySelectorAll("[data-motif]");
+    const styles = section.querySelectorAll("[data-style]");
+    const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: names[lang]?.acutis ?? "St. Carlo Acutis", jp2: names[lang]?.jp2 ?? "St. " + pope, faustina: names[lang]?.faustina ?? "St. Faustina Kowalska" };
+    const catalog = new Map(pictures.map((p) => [p.id, p]));
+    if (pictures.length && !selection) {
+      const sample = sampleMotifs(pictures, items.length);
+      if (sample.length === items.length && !section.dataset.selected) selection = sample;
+    }
+    if (selection) items.forEach((button, i) => button.dataset.motif = selection[i]);
+    function display(img, id) {
+      const suffix = section.dataset.variant === "graphic" ? "-graphic" : "";
+      const pic = catalog.get(id + suffix) ?? catalog.get(id);
+      const key = pic?.id ?? id + suffix;
+      const title2 = pic?.title ?? names2[id];
+      const src = pic?.sources["368x448"] ?? "design/wallpapers/" + key + ".webp";
+      if (img.getAttribute("src") !== src) {
+        img.onerror = pic ? () => {
+          img.onerror = null;
+          img.src = src.startsWith("https://raw.githubusercontent.com/") ? "https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/" + key + ".png" : "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/" + (key.endsWith("-graphic") ? "graphic/" : "") + id + ".png";
+        } : null;
+        img.src = src;
+      }
+      const fallback = fallbackLabels[["fatima", "czestochowa", "lourdes"].includes(id) ? 1 : 4];
+      return { title: title2, key, pic, category: pic ? pic.categoryTitles.join(" \xB7 ") : fallback };
+    }
+    function render() {
+      const current = section.dataset.selected || items[0].dataset.motif;
+      const mode = section.dataset.variant || "painted";
+      const suffix = mode === "graphic" ? "-graphic" : "";
+      for (const button of styles) {
+        button.setAttribute("aria-pressed", String(button.dataset.style === mode));
+        button.textContent = button.dataset.style === "graphic" ? graphic : painted;
+      }
+      for (const button of items) {
+        const id = button.dataset.motif;
+        button.setAttribute("aria-pressed", String(id === current));
+        button.querySelector("span").textContent = display(button.querySelector("img"), id).title;
+      }
+      const selected = display(preview, current);
+      preview.alt = selected.title;
+      const hasStyles = !catalog.size || catalog.has(current + "-graphic");
+      const caption = section.querySelector("figcaption [aria-live]");
+      caption.setAttribute("aria-live", section.dataset.selected ? "polite" : "off");
+      caption.textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
+      if (selected.category) {
+        const categories2 = document.createElement("span");
+        categories2.className = "sr-motif-category";
+        categories2.textContent = selected.category;
+        caption.append(categories2);
+      }
+      const article = document.createElement("a");
+      article.className = "sr-biography";
+      showBiography(preview, article, selected.pic, lang);
+      if (!article.hidden) caption.append(article);
+      link.textContent = action;
+      const url = new URL(link.href);
+      url.searchParams.set("lang", lang);
+      url.searchParams.set("wallpaper", selected.key);
+      link.href = url.href;
+    }
+    for (const button of items) button.onclick = () => {
+      section.dataset.selected = button.dataset.motif;
+      section.dataset.paused = "true";
+      rotation?.schedule();
+      render();
+    };
+    for (const button of styles) button.onclick = () => {
+      section.dataset.variant = button.dataset.style;
+      rotation?.schedule();
+      render();
+    };
+    render();
+    if (!selection || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+    rotation = rotateWallpapers(section, lang, async () => {
+      const current = new Set(selection);
+      const next = sampleMotifs(pictures.filter((p) => !current.has(p.id)), items.length);
+      await Promise.all(next.map((id) => {
+        const img = new Image();
+        display(img, id);
+        return img.decode();
+      }));
+      return next;
+    }, (index, id) => {
+      selection[index] = id;
+      items[index].dataset.motif = id;
+      render();
+    });
+  }
+
+  // src/gallery.ts
+  var strings = {
+    de: {
+      open: "Alle Hintergr\xFCnde ansehen",
+      title: "Hintergrundgalerie",
+      search: "Name, Ort oder Motiv suchen",
+      style: "Stil",
+      categories: ["Alle", "Maria", "Jesus", "Geheimnisse", "Heilige", "Pfarrei"],
+      styles: ["Alle Stile", "Malerisch", "Grafisch"],
+      close: "Schlie\xDFen",
+      next: "N\xE4chstes Bild",
+      previous: "Vorheriges Bild",
+      format: "Bildformat",
+      count: "Bilder",
+      empty: "Keine passenden Bilder gefunden.",
+      reset: "Filter zur\xFCcksetzen",
+      loading: "Bilder werden geladen \u2026",
+      error: "Die Bilder konnten nicht geladen werden.",
+      retry: "Erneut versuchen"
+    },
+    pl: {
+      open: "Zobacz wszystkie tapety",
+      title: "Galeria tapet",
+      search: "Szukaj imienia, miejsca lub motywu",
+      style: "Styl",
+      categories: ["Wszystkie", "Maryja", "Jezus", "Tajemnice", "\u015Awi\u0119ci", "Parafia"],
+      styles: ["Wszystkie style", "Malarskie", "Graficzne"],
+      close: "Zamknij",
+      next: "Nast\u0119pny obraz",
+      previous: "Poprzedni obraz",
+      format: "Format obrazu",
+      count: "Obrazy",
+      empty: "Brak pasuj\u0105cych obraz\xF3w.",
+      reset: "Wyczy\u015B\u0107 filtry",
+      loading: "\u0141adowanie obraz\xF3w\u2026",
+      error: "Nie uda\u0142o si\u0119 wczyta\u0107 obraz\xF3w.",
+      retry: "Spr\xF3buj ponownie"
+    },
+    en: {
+      open: "View all wallpapers",
+      title: "Wallpaper gallery",
+      search: "Search by name, place or subject",
+      style: "Style",
+      categories: ["All", "Mary", "Jesus", "Mysteries", "Saints", "Parish"],
+      styles: ["All styles", "Painted", "Graphic"],
+      close: "Close",
+      next: "Next image",
+      previous: "Previous image",
+      format: "Image format",
+      count: "Images",
+      empty: "No matching images.",
+      reset: "Clear filters",
+      loading: "Loading images\u2026",
+      error: "Could not load the images.",
+      retry: "Try again"
+    },
+    fr: {
+      open: "Voir tous les fonds d\u2019\xE9cran",
+      title: "Galerie de fonds d\u2019\xE9cran",
+      search: "Nom, lieu ou th\xE8me",
+      style: "Style",
+      categories: ["Tous", "Marie", "J\xE9sus", "Myst\xE8res", "Saints", "Paroisse"],
+      styles: ["Tous les styles", "Peinture", "Graphique"],
+      close: "Fermer",
+      next: "Image suivante",
+      previous: "Image pr\xE9c\xE9dente",
+      format: "Format de l\u2019image",
+      count: "Images",
+      empty: "Aucune image ne correspond.",
+      reset: "R\xE9initialiser les filtres",
+      loading: "Chargement des images\u2026",
+      error: "Impossible de charger les images.",
+      retry: "R\xE9essayer"
+    },
+    es: {
+      open: "Ver todos los fondos de pantalla",
+      title: "Galer\xEDa de fondos",
+      search: "Buscar por nombre, lugar o tema",
+      style: "Estilo",
+      categories: ["Todos", "Mar\xEDa", "Jes\xFAs", "Misterios", "Santos", "Parroquia"],
+      styles: ["Todos los estilos", "Pict\xF3rico", "Gr\xE1fico"],
+      close: "Cerrar",
+      next: "Imagen siguiente",
+      previous: "Imagen anterior",
+      format: "Formato de imagen",
+      count: "Im\xE1genes",
+      empty: "No se han encontrado im\xE1genes.",
+      reset: "Quitar filtros",
+      loading: "Cargando im\xE1genes\u2026",
+      error: "No se pudieron cargar las im\xE1genes.",
+      retry: "Reintentar"
+    },
+    pt: {
+      open: "Ver todos os fundos de ecr\xE3",
+      title: "Galeria de fundos",
+      search: "Pesquisar nome, lugar ou tema",
+      style: "Estilo",
+      categories: ["Todos", "Maria", "Jesus", "Mist\xE9rios", "Santos", "Par\xF3quia"],
+      styles: ["Todos os estilos", "Pintura", "Gr\xE1fico"],
+      close: "Fechar",
+      next: "Imagem seguinte",
+      previous: "Imagem anterior",
+      format: "Formato da imagem",
+      count: "Imagens",
+      empty: "N\xE3o foram encontradas imagens.",
+      reset: "Limpar filtros",
+      loading: "A carregar imagens\u2026",
+      error: "N\xE3o foi poss\xEDvel carregar as imagens.",
+      retry: "Tentar novamente"
+    }
+  };
+  var places = {
+    fatima: "F\xE1tima",
+    guadalupe: "Guadalupe",
+    czestochowa: "Cz\u0119stochowa",
+    medjugorje: "Me\u0111ugorje",
+    neviges: "Neviges",
+    gietrzwald: "Gietrzwa\u0142d",
+    lasalette: "La Salette",
+    lourdes: "Lourdes",
+    pmkdus: "PMK D\xFCsseldorf"
+  };
+  var sizes = ["368x448", "466", "448x368", "240"];
+  var installer = "https://drlechk.github.io/smartrosary-web-installer/";
+  var repository = "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/";
+  function collectImages(data, base2) {
+    const entries = /* @__PURE__ */ new Map();
+    for (const size of sizes) {
+      for (const row of data[size] ?? []) {
+        if (row.id === "zywyrozaniec" || !/^[\w-]+$/.test(row.id) || typeof row.label !== "string") continue;
+        const address = new URL(row.url, base2);
+        if (!address.href.startsWith(base2) || !address.pathname.endsWith(".png")) continue;
+        const item = entries.get(row.id) ?? { id: row.id, label: row.label, infoUrl: row.infoUrl, infoGroup: row.infoGroup, category: row.category, name: row.name, names: row.names, sources: {} };
+        item.category ??= row.category;
+        if (row.hero !== void 0 && (size === "466" || item.hero === void 0)) item.hero = row.hero;
+        if (size === "466") {
+          item.name = row.name ?? item.name;
+          item.names = row.names ?? item.names;
+        }
+        item.sources[size] = address.href;
+        entries.set(row.id, item);
+      }
+    }
+    return [...entries.values()];
+  }
+  var categories = [];
+  function categoryRows(data) {
+    if (data?.version !== 1 || !Array.isArray(data.categories)) return [];
+    const seen = /* @__PURE__ */ new Set(["all"]);
+    return data.categories.filter((row) => {
+      if (!/^[a-z][a-z0-9_-]*$/.test(row?.id || "") || seen.has(row.id) || typeof row.names?.en !== "string" || row.include && !Array.isArray(row.include)) return false;
+      seen.add(row.id);
+      return true;
+    });
+  }
+  function groupLabels(lang, groups = categories) {
+    const local2 = strings[lang].categories;
+    return groups.length ? [local2[0], ...groups.map((g) => g.names[lang] || g.names.en)] : local2;
+  }
+  async function loadGallery() {
+    for (const [root, file] of [[repository, "manifest.json"], [installer, "wallpaper/gallery/catalog.json"]]) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9e3);
+      try {
+        const options = { signal: controller.signal, cache: "no-cache" };
+        const [response, groups] = await Promise.all([
+          fetch(root + file, options),
+          fetch(root + file.replace(/[^/]+$/, "categories.json"), { ...options, signal: AbortSignal.timeout(4e3) }).then((r) => r.ok ? r.json() : null).then(categoryRows).catch(() => [])
+        ]);
+        if (!response.ok) continue;
+        const entries = collectImages(await response.json(), root);
+        if (entries.length) {
+          categories = groups;
+          return entries;
+        }
+      } catch {
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    return [];
+  }
+  function fold(input) {
+    return input.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\u0142", "l").replaceAll("\u0111", "d");
+  }
+  function describe(entry, lang, groups = categories) {
+    const id = entry.id.replace(/-graphic$/, "");
+    const style = id === entry.id ? 1 : 2;
+    const legacy = entry.category === "mary" ? 1 : entry.category === "jesus" ? 2 : entry.category === "mysteries" ? 3 : entry.category === "saints" ? 4 : entry.category === "community" ? 5 : id === "pmkdus" ? 5 : places[id] ? 1 : id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : names.en?.[id] ? 4 : 0;
+    const key = entry.category ?? ["", "mary", "jesus", "mysteries", "saints", "community"][legacy];
+    const memberships = groups.length ? groups.flatMap((g, i) => g.id === key || g.include?.includes(id) ? [i + 1] : []) : [legacy];
+    const category = memberships[0] ?? 0;
+    const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
+    const t = strings[lang];
+    const labels3 = groupLabels(lang, groups);
+    const categoryTitles = memberships.flatMap((i) => i && labels3[i] ? [labels3[i]] : []);
+    const keywords = fold([
+      title,
+      id,
+      entry.label,
+      ...categoryTitles,
+      t.styles[style],
+      ...Object.values(entry.names ?? {}),
+      ...Object.values(names).map((list) => list[id])
+    ].join(" "));
+    return { ...entry, category, memberships, categoryTitles, style, title, keywords };
+  }
+  function create(parent, tag, cls = "", text = "") {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function popup(cls, heading, closeLabel) {
+    const dialog = create(document.body, "dialog", "sr-gallery " + cls);
+    const header = create(dialog, "div", "sr-pop-head");
+    const title = create(header, "h2", "", heading);
+    title.id = cls + "-title";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const badge = document.querySelector(".sr-wallpapers .sr-ai");
+    if (badge) header.append(badge.cloneNode(true));
+    const close = create(header, "button", "", "\xD7");
+    close.setAttribute("aria-label", closeLabel);
+    close.onclick = () => dialog.close();
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    return { dialog, title };
+  }
+  function showImage(img, entry, size) {
+    img.alt = entry.title;
+    const src = entry.sources[size];
+    img.onerror = () => {
+      img.onerror = null;
+      if (src.startsWith(installer)) {
+        const path = entry.id.replace(/-graphic$/, "") + ".png";
+        img.src = repository + "img-" + size + "-png/" + (entry.style === 2 ? "graphic/" : "") + path;
+      }
+    };
+    img.src = src;
+  }
+  function view(pictures, index, t, lang) {
+    const { dialog, title } = popup("sr-view", "", t.close);
+    const stage = create(dialog, "div", "sr-stage");
+    const previous = create(stage, "button", "", "\u2039");
+    const img = create(stage, "img");
+    const next = create(stage, "button", "", "\u203A");
+    previous.setAttribute("aria-label", t.previous);
+    next.setAttribute("aria-label", t.next);
+    previous.disabled = next.disabled = pictures.length < 2;
+    const article = create(dialog, "a", "sr-biography");
+    const bottom = create(dialog, "div", "sr-view-bottom");
+    const caption = create(bottom, "span");
+    caption.setAttribute("aria-live", "polite");
+    const format = create(bottom, "select");
+    format.setAttribute("aria-label", t.format);
+    let preferred = "368x448";
+    function move(delta) {
+      index = (index + delta + pictures.length) % pictures.length;
+      const picture = pictures[index];
+      const available = sizes.filter((s) => picture.sources[s]);
+      const size = available.includes(preferred) ? preferred : available[0];
+      title.textContent = picture.title;
+      caption.textContent = [...picture.categoryTitles, t.styles[picture.style]].join(" \xB7 ") + " \xB7 " + (index + 1) + " / " + pictures.length;
+      format.replaceChildren(...available.map((s) => new Option(s.includes("x") ? s.replace("x", " \xD7 ") : "\u25CB " + s, s)));
+      format.value = size;
+      format.disabled = available.length === 1;
+      showImage(img, picture, size);
+      showBiography(img, article, picture, lang);
+      img.classList.toggle("sr-round", size === "240" || size === "466");
+    }
+    format.onchange = () => {
+      preferred = format.value;
+      move(0);
+    };
+    previous.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    dialog.onkeydown = (event) => {
+      if (event.target === format) return;
+      if (event.key === "ArrowRight") move(1);
+      if (event.key === "ArrowLeft") move(-1);
+    };
+    let start = 0;
+    img.ontouchstart = (e) => {
+      start = e.touches[0].clientX;
+    };
+    img.ontouchend = (e) => {
+      const distance = e.changedTouches[0].clientX - start;
+      if (Math.abs(distance) > 50) {
+        if (e.cancelable) e.preventDefault();
+        move(distance > 0 ? -1 : 1);
+      }
+    };
+    move(0);
+    dialog.showModal();
+  }
+  var pending;
+  function getCatalog() {
+    return pending ??= loadGallery().then((items) => {
+      if (!items.length) pending = void 0;
+      return items;
+    });
+  }
+  function browse(lang, initial = 0) {
+    const t = strings[lang];
+    const { dialog } = popup("sr-browse", t.title, t.close);
+    const tools = create(dialog, "div", "sr-filters");
+    const search = create(create(tools, "label", "sr-wall-search"), "input");
+    search.type = "search";
+    search.enterKeyHint = "search";
+    search.onkeydown = (event) => {
+      if (event.key === "Enter" && !event.isComposing) search.blur();
+    };
+    search.placeholder = t.search;
+    search.setAttribute("aria-label", t.search);
+    const styles = create(tools, "select");
+    styles.setAttribute("aria-label", t.style);
+    t.styles.forEach((s, i) => styles.add(new Option(s, String(i))));
+    const tabs = create(dialog, "div", "sr-categories");
+    let category = initial;
+    const buttons = [];
+    function buildTabs() {
+      buttons.length = 0;
+      tabs.replaceChildren();
+      groupLabels(lang).forEach((label, i) => {
+        const button = create(tabs, "button", "", label);
+        const badge = create(button, "b", "sr-count");
+        badge.setAttribute("aria-hidden", "true");
+        button.onclick = () => {
+          category = i;
+          filter();
+        };
+        buttons.push(button);
+      });
+      tabs.append(count);
+    }
+    const count = create(tabs, "span");
+    count.setAttribute("role", "status");
+    const grid = create(dialog, "div", "sr-wall-grid");
+    const notice = create(dialog, "div", "sr-notice");
+    const message = create(notice, "p");
+    message.setAttribute("role", "status");
+    const action = create(notice, "button");
+    let items = [];
+    function filter() {
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === category)));
+      if (!items.length) return;
+      const words = fold(search.value.trim()).split(/\s+/);
+      const style = Number(styles.value);
+      const matches = items.filter((pic) => (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
+      buttons.forEach((button, i) => {
+        const n = i ? matches.filter((pic) => pic.memberships.includes(i)).length : matches.length;
+        button.querySelector("b").textContent = "(" + n + ")";
+        button.setAttribute("aria-description", t.count + " \xB7 " + n);
+      });
+      const results = category ? matches.filter((pic) => pic.memberships.includes(category)) : matches;
+      count.textContent = t.count + " \xB7 " + results.length;
+      grid.hidden = !results.length;
+      notice.hidden = !!results.length;
+      message.textContent = t.empty;
+      action.textContent = t.reset;
+      action.onclick = () => {
+        category = 0;
+        search.value = "";
+        styles.value = "0";
+        filter();
+        search.focus();
+      };
+      grid.replaceChildren();
+      results.forEach((pic, i) => {
+        const card = create(grid, "button");
+        const img = create(card, "img");
+        img.loading = "lazy";
+        img.decoding = "async";
+        showImage(img, pic, pic.sources["240"] ? "240" : sizes.find((s) => pic.sources[s]));
+        img.alt = "";
+        create(card, "strong", "", pic.title);
+        create(card, "span", "", t.styles[pic.style]);
+        card.onclick = () => view(results, i, t, lang);
+      });
+      grid.scrollTop = 0;
+      if (dialog.scrollTop && results.length) {
+        const overlap = tools.getBoundingClientRect().bottom - grid.getBoundingClientRect().top;
+        if (overlap > 0) dialog.scrollTop -= overlap;
+      }
+    }
+    async function load() {
+      action.hidden = true;
+      message.textContent = t.loading;
+      const catalog = await getCatalog();
+      if (!dialog.open) return;
+      action.hidden = false;
+      if (!catalog.length) {
+        message.textContent = t.error;
+        action.textContent = t.retry;
+        action.onclick = load;
+        return;
+      }
+      buildTabs();
+      const compare = new Intl.Collator(lang);
+      items = catalog.map((entry) => describe(entry, lang)).sort((a, b) => a.category - b.category || compare.compare(a.title, b.title) || a.style - b.style);
+      filter();
+    }
+    search.oninput = filter;
+    styles.onchange = filter;
+    grid.hidden = true;
+    filter();
+    dialog.showModal();
+    void load();
+  }
+  function initGallery() {
+    const open = document.querySelector("#browse-wallpapers");
+    if (!open) return;
+    const summary = create(open.parentElement, "div", "sr-counts");
+    open.before(summary);
+    const total = create(open, "b", "sr-count");
+    let initialized = false;
+    translated((locale2) => {
+      const lang = locale2 === "it" || locale2 === "la" ? "en" : locale2;
+      if (!initialized) wallpaperPreview(lang, [], groupLabels(lang, []));
+      open.querySelector("span").textContent = strings[lang].open;
+      open.onclick = () => browse(lang);
+      open.hidden = false;
+      void getCatalog().then((entries) => {
+        if (!entries.length) return;
+        const pictures = entries.map((e) => describe(e, lang));
+        initialized = true;
+        wallpaperPreview(lang, pictures, groupLabels(lang, []));
+        total.textContent = "(" + pictures.length + ")";
+        summary.replaceChildren();
+        groupLabels(lang).forEach((label, i) => {
+          if (!i) return;
+          const n = pictures.filter((pic) => pic.memberships.includes(i)).length;
+          if (!n) return;
+          const link = create(summary, "button", "", label);
+          link.type = "button";
+          link.setAttribute("aria-haspopup", "dialog");
+          create(link, "b", "sr-count", "(" + n + ")");
+          link.onclick = () => browse(lang, i);
+        });
+      });
+    });
+  }
+
   // src/hero-prayers.ts
   var headings = {
     de: { mary: "Zeit f\xFCr", saints: "Beten mit", jesus: "Jesus Christus" },
@@ -410,6 +1324,8 @@
   function heroTitle(motif, lang) {
     const opening = headings[lang][motif.category];
     const [name, , afterHeading = ""] = motif.text[lang];
+    const custom = motif.opening?.[lang];
+    if (custom) return [custom, name];
     if (motif.category !== "saints") return [opening + afterHeading, name];
     const female = motif.gender === "f";
     const prefix = motif.blessed ? {
@@ -1930,6 +2846,79 @@
     })
   ];
 
+  // src/hero-catalog.ts
+  var local = new Map(motifs.map((m) => [m.id, m]));
+  var languages = Object.keys(headings);
+  var remembrance = {
+    de: "In Erinnerung an",
+    pl: "Wspominamy",
+    en: "In memory of",
+    fr: "En m\xE9moire de",
+    es: "En memoria de",
+    pt: "Em mem\xF3ria de"
+  };
+  var generic = {
+    de: ["Im Gebet", "Jesus, lass mich heute in deiner Liebe bleiben.", "Maria, begleite mich heute auf meinem Weg.", "Gott, st\xE4rke meinen Glauben durch das Beispiel derer, die dir gefolgt sind."],
+    pl: ["Modlitwa", "Jezu, pozw\xF3l mi dzi\u015B trwa\u0107 w Twojej mi\u0142o\u015Bci.", "Maryjo, towarzysz mi dzisiaj w drodze.", "Bo\u017Ce, umocnij moj\u0105 wiar\u0119 przyk\u0142adem tych, kt\xF3rzy poszli za Tob\u0105."],
+    en: ["In prayer", "Jesus, help me remain in your love today.", "Mary, walk beside me today.", "God, strengthen my faith through the example of those who followed you."],
+    fr: ["En pri\xE8re", "J\xE9sus, aide-moi \xE0 demeurer dans ton amour aujourd\u2019hui.", "Marie, accompagne-moi sur mon chemin aujourd\u2019hui.", "Seigneur, affermis ma foi par l\u2019exemple de ceux qui t\u2019ont suivi."],
+    es: ["En oraci\xF3n", "Jes\xFAs, ay\xFAdame a permanecer hoy en tu amor.", "Mar\xEDa, acomp\xE1\xF1ame hoy en mi camino.", "Se\xF1or, fortalece mi fe con el ejemplo de quienes te siguieron."],
+    pt: ["Em ora\xE7\xE3o", "Jesus, ajuda-me a permanecer hoje no teu amor.", "Maria, acompanha-me hoje no meu caminho.", "Senhor, fortalece a minha f\xE9 pelo exemplo de quem te seguiu."]
+  };
+  function catalogMotifs(entries) {
+    const subjects = /* @__PURE__ */ new Map();
+    for (const entry of entries) {
+      const id = entry.id.replace(/-graphic$/, "");
+      if (entry.id === id || !subjects.has(id)) subjects.set(id, entry);
+    }
+    const result = [];
+    for (const [id, entry] of subjects) {
+      const category = id === "pmkdus" ? "mary" : entry.category === "mary" || entry.category === "jesus" ? entry.category : ["saints", "martyrs", "apostles"].includes(entry.category ?? "") ? "saints" : void 0;
+      if (!category || entry.hero === false) continue;
+      const fallback = local.get(id);
+      const meta = entry.hero;
+      const source = entry.sources["466"] ?? entry.sources["240"] ?? entry.sources["368x448"] ?? entry.sources["448x368"];
+      if (!source) continue;
+      if (!meta && fallback && !source.startsWith(repository)) {
+        result.push(fallback);
+        continue;
+      }
+      const image = typeof meta?.image === "string" && /^hero\/[\w-]+\.webp(?:\?v=[a-f0-9]+)?$/.test(meta.image) ? repository + meta.image : source;
+      const text = {};
+      const opening = {};
+      const gender = meta?.gender === "f" || meta?.gender === "m" ? meta.gender : void 0;
+      for (const lang of languages) {
+        const parts = meta?.text?.[lang];
+        if (Array.isArray(parts) && typeof parts[0] === "string" && parts[0].trim() && typeof parts[1] === "string" && parts[1].trim()) {
+          text[lang] = parts[2] === "," ? [parts[0], parts[1], ","] : [parts[0], parts[1]];
+          if (meta?.memorial === true) opening[lang] = remembrance[lang];
+          else if (category === "saints" && !gender) opening[lang] = generic[lang][0];
+        } else if (!meta && fallback) {
+          text[lang] = fallback.text[lang];
+        } else {
+          const name = [entry.names?.[lang], lang === "pl" ? entry.label : entry.name, entry.label, id].find((x) => typeof x === "string" && x.trim());
+          opening[lang] = generic[lang][0];
+          text[lang] = [name, generic[lang][category === "jesus" ? 1 : category === "mary" ? 2 : 3]];
+        }
+      }
+      const place = typeof meta?.place === "string" ? meta.place : fallback?.place;
+      const country = typeof meta?.country === "string" && /^[A-Z]{2}$/.test(meta.country) ? meta.country : fallback?.country;
+      result.push({
+        id,
+        category,
+        image,
+        source,
+        opening,
+        text,
+        place,
+        country,
+        gender: meta ? gender : fallback?.gender,
+        blessed: meta ? meta.blessed === true : fallback?.blessed
+      });
+    }
+    return result;
+  }
+
   // src/hero.ts
   var introMs = 3e3;
   var prayerMs = 8e3;
@@ -1940,12 +2929,12 @@
     }
     return values;
   }
-  function itinerary(previous = "") {
-    const saints = motifs.filter((entry) => entry.category === "saints");
+  function itinerary(previous = "", catalog = motifs) {
+    const saints = catalog.filter((entry) => entry.category === "saints");
     const pools = shuffle([
-      motifs.filter((entry) => entry.category === "mary"),
+      catalog.filter((entry) => entry.category === "mary"),
       saints,
-      motifs.filter((entry) => entry.category === "jesus")
+      catalog.filter((entry) => entry.category === "jesus")
     ]);
     const count = Math.max(1, Math.ceil(saints.length / 4));
     const first = pools.findIndex((pool) => pool.length >= count);
@@ -1996,11 +2985,11 @@
     panel.append(art);
     const frame = element("div", "sr-portrait");
     if (!windows) art.append(frame);
-    const images = group.map(({ id, blessed }) => {
+    const images = group.map(({ id, blessed, image }) => {
       const img = new Image();
       img.alt = "";
       const version = blessed ? "?v=portrait-2" : category === "mary" || id === "jezus" ? "?v=art-3" : "";
-      img.src = "design/hero/" + id + ".webp" + version;
+      img.src = image ?? "design/hero/" + id + ".webp" + version;
       if (windows) {
         const arch = element("div", "sr-portrait");
         arch.append(img);
@@ -2008,10 +2997,25 @@
       } else frame.append(img);
       return img;
     });
-    await Promise.all(images.map((img) => img.decode()));
+    await Promise.all(images.map(async (img, i) => {
+      const item = group[i];
+      const local2 = motifs.some((m) => m.id === item.id) ? "design/hero/" + item.id + ".webp" : void 0;
+      const candidates = /* @__PURE__ */ new Set([img.src, local2, item.source]);
+      for (const alternative of candidates) {
+        if (!alternative) continue;
+        if (alternative !== img.src) img.src = alternative;
+        try {
+          await img.decode();
+          return;
+        } catch {
+        }
+      }
+      img.hidden = true;
+    }));
     let position = -1;
     function show(index, language) {
       const motif = group[index];
+      panel.dataset.motif = motif.id;
       const [opening, word] = heroTitle(motif, language);
       const copy4 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
       const label = element("div", "sr-over");
@@ -2037,7 +3041,7 @@
       images.forEach((img, i) => {
         if (windows) {
           const offset = (i - index + group.length) % group.length;
-          img.parentElement.dataset.slot = offset === group.length - 1 ? "left" : ["center", "right", "back"][offset];
+          img.parentElement.dataset.slot = offset && offset === group.length - 1 ? "left" : ["center", "right", "back"][offset];
         } else if (category === "mary") {
           const offset = i - index;
           img.style.transform = offset ? "translateX(calc(" + offset * 100 + "% - " + offset + " * var(--seam)))" : "translateX(0%)";
@@ -2050,7 +3054,7 @@
       });
       position = index;
     }
-    return { panel, group, show, translate: (lang) => show(position, lang) };
+    return { panel, group, show, available: (i) => !images[i].hidden, translate: (lang) => show(position, lang) };
   }
   var controlLabels = {
     de: ["Diashow", "Vorheriges Motiv", "Diashow anhalten", "Diashow abspielen", "N\xE4chstes Motiv"],
@@ -2077,7 +3081,8 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let paused = reduced.matches;
     let language = "en";
-    const order = withWelcome(itinerary());
+    let order = withWelcome(itinerary());
+    let pendingOrder;
     let index = 0;
     let requested = 0;
     let current;
@@ -2116,6 +3121,12 @@
     };
     const move = async (direction, manual) => {
       clearTimeout(timer);
+      if (!current && index === requested && pendingOrder) {
+        requested = index = 0;
+        order = pendingOrder;
+        pendingOrder = void 0;
+        preload = void 0;
+      }
       const token = ++generation;
       requested = stepIndex(requested, direction, order.length);
       const visit = order[requested];
@@ -2125,6 +3136,7 @@
         requested = index;
         return;
       }
+      if (visit && (!slide || !slide.available(visit.position))) return move(direction, manual);
       if (!visit || slide) {
         fadingText?.cancel();
         fadingText = void 0;
@@ -2177,916 +3189,18 @@
         schedule();
       }).observe(hero);
     }
+    void getCatalog().then((entries) => {
+      const catalog = catalogMotifs(entries);
+      if (!catalog.length) return;
+      const fresh = withWelcome(itinerary("", catalog));
+      if (generation === 0) {
+        order = fresh;
+        preload = void 0;
+      } else pendingOrder = fresh;
+      hero.dataset.catalogSize = String(catalog.length);
+    }).catch(() => {
+    });
     schedule();
-  }
-
-  // src/biography.ts
-  var labels2 = {
-    de: ["Mehr erfahren", "\xDCber diese Gruppe"],
-    en: ["Learn more", "About this group"],
-    pl: ["Dowiedz si\u0119 wi\u0119cej", "O tej grupie"],
-    fr: ["En savoir plus", "\xC0 propos de ce groupe"],
-    es: ["M\xE1s informaci\xF3n", "Sobre este grupo"],
-    pt: ["Saber mais", "Sobre este grupo"],
-    it: ["Scopri di pi\xF9", "Su questo gruppo"]
-  };
-  function officialArticle(url) {
-    if (typeof url !== "string" || !/^https:\/\/(?:www\.causesanti\.va\/it\/santi-e-beati\/[a-z0-9-]+|www\.vaticannews\.va\/(?:it|en|de|es|fr|pt|pl)\/[a-z0-9\/-]+|www\.vatican\.va\/news_services\/liturgy\/saints\/[a-z0-9_-]+)\.html$/.test(url)) return;
-    const source = url.startsWith("https://www.vaticannews.va/") ? "Vatican News" : url.startsWith("https://www.causesanti.va/") ? "causesanti.va" : "vatican.va";
-    const lang = source === "vatican.va" ? "es" : url.split("/")[3];
-    return { url, source, lang };
-  }
-  function showBiography(img, link, entry, lang) {
-    const article = officialArticle(entry?.infoUrl);
-    link.hidden = !article;
-    img.classList.toggle("sr-linked-picture", !!article);
-    img.onclick = null;
-    link.removeAttribute("href");
-    link.textContent = "";
-    if (!article) return;
-    const text = labels2[lang] ?? labels2.en;
-    link.href = article.url;
-    link.hreflang = article.lang;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = (entry?.infoGroup ? text[1] : text[0]) + " \xB7 " + article.source + " (" + article.lang.toUpperCase() + ") \u2197";
-    link.setAttribute("aria-label", img.alt + " \xB7 " + link.textContent);
-    img.onclick = () => link.click();
-  }
-
-  // src/wallpaper-rotation.ts
-  var controls = {
-    de: ["Bildwechsel pausieren", "Bildwechsel fortsetzen"],
-    en: ["Pause wallpaper rotation", "Resume wallpaper rotation"],
-    pl: ["Wstrzymaj zmian\u0119 tapet", "Wzn\xF3w zmian\u0119 tapet"],
-    fr: ["Suspendre le d\xE9filement", "Reprendre le d\xE9filement"],
-    es: ["Pausar la rotaci\xF3n de fondos", "Reanudar la rotaci\xF3n de fondos"],
-    pt: ["Pausar a rota\xE7\xE3o de fundos", "Retomar a rota\xE7\xE3o de fundos"]
-  };
-  function rotateWallpapers(section, lang, prepare2, reveal) {
-    const grid = section.querySelector(".sr-motifs");
-    const cards2 = [...grid.querySelectorAll("[data-motif]")];
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const events = new AbortController();
-    const options = { signal: events.signal };
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "sr-rotation";
-    section.querySelector(".sr-variants").append(toggle);
-    const labels3 = controls[lang] ?? controls.en;
-    let timer;
-    let generation = 0;
-    let visible = false;
-    let hovering = false;
-    const animations = /* @__PURE__ */ new Set();
-    function cancel() {
-      generation++;
-      clearTimeout(timer);
-      animations.forEach((a) => a.cancel());
-      animations.clear();
-    }
-    function schedule() {
-      cancel();
-      const paused = section.dataset.paused === "true";
-      toggle.hidden = reduced.matches;
-      toggle.dataset.paused = String(paused);
-      toggle.title = labels3[paused ? 1 : 0];
-      toggle.setAttribute("aria-label", toggle.title);
-      if (paused || reduced.matches || !visible || document.hidden || hovering || grid.matches(":focus-within")) return;
-      const token = generation;
-      timer = window.setTimeout(async () => {
-        if (document.querySelector("dialog[open]")) return schedule();
-        const next = await prepare2().catch(() => []);
-        if (token !== generation) return;
-        if (next.length !== cards2.length || document.querySelector("dialog[open]")) return schedule();
-        await Promise.all(cards2.map(async (card, i) => {
-          const turn = async (from, to, delay, easing) => {
-            const transform = (angle) => "perspective(650px) rotateY(" + angle + "deg)";
-            const animation = card.animate(
-              [{ transform: transform(from) }, { transform: transform(to) }],
-              { duration: 340, delay, easing }
-            );
-            animations.add(animation);
-            await animation.finished.catch(() => {
-            });
-            animations.delete(animation);
-          };
-          await turn(0, 90, i * 75, "ease-in");
-          if (token !== generation) return;
-          reveal(i, next[i]);
-          await turn(-90, 0, 0, "ease-out");
-        }));
-        if (token === generation) schedule();
-      }, 12e3);
-    }
-    toggle.onclick = () => {
-      const resume = section.dataset.paused === "true";
-      section.dataset.paused = String(!resume);
-      if (resume) delete section.dataset.selected;
-      schedule();
-    };
-    grid.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") {
-        hovering = true;
-        schedule();
-      }
-    }, options);
-    grid.addEventListener("pointerleave", () => {
-      hovering = false;
-      schedule();
-    }, options);
-    grid.addEventListener("focusin", cancel, options);
-    grid.addEventListener("focusout", () => queueMicrotask(() => {
-      if (!events.signal.aborted) schedule();
-    }), options);
-    document.addEventListener("visibilitychange", schedule, options);
-    reduced.addEventListener("change", schedule, options);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry || events.signal.aborted) return;
-      visible = entry.intersectionRatio >= 0.35;
-      schedule();
-    }, { threshold: 0.35 });
-    observer.observe(grid);
-    schedule();
-    return {
-      schedule,
-      dispose() {
-        events.abort();
-        observer.disconnect();
-        cancel();
-        toggle.remove();
-      }
-    };
-  }
-
-  // src/gallery-names.ts
-  var names = {
-    "de": {
-      "joyful": "Freudenreiche Geheimnisse",
-      "luminous": "Lichtreiche Geheimnisse",
-      "sorrowful": "Schmerzhafte Geheimnisse",
-      "glorious": "Glorreiche Geheimnisse",
-      "jezus": "Barmherziger Jesus",
-      "acutis": "Hl. Carlo Acutis",
-      "jp2": "Hl. Johannes Paul II.",
-      "faustina": "Hl. Faustina Kowalska",
-      "bernadette": "Hl. Bernadette Soubirous",
-      "therese": "Hl. Th\xE9r\xE8se von Lisieux",
-      "bosco": "Hl. Don Bosco",
-      "pio": "Hl. Pater Pio",
-      "teresa": "Hl. Mutter Teresa",
-      "kolbe": "Hl. Maximilian Kolbe",
-      "kolbe41": "Hl. Maximilian Kolbe \xB7 Auschwitz",
-      "joseph": "Hl. Josef von Nazaret",
-      "peter": "Hl. Petrus",
-      "paul": "Hl. Paulus",
-      "magdalene": "Hl. Maria Magdalena",
-      "augustine": "Hl. Augustinus von Hippo",
-      "nicholas": "Hl. Nikolaus von Myra",
-      "benedict": "Hl. Benedikt von Nursia",
-      "francis": "Hl. Franz von Assisi",
-      "anthony": "Hl. Antonius von Padua",
-      "clare": "Hl. Klara von Assisi",
-      "catherine": "Hl. Katharina von Siena",
-      "avila": "Hl. Teresa von \xC1vila",
-      "adalbert": "Hl. Adalbert von Prag",
-      "jadwiga": "Hl. Hedwig von Polen",
-      "stanislaus": "Hl. Stanislaus von Krakau"
-    },
-    "en": {
-      "joyful": "Joyful Mysteries",
-      "luminous": "Luminous Mysteries",
-      "sorrowful": "Sorrowful Mysteries",
-      "glorious": "Glorious Mysteries",
-      "jezus": "Divine Mercy",
-      "acutis": "St. Carlo Acutis",
-      "jp2": "St. John Paul II",
-      "faustina": "St. Faustina Kowalska",
-      "bernadette": "St. Bernadette Soubirous",
-      "therese": "St. Th\xE9r\xE8se of Lisieux",
-      "bosco": "St. John Bosco",
-      "pio": "St. Padre Pio",
-      "teresa": "St. Mother Teresa",
-      "kolbe": "St. Maximilian Kolbe",
-      "kolbe41": "St. Maximilian Kolbe \xB7 Auschwitz",
-      "joseph": "St. Joseph of Nazareth",
-      "peter": "St. Peter the Apostle",
-      "paul": "St. Paul the Apostle",
-      "magdalene": "St. Mary Magdalene",
-      "augustine": "St. Augustine of Hippo",
-      "nicholas": "St. Nicholas of Myra",
-      "benedict": "St. Benedict of Nursia",
-      "francis": "St. Francis of Assisi",
-      "anthony": "St. Anthony of Padua",
-      "clare": "St. Clare of Assisi",
-      "catherine": "St. Catherine of Siena",
-      "avila": "St. Teresa of \xC1vila",
-      "adalbert": "St. Adalbert of Prague",
-      "jadwiga": "St. Jadwiga of Poland",
-      "stanislaus": "St. Stanislaus of Krak\xF3w"
-    },
-    "pl": {
-      "joyful": "Tajemnice radosne",
-      "luminous": "Tajemnice \u015Bwiat\u0142a",
-      "sorrowful": "Tajemnice bolesne",
-      "glorious": "Tajemnice chwalebne",
-      "jezus": "Jezus Mi\u0142osierny",
-      "acutis": "\u015Bw. Carlo Acutis",
-      "jp2": "\u015Bw. Jan Pawe\u0142 II",
-      "faustina": "\u015Bw. Faustyna Kowalska",
-      "bernadette": "\u015Bw. Bernadetta Soubirous",
-      "therese": "\u015Bw. Teresa z Lisieux",
-      "bosco": "\u015Bw. Jan Bosko",
-      "pio": "\u015Bw. Ojciec Pio",
-      "teresa": "\u015Bw. Matka Teresa",
-      "kolbe": "\u015Bw. Maksymilian Kolbe",
-      "kolbe41": "\u015Bw. Maksymilian Kolbe \xB7 Auschwitz",
-      "joseph": "\u015Bw. J\xF3zef z Nazaretu",
-      "peter": "\u015Bw. Piotr Aposto\u0142",
-      "paul": "\u015Bw. Pawe\u0142 Aposto\u0142",
-      "magdalene": "\u015Bw. Maria Magdalena",
-      "augustine": "\u015Bw. Augustyn z Hippony",
-      "nicholas": "\u015Bw. Miko\u0142aj z Miry",
-      "benedict": "\u015Bw. Benedykt z Nursji",
-      "francis": "\u015Bw. Franciszek z Asy\u017Cu",
-      "anthony": "\u015Bw. Antoni z Padwy",
-      "clare": "\u015Bw. Klara z Asy\u017Cu",
-      "catherine": "\u015Bw. Katarzyna ze Sieny",
-      "avila": "\u015Bw. Teresa z \xC1vili",
-      "adalbert": "\u015Bw. Wojciech",
-      "jadwiga": "\u015Bw. Jadwiga Kr\xF3lowa",
-      "stanislaus": "\u015Bw. Stanis\u0142aw ze Szczepanowa"
-    },
-    "fr": {
-      "joyful": "Myst\xE8res joyeux",
-      "luminous": "Myst\xE8res lumineux",
-      "sorrowful": "Myst\xE8res douloureux",
-      "glorious": "Myst\xE8res glorieux",
-      "jezus": "J\xE9sus mis\xE9ricordieux",
-      "acutis": "St Carlo Acutis",
-      "jp2": "St Jean-Paul II",
-      "faustina": "Ste Faustine Kowalska",
-      "bernadette": "Ste Bernadette Soubirous",
-      "therese": "Ste Th\xE9r\xE8se de Lisieux",
-      "bosco": "St Jean Bosco",
-      "pio": "St Padre Pio",
-      "teresa": "Ste M\xE8re Teresa",
-      "kolbe": "St Maximilien Kolbe",
-      "kolbe41": "St Maximilien Kolbe \xB7 Auschwitz",
-      "joseph": "St Joseph de Nazareth",
-      "peter": "St Pierre ap\xF4tre",
-      "paul": "St Paul ap\xF4tre",
-      "magdalene": "Ste Marie Madeleine",
-      "augustine": "St Augustin d\u2019Hippone",
-      "nicholas": "St Nicolas de Myre",
-      "benedict": "St Beno\xEEt de Nursie",
-      "francis": "St Fran\xE7ois d\u2019Assise",
-      "anthony": "St Antoine de Padoue",
-      "clare": "Ste Claire d\u2019Assise",
-      "catherine": "Ste Catherine de Sienne",
-      "avila": "Ste Th\xE9r\xE8se d\u2019Avila",
-      "adalbert": "St Adalbert de Prague",
-      "jadwiga": "Ste Hedwige de Pologne",
-      "stanislaus": "St Stanislas de Cracovie"
-    },
-    "es": {
-      "joyful": "Misterios gozosos",
-      "luminous": "Misterios luminosos",
-      "sorrowful": "Misterios dolorosos",
-      "glorious": "Misterios gloriosos",
-      "jezus": "Jes\xFAs misericordioso",
-      "acutis": "S. Carlo Acutis",
-      "jp2": "S. Juan Pablo II",
-      "faustina": "Sta. Faustina Kowalska",
-      "bernadette": "Sta. Bernadette Soubirous",
-      "therese": "Sta. Teresa de Lisieux",
-      "bosco": "S. Juan Bosco",
-      "pio": "S. Padre P\xEDo",
-      "teresa": "Sta. Madre Teresa",
-      "kolbe": "S. Maximiliano Kolbe",
-      "kolbe41": "S. Maximiliano Kolbe \xB7 Auschwitz",
-      "joseph": "S. Jos\xE9 de Nazaret",
-      "peter": "S. Pedro ap\xF3stol",
-      "paul": "S. Pablo ap\xF3stol",
-      "magdalene": "Sta. Mar\xEDa Magdalena",
-      "augustine": "S. Agust\xEDn de Hipona",
-      "nicholas": "S. Nicol\xE1s de Mira",
-      "benedict": "S. Benito de Nursia",
-      "francis": "S. Francisco de As\xEDs",
-      "anthony": "S. Antonio de Padua",
-      "clare": "Sta. Clara de As\xEDs",
-      "catherine": "Sta. Catalina de Siena",
-      "avila": "Sta. Teresa de \xC1vila",
-      "adalbert": "S. Adalberto de Praga",
-      "jadwiga": "Sta. Eduviges de Polonia",
-      "stanislaus": "S. Estanislao de Cracovia"
-    },
-    "pt": {
-      "joyful": "Mist\xE9rios gozosos",
-      "luminous": "Mist\xE9rios luminosos",
-      "sorrowful": "Mist\xE9rios dolorosos",
-      "glorious": "Mist\xE9rios gloriosos",
-      "jezus": "Jesus misericordioso",
-      "acutis": "S. Carlo Acutis",
-      "jp2": "S. Jo\xE3o Paulo II",
-      "faustina": "Sta. Faustina Kowalska",
-      "bernadette": "Sta. Bernadette Soubirous",
-      "therese": "Sta. Teresa de Lisieux",
-      "bosco": "S. Jo\xE3o Bosco",
-      "pio": "S. Padre Pio",
-      "teresa": "Sta. Madre Teresa",
-      "kolbe": "S. Maximiliano Kolbe",
-      "kolbe41": "S. Maximiliano Kolbe \xB7 Auschwitz",
-      "joseph": "S. Jos\xE9 de Nazar\xE9",
-      "peter": "S. Pedro Ap\xF3stolo",
-      "paul": "S. Paulo Ap\xF3stolo",
-      "magdalene": "Sta. Maria Madalena",
-      "augustine": "S. Agostinho de Hipona",
-      "nicholas": "S. Nicolau de Mira",
-      "benedict": "S. Bento de N\xFArsia",
-      "francis": "S. Francisco de Assis",
-      "anthony": "S. Ant\xF3nio de P\xE1dua",
-      "clare": "Sta. Clara de Assis",
-      "catherine": "Sta. Catarina de Sena",
-      "avila": "Sta. Teresa de \xC1vila",
-      "adalbert": "S. Adalberto de Praga",
-      "jadwiga": "Sta. Jadwiga da Pol\xF3nia",
-      "stanislaus": "S. Estanislau de Crac\xF3via"
-    }
-  };
-
-  // src/wallpapers.ts
-  var copy2 = {
-    de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
-    pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
-    en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
-    fr: ["Une image pour votre pri\xE8re", "En p\xE8lerinage \xE0 Lourdes ou \xE0 F\xE1tima ? Choisissez le sanctuaire comme fond d\u2019\xE9cran. Si vous demandez \xE0 un saint d\u2019interc\xE9der pour vous, son image peut accompagner votre pri\xE8re.", "Peinture", "Graphique", "Jean-Paul II", "Choisir dans le tableau de bord", "Connectez votre chapelet et ouvrez la galerie de fonds. Votre image sera d\xE9j\xE0 s\xE9lectionn\xE9e."],
-    es: ["Una imagen para tu oraci\xF3n", "\xBFPeregrinas a Lourdes o F\xE1tima? Elige el santuario como fondo. Si pides la intercesi\xF3n de un santo, su imagen puede acompa\xF1arte al rezar.", "Pict\xF3rico", "Gr\xE1fico", "Juan Pablo II", "Elegir en el panel", "Conecta tu rosario y abre la galer\xEDa de fondos. Tu imagen ya estar\xE1 seleccionada."],
-    pt: ["Uma imagem para a tua ora\xE7\xE3o", "Vais em peregrina\xE7\xE3o a Lourdes ou F\xE1tima? Escolhe o santu\xE1rio como fundo. Se pedires a intercess\xE3o de um santo, a sua imagem pode acompanhar a tua ora\xE7\xE3o.", "Pintura", "Gr\xE1fico", "Jo\xE3o Paulo II", "Escolher no painel", "Liga o teu ros\xE1rio e abre a galeria de fundos. A tua imagem j\xE1 estar\xE1 selecionada."]
-  };
-  var requests = {
-    de: ["Fehlt dir eine Heilige oder ein Heiliger?", "Schlag uns auf GitHub ein Motiv vor.", "Wir versuchen, es in die Galerie aufzunehmen."],
-    en: ["Is a saint missing?", "Suggest a wallpaper on GitHub.", "We\u2019ll do our best to add it to the gallery."],
-    pl: ["Brakuje Ci wizerunku \u015Bwi\u0119tej lub \u015Bwi\u0119tego?", "Zaproponuj go na GitHubie.", "Postaramy si\u0119 doda\u0107 go do galerii."],
-    fr: ["Il manque une sainte ou un saint ?", "Proposez une illustration sur GitHub.", "Nous essaierons de l\u2019ajouter \xE0 la galerie."],
-    es: ["\xBFEchas en falta a alguna santa o alg\xFAn santo?", "Prop\xF3n una imagen en GitHub.", "Intentaremos a\xF1adirla a la galer\xEDa."],
-    pt: ["Falta alguma santa ou algum santo?", "Sugere uma imagem no GitHub.", "Vamos tentar inclu\xED-la na galeria."]
-  };
-  function sampleMotifs(pictures, count) {
-    const groups = /* @__PURE__ */ new Map();
-    for (const { id, category, sources } of pictures) {
-      if (!category || !sources["368x448"] || id.endsWith("-graphic")) continue;
-      if (!groups.has(category)) groups.set(category, []);
-      groups.get(category).push(id);
-    }
-    function draw(pool) {
-      return pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-    }
-    const chosen = Array.from(groups.values(), draw);
-    const rest = [...groups.values()].flat();
-    while (chosen.length < count && rest.length) chosen.push(draw(rest));
-    return Array.from({ length: Math.min(count, chosen.length) }, () => draw(chosen));
-  }
-  var selection;
-  var rotation;
-  function wallpaperPreview(lang, pictures = [], fallbackLabels = []) {
-    const section = document.getElementById("wallpapers");
-    if (!section) return;
-    rotation?.dispose();
-    rotation = void 0;
-    const [title, body, painted, graphic, pope, action, help] = copy2[lang] ?? copy2.en;
-    section.querySelector("h2").textContent = title;
-    section.querySelector("p").textContent = body;
-    section.querySelector("small").textContent = help;
-    const request = requests[lang] ?? requests.en;
-    section.querySelectorAll(".sr-saint-request > *").forEach((el, i) => el.textContent = request[i]);
-    const preview = section.querySelector("figure img");
-    const link = section.querySelector(":scope > div > a");
-    const items = section.querySelectorAll("[data-motif]");
-    const styles = section.querySelectorAll("[data-style]");
-    const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: names[lang]?.acutis ?? "St. Carlo Acutis", jp2: names[lang]?.jp2 ?? "St. " + pope, faustina: names[lang]?.faustina ?? "St. Faustina Kowalska" };
-    const catalog = new Map(pictures.map((p) => [p.id, p]));
-    if (pictures.length && !selection) {
-      const sample = sampleMotifs(pictures, items.length);
-      if (sample.length === items.length && !section.dataset.selected) selection = sample;
-    }
-    if (selection) items.forEach((button, i) => button.dataset.motif = selection[i]);
-    function display(img, id) {
-      const suffix = section.dataset.variant === "graphic" ? "-graphic" : "";
-      const pic = catalog.get(id + suffix) ?? catalog.get(id);
-      const key = pic?.id ?? id + suffix;
-      const title2 = pic?.title ?? names2[id];
-      const src = pic?.sources["368x448"] ?? "design/wallpapers/" + key + ".webp";
-      if (img.getAttribute("src") !== src) {
-        img.onerror = pic ? () => {
-          img.onerror = null;
-          img.src = src.startsWith("https://raw.githubusercontent.com/") ? "https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/" + key + ".png" : "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/" + (key.endsWith("-graphic") ? "graphic/" : "") + id + ".png";
-        } : null;
-        img.src = src;
-      }
-      const fallback = fallbackLabels[["fatima", "czestochowa", "lourdes"].includes(id) ? 1 : 4];
-      return { title: title2, key, pic, category: pic ? pic.categoryTitles.join(" \xB7 ") : fallback };
-    }
-    function render() {
-      const current = section.dataset.selected || items[0].dataset.motif;
-      const mode = section.dataset.variant || "painted";
-      const suffix = mode === "graphic" ? "-graphic" : "";
-      for (const button of styles) {
-        button.setAttribute("aria-pressed", String(button.dataset.style === mode));
-        button.textContent = button.dataset.style === "graphic" ? graphic : painted;
-      }
-      for (const button of items) {
-        const id = button.dataset.motif;
-        button.setAttribute("aria-pressed", String(id === current));
-        button.querySelector("span").textContent = display(button.querySelector("img"), id).title;
-      }
-      const selected = display(preview, current);
-      preview.alt = selected.title;
-      const hasStyles = !catalog.size || catalog.has(current + "-graphic");
-      const caption = section.querySelector("figcaption [aria-live]");
-      caption.setAttribute("aria-live", section.dataset.selected ? "polite" : "off");
-      caption.textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
-      if (selected.category) {
-        const categories2 = document.createElement("span");
-        categories2.className = "sr-motif-category";
-        categories2.textContent = selected.category;
-        caption.append(categories2);
-      }
-      const article = document.createElement("a");
-      article.className = "sr-biography";
-      showBiography(preview, article, selected.pic, lang);
-      if (!article.hidden) caption.append(article);
-      link.textContent = action;
-      const url = new URL(link.href);
-      url.searchParams.set("lang", lang);
-      url.searchParams.set("wallpaper", selected.key);
-      link.href = url.href;
-    }
-    for (const button of items) button.onclick = () => {
-      section.dataset.selected = button.dataset.motif;
-      section.dataset.paused = "true";
-      rotation?.schedule();
-      render();
-    };
-    for (const button of styles) button.onclick = () => {
-      section.dataset.variant = button.dataset.style;
-      rotation?.schedule();
-      render();
-    };
-    render();
-    if (!selection || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
-    rotation = rotateWallpapers(section, lang, async () => {
-      const current = new Set(selection);
-      const next = sampleMotifs(pictures.filter((p) => !current.has(p.id)), items.length);
-      await Promise.all(next.map((id) => {
-        const img = new Image();
-        display(img, id);
-        return img.decode();
-      }));
-      return next;
-    }, (index, id) => {
-      selection[index] = id;
-      items[index].dataset.motif = id;
-      render();
-    });
-  }
-
-  // src/gallery.ts
-  var strings = {
-    de: {
-      open: "Alle Hintergr\xFCnde ansehen",
-      title: "Hintergrundgalerie",
-      search: "Name, Ort oder Motiv suchen",
-      style: "Stil",
-      categories: ["Alle", "Maria", "Jesus", "Geheimnisse", "Heilige", "Pfarrei"],
-      styles: ["Alle Stile", "Malerisch", "Grafisch"],
-      close: "Schlie\xDFen",
-      next: "N\xE4chstes Bild",
-      previous: "Vorheriges Bild",
-      format: "Bildformat",
-      count: "Bilder",
-      empty: "Keine passenden Bilder gefunden.",
-      reset: "Filter zur\xFCcksetzen",
-      loading: "Bilder werden geladen \u2026",
-      error: "Die Bilder konnten nicht geladen werden.",
-      retry: "Erneut versuchen"
-    },
-    pl: {
-      open: "Zobacz wszystkie tapety",
-      title: "Galeria tapet",
-      search: "Szukaj imienia, miejsca lub motywu",
-      style: "Styl",
-      categories: ["Wszystkie", "Maryja", "Jezus", "Tajemnice", "\u015Awi\u0119ci", "Parafia"],
-      styles: ["Wszystkie style", "Malarskie", "Graficzne"],
-      close: "Zamknij",
-      next: "Nast\u0119pny obraz",
-      previous: "Poprzedni obraz",
-      format: "Format obrazu",
-      count: "Obrazy",
-      empty: "Brak pasuj\u0105cych obraz\xF3w.",
-      reset: "Wyczy\u015B\u0107 filtry",
-      loading: "\u0141adowanie obraz\xF3w\u2026",
-      error: "Nie uda\u0142o si\u0119 wczyta\u0107 obraz\xF3w.",
-      retry: "Spr\xF3buj ponownie"
-    },
-    en: {
-      open: "View all wallpapers",
-      title: "Wallpaper gallery",
-      search: "Search by name, place or subject",
-      style: "Style",
-      categories: ["All", "Mary", "Jesus", "Mysteries", "Saints", "Parish"],
-      styles: ["All styles", "Painted", "Graphic"],
-      close: "Close",
-      next: "Next image",
-      previous: "Previous image",
-      format: "Image format",
-      count: "Images",
-      empty: "No matching images.",
-      reset: "Clear filters",
-      loading: "Loading images\u2026",
-      error: "Could not load the images.",
-      retry: "Try again"
-    },
-    fr: {
-      open: "Voir tous les fonds d\u2019\xE9cran",
-      title: "Galerie de fonds d\u2019\xE9cran",
-      search: "Nom, lieu ou th\xE8me",
-      style: "Style",
-      categories: ["Tous", "Marie", "J\xE9sus", "Myst\xE8res", "Saints", "Paroisse"],
-      styles: ["Tous les styles", "Peinture", "Graphique"],
-      close: "Fermer",
-      next: "Image suivante",
-      previous: "Image pr\xE9c\xE9dente",
-      format: "Format de l\u2019image",
-      count: "Images",
-      empty: "Aucune image ne correspond.",
-      reset: "R\xE9initialiser les filtres",
-      loading: "Chargement des images\u2026",
-      error: "Impossible de charger les images.",
-      retry: "R\xE9essayer"
-    },
-    es: {
-      open: "Ver todos los fondos de pantalla",
-      title: "Galer\xEDa de fondos",
-      search: "Buscar por nombre, lugar o tema",
-      style: "Estilo",
-      categories: ["Todos", "Mar\xEDa", "Jes\xFAs", "Misterios", "Santos", "Parroquia"],
-      styles: ["Todos los estilos", "Pict\xF3rico", "Gr\xE1fico"],
-      close: "Cerrar",
-      next: "Imagen siguiente",
-      previous: "Imagen anterior",
-      format: "Formato de imagen",
-      count: "Im\xE1genes",
-      empty: "No se han encontrado im\xE1genes.",
-      reset: "Quitar filtros",
-      loading: "Cargando im\xE1genes\u2026",
-      error: "No se pudieron cargar las im\xE1genes.",
-      retry: "Reintentar"
-    },
-    pt: {
-      open: "Ver todos os fundos de ecr\xE3",
-      title: "Galeria de fundos",
-      search: "Pesquisar nome, lugar ou tema",
-      style: "Estilo",
-      categories: ["Todos", "Maria", "Jesus", "Mist\xE9rios", "Santos", "Par\xF3quia"],
-      styles: ["Todos os estilos", "Pintura", "Gr\xE1fico"],
-      close: "Fechar",
-      next: "Imagem seguinte",
-      previous: "Imagem anterior",
-      format: "Formato da imagem",
-      count: "Imagens",
-      empty: "N\xE3o foram encontradas imagens.",
-      reset: "Limpar filtros",
-      loading: "A carregar imagens\u2026",
-      error: "N\xE3o foi poss\xEDvel carregar as imagens.",
-      retry: "Tentar novamente"
-    }
-  };
-  var places = {
-    fatima: "F\xE1tima",
-    guadalupe: "Guadalupe",
-    czestochowa: "Cz\u0119stochowa",
-    medjugorje: "Me\u0111ugorje",
-    neviges: "Neviges",
-    gietrzwald: "Gietrzwa\u0142d",
-    lasalette: "La Salette",
-    lourdes: "Lourdes",
-    pmkdus: "PMK D\xFCsseldorf"
-  };
-  var sizes = ["368x448", "466", "448x368", "240"];
-  var installer = "https://drlechk.github.io/smartrosary-web-installer/";
-  var repository = "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/";
-  function collectImages(data, base2) {
-    const entries = /* @__PURE__ */ new Map();
-    for (const size of sizes) {
-      for (const row of data[size] ?? []) {
-        if (row.id === "zywyrozaniec" || !/^[\w-]+$/.test(row.id) || typeof row.label !== "string") continue;
-        const address = new URL(row.url, base2);
-        if (!address.href.startsWith(base2) || !address.pathname.endsWith(".png")) continue;
-        const item = entries.get(row.id) ?? { id: row.id, label: row.label, infoUrl: row.infoUrl, infoGroup: row.infoGroup, category: row.category, name: row.name, names: row.names, sources: {} };
-        item.category ??= row.category;
-        item.sources[size] = address.href;
-        entries.set(row.id, item);
-      }
-    }
-    return [...entries.values()];
-  }
-  var categories = [];
-  function categoryRows(data) {
-    if (data?.version !== 1 || !Array.isArray(data.categories)) return [];
-    const seen = /* @__PURE__ */ new Set(["all"]);
-    return data.categories.filter((row) => {
-      if (!/^[a-z][a-z0-9_-]*$/.test(row?.id || "") || seen.has(row.id) || typeof row.names?.en !== "string" || row.include && !Array.isArray(row.include)) return false;
-      seen.add(row.id);
-      return true;
-    });
-  }
-  function groupLabels(lang, groups = categories) {
-    const local = strings[lang].categories;
-    return groups.length ? [local[0], ...groups.map((g) => g.names[lang] || g.names.en)] : local;
-  }
-  async function loadGallery() {
-    for (const [root, file] of [[repository, "manifest.json"], [installer, "wallpaper/gallery/catalog.json"]]) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 9e3);
-      try {
-        const options = { signal: controller.signal, cache: "no-cache" };
-        const [response, groups] = await Promise.all([
-          fetch(root + file, options),
-          fetch(root + file.replace(/[^/]+$/, "categories.json"), { ...options, signal: AbortSignal.timeout(4e3) }).then((r) => r.ok ? r.json() : null).then(categoryRows).catch(() => [])
-        ]);
-        if (!response.ok) continue;
-        const entries = collectImages(await response.json(), root);
-        if (entries.length) {
-          categories = groups;
-          return entries;
-        }
-      } catch {
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-    return [];
-  }
-  function fold(input) {
-    return input.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\u0142", "l").replaceAll("\u0111", "d");
-  }
-  function describe(entry, lang, groups = categories) {
-    const id = entry.id.replace(/-graphic$/, "");
-    const style = id === entry.id ? 1 : 2;
-    const legacy = entry.category === "mary" ? 1 : entry.category === "jesus" ? 2 : entry.category === "mysteries" ? 3 : entry.category === "saints" ? 4 : entry.category === "community" ? 5 : id === "pmkdus" ? 5 : places[id] ? 1 : id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : names.en?.[id] ? 4 : 0;
-    const key = entry.category ?? ["", "mary", "jesus", "mysteries", "saints", "community"][legacy];
-    const memberships = groups.length ? groups.flatMap((g, i) => g.id === key || g.include?.includes(id) ? [i + 1] : []) : [legacy];
-    const category = memberships[0] ?? 0;
-    const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
-    const t = strings[lang];
-    const labels3 = groupLabels(lang, groups);
-    const categoryTitles = memberships.flatMap((i) => i && labels3[i] ? [labels3[i]] : []);
-    const keywords = fold([
-      title,
-      id,
-      entry.label,
-      ...categoryTitles,
-      t.styles[style],
-      ...Object.values(entry.names ?? {}),
-      ...Object.values(names).map((list) => list[id])
-    ].join(" "));
-    return { ...entry, category, memberships, categoryTitles, style, title, keywords };
-  }
-  function create(parent, tag, cls = "", text = "") {
-    const el = document.createElement(tag);
-    if (cls) el.className = cls;
-    el.textContent = text;
-    parent.append(el);
-    return el;
-  }
-  function popup(cls, heading, closeLabel) {
-    const dialog = create(document.body, "dialog", "sr-gallery " + cls);
-    const header = create(dialog, "div", "sr-pop-head");
-    const title = create(header, "h2", "", heading);
-    title.id = cls + "-title";
-    dialog.setAttribute("aria-labelledby", title.id);
-    const badge = document.querySelector(".sr-wallpapers .sr-ai");
-    if (badge) header.append(badge.cloneNode(true));
-    const close = create(header, "button", "", "\xD7");
-    close.setAttribute("aria-label", closeLabel);
-    close.onclick = () => dialog.close();
-    dialog.addEventListener("close", () => dialog.remove(), { once: true });
-    return { dialog, title };
-  }
-  function showImage(img, entry, size) {
-    img.alt = entry.title;
-    const src = entry.sources[size];
-    img.onerror = () => {
-      img.onerror = null;
-      if (src.startsWith(installer)) {
-        const path = entry.id.replace(/-graphic$/, "") + ".png";
-        img.src = repository + "img-" + size + "-png/" + (entry.style === 2 ? "graphic/" : "") + path;
-      }
-    };
-    img.src = src;
-  }
-  function view(pictures, index, t, lang) {
-    const { dialog, title } = popup("sr-view", "", t.close);
-    const stage = create(dialog, "div", "sr-stage");
-    const previous = create(stage, "button", "", "\u2039");
-    const img = create(stage, "img");
-    const next = create(stage, "button", "", "\u203A");
-    previous.setAttribute("aria-label", t.previous);
-    next.setAttribute("aria-label", t.next);
-    previous.disabled = next.disabled = pictures.length < 2;
-    const article = create(dialog, "a", "sr-biography");
-    const bottom = create(dialog, "div", "sr-view-bottom");
-    const caption = create(bottom, "span");
-    caption.setAttribute("aria-live", "polite");
-    const format = create(bottom, "select");
-    format.setAttribute("aria-label", t.format);
-    let preferred = "368x448";
-    function move(delta) {
-      index = (index + delta + pictures.length) % pictures.length;
-      const picture = pictures[index];
-      const available = sizes.filter((s) => picture.sources[s]);
-      const size = available.includes(preferred) ? preferred : available[0];
-      title.textContent = picture.title;
-      caption.textContent = [...picture.categoryTitles, t.styles[picture.style]].join(" \xB7 ") + " \xB7 " + (index + 1) + " / " + pictures.length;
-      format.replaceChildren(...available.map((s) => new Option(s.includes("x") ? s.replace("x", " \xD7 ") : "\u25CB " + s, s)));
-      format.value = size;
-      format.disabled = available.length === 1;
-      showImage(img, picture, size);
-      showBiography(img, article, picture, lang);
-      img.classList.toggle("sr-round", size === "240" || size === "466");
-    }
-    format.onchange = () => {
-      preferred = format.value;
-      move(0);
-    };
-    previous.onclick = () => move(-1);
-    next.onclick = () => move(1);
-    dialog.onkeydown = (event) => {
-      if (event.target === format) return;
-      if (event.key === "ArrowRight") move(1);
-      if (event.key === "ArrowLeft") move(-1);
-    };
-    let start = 0;
-    img.ontouchstart = (e) => {
-      start = e.touches[0].clientX;
-    };
-    img.ontouchend = (e) => {
-      const distance = e.changedTouches[0].clientX - start;
-      if (Math.abs(distance) > 50) {
-        if (e.cancelable) e.preventDefault();
-        move(distance > 0 ? -1 : 1);
-      }
-    };
-    move(0);
-    dialog.showModal();
-  }
-  var pending;
-  function getCatalog() {
-    return pending ??= loadGallery().then((items) => {
-      if (!items.length) pending = void 0;
-      return items;
-    });
-  }
-  function browse(lang, initial = 0) {
-    const t = strings[lang];
-    const { dialog } = popup("sr-browse", t.title, t.close);
-    const tools = create(dialog, "div", "sr-filters");
-    const search = create(create(tools, "label", "sr-wall-search"), "input");
-    search.type = "search";
-    search.enterKeyHint = "search";
-    search.onkeydown = (event) => {
-      if (event.key === "Enter" && !event.isComposing) search.blur();
-    };
-    search.placeholder = t.search;
-    search.setAttribute("aria-label", t.search);
-    const styles = create(tools, "select");
-    styles.setAttribute("aria-label", t.style);
-    t.styles.forEach((s, i) => styles.add(new Option(s, String(i))));
-    const tabs = create(dialog, "div", "sr-categories");
-    let category = initial;
-    const buttons = [];
-    function buildTabs() {
-      buttons.length = 0;
-      tabs.replaceChildren();
-      groupLabels(lang).forEach((label, i) => {
-        const button = create(tabs, "button", "", label);
-        const badge = create(button, "b", "sr-count");
-        badge.setAttribute("aria-hidden", "true");
-        button.onclick = () => {
-          category = i;
-          filter();
-        };
-        buttons.push(button);
-      });
-      tabs.append(count);
-    }
-    const count = create(tabs, "span");
-    count.setAttribute("role", "status");
-    const grid = create(dialog, "div", "sr-wall-grid");
-    const notice = create(dialog, "div", "sr-notice");
-    const message = create(notice, "p");
-    message.setAttribute("role", "status");
-    const action = create(notice, "button");
-    let items = [];
-    function filter() {
-      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === category)));
-      if (!items.length) return;
-      const words = fold(search.value.trim()).split(/\s+/);
-      const style = Number(styles.value);
-      const matches = items.filter((pic) => (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
-      buttons.forEach((button, i) => {
-        const n = i ? matches.filter((pic) => pic.memberships.includes(i)).length : matches.length;
-        button.querySelector("b").textContent = "(" + n + ")";
-        button.setAttribute("aria-description", t.count + " \xB7 " + n);
-      });
-      const results = category ? matches.filter((pic) => pic.memberships.includes(category)) : matches;
-      count.textContent = t.count + " \xB7 " + results.length;
-      grid.hidden = !results.length;
-      notice.hidden = !!results.length;
-      message.textContent = t.empty;
-      action.textContent = t.reset;
-      action.onclick = () => {
-        category = 0;
-        search.value = "";
-        styles.value = "0";
-        filter();
-        search.focus();
-      };
-      grid.replaceChildren();
-      results.forEach((pic, i) => {
-        const card = create(grid, "button");
-        const img = create(card, "img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        showImage(img, pic, pic.sources["240"] ? "240" : sizes.find((s) => pic.sources[s]));
-        img.alt = "";
-        create(card, "strong", "", pic.title);
-        create(card, "span", "", t.styles[pic.style]);
-        card.onclick = () => view(results, i, t, lang);
-      });
-      grid.scrollTop = 0;
-      if (dialog.scrollTop && results.length) {
-        const overlap = tools.getBoundingClientRect().bottom - grid.getBoundingClientRect().top;
-        if (overlap > 0) dialog.scrollTop -= overlap;
-      }
-    }
-    async function load() {
-      action.hidden = true;
-      message.textContent = t.loading;
-      const catalog = await getCatalog();
-      if (!dialog.open) return;
-      action.hidden = false;
-      if (!catalog.length) {
-        message.textContent = t.error;
-        action.textContent = t.retry;
-        action.onclick = load;
-        return;
-      }
-      buildTabs();
-      const compare = new Intl.Collator(lang);
-      items = catalog.map((entry) => describe(entry, lang)).sort((a, b) => a.category - b.category || compare.compare(a.title, b.title) || a.style - b.style);
-      filter();
-    }
-    search.oninput = filter;
-    styles.onchange = filter;
-    grid.hidden = true;
-    filter();
-    dialog.showModal();
-    void load();
-  }
-  function initGallery() {
-    const open = document.querySelector("#browse-wallpapers");
-    if (!open) return;
-    const summary = create(open.parentElement, "div", "sr-counts");
-    open.before(summary);
-    const total = create(open, "b", "sr-count");
-    let initialized = false;
-    translated((locale2) => {
-      const lang = locale2 === "it" || locale2 === "la" ? "en" : locale2;
-      if (!initialized) wallpaperPreview(lang, [], groupLabels(lang, []));
-      open.querySelector("span").textContent = strings[lang].open;
-      open.onclick = () => browse(lang);
-      open.hidden = false;
-      void getCatalog().then((entries) => {
-        if (!entries.length) return;
-        const pictures = entries.map((e) => describe(e, lang));
-        initialized = true;
-        wallpaperPreview(lang, pictures, groupLabels(lang, []));
-        total.textContent = "(" + pictures.length + ")";
-        summary.replaceChildren();
-        groupLabels(lang).forEach((label, i) => {
-          if (!i) return;
-          const n = pictures.filter((pic) => pic.memberships.includes(i)).length;
-          if (!n) return;
-          const link = create(summary, "button", "", label);
-          link.type = "button";
-          link.setAttribute("aria-haspopup", "dialog");
-          create(link, "b", "sr-count", "(" + n + ")");
-          link.onclick = () => browse(lang, i);
-        });
-      });
-    });
   }
 
   // src/voice-samples.ts
@@ -3573,8 +3687,8 @@
       if (anchor.getAttribute("href")?.startsWith("#")) continue;
       const url = new URL(anchor.href, location.href);
       const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
-      const local = root.dataset.site === "landing-page" && url.origin === location.origin;
-      if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
+      const local2 = root.dataset.site === "landing-page" && url.origin === location.origin;
+      if (!(published || local2) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
       const page = url.pathname.match(/^\/smartrosary\/(?:(app|privacy|about)(?:-[a-z]{2})?\.html|[a-z]{2}\.html)?$/);
       if (published && page && root.dataset.locale) {
         url.pathname = "/smartrosary/" + (page[1] ? page[1] + "-" : "") + lang + ".html";

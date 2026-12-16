@@ -54,11 +54,15 @@ const places:Record<string,string> = {
 };
 const sizes=['368x448','466','448x368','240'] as const;
 type Size=typeof sizes[number];
-type Metadata=Biography & {category?:string,name?:string,names?:Record<string,string>};
+type HeroData = false | {
+  image?:string, place?:string, country?:string, gender?:'m'|'f', blessed?:boolean,
+  memorial?:boolean, text?:Record<string,unknown>
+};
+type Metadata=Biography & {hero?:HeroData,category?:string,name?:string,names?:Record<string,string>};
 type Row=Metadata & {id:string,label:string,url:string};
-type Entry = Metadata & {id:string, label:string, sources:Partial<Record<Size,string>>};
+export type Entry = Metadata & {id:string, label:string, sources:Partial<Record<Size,string>>};
 const installer='https://drlechk.github.io/smartrosary-web-installer/';
-const repository='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
+export const repository='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
 
 export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
   const entries=new Map<string,Entry>();
@@ -69,6 +73,11 @@ export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
       if(!address.href.startsWith(base) || !address.pathname.endsWith('.png')) continue;
       const item:Entry=entries.get(row.id) ?? {id:row.id,label:row.label,infoUrl:row.infoUrl,infoGroup:row.infoGroup,category:row.category,name:row.name,names:row.names,sources:{}};
       item.category ??= row.category;
+      if(row.hero!==undefined && (size==='466' || item.hero===undefined)) item.hero=row.hero;
+      if(size==='466'){
+        item.name=row.name??item.name;
+        item.names=row.names??item.names;
+      }
       item.sources[size]=address.href;
       entries.set(row.id,item);
     }
@@ -222,7 +231,7 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language],lang:La
 }
 
 let pending:Promise<Entry[]>|undefined;
-function getCatalog(){
+export function getCatalog(){
   return pending ??= loadGallery().then(items=>{
     if(!items.length)pending=undefined;
     return items;
