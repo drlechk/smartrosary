@@ -118,7 +118,11 @@ function search(html, page, locale, {title,description,alt}) {
 function withStoryLinks(html) {
   const title = JSON.parse(read(storyRoot+'/pl.json')).about;
   const link = '<a href="about.html" data-i18n="about">'+escape(title)+'</a>';
-  return html.replace(/^( +)(.*data-i18n="mobileApp".*)$/gm, (_,indent,item) =>
+  const philosophy = `<div class="sr-philosophy">
+          <p data-i18n="philosophy">Chcę, by w codziennym życiu łatwiej było znaleźć chwilę na różaniec. Dlatego udostępniam Smart Rosary bezpłatnie.</p>
+          <a data-i18n="philosophyLink" href="about.html">Więcej o nas i naszej filozofii</a>
+        </div>`;
+  return html.replace('<!-- project-philosophy -->',philosophy).replace(/^( +)(.*data-i18n="mobileApp".*)$/gm, (_,indent,item) =>
     indent+item+'\n'+indent+(item.startsWith('<li>') ? '<li>'+link+'</li>' : link));
 }
 

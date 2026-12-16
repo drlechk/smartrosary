@@ -310,10 +310,18 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
 .sr-contribute {border-bottom:0; display:grid; grid-template-columns:2fr 1fr; gap:clamp(24px,5vw,64px); align-items:center}
 .sr-coffee {padding-inline-start:clamp(24px,4vw,48px); border-inline-start:1px solid var(--sr-line)}
 .sr-coffee p {margin:0 0 16px; text-wrap:pretty}
-.sr-coffee a {background:#ffdd00; color:#211b12; border-radius:12px; min-height:46px; padding:10px 18px; font-weight:800}
-.sr-coffee a::after {content:none}
-.sr-coffee a:hover {background:#ffe640}
-.sr-coffee a:focus-visible {outline:3px solid var(--sr-blue); outline-offset:4px}
+.sr-coffee > a {background:#ffdd00; color:#211b12; border-radius:12px; min-height:46px; padding:10px 18px; font-weight:800}
+.sr-coffee > a::after {content:none}
+.sr-coffee > a:hover {background:#ffe640}
+.sr-coffee > a:focus-visible {outline:3px solid var(--sr-blue); outline-offset:4px}
+@media(min-width:761px) {
+  .sr-contribute:has(.sr-philosophy) {grid-template-columns:1.35fr 1fr}
+}
+.sr-philosophy {border-top:1px solid var(--sr-line); margin-top:20px; padding-top:16px}
+.sr-philosophy p {margin-bottom:4px}
+.sr-philosophy a {display:inline; text-wrap:balance; line-height:1.7}
+.sr-philosophy a::after {content:"\00a0→"}
+.sr-philosophy a:hover {text-decoration:underline}
 @media(max-width:760px) {
   .sr-contribute {grid-template-columns:1fr; gap:16px}
   .sr-coffee {border-inline-start:0; padding-inline-start:0}

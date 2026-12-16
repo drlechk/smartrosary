@@ -15,7 +15,7 @@ test('personal pages, assets and links are only included on the official site', 
     const file = 'about-'+lang+'.html';
     assert.equal(existsSync('dist/'+file),official,file);
     const home = readFileSync('dist/'+lang+'.html','utf8');
-    assert.equal(home.split('href="'+file+'"').length-1,official?3:0);
+    assert.equal(home.split('href="'+file+'"').length-1,official?4:0);
     for(const prefix of ['app-', 'privacy-']) {
       const page = readFileSync('dist/'+prefix+lang+'.html','utf8');
       assert.equal(page.includes('data-story-about href="'+file+'"'),official);
@@ -176,6 +176,15 @@ test('coffee links explain where the money goes in each language', async () => {
       const section = window.document.querySelector(prefix ? '#danke' : '.sr-coffee');
       const coffee = section.querySelector('a[href="https://buymeacoffee.com/drlechk"]');
       assert.ok(coffee, file);
+      if (!prefix) {
+        const story = section.querySelector('.sr-philosophy');
+        assert.equal(!!story, official);
+        if (official) {
+          assert.equal(story.querySelector('a').getAttribute('href'), 'about-'+lang+'.html');
+          assert.match(story.querySelector('p').textContent, /Smart Rosary/);
+          assert.equal(story.previousElementSibling,coffee);
+        }
+      }
       assert.ok(section.querySelector(prefix ? 'p:has(a)' : 'p').textContent.includes(parish), file);
       window.close();
     }
