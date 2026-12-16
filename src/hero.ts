@@ -62,10 +62,11 @@ async function prepare(visit: Visit, ring: SVGElement) {
   panel.append(copy, art);
   const frame = element('div', 'sr-portrait');
   if (!windows) art.append(frame);
-  const images = group.map(({id}) => {
+  const images = group.map(({id, blessed}) => {
     const img = new Image();
     img.alt = '';
-    img.src = 'design/hero/' + id + '.webp' + (category === 'mary' ? '?v=round-2' : '');
+    const version = blessed ? '?v=portrait-2' : category === 'mary' ? '?v=round-2' : '';
+    img.src = 'design/hero/' + id + '.webp' + version;
     if (windows) {
       const arch = element('div', 'sr-portrait');
       arch.append(img);
