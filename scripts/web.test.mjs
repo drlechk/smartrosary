@@ -22,6 +22,32 @@ test('release includes the theme, license, local dependencies and all entry poin
   }
 });
 
+test('share links keep each language, its public card and its destination together', () => {
+  const base = 'https://drlechk.github.io/smartrosary/';
+  const home = readFileSync('dist/index.html', 'utf8');
+  const locales = [...home.matchAll(/<option value="([a-z]{2})"/g)].map(m => m[1]);
+  assert.ok(locales.includes('pl'));
+  for (const lang of new Set([...locales, 'it'])) {
+    const path = 'wa/' + lang + '/';
+    const html = readFileSync('dist/' + path + 'index.html', 'utf8');
+    assert.ok(html.includes('<html lang="' + lang + '">'));
+    assert.ok(html.includes('property="og:url" content="' + base + path + '"'));
+    const url = html.match(/property="og:image" content="([^"]+)"/)[1];
+    assert.ok(url.startsWith(base + path));
+    const image = readFileSync('dist/' + path + basename(url));
+    const hash = createHash('sha256').update(image).digest('hex').slice(0, 10);
+    assert.equal(basename(url), 'smartrosary-' + lang + '-' + hash + '.jpg');
+    assert.equal(image.readUInt16BE(), 0xffd8);
+    if (lang === 'it') {
+      assert.match(html, /guide\.html\?lang=it/);
+    } else {
+      const target = base + '?lang=' + lang;
+      assert.ok(html.includes('location.replace("' + target + '")'));
+      assert.ok(html.includes('href="' + target + '"'));
+    }
+  }
+});
+
 import { build } from 'esbuild';
 import { runInNewContext } from 'node:vm';
 
