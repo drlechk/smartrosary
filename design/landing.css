@@ -527,3 +527,9 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
   .sr-motifs {order:3;align-self:center;width:100%}
   .sr-wallpapers a,.sr-wallpapers small {order:4;align-self:center;text-align:center}
 }
+
+.sr-hardware figcaption {text-wrap:balance;overflow-wrap:anywhere}
+.sr-motif-category {display:block;font-weight:600;color:var(--sr-blue);margin-top:3px}
+.sr-wallpapers .sr-saint-request {font-size:14px;line-height:1.55;border-top:1px solid var(--sr-line);padding-top:14px;order:5}
+.sr-saint-request a::after {content:none}
+.sr-saint-request a {display:inline;font-size:inherit;font-weight:600;color:var(--sr-blue);text-decoration:underline;text-underline-offset:3px}

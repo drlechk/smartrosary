@@ -167,13 +167,10 @@ export function initHero() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduced.matches;
   let language: Language = 'en';
-  let previous = '';
-  try { previous = sessionStorage.getItem('sr-first-motif') ?? ''; } catch { /* Optional. */ }
   // Keep the shuffle stable while the page is open so Back always retraces Forward.
-  const order = withWelcome(itinerary(previous));
+  const order = withWelcome(itinerary());
   let index = 0;
   let requested = 0;
-  let firstMotif = true;
   let current: Awaited<ReturnType<typeof prepare>> | undefined;
   let preload: {group: Motif[], ready: Promise<typeof current>} | undefined;
   let timer: number | undefined;
@@ -230,10 +227,6 @@ export function initHero() {
       index = requested;
       if (visit && slide) {
         slide.show(visit.position, language);
-        if (firstMotif) {
-          firstMotif = false;
-          try { sessionStorage.setItem('sr-first-motif', visit.group[visit.position]!.id); } catch { /* Optional. */ }
-        }
       }
       if (slide !== current) {
         const outgoing = current?.panel;

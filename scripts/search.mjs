@@ -149,7 +149,10 @@ function about(locale) {
       '.webp" width="550" height="1143" class="'+(mode==='light'?'hell':'dunkel')+'" alt="'+escape(caption)+'">';
     return '<figure>'+photo('light')+photo('dark')+'<figcaption>'+caption+'</figcaption></figure>';
   }).join('\n');
-  const fields = {lang,options,screens,locale:locale?' data-locale="'+lang+'"':''};
+  const prayers = copy.prayers.map(([title,text],i) =>
+    '<div aria-hidden="'+(i!==0)+'"><h3>'+escape(title)+'</h3><p>'+escape(text)+'</p></div>'
+  ).join('\n');
+  const fields = {lang,options,screens,prayers,prayerCount:copy.prayers.length,locale:locale?' data-locale="'+lang+'"':''};
   const html = read(storyRoot+'/template.html').replace(/{{([\w.]+)}}/g, (_,key) => {
     const text = key.startsWith('copy.') ? copy[key.slice(5)] : fields[key];
     if (text == null) throw Error('Missing about translation '+key+' in '+lang);

@@ -129,9 +129,11 @@ export function describe(entry:Entry,lang:Language,groups=categories) {
   const category=memberships[0]??0;
   const title=places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
   const t=strings[lang];
-  const keywords=fold([title,id,entry.label,...memberships.map(i=>groupLabels(lang,groups)[i]),t.styles[style],
+  const labels=groupLabels(lang,groups);
+  const categoryTitles=memberships.flatMap(i=>i && labels[i] ? [labels[i]!] : []);
+  const keywords=fold([title,id,entry.label,...categoryTitles,t.styles[style],
     ...Object.values(entry.names??{}),...Object.values(names).map(list=>list[id])].join(' '));
-  return {...entry,category,memberships,style,title,keywords};
+  return {...entry,category,memberships,categoryTitles,style,title,keywords};
 }
 type Picture=ReturnType<typeof describe>;
 
@@ -191,7 +193,7 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
     const available=sizes.filter(s=>picture.sources[s]);
     const size=available.includes(preferred)?preferred:available[0]!;
     title.textContent=picture.title;
-    caption.textContent=t.styles[picture.style]+' · '+(index+1)+' / '+pictures.length;
+    caption.textContent=[...picture.categoryTitles,t.styles[picture.style]].join(' · ')+' · '+(index+1)+' / '+pictures.length;
     format.replaceChildren(...available.map(s=>new Option(s.includes('x')?s.replace('x',' × '):'○ '+s,s)));
     format.value=size;
     format.disabled=available.length===1;
@@ -333,7 +335,7 @@ export function initGallery(){
   let initialized = false;
   translated(locale=>{
     const lang=locale==='it'||locale==='la'?'en':locale;
-    if (!initialized) wallpaperPreview(lang);
+    if (!initialized) wallpaperPreview(lang, [], groupLabels(lang, []));
     open.querySelector('span')!.textContent=strings[lang].open;
     open.onclick=()=>browse(lang);
     open.hidden=false;
@@ -341,7 +343,7 @@ export function initGallery(){
       if(!entries.length)return;
       const pictures=entries.map(e=>describe(e,lang));
       initialized = true;
-      wallpaperPreview(lang, pictures);
+      wallpaperPreview(lang, pictures, groupLabels(lang, []));
       total.textContent='('+pictures.length+')';
       summary.replaceChildren();
       groupLabels(lang).forEach((label,i)=>{

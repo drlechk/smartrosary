@@ -2075,15 +2075,9 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let paused = reduced.matches;
     let language = "en";
-    let previous = "";
-    try {
-      previous = sessionStorage.getItem("sr-first-motif") ?? "";
-    } catch {
-    }
-    const order = withWelcome(itinerary(previous));
+    const order = withWelcome(itinerary());
     let index = 0;
     let requested = 0;
-    let firstMotif = true;
     let current;
     let preload;
     let timer;
@@ -2135,13 +2129,6 @@
         index = requested;
         if (visit && slide) {
           slide.show(visit.position, language);
-          if (firstMotif) {
-            firstMotif = false;
-            try {
-              sessionStorage.setItem("sr-first-motif", visit.group[visit.position].id);
-            } catch {
-            }
-          }
         }
         if (slide !== current) {
           const outgoing = current?.panel;
@@ -2501,6 +2488,14 @@
     es: ["Una imagen para tu oraci\xF3n", "\xBFPeregrinas a Lourdes o F\xE1tima? Elige el santuario como fondo. Si pides la intercesi\xF3n de un santo, su imagen puede acompa\xF1arte al rezar.", "Pict\xF3rico", "Gr\xE1fico", "Juan Pablo II", "Elegir en el panel", "Conecta tu rosario y abre la galer\xEDa de fondos. Tu imagen ya estar\xE1 seleccionada."],
     pt: ["Uma imagem para a tua ora\xE7\xE3o", "Vais em peregrina\xE7\xE3o a Lourdes ou F\xE1tima? Escolhe o santu\xE1rio como fundo. Se pedires a intercess\xE3o de um santo, a sua imagem pode acompanhar a tua ora\xE7\xE3o.", "Pintura", "Gr\xE1fico", "Jo\xE3o Paulo II", "Escolher no painel", "Liga o teu ros\xE1rio e abre a galeria de fundos. A tua imagem j\xE1 estar\xE1 selecionada."]
   };
+  var requests = {
+    de: ["Fehlt dir eine Heilige oder ein Heiliger?", "Schlag uns auf GitHub ein Motiv vor.", "Wir versuchen, es in die Galerie aufzunehmen."],
+    en: ["Is a saint missing?", "Suggest a wallpaper on GitHub.", "We\u2019ll do our best to add it to the gallery."],
+    pl: ["Brakuje Ci wizerunku \u015Bwi\u0119tej lub \u015Bwi\u0119tego?", "Zaproponuj go na GitHubie.", "Postaramy si\u0119 doda\u0107 go do galerii."],
+    fr: ["Il manque une sainte ou un saint ?", "Proposez une illustration sur GitHub.", "Nous essaierons de l\u2019ajouter \xE0 la galerie."],
+    es: ["\xBFEchas en falta a alguna santa o alg\xFAn santo?", "Prop\xF3n una imagen en GitHub.", "Intentaremos a\xF1adirla a la galer\xEDa."],
+    pt: ["Falta alguma santa ou algum santo?", "Sugere uma imagem no GitHub.", "Vamos tentar inclu\xED-la na galeria."]
+  };
   function sampleMotifs(pictures, count) {
     const groups = /* @__PURE__ */ new Map();
     for (const { id, category, sources } of pictures) {
@@ -2518,7 +2513,7 @@
   }
   var selection;
   var rotation;
-  function wallpaperPreview(lang, pictures = []) {
+  function wallpaperPreview(lang, pictures = [], fallbackLabels = []) {
     const section = document.getElementById("wallpapers");
     if (!section) return;
     rotation?.dispose();
@@ -2527,8 +2522,10 @@
     section.querySelector("h2").textContent = title;
     section.querySelector("p").textContent = body;
     section.querySelector("small").textContent = help;
+    const request = requests[lang] ?? requests.en;
+    section.querySelectorAll(".sr-saint-request > *").forEach((el, i) => el.textContent = request[i]);
     const preview = section.querySelector("figure img");
-    const link = section.querySelector("a");
+    const link = section.querySelector(":scope > div > a");
     const items = section.querySelectorAll("[data-motif]");
     const styles = section.querySelectorAll("[data-style]");
     const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: names[lang]?.acutis ?? "St. Carlo Acutis", jp2: names[lang]?.jp2 ?? "St. " + pope, faustina: names[lang]?.faustina ?? "St. Faustina Kowalska" };
@@ -2551,7 +2548,8 @@
         } : null;
         img.src = src;
       }
-      return { title: title2, key };
+      const fallback = fallbackLabels[["fatima", "czestochowa", "lourdes"].includes(id) ? 1 : 4];
+      return { title: title2, key, category: pic ? pic.categoryTitles.join(" \xB7 ") : fallback };
     }
     function render() {
       const current = section.dataset.selected || items[0].dataset.motif;
@@ -2572,6 +2570,12 @@
       const caption = section.querySelector("figcaption [aria-live]");
       caption.setAttribute("aria-live", section.dataset.selected ? "polite" : "off");
       caption.textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
+      if (selected.category) {
+        const categories2 = document.createElement("span");
+        categories2.className = "sr-motif-category";
+        categories2.textContent = selected.category;
+        caption.append(categories2);
+      }
       link.textContent = action;
       const url = new URL(link.href);
       url.searchParams.set("lang", lang);
@@ -2796,16 +2800,18 @@
     const category = memberships[0] ?? 0;
     const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
     const t = strings[lang];
+    const labels2 = groupLabels(lang, groups);
+    const categoryTitles = memberships.flatMap((i) => i && labels2[i] ? [labels2[i]] : []);
     const keywords = fold([
       title,
       id,
       entry.label,
-      ...memberships.map((i) => groupLabels(lang, groups)[i]),
+      ...categoryTitles,
       t.styles[style],
       ...Object.values(entry.names ?? {}),
       ...Object.values(names).map((list) => list[id])
     ].join(" "));
-    return { ...entry, category, memberships, style, title, keywords };
+    return { ...entry, category, memberships, categoryTitles, style, title, keywords };
   }
   function create(parent, tag, cls = "", text = "") {
     const el = document.createElement(tag);
@@ -2861,7 +2867,7 @@
       const available = sizes.filter((s) => picture.sources[s]);
       const size = available.includes(preferred) ? preferred : available[0];
       title.textContent = picture.title;
-      caption.textContent = t.styles[picture.style] + " \xB7 " + (index + 1) + " / " + pictures.length;
+      caption.textContent = [...picture.categoryTitles, t.styles[picture.style]].join(" \xB7 ") + " \xB7 " + (index + 1) + " / " + pictures.length;
       format.replaceChildren(...available.map((s) => new Option(s.includes("x") ? s.replace("x", " \xD7 ") : "\u25CB " + s, s)));
       format.value = size;
       format.disabled = available.length === 1;
@@ -3013,7 +3019,7 @@
     let initialized = false;
     translated((locale2) => {
       const lang = locale2 === "it" || locale2 === "la" ? "en" : locale2;
-      if (!initialized) wallpaperPreview(lang);
+      if (!initialized) wallpaperPreview(lang, [], groupLabels(lang, []));
       open.querySelector("span").textContent = strings[lang].open;
       open.onclick = () => browse(lang);
       open.hidden = false;
@@ -3021,7 +3027,7 @@
         if (!entries.length) return;
         const pictures = entries.map((e) => describe(e, lang));
         initialized = true;
-        wallpaperPreview(lang, pictures);
+        wallpaperPreview(lang, pictures, groupLabels(lang, []));
         total.textContent = "(" + pictures.length + ")";
         summary.replaceChildren();
         groupLabels(lang).forEach((label, i) => {
@@ -3130,7 +3136,7 @@
       ready: "Pr\xFCfe auf der R\xFCckseite, ob du Version V2 hast. Schlie\xDFe das Ger\xE4t per USB an und w\xE4hle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.",
       custom: "Die meisten anderen Modelle verwenden eigens entwickelte Hardware und brauchen ein 3D-gedrucktes Geh\xE4use. Die Druckdateien stellen wir nach und nach bereit.",
       display: "Rosenkranz mit leuchtenden Perlen um das Bild der Muttergottes von F\xE1tima",
-      credit: "Smart Rosary auf dem Waveshare \xB7 Hochformat",
+      credit: "Smart Rosary auf dem Waveshare ESP32-S3-Touch-AMOLED-1.8 \xB7 V2",
       details: "Ger\xE4t bei Waveshare ansehen",
       flash: "Firmware installieren",
       join: "Smart Rosary mitgestalten",
@@ -3184,7 +3190,7 @@
       ready: "Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.",
       custom: "Most other models use custom hardware and need a 3D-printed enclosure. We will publish the print files as they become available.",
       display: "Rosary with glowing beads framing Our Lady of F\xE1tima",
-      credit: "Smart Rosary on Waveshare \xB7 Portrait mode",
+      credit: "Smart Rosary on Waveshare ESP32-S3-Touch-AMOLED-1.8 \xB7 V2",
       details: "View device at Waveshare",
       flash: "Install firmware",
       join: "Help improve Smart Rosary",
@@ -3238,7 +3244,7 @@
       ready: "Sprawd\u017A oznaczenie V2 z ty\u0142u urz\u0105dzenia, pod\u0142\u0105cz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.",
       custom: "Wi\u0119kszo\u015B\u0107 pozosta\u0142ych modeli wykorzystuje autorsk\u0105 elektronik\u0119 i wymaga obudowy wydrukowanej w 3D. Pliki do druku b\u0119dziemy udost\u0119pnia\u0107 stopniowo.",
       display: "R\xF3\u017Caniec ze \u015Bwiec\u0105cymi paciorkami wok\xF3\u0142 wizerunku Matki Bo\u017Cej Fatimskiej",
-      credit: "Smart Rosary na urz\u0105dzeniu Waveshare \xB7 Widok pionowy",
+      credit: "Smart Rosary na urz\u0105dzeniu Waveshare ESP32-S3-Touch-AMOLED-1.8 \xB7 V2",
       details: "Zobacz urz\u0105dzenie w Waveshare",
       flash: "Zainstaluj oprogramowanie",
       join: "Rozwijaj z nami Smart Rosary",
@@ -3292,7 +3298,7 @@
       ready: "V\xE9rifiez la mention V2 au dos, branchez l\u2019appareil en USB et s\xE9lectionnez le mod\xE8le 1,8 pouce en mode portrait ou paysage dans l\u2019installateur web.",
       custom: "La plupart des autres mod\xE8les utilisent une \xE9lectronique sur mesure et n\xE9cessitent un bo\xEEtier imprim\xE9 en 3D. Nous publierons les fichiers d\u2019impression au fur et \xE0 mesure.",
       display: "Chapelet aux grains lumineux autour de Notre-Dame de F\xE1tima",
-      credit: "Smart Rosary sur Waveshare \xB7 Mode portrait",
+      credit: "Smart Rosary sur Waveshare ESP32-S3-Touch-AMOLED-1.8 \xB7 V2",
       details: "Voir l\u2019appareil chez Waveshare",
       flash: "Installer le micrologiciel",
       join: "Participez \xE0 Smart Rosary",
@@ -3346,7 +3352,7 @@
       ready: "Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientaci\xF3n vertical u horizontal en el instalador web.",
       custom: "La mayor\xEDa de los dem\xE1s modelos usan electr\xF3nica a medida y necesitan una carcasa impresa en 3D. Publicaremos los archivos de impresi\xF3n poco a poco.",
       display: "Rosario con cuentas luminosas alrededor de la Virgen de F\xE1tima",
-      credit: "Smart Rosary en Waveshare \xB7 Modo vertical",
+      credit: "Smart Rosary en Waveshare ESP32-S3-Touch-AMOLED-1.8 \xB7 V2",
       details: "Ver dispositivo en Waveshare",
       flash: "Instalar firmware",
       join: "Ayuda a mejorar Smart Rosary",
@@ -3400,7 +3406,7 @@
       ready: "Confirme a indica\xE7\xE3o V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.",
       custom: "A maioria dos outros modelos usa eletr\xF3nica feita \xE0 medida e requer uma caixa impressa em 3D. Vamos publicar os ficheiros de impress\xE3o gradualmente.",
       display: "Ter\xE7o com contas luminosas \xE0 volta de Nossa Senhora de F\xE1tima",
-      credit: "Smart Rosary no Waveshare \xB7 Modo vertical",
+      credit: "Smart Rosary no Waveshare ESP32-S3-Touch-AMOLED-1.8 \xB7 V2",
       details: "Ver dispositivo na Waveshare",
       flash: "Instalar firmware",
       join: "Ajude a melhorar o Smart Rosary",

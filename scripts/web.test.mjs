@@ -730,10 +730,19 @@ test('search pages are localized before JavaScript, point back to each other and
       }
       if (!prefix) {
         assert.equal(doc.querySelectorAll('.sr-photo .sr-ai').length,5);
+        assert.ok(doc.querySelector('[data-hardware=credit]').textContent.endsWith(doc.querySelector('.sr-hardware h3').textContent));
+        const request=doc.querySelector('#wallpapers .sr-saint-request a');
+        assert.equal(request.href.split('?')[0],'https://github.com/drlechk/smartrosary-wallpaper/issues/new');
+        assert.ok(request.textContent.includes('GitHub'));
         for (const block of ['.sr-hardware','.sr-wallpapers','.sr-hero']) assert.ok(doc.querySelector(block+' .sr-ai'));
         assert.ok(doc.querySelector('.sr-languages button[data-show-email]').textContent);
       }
-      if (prefix === 'privacy-') assert.ok(doc.querySelector('.contact button[data-show-email]').textContent);
+      assert.equal(doc.querySelector('meta[name=referrer]').content,'no-referrer');
+      if (prefix === 'privacy-') {
+        assert.ok(doc.querySelector('.contact button[data-show-email]').textContent);
+        const policy=doc.querySelector('#privacy-content').textContent;
+        for(const term of ['Lech Kolonko','Gmail','GitHub Issues','TDDDG','raw.githubusercontent.com']) assert.ok(policy.includes(term));
+      }
       assert.equal(meta.inLanguage,lang);
       assert.equal(doc.documentElement.lang,lang);
       assert.equal(doc.querySelector('#lang').value,lang);
@@ -760,6 +769,10 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.ok(ai.querySelector('img[alt]').alt);
         assert.ok(ai.querySelector('figcaption small').textContent.trim());
         assert.ok(ai.querySelector('cite').textContent.includes('Magnifica humanitas'));
+        assert.equal(doc.querySelectorAll('.prayer-pages > div').length,6);
+        assert.equal(doc.querySelectorAll('.prayer-pages > div[aria-hidden=false]').length,1);
+        assert.equal(doc.querySelectorAll('.prayer-controls button[aria-label]').length,3);
+        assert.ok(doc.querySelector('footer a[href="privacy-'+lang+'.html"]'));
         assert.match(doc.querySelector('#intention a').href, /#intentionsEditorTitle$/);
         assert.equal(doc.querySelectorAll('#statistik .app-views img').length,4);
         const device = doc.querySelector('#statistik .rosary-glass img');

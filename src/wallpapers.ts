@@ -9,7 +9,15 @@ const copy: Record<string, readonly [string,string,string,string,string,string,s
   pt: ['Uma imagem para a tua oração','Vais em peregrinação a Lourdes ou Fátima? Escolhe o santuário como fundo. Se pedires a intercessão de um santo, a sua imagem pode acompanhar a tua oração.','Pintura','Gráfico','João Paulo II','Escolher no painel','Liga o teu rosário e abre a galeria de fundos. A tua imagem já estará selecionada.']
 };
 
-type Preview = {id:string, title:string, category:number, sources:{'368x448'?:string}};
+const requests: Record<string, readonly [string,string,string]> = {
+  de: ['Fehlt dir eine Heilige oder ein Heiliger?', 'Schlag uns auf GitHub ein Motiv vor.', 'Wir versuchen, es in die Galerie aufzunehmen.'],
+  en: ['Is a saint missing?', 'Suggest a wallpaper on GitHub.', 'We’ll do our best to add it to the gallery.'],
+  pl: ['Brakuje Ci wizerunku świętej lub świętego?', 'Zaproponuj go na GitHubie.', 'Postaramy się dodać go do galerii.'],
+  fr: ['Il manque une sainte ou un saint ?', 'Proposez une illustration sur GitHub.', 'Nous essaierons de l’ajouter à la galerie.'],
+  es: ['¿Echas en falta a alguna santa o algún santo?', 'Propón una imagen en GitHub.', 'Intentaremos añadirla a la galería.'],
+  pt: ['Falta alguma santa ou algum santo?', 'Sugere uma imagem no GitHub.', 'Vamos tentar incluí-la na galeria.'],
+};
+type Preview = {categoryTitles:string[], id:string, title:string, category:number, sources:{'368x448'?:string}};
 
 export function sampleMotifs(pictures: Preview[], count: number) {
   // Select distinct subjects, independently of how many styles a subject has.
@@ -30,7 +38,7 @@ export function sampleMotifs(pictures: Preview[], count: number) {
 
 let selection: string[] | undefined;
 let rotation: ReturnType<typeof rotateWallpapers> | undefined;
-export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
+export function wallpaperPreview(lang:string, pictures: Preview[] = [], fallbackLabels:readonly string[] = []) {
   const section = document.getElementById('wallpapers');
   if (!section) return;
   rotation?.dispose();
@@ -39,8 +47,10 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
   section.querySelector('h2')!.textContent=title;
   section.querySelector('p')!.textContent=body;
   section.querySelector('small')!.textContent=help;
+  const request = requests[lang] ?? requests.en!;
+  section.querySelectorAll('.sr-saint-request > *').forEach((el,i) => el.textContent=request[i]!);
   const preview=section.querySelector('figure img') as HTMLImageElement;
-  const link=section.querySelector('a')!;
+  const link=section.querySelector<HTMLAnchorElement>(':scope > div > a')!;
   const items=section.querySelectorAll<HTMLButtonElement>('[data-motif]');
   const styles=section.querySelectorAll<HTMLButtonElement>('[data-style]');
   const names:Record<string,string>={lourdes:'Lourdes',fatima:'Fátima',czestochowa:'Częstochowa',acutis:catalogNames[lang]?.acutis ?? 'St. Carlo Acutis',jp2:catalogNames[lang]?.jp2 ?? 'St. '+pope,faustina:catalogNames[lang]?.faustina ?? 'St. Faustina Kowalska'};
@@ -67,7 +77,8 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
       } : null;
       img.src = src;
     }
-    return {title,key};
+    const fallback = fallbackLabels[['fatima','czestochowa','lourdes'].includes(id) ? 1 : 4];
+    return {title,key,category:pic ? pic.categoryTitles.join(' · ') : fallback};
   }
   function render() {
     const current=section!.dataset.selected || items[0]!.dataset.motif!;
@@ -88,6 +99,12 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
     const caption = section!.querySelector('figcaption [aria-live]')!;
     caption.setAttribute('aria-live', section!.dataset.selected ? 'polite' : 'off');
     caption.textContent=selected.title+(hasStyles?' · '+(suffix?graphic:painted):'');
+    if (selected.category) {
+      const categories=document.createElement('span');
+      categories.className='sr-motif-category';
+      categories.textContent=selected.category;
+      caption.append(categories);
+    }
     link.textContent=action;
     const url=new URL(link.href);
     url.searchParams.set('lang',lang);
