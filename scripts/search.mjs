@@ -119,6 +119,8 @@ for (const page of ['index','app','privacy']) {
       images.map(path => '<image:image><image:loc>'+base+'design/'+path+'</image:loc></image:image>').join('')+'</url>');
   }
 }
+entries.push('  <url><loc>'+base+'about.html</loc>'+
+  ['werkbank.webp','flug.webp'].map(file => '<image:image><image:loc>'+base+'design/about/'+file+'</image:loc></image:image>').join('')+'</url>');
 save('sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ...entries,'</urlset>',''].join('\n'));

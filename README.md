@@ -45,6 +45,7 @@ The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP
 
 - `index.html` - main SmartRosary website with a six-language directory above the legal footer. Keep public project links and both dashboard editor bookmarks in sync. The separate `sitemap.xml` lists only pages served from this site.
 - `app.html` - SmartRosary Companion APK download page with version metadata and changelog UI.
+- [About us](about.html) - the German project story, parish, prayer examples and terms of use. Keep the header, directory and XML sitemap aligned.
 - `privacy.html` - multilingual privacy policy page.
 - `app-changelog.js` - APK metadata and changelog entries consumed by `app.html`.
 - `downloads/` - versioned Android APK files plus `smartrosary-companion-latest.apk`.

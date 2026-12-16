@@ -8,7 +8,7 @@ import { Script } from 'node:vm';
 test('release includes the theme, license, local dependencies and all entry points', () => {
   new Script(readFileSync('dist/design/site.js','utf8'));
   for (const name of ['LICENSE','README-LICENSES.md','design/base.css']) assert.ok(existsSync('dist/'+name),name);
-  for (const name of ["index.html", "app.html", "privacy.html"]) {
+  for (const name of ["index.html", "app.html", "privacy.html", "about.html"]) {
     const file = join('dist',name);
     const html = readFileSync(file,'utf8');
     assert.match(html,/design\/site\.js/);
@@ -320,10 +320,11 @@ test('the four daily prayer scenes precede the parked-car example', () => {
   assert.ok(page.indexOf('id="mount-note"') > car);
 });
 
-test('the header links the companion app and three tools and the editor tile remains available', () => {
+test('the header links the story, companion app and three tools and the editor tile remains available', () => {
   const page = readFileSync('dist/index.html','utf8');
   const nav = page.match(/<nav class="sr-nav">([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<a\s/g) ?? []).length,4);
+  assert.equal((nav.match(/<a\s/g) ?? []).length,5);
+  assert.ok(nav.includes('href="about.html"'));
   assert.ok(nav.includes('href="app.html"'));
   assert.ok(page.includes("QyjqcGFo9sU"));
   assert.deepEqual([...nav.matchAll(/data-destination="([^"]+)"/g)].map(m=>m[1]),
@@ -339,9 +340,9 @@ test('visible project directory precedes the legal footer and offers localized d
   assert.ok(start > page.indexOf('</main>') && end > start);
   const map = page.slice(start,end);
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(new Set(links).size,18);
+  assert.equal(new Set(links).size,19);
   assert.doesNotMatch(page, /smartrosary-intentions\//);
-  for(const path of ['app.html','companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+  for(const path of ['app.html','about.html','companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
     'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
@@ -646,8 +647,15 @@ test('search pages are localized before JavaScript, point back to each other and
   const xml = readFileSync('dist/sitemap.xml','utf8');
   const languages = ['de','en','es','fr','pl','pt'];
   const locations = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
-  assert.equal(locations.length,21);
-  assert.equal(new Set(locations).size,21);
+  assert.equal(locations.length,22);
+  assert.equal(new Set(locations).size,22);
+  assert.ok(locations.includes(root+'about.html'));
+  const story = new JSDOM(readFileSync('dist/about.html','utf8')).window.document;
+  assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
+  assert.equal(story.querySelectorAll('.rosary-glass img').length,4);
+  for (const id of ['gemeinde','anliegen','motiv','mitmachen','hinweise']) assert.ok(story.getElementById(id));
+  assert.equal(story.querySelectorAll('details').length,0);
+  story.defaultView.close();
   for (const [,uri] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
     assert.ok(uri.startsWith(root+'design/') && existsSync('dist/'+uri.slice(root.length)),uri);
   }
