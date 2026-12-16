@@ -26,11 +26,11 @@
   </script>
   <meta name="description" content="Poznaj cyfrowy różaniec z modlitwą głosową, intencjami i aplikacją mobilną. Bezpłatny projekt, instrukcja i oprogramowanie dla Waveshare AMOLED 1.8 V2.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=blend-7">
+  <link rel="stylesheet" href="design/landing.css?v=blend-8">
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
-  <link rel="stylesheet" href="design/discover.css?v=gallery-8">
-  <script defer src="design/site.js?v=art-10"></script>
+  <link rel="stylesheet" href="design/discover.css?v=gallery-9">
+  <script defer src="design/site.js?v=art-11"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -123,16 +123,18 @@
             <span lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b></span>
           </div>
         </div>
-        <p><a data-hardware="assembly" href="https://www.youtube.com/watch?v=QyjqcGFo9sU" target="_blank" rel="noopener noreferrer">Montaż akumulatora · Film Waveshare</a></p>
         <div class="sr-hardware-links">
-          <a data-hardware="details" aria-describedby="waveshare-battery" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer">Zobacz urządzenie w Waveshare</a>
+          <div class="sr-shop-links">
+            <a data-hardware="details" aria-describedby="waveshare-battery" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer">Zobacz urządzenie w Waveshare</a>
+            <a data-hardware="assembly" href="https://www.youtube.com/watch?v=QyjqcGFo9sU" target="_blank" rel="noopener noreferrer">Montaż akumulatora · Film Waveshare</a>
+          </div>
           <a data-hardware="flash" href="https://drlechk.github.io/smartrosary-web-installer/?device=esp32-s3-touch-amoled-1-8-portrait#installation">Zainstaluj oprogramowanie</a>
         </div>
         <p data-hardware="ready">Sprawdź oznaczenie V2 z tyłu urządzenia, podłącz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.</p>
         <p data-hardware="custom">Większość pozostałych modeli wykorzystuje autorską elektronikę i wymaga obudowy wydrukowanej w 3D. Pliki do druku będziemy udostępniać stopniowo.</p>
       </div>
     </section>
-    <dialog id="sr-purchase" class="sr-gallery" aria-labelledby="purchase-title" aria-describedby="purchase-demo purchase-usb">
+    <dialog id="sr-purchase" class="sr-gallery" aria-labelledby="purchase-title" aria-describedby="purchase-demo purchase-usb purchase-battery">
       <div class="sr-pop-head">
         <img src="favicon.svg" alt="" width="50" height="50">
         <button type="button" aria-label="Zamknij" autofocus>×</button>
@@ -140,8 +142,12 @@
       <h2 id="purchase-title" data-hardware="purchaseTitle"></h2>
       <p id="purchase-demo" data-hardware="purchaseDemo"></p>
       <p id="purchase-usb" data-hardware="purchaseUsb"></p>
+      <div id="purchase-battery" class="sr-battery-note" role="note"></div>
       <div class="sr-purchase-actions">
-        <a data-hardware="purchaseShop" target="_blank" rel="noopener noreferrer"></a>
+        <div class="sr-shop-links">
+          <a data-hardware="purchaseShop" aria-describedby="purchase-battery" target="_blank" rel="noopener noreferrer"></a>
+          <a data-hardware="assembly" target="_blank" rel="noopener noreferrer"></a>
+        </div>
         <a data-hardware="purchaseInstaller"></a>
       </div>
     </dialog>

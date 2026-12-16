@@ -131,6 +131,12 @@ test('the gallery ships every localised light and dark App view', () => {
 test('the Waveshare link points readers to the exact battery option in the shop', () => {
   const page = readFileSync('dist/index.html','utf8');
   assert.match(page, /<h3>Waveshare [^<]+<\/h3>\s*<p data-hardware="independence">[^<]+Waveshare[^<]+<\/p>/);
+  const dialog = page.match(/<dialog id="sr-purchase"[\s\S]*?<\/dialog>/)[0];
+  assert.ok(dialog.includes('id="purchase-battery"'));
+  assert.ok(dialog.includes('aria-describedby="purchase-battery"'));
+  for (const shop of ['details', 'purchaseShop']) {
+    assert.match(page, new RegExp('data-hardware="'+shop+'"[^>]*>[^<]*</a>\\s*<a data-hardware="assembly"'));
+  }
   const note = page.match(/id="waveshare-battery"[\s\S]*?<\/span>/)[0];
   assert.ok(note.includes('data-hardware="battery"'));
   assert.ok(note.includes('lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b>'));

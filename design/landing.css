@@ -301,7 +301,8 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 .sr-battery-note span {display:block; margin-top:4px}
 .sr-battery-note b {white-space:nowrap; font-weight:800}
 html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; border-color:#f4c450}
-.sr-hardware-links {display:flex; gap:0 24px; flex-wrap:wrap}
+.sr-hardware-links {display:flex;align-items:flex-start;gap:0 24px;flex-wrap:wrap}
+.sr-shop-links {display:grid;justify-items:start;gap:2px}
 .sr-contribute {border-bottom:0; display:grid; grid-template-columns:2fr 1fr; gap:clamp(24px,5vw,64px); align-items:center}
 .sr-coffee {padding-inline-start:clamp(24px,4vw,48px); border-inline-start:1px solid var(--sr-line)}
 .sr-coffee p {margin:0 0 16px; text-wrap:pretty}

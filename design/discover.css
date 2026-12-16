@@ -135,8 +135,10 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 #sr-purchase .sr-pop-head {padding:0;margin-bottom:18px}
 #sr-purchase h2 {margin:0;font:normal clamp(27px,4vw,36px)/1.12 Baskerville,Georgia,serif;text-wrap:balance}
 #sr-purchase p {margin:14px 0;line-height:1.55}
-.sr-purchase-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:22px}
-.sr-purchase-actions a {display:grid;place-items:center;min-height:46px;color:var(--sr-blue);font:700 14px/1.35 Manrope,system-ui,sans-serif}
-.sr-purchase-actions a:first-child {padding:0 16px;border-radius:13px;background:var(--sr-ink);color:var(--sr-page);text-decoration:none}
+.sr-purchase-actions {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:4px 12px;margin-top:18px}
+.sr-purchase-actions .sr-shop-links {justify-items:stretch}
+.sr-purchase-actions [data-hardware="assembly"] {font-size:13px}
+.sr-purchase-actions a {display:grid;place-items:center;min-height:46px;text-align:center;color:var(--sr-blue);font:700 14px/1.35 Manrope,system-ui,sans-serif}
+.sr-purchase-actions [data-hardware="purchaseShop"] {padding:0 16px;border-radius:13px;background:var(--sr-ink);color:var(--sr-page);text-decoration:none}
 .sr-purchase-actions a:hover {text-decoration:underline;text-underline-offset:4px}
-@media (max-width:540px) {.sr-purchase-actions {display:grid}}
+@media (max-width:540px) {.sr-purchase-actions {grid-template-columns:1fr}}

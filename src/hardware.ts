@@ -343,6 +343,8 @@ export function hardware(locale: Locale) {
   const shop = document.querySelector<HTMLAnchorElement>('[data-hardware="details"]');
   const installer = document.querySelector<HTMLAnchorElement>('[data-hardware="flash"]');
   if (dialog?.showModal && shop && installer) {
+    const battery = document.querySelector('#waveshare-battery')!;
+    const video = document.querySelector<HTMLAnchorElement>('.sr-hardware [data-hardware="assembly"]')!;
     const close = dialog.querySelector('button')!;
     const proceed = dialog.querySelector<HTMLAnchorElement>('[data-hardware="purchaseShop"]')!;
     const install = dialog.querySelector<HTMLAnchorElement>('[data-hardware="purchaseInstaller"]')!;
@@ -351,6 +353,11 @@ export function hardware(locale: Locale) {
     shop.setAttribute('aria-haspopup', 'dialog');
     shop.onclick = event => {
       event.preventDefault();
+      // Reuse the current translation and the shop's exact option text.
+      dialog.querySelector('#purchase-battery')!.replaceChildren(
+        ...Array.from(battery.children, child => child.cloneNode(true))
+      );
+      dialog.querySelector<HTMLAnchorElement>('[data-hardware="assembly"]')!.href = video.href;
       proceed.href = shop.href;
       install.href = installer.href;
       dialog.showModal();

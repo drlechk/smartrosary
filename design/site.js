@@ -3379,6 +3379,8 @@
     const shop = document.querySelector('[data-hardware="details"]');
     const installer2 = document.querySelector('[data-hardware="flash"]');
     if (dialog?.showModal && shop && installer2) {
+      const battery = document.querySelector("#waveshare-battery");
+      const video = document.querySelector('.sr-hardware [data-hardware="assembly"]');
       const close = dialog.querySelector("button");
       const proceed = dialog.querySelector('[data-hardware="purchaseShop"]');
       const install = dialog.querySelector('[data-hardware="purchaseInstaller"]');
@@ -3387,6 +3389,10 @@
       shop.setAttribute("aria-haspopup", "dialog");
       shop.onclick = (event) => {
         event.preventDefault();
+        dialog.querySelector("#purchase-battery").replaceChildren(
+          ...Array.from(battery.children, (child) => child.cloneNode(true))
+        );
+        dialog.querySelector('[data-hardware="assembly"]').href = video.href;
         proceed.href = shop.href;
         install.href = installer2.href;
         dialog.showModal();
