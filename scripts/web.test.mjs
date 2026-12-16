@@ -668,7 +668,7 @@ test('search pages are localized before JavaScript, point back to each other and
   if (official) {
     const story = new JSDOM(readFileSync('dist/about.html','utf8')).window.document;
     assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
-    assert.equal(story.querySelectorAll('.rosary-glass img').length,4);
+    assert.equal(story.querySelectorAll('.rosary-glass img').length,5);
     for (const id of ['gemeinde','anliegen','motiv','mitmachen','hinweise']) assert.ok(story.getElementById(id));
     assert.equal(story.querySelectorAll('details').length,0);
     story.defaultView.close();
@@ -697,7 +697,10 @@ test('search pages are localized before JavaScript, point back to each other and
       headings.add(doc.querySelector('[data-product="0"],.lead,#privacy-content h1,#intro h1').textContent);
       if (prefix === 'about-') {
         assert.match(doc.querySelector('#intention a').href, /#intentionsEditorTitle$/);
-        assert.equal(doc.querySelectorAll('#statistik img').length,4);
+        assert.equal(doc.querySelectorAll('#statistik .app-views img').length,4);
+        const device = doc.querySelector('#statistik .rosary-glass img');
+        assert.equal(device.getAttribute('src'),'design/about/history-'+lang+'.webp');
+        assert.ok(device.alt && device.closest('[data-shape="landscape"]'));
         assert.ok(doc.querySelector('.signature').textContent.trim());
         assert.ok(doc.querySelector('#kontakt + p').textContent.length > 100);
         assert.ok(doc.querySelector('#hinweise a[href^="mailto:"]'));
