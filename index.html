@@ -67,7 +67,8 @@
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
   <link rel="stylesheet" href="design/discover.css?v=gallery-9">
-  <script defer src="design/site.js?v=search-1"></script>
+  <link rel="stylesheet" href="design/disclosure.css">
+  <script defer src="design/site.js?v=disclosure-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -105,6 +106,7 @@
           <img class="sr-marian" src="favicon.svg" alt="">
         </div>
       </div>
+      <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
       <div class="sr-hero-controls" role="group" hidden>
         <button type="button" data-hero="prev" aria-label="Poprzedni obraz">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
@@ -135,6 +137,7 @@
       </div>
       <span class="sr-photo sr-photo--hand">
         <img fetchpriority="high" decoding="async" src="design/waveshare-hand.webp" width="1536" height="1024" alt="Dłoń trzyma Smart Rosary, a kciuk spoczywa na dolnym przycisku bocznym. Na nadgarstku wisi torba z zakupami. Na ekranie widać Matkę Bożą Fatimską i chrzest Jezusa, pierwszą tajemnicę światła.">
+        <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
       </span>
     </section>
     <section class="sr-story sr-hardware" aria-labelledby="hardware-title">
@@ -143,7 +146,7 @@
           <img class="sr-case" loading="lazy" src="design/waveshare-case.webp" width="1086" height="1448" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
           <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp?v=1d0059c001" width="368" height="448" alt="">
         </div>
-        <figcaption data-hardware="credit">Smart Rosary na urządzeniu Waveshare · Widok pionowy</figcaption>
+        <figcaption><span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span> <span data-hardware="credit">Smart Rosary na urządzeniu Waveshare · Widok pionowy</span></figcaption>
       </figure>
       <div>
         <h2 id="hardware-title" data-hardware="title">Ty wybierasz sprzęt. My dostarczamy oprogramowanie.</h2>
@@ -222,6 +225,7 @@
           <li lang="pl"><img src="design/flags/pl.svg" width="24" height="18" loading="lazy" alt="">Polski</li>
           <li lang="pt"><img src="design/flags/pt.svg" width="24" height="18" loading="lazy" alt="">Português</li>
         </ul>
+        <p class="sr-language-request"><span>Brakuje Twojego języka? Napisz do mnie krótki e-mail.</span> <button type="button" data-show-email>Pokaż adres e-mail</button></p>
       </section>
     </section>
     <section class="sr-story sr-scene sr-voices" id="voices" aria-labelledby="voices-title">
@@ -248,6 +252,7 @@
       <article aria-labelledby="train-title">
         <span class="sr-photo sr-photo--train">
           <img class="sr-train" loading="lazy" decoding="async" src="design/waveshare-train.webp" width="1536" height="1024" alt="Smart Rosary na niebieskim notesie przy oknie pociągu. Za oknem widać wzgórza.">
+        <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
         </span>
         <h2 id="train-title" data-hardware="trainTitle">Między stacjami</h2>
         <p data-hardware="trainText">W pociągu telefon może zostać w kieszeni. Wyłącz głos i módl się w ciszy, paciorek po paciorku.</p>
@@ -255,6 +260,7 @@
       <article aria-labelledby="evening-title">
         <span class="sr-photo sr-photo--evening">
           <img class="sr-evening" loading="lazy" decoding="async" src="design/waveshare-evening.webp" width="1536" height="1024" alt="Smart Rosary obok otwartego modlitewnika, drewnianego krzyżyka i filiżanki herbaty.">
+        <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
         </span>
         <h2 id="evening-title" data-hardware="eveningTitle">Wieczorna modlitwa</h2>
         <p data-hardware="eveningText">Za kogo chcesz się dziś pomodlić? Wybierz intencję i zakończ dzień dziesiątką różańca.</p>
@@ -267,12 +273,14 @@
       </div>
       <span class="sr-photo sr-photo--exam">
         <img class="sr-exam" loading="lazy" decoding="async" src="design/waveshare-exam.webp" width="1536" height="1024" alt="W dłoni osoby pilnującej egzaminu widać Smart Rosary. W tle studenci piszą egzamin. Ich twarze są nieostre.">
+        <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
       </span>
     </section>
     <section class="sr-story sr-scene sr-road" aria-labelledby="road-title">
       <figure>
         <span class="sr-photo sr-photo--car">
           <img loading="lazy" src="design/waveshare-car.webp" width="1536" height="1024" alt="">
+        <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
         </span>
         <figcaption>
           <span data-hardware="safety">Przestrzegaj miejscowych przepisów i uwzględniaj warunki na drodze. Odpowiadasz za bezpieczne mocowanie i korzystanie z urządzenia. Obsługuj je tylko po bezpiecznym zaparkowaniu. Dla bezpieczeństwa swojego i innych zadbaj o widoczność, słyszalność i pełną uwagę na drodze.</span>
@@ -307,7 +315,7 @@
       </div>
       <figure>
         <img src="design/wallpapers/lourdes.webp" alt="Lourdes" loading="lazy" width="368" height="448">
-        <figcaption aria-live="polite"></figcaption>
+        <figcaption><span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span> <span aria-live="polite"></span></figcaption>
       </figure>
     </section>
     <section class="sr-story sr-companion" aria-labelledby="app-heading">

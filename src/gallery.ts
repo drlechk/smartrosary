@@ -148,6 +148,8 @@ function popup(cls:string,heading:string,closeLabel:string) {
   const title=create(header,'h2','',heading);
   title.id=cls+'-title';
   dialog.setAttribute('aria-labelledby',title.id);
+  const badge=document.querySelector('.sr-wallpapers .sr-ai');
+  if (badge) header.append(badge.cloneNode(true));
   const close=create(header,'button','','×');
   close.setAttribute('aria-label',closeLabel);
   close.onclick=()=>dialog.close();

@@ -1,0 +1,26 @@
+/* One mark per illustration or gallery, outside the simulated device screen. */
+.sr-ai {
+  display:inline-flex; align-items:center; gap:4px; flex:none; vertical-align:middle;
+  padding:4px 7px; border-radius:7px; font:800 11px/1.1 Manrope,system-ui,sans-serif;
+  letter-spacing:.045em; color:var(--sr-blue); background:var(--sr-soft);
+}
+.sr-ai::before {content:"✦";font:14px/1 system-ui}
+.sr-photo .sr-ai,.photo .sr-ai {
+  position:absolute; z-index:3; bottom:12px; right:12px; color:white;
+  background:rgb(7 24 48 / 80%); box-shadow:inset 0 0 0 1px #ffffff42;
+}
+.sr-hero>.sr-ai {display:none;position:absolute;z-index:2;right:5%;bottom:22px}
+.sr-hero:has(.sr-slide:not(.sr-away))>.sr-ai {display:inline-flex}
+.sr-gallery .sr-pop-head h2 {min-width:0;overflow-wrap:anywhere}
+.sr-gallery .sr-pop-head .sr-ai {margin-right:auto}
+.sr-languages .sr-language-request {
+  grid-column:1/-1; text-align:center; font-size:15px; margin:0;
+}
+.sr-languages {row-gap:14px}
+button[data-show-email] {
+  display:inline; height:auto; width:auto; background:none; border:none; border-radius:0;
+  color:var(--sr-blue,var(--blue)); padding:5px 0; cursor:pointer;
+  font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:.2em;
+}
+.sr-story .sr-language-request .sr-email {display:inline;overflow-wrap:anywhere}
+.sr-story .sr-language-request .sr-email::after {content:none}

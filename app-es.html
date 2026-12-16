@@ -332,7 +332,8 @@
   </style>
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
-  <script defer="" src="design/site.js?v=search-1"></script>
+  <link rel="stylesheet" href="design/disclosure.css">
+  <script defer="" src="design/site.js?v=disclosure-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -403,7 +404,7 @@
           <p class="meta" data-i18n="iosText">La app para iPhone está en preparación y estará disponible después del proceso de Apple/TestFlight.</p>
           <p class="meta">
             <span data-i18n="iosTestFlightText">Si quieres participar en el TestFlight de la app iOS o usarla antes de que aparezca como versión estable en App Store, escríbenos a</span>
-            <a id="iosContactLink" href="#" rel="nofollow" data-contact="ZHJsZWNoa29AZ21haWwuY29t" data-i18n="emailLinkLabel">correo electrónico</a>.
+            <a id="iosContactLink" href="#" rel="nofollow" data-i18n="emailLinkLabel">correo electrónico</a>.
           </p>
           <a class="btn disabled" href="#" role="button" aria-disabled="true" data-i18n="appStoreSoon">App Store próximamente</a>
         </article>
@@ -635,31 +636,8 @@
         if (label) label.textContent = dict.labelLanguage;
         const privacyLink = $('#privacy-link');
         if (privacyLink) privacyLink.href = `privacy.html?lang=${encodeURIComponent(lang)}`;
-        wireContactLink(dict);
         setDeployInfo(dict);
         renderChangelog();
-      }
-
-      function decodeContact(encoded) {
-        try {
-          return atob(encoded || '');
-        } catch (error) {
-          return '';
-        }
-      }
-
-      function wireContactLink(dict) {
-        const contactLink = $('#iosContactLink');
-        if (!contactLink) return;
-        const contact = decodeContact(contactLink.dataset.contact);
-        const label = dict.emailLinkLabel || 'email';
-        contactLink.textContent = label;
-        contactLink.setAttribute('aria-label', contact ? `${label}: ${contact}` : label);
-        contactLink.onclick = (event) => {
-          event.preventDefault();
-          if (!contact) return;
-          window.location.href = `mailto:${contact}?subject=SmartRosary%20iOS%20TestFlight`;
-        };
       }
 
       function setDeployInfo(dict) {

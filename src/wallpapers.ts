@@ -85,7 +85,7 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
     const selected = display(preview,current);
     preview.alt=selected.title;
     const hasStyles = !catalog.size || catalog.has(current+'-graphic');
-    const caption = section!.querySelector('figcaption')!;
+    const caption = section!.querySelector('figcaption [aria-live]')!;
     caption.setAttribute('aria-live', section!.dataset.selected ? 'polite' : 'off');
     caption.textContent=selected.title+(hasStyles?' · '+(suffix?graphic:painted):'');
     link.textContent=action;

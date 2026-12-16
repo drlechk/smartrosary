@@ -58,7 +58,8 @@
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
   <link rel="stylesheet" href="design/discover.css?v=gallery-9">
-  <script defer="" src="design/site.js?v=search-1"></script>
+  <link rel="stylesheet" href="design/disclosure.css">
+  <script defer="" src="design/site.js?v=disclosure-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -96,6 +97,7 @@
           <img class="sr-marian" src="favicon.svg" alt="">
         </div>
       </div>
+      <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
       <div class="sr-hero-controls" role="group" hidden="">
         <button type="button" data-hero="prev" aria-label="Previous image">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
@@ -126,6 +128,7 @@
       </div>
       <span class="sr-photo sr-photo--hand">
         <img fetchpriority="high" decoding="async" src="design/waveshare-hand.webp" width="1536" height="1024" alt="A hand holds Smart Rosary with the thumb resting on the lower side button and a shopping bag hanging from the wrist. The display shows Our Lady of Fátima and the Baptism of Jesus, the first Luminous Mystery.">
+        <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
       </span>
     </section>
     <section class="sr-story sr-hardware" aria-labelledby="hardware-title">
@@ -134,7 +137,7 @@
           <img class="sr-case" loading="lazy" src="design/waveshare-case.webp" width="1086" height="1448" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
           <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp?v=1d0059c001" width="368" height="448" alt="Rosary with glowing beads framing Our Lady of Fátima">
         </div>
-        <figcaption data-hardware="credit">Smart Rosary on Waveshare · Portrait mode</figcaption>
+        <figcaption><span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span> <span data-hardware="credit">Smart Rosary on Waveshare · Portrait mode</span></figcaption>
       </figure>
       <div>
         <h2 id="hardware-title" data-hardware="title">You bring the hardware. We provide the software.</h2>
@@ -213,6 +216,7 @@
           <li lang="pl"><img src="design/flags/pl.svg" width="24" height="18" loading="lazy" alt="">Polski</li>
           <li lang="pt"><img src="design/flags/pt.svg" width="24" height="18" loading="lazy" alt="">Português</li>
         </ul>
+        <p class="sr-language-request"><span>Is your language missing? Send me a quick email.</span> <button type="button" data-show-email="">Show email address</button></p>
       </section>
     </section>
     <section class="sr-story sr-scene sr-voices" id="voices" aria-labelledby="voices-title">
@@ -239,6 +243,7 @@
       <article aria-labelledby="train-title">
         <span class="sr-photo sr-photo--train">
           <img class="sr-train" loading="lazy" decoding="async" src="design/waveshare-train.webp" width="1536" height="1024" alt="Smart Rosary on a blue notebook by a train window overlooking rolling hills. Divine Mercy Chaplet.">
+        <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
         </span>
         <h2 id="train-title" data-hardware="trainTitle">Between stops</h2>
         <p data-hardware="trainText">On the train, leave your phone in your pocket. Turn off spoken prayers and pray in silence, one bead at a time.</p>
@@ -246,6 +251,7 @@
       <article aria-labelledby="evening-title">
         <span class="sr-photo sr-photo--evening">
           <img class="sr-evening" loading="lazy" decoding="async" src="design/waveshare-evening.webp" width="1536" height="1024" alt="Smart Rosary beside an open prayer book, a wooden cross and a cup of tea. Sorrowful Mysteries.">
+        <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
         </span>
         <h2 id="evening-title" data-hardware="eveningTitle">An evening prayer</h2>
         <p data-hardware="eveningText">Who would you like to pray for today? Choose an intention and end the day with a decade of the Rosary.</p>
@@ -258,12 +264,14 @@
       </div>
       <span class="sr-photo sr-photo--exam">
         <img class="sr-exam" loading="lazy" decoding="async" src="design/waveshare-exam.webp" width="1536" height="1024" alt="An invigilator holds Smart Rosary. In the background, students write their exam, their faces out of focus.">
+        <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
       </span>
     </section>
     <section class="sr-story sr-scene sr-road" aria-labelledby="road-title">
       <figure>
         <span class="sr-photo sr-photo--car">
           <img loading="lazy" src="design/waveshare-car.webp" width="1536" height="1024" alt="Illustration of the Waveshare on an air vent mount in a parked car. Peace Rosary (Medjugorje).">
+        <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
         </span>
         <figcaption>
           <span data-hardware="safety">Follow local traffic laws and adapt to road conditions. You are responsible for safe mounting and use. Only operate the device when safely parked. Protect yourself and others by keeping your view, hearing and attention clear.</span>
@@ -298,7 +306,7 @@
       </div>
       <figure>
         <img src="design/wallpapers/lourdes.webp" alt="Lourdes" loading="lazy" width="368" height="448">
-        <figcaption aria-live="polite"></figcaption>
+        <figcaption><span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span> <span aria-live="polite"></span></figcaption>
       </figure>
     </section>
     <section class="sr-story sr-companion" aria-labelledby="app-heading">

@@ -58,7 +58,8 @@
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
   <link rel="stylesheet" href="design/discover.css?v=gallery-9">
-  <script defer="" src="design/site.js?v=search-1"></script>
+  <link rel="stylesheet" href="design/disclosure.css">
+  <script defer="" src="design/site.js?v=disclosure-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -96,6 +97,7 @@
           <img class="sr-marian" src="favicon.svg" alt="">
         </div>
       </div>
+      <span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span>
       <div class="sr-hero-controls" role="group" hidden="">
         <button type="button" data-hero="prev" aria-label="Vorheriges Motiv">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
@@ -126,6 +128,7 @@
       </div>
       <span class="sr-photo sr-photo--hand">
         <img fetchpriority="high" decoding="async" src="design/waveshare-hand.webp" width="1536" height="1024" alt="Eine Hand hält den Smart Rosary, der Daumen liegt auf der unteren Seitentaste. Am Handgelenk hängt eine Einkaufstüte. Das Display zeigt die Muttergottes von Fátima und die Taufe Jesu, das erste lichtreiche Geheimnis.">
+        <span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span>
       </span>
     </section>
     <section class="sr-story sr-hardware" aria-labelledby="hardware-title">
@@ -134,7 +137,7 @@
           <img class="sr-case" loading="lazy" src="design/waveshare-case.webp" width="1086" height="1448" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
           <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp?v=1d0059c001" width="368" height="448" alt="Rosenkranz mit leuchtenden Perlen um das Bild der Muttergottes von Fátima">
         </div>
-        <figcaption data-hardware="credit">Smart Rosary auf dem Waveshare · Hochformat</figcaption>
+        <figcaption><span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span> <span data-hardware="credit">Smart Rosary auf dem Waveshare · Hochformat</span></figcaption>
       </figure>
       <div>
         <h2 id="hardware-title" data-hardware="title">Du besorgst die Hardware. Wir liefern die Software.</h2>
@@ -213,6 +216,7 @@
           <li lang="pl"><img src="design/flags/pl.svg" width="24" height="18" loading="lazy" alt="">Polski</li>
           <li lang="pt"><img src="design/flags/pt.svg" width="24" height="18" loading="lazy" alt="">Português</li>
         </ul>
+        <p class="sr-language-request"><span>Fehlt deine Sprache? Schreib mir eine kurze E-Mail.</span> <button type="button" data-show-email="">E-Mail-Adresse anzeigen</button></p>
       </section>
     </section>
     <section class="sr-story sr-scene sr-voices" id="voices" aria-labelledby="voices-title">
@@ -239,6 +243,7 @@
       <article aria-labelledby="train-title">
         <span class="sr-photo sr-photo--train">
           <img class="sr-train" loading="lazy" decoding="async" src="design/waveshare-train.webp" width="1536" height="1024" alt="Smart Rosary auf einem blauen Notizbuch am Zugfenster. Draußen ziehen Hügel vorbei. Barmherzigkeitskrone.">
+        <span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span>
         </span>
         <h2 id="train-title" data-hardware="trainTitle">Zwischen zwei Haltestellen</h2>
         <p data-hardware="trainText">Im Zug bleibt das Handy in der Tasche. Schalte die Sprachausgabe aus und bete in Stille, Perle für Perle.</p>
@@ -246,6 +251,7 @@
       <article aria-labelledby="evening-title">
         <span class="sr-photo sr-photo--evening">
           <img class="sr-evening" loading="lazy" decoding="async" src="design/waveshare-evening.webp" width="1536" height="1024" alt="Smart Rosary neben einem aufgeschlagenen Gebetbuch, einem Holzkreuz und einer Tasse Tee. Schmerzhafte Geheimnisse.">
+        <span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span>
         </span>
         <h2 id="evening-title" data-hardware="eveningTitle">Ein Gebet am Abend</h2>
         <p data-hardware="eveningText">Für wen möchtest du heute beten? Wähle ein Gebetsanliegen und lass den Tag mit einem Gesätz ausklingen.</p>
@@ -258,12 +264,14 @@
       </div>
       <span class="sr-photo sr-photo--exam">
         <img class="sr-exam" loading="lazy" decoding="async" src="design/waveshare-exam.webp" width="1536" height="1024" alt="Die Prüfungsaufsicht hält den Smart Rosary in der Hand. Im Hintergrund schreiben Studierende eine Klausur. Ihre Gesichter sind unscharf.">
+        <span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span>
       </span>
     </section>
     <section class="sr-story sr-scene sr-road" aria-labelledby="road-title">
       <figure>
         <span class="sr-photo sr-photo--car">
           <img loading="lazy" src="design/waveshare-car.webp" width="1536" height="1024" alt="Waveshare mit Rosenkranz auf einer Lüftungshalterung im geparkten Auto, Beispielansicht. Friedensrosenkranz (Medjugorje).">
+        <span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span>
         </span>
         <figcaption>
           <span data-hardware="safety">Beachte die Verkehrsregeln vor Ort und die aktuelle Verkehrslage. Du bist für die sichere Befestigung und Nutzung verantwortlich. Bediene das Gerät nur, wenn du sicher geparkt hast. Schütze dich und alle anderen. Sicht, Gehör und Aufmerksamkeit müssen frei bleiben.</span>
@@ -298,7 +306,7 @@
       </div>
       <figure>
         <img src="design/wallpapers/lourdes.webp" alt="Lourdes" loading="lazy" width="368" height="448">
-        <figcaption aria-live="polite"></figcaption>
+        <figcaption><span class="sr-ai" role="img" aria-label="Mit KI erstellte Illustration" title="Mit KI erstellte Illustration">KI</span> <span aria-live="polite"></span></figcaption>
       </figure>
     </section>
     <section class="sr-story sr-companion" aria-labelledby="app-heading">

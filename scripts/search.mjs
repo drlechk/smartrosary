@@ -53,6 +53,10 @@ async function translated(html,page,lang) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.innerHTML = sources[i].innerHTML; });
     }
+    for (const selector of ['.sr-ai','.sr-language-request','button[data-show-email]']) {
+      const sources = doc.querySelectorAll(selector);
+      target.querySelectorAll(selector).forEach((el,i) => { el.outerHTML = sources[i].outerHTML; });
+    }
     for (const button of target.querySelectorAll('[data-hero]')) {
       const source = doc.querySelector('[data-hero="'+button.dataset.hero+'"]');
       if (source?.title) button.setAttribute('aria-label',source.title);

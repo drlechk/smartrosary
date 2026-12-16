@@ -71,6 +71,47 @@
     });
   }
 
+  // src/disclosure.ts
+  var copy = {
+    de: ["KI", "Mit KI erstellte Illustration", "Fehlt deine Sprache? Schreib mir eine kurze E-Mail.", "E-Mail-Adresse anzeigen"],
+    en: ["AI", "AI-generated illustration", "Is your language missing? Send me a quick email.", "Show email address"],
+    fr: ["IA", "Illustration g\xE9n\xE9r\xE9e par IA", "Votre langue manque \xE0 la liste\xA0? Envoyez-moi un petit mot par e-mail.", "Afficher l\u2019adresse e-mail"],
+    es: ["IA", "Ilustraci\xF3n generada con IA", "\xBFFalta tu idioma? Escr\xEDbeme un breve correo.", "Mostrar direcci\xF3n de correo"],
+    pt: ["IA", "Ilustra\xE7\xE3o gerada por IA", "Falta a tua l\xEDngua? Envia-me um breve e-mail.", "Mostrar endere\xE7o de e-mail"],
+    pl: ["AI", "Ilustracja wygenerowana przez AI", "Brakuje Twojego j\u0119zyka? Napisz do mnie kr\xF3tki e-mail.", "Poka\u017C adres e-mail"]
+  };
+  function initDisclosures() {
+    translated((lang) => {
+      const [badge, description, prompt, show] = copy[lang] ?? copy.en;
+      for (const mark of document.querySelectorAll(".sr-ai")) {
+        mark.textContent = badge;
+        mark.title = description;
+        mark.setAttribute("aria-label", description);
+      }
+      const invitation = document.querySelector(".sr-language-request span");
+      if (invitation) invitation.textContent = prompt;
+      for (const button of document.querySelectorAll("button[data-show-email]")) {
+        button.textContent = show;
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const target = event.target.closest("[data-show-email], #iosContactLink");
+      if (!target) return;
+      const address = atob("ZHJsZWNoa28=") + "@" + atob("Z21haWwuY29t");
+      if (target instanceof HTMLAnchorElement) {
+        target.href = "mailto:" + address + "?subject=SmartRosary%20iOS%20TestFlight";
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = "mailto:" + address;
+      link.textContent = address;
+      link.className = "sr-email";
+      target.replaceWith(link);
+      link.focus({ preventScroll: true });
+    });
+  }
+
   // src/share-cards.ts
   var cards = {
     "de": {
@@ -247,7 +288,7 @@
     let lang = "pl";
     let attachment;
     let request = 0;
-    async function copy3(field, output) {
+    async function copy4(field, output) {
       try {
         await navigator.clipboard.writeText(field.value);
         output.textContent = labels[lang].done;
@@ -284,8 +325,8 @@
       } catch {
       }
     }
-    get("#sr-copy").onclick = () => copy3(value, status);
-    get("#ig-copy").onclick = () => copy3(caption, igStatus);
+    get("#sr-copy").onclick = () => copy4(value, status);
+    get("#ig-copy").onclick = () => copy4(caption, igStatus);
     get("#sr-instagram").onclick = () => {
       igStatus.textContent = "";
       void prepare2("post");
@@ -1967,7 +2008,7 @@
     function show(index, language) {
       const motif = group[index];
       const [opening, word] = heroTitle(motif, language);
-      const copy3 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
+      const copy4 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
       const label = element("div", "sr-over");
       label.textContent = "Smart Rosary";
       if (motif.place) {
@@ -1984,9 +2025,9 @@
       title.classList.toggle("sr-longest", word.length >= 18);
       title.classList.toggle("sr-extra-long", word.length > 21);
       prayer.textContent = motif.text[language][1];
-      copy3.append(label, title, prayer);
-      if (position < 0) panel.prepend(copy3);
-      else panel.firstElementChild.replaceWith(copy3);
+      copy4.append(label, title, prayer);
+      if (position < 0) panel.prepend(copy4);
+      else panel.firstElementChild.replaceWith(copy4);
       if (position === index) return;
       images.forEach((img, i) => {
         if (windows) {
@@ -2449,7 +2490,7 @@
   };
 
   // src/wallpapers.ts
-  var copy = {
+  var copy2 = {
     de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
     pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
     en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
@@ -2479,7 +2520,7 @@
     if (!section) return;
     rotation?.dispose();
     rotation = void 0;
-    const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en;
+    const [title, body, painted, graphic, pope, action, help] = copy2[lang] ?? copy2.en;
     section.querySelector("h2").textContent = title;
     section.querySelector("p").textContent = body;
     section.querySelector("small").textContent = help;
@@ -2525,7 +2566,7 @@
       const selected = display(preview, current);
       preview.alt = selected.title;
       const hasStyles = !catalog.size || catalog.has(current + "-graphic");
-      const caption = section.querySelector("figcaption");
+      const caption = section.querySelector("figcaption [aria-live]");
       caption.setAttribute("aria-live", section.dataset.selected ? "polite" : "off");
       caption.textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
       link.textContent = action;
@@ -2776,6 +2817,8 @@
     const title = create(header, "h2", "", heading);
     title.id = cls + "-title";
     dialog.setAttribute("aria-labelledby", title.id);
+    const badge = document.querySelector(".sr-wallpapers .sr-ai");
+    if (badge) header.append(badge.cloneNode(true));
     const close = create(header, "button", "", "\xD7");
     close.setAttribute("aria-label", closeLabel);
     close.onclick = () => dialog.close();
@@ -3036,7 +3079,7 @@
   }
 
   // src/hardware.ts
-  var copy2 = {
+  var copy3 = {
     de: {
       purchaseTitle: "Erst installieren, dann beten",
       purchaseDemo: "Waveshare liefert das Ger\xE4t mit einer Demo der Ger\xE4tefunktionen aus. Damit kannst du noch keinen Rosenkranz beten.",
@@ -3363,7 +3406,7 @@
     }
   };
   function hardware(locale2) {
-    const labels2 = copy2[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    const labels2 = copy3[locale2 === "it" || locale2 === "la" ? "en" : locale2];
     document.title = labels2.pageTitle;
     const socialTitle = document.querySelector('meta[property="og:title"]');
     if (socialTitle) socialTitle.content = labels2.pageTitle;
@@ -3662,6 +3705,7 @@
     pt: ["Editor de hist\xF3rico", "Consulte e edite o seu hist\xF3rico de ora\xE7\xE3o"]
   };
   addEventListener("DOMContentLoaded", () => {
+    initDisclosures();
     enableTheme();
     companion();
     initSharing();

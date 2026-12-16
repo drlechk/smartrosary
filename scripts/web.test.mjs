@@ -685,6 +685,22 @@ test('search pages are localized before JavaScript, point back to each other and
       const dom = new JSDOM(readFileSync('dist/'+file,'utf8'));
       const doc = dom.window.document;
       const meta = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);
+      assert.doesNotMatch(dom.serialize(), /[\w.+-]+@gmail\.com|mailto:[^"'?\s]+@/i);
+      if (prefix === '' || prefix === 'about-') {
+        const short = {de:'KI', pl:'AI', en:'AI', fr:'IA', es:'IA', pt:'IA'}[lang];
+        for (const badge of doc.querySelectorAll('.sr-ai')) {
+          assert.equal(badge.textContent,short);
+          assert.equal(badge.title,badge.getAttribute('aria-label'));
+          assert.ok(badge.title.length > 10);
+        }
+        assert.equal(doc.querySelectorAll('.sr-phones .sr-ai, .app-views .sr-ai').length,0);
+      }
+      if (!prefix) {
+        assert.equal(doc.querySelectorAll('.sr-photo .sr-ai').length,5);
+        for (const block of ['.sr-hardware','.sr-wallpapers','.sr-hero']) assert.ok(doc.querySelector(block+' .sr-ai'));
+        assert.ok(doc.querySelector('.sr-languages button[data-show-email]').textContent);
+      }
+      if (prefix === 'privacy-') assert.ok(doc.querySelector('.contact button[data-show-email]').textContent);
       assert.equal(meta.inLanguage,lang);
       assert.equal(doc.documentElement.lang,lang);
       assert.equal(doc.querySelector('#lang').value,lang);
@@ -696,6 +712,9 @@ test('search pages are localized before JavaScript, point back to each other and
       assert.ok(doc.querySelector('meta[name=robots]').content.includes('max-image-preview:large'));
       headings.add(doc.querySelector('[data-product="0"],.lead,#privacy-content h1,#intro h1').textContent);
       if (prefix === 'about-') {
+        assert.ok(doc.querySelector('header.sr-mast .sr-home img'));
+        assert.ok(doc.querySelector('header .sr-tools select.sr-language'));
+        assert.equal(doc.querySelector('header nav, header .sr-burger'),null);
         assert.ok(doc.querySelector('#intro a[href="#ki"]'));
         const ai = doc.querySelector('#ki');
         assert.ok(ai.querySelector('blockquote').textContent.trim());
@@ -715,7 +734,8 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.ok(device.alt && device.closest('[data-shape="landscape"]'));
         assert.ok(doc.querySelector('.signature').textContent.trim());
         assert.ok(doc.querySelector('#kontakt + p').textContent.length > 100);
-        assert.ok(doc.querySelector('#hinweise a[href^="mailto:"]'));
+        assert.ok(doc.querySelector('#hinweise button[data-show-email]'));
+        assert.equal(doc.querySelectorAll('.photo .sr-ai').length,3);
         assert.doesNotMatch(doc.querySelector('#hinweise').textContent,/Vertrag|contract|contrat|umow/i);
         assert.doesNotMatch(doc.body.textContent,/technische[rn] Support|pomoc techniczn|technical support|{{/i);
         for (const img of doc.images) assert.ok(existsSync('dist/'+img.getAttribute('src')));

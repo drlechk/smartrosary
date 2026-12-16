@@ -1,3 +1,4 @@
+import { initDisclosures } from './disclosure';
 import { initSharing } from './share';
 import { initHero } from './hero';
 import { initGallery } from './gallery';
@@ -123,6 +124,7 @@ const historyLabels: Partial<Record<Locale, [string,string]>> = {
 };
 
 addEventListener('DOMContentLoaded', () => {
+  initDisclosures();
   enableTheme(); companion();
   initSharing(); initGallery(); initHero();
   const nav = document.querySelector<HTMLElement>('.sr-nav');
