@@ -91,7 +91,7 @@ Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-i
 
 ## Landing page banner
 
-The welcome emblem stays for three seconds. The following eight-second views alternate between groups of Marian sites, saints and images of Jesus. Each painted subject leads once per shuffled round. The banner pauses off screen and keeps the welcome view when reduced motion is enabled.
+The welcome emblem stays for three seconds. The following eight-second views alternate between groups of Marian sites, saints and images of Jesus. The order is shuffled on page load. Previous and Next step through that same sequence and preserve the pause setting. Playback stops off screen. With reduced motion enabled the banner starts paused and visitors can still browse or start playback.
 
 Run `node scripts/sync-hero.mjs --check` to compare the six-language entries in `src/hero-prayers.ts` with the 466 px catalog in `../smartrosary-wallpaper`. Add localized titles and prayers for new subjects, then run `node scripts/sync-hero.mjs` with `cwebp` installed to import the painted illustrations. Run `npm run compile`, `npm run build` and `npm test` before publishing.
 

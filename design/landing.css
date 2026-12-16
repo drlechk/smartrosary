@@ -26,6 +26,25 @@ a{text-decoration:none;color:inherit}
 
 /* The welcome panel sets the height. Only the artwork and prayer fade. */
 .sr-hero{position:relative}
+.sr-hero-controls:not([hidden]){
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;align-items:center;padding:1px 3px;border-radius:32px;
+  background:color-mix(in srgb,var(--sr-card) 89%,transparent);
+  box-shadow:0 2px 12px #092a5017,inset 0 0 0 1px var(--sr-line);
+}
+.sr-hero-controls button{
+  width:44px;height:44px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;
+  border:0;border-radius:50%;color:var(--sr-ink);background:transparent;padding:0;
+}
+.sr-hero-controls button[data-hero="toggle"]{color:var(--sr-blue)}
+.sr-hero-controls button:active{background:var(--sr-soft)}
+@media(hover:hover){.sr-hero-controls button:hover{background:var(--sr-soft);color:var(--sr-blue)}}
+.sr-hero-controls:not([data-paused]) .sr-play,
+.sr-hero-controls[data-paused] .sr-pause{display:none}
+@media(max-width:820px){
+  .sr-hero:has(.sr-hero-controls:not([hidden])){padding-bottom:54px}
+  .sr-hero-controls:not([hidden]){bottom:8px}
+}
 .sr-slide{position:absolute;inset:0;pointer-events:none}
 .sr-slide .sr-copy{width:51%}
 .sr-slide h2{font:normal clamp(46px,5.45vw,76px)/1.04 Baskerville,Georgia,serif;letter-spacing:-.043em;margin:19px 0}
@@ -63,6 +82,11 @@ a{text-decoration:none;color:inherit}
 .sr-slide:not(.sr-away)>.sr-copy{animation-duration:.65s;animation-delay:.45s}
 .sr-hero .sr-away>*{animation:sr-fade-out .88s ease both}
 .sr-hero .sr-away>.sr-copy{animation-duration:.48s}
+@media(prefers-reduced-motion:reduce){
+  .sr-hero .sr-slide:not(.sr-away)>*,.sr-hero .sr-away>*{animation:none}
+  .sr-hero .sr-away{opacity:0}
+  .sr-hero .sr-portrait,.sr-hero .sr-portrait img{transition:none}
+}
 @media(max-width:820px){
   /* Shared tracks keep the first line of every prayer in the same place. */
   .sr-hero{--hero-type:clamp(36px,10.5vw,54px);--hero-line:calc(var(--hero-type) * 1.06);

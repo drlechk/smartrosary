@@ -22,7 +22,7 @@ export function itinerary(previous = '') {
     saints,
     motifs.filter(entry => entry.category === 'jesus')
   ]);
-  // At a loop boundary switch subjects and frames as well.
+  // On reload, begin with a different category when storage is available.
   if (pools[0]!.some(entry => entry.id === previous)) pools.push(pools.shift()!);
   pools.forEach(shuffle);
   const visits: Visit[] = [];
@@ -98,69 +98,117 @@ async function prepare(visit: Visit, ring: SVGElement) {
   return {panel, group, show, translate: (lang: Language) => show(position, lang)};
 }
 
+export const controlLabels = {
+  de: ['Diashow','Vorheriges Motiv','Diashow anhalten','Diashow abspielen','Nächstes Motiv'],
+  pl: ['Pokaz slajdów','Poprzedni obraz','Wstrzymaj pokaz','Odtwórz pokaz','Następny obraz'],
+  en: ['Slideshow','Previous image','Pause slideshow','Play slideshow','Next image'],
+  fr: ['Diaporama','Image précédente','Mettre en pause','Lire le diaporama','Image suivante'],
+  es: ['Presentación','Imagen anterior','Pausar la presentación','Reproducir la presentación','Imagen siguiente'],
+  pt: ['Apresentação','Imagem anterior','Pausar a apresentação','Reproduzir a apresentação','Próxima imagem']
+} as const satisfies Record<Language, readonly string[]>;
+
+// The welcome logo precedes the circular list and is not part of the shuffle.
+export function stepIndex(index: number, direction: -1 | 1, total: number) {
+  if (index < 0) return direction === 1 ? 0 : total - 1;
+  return (index + direction + total) % total;
+}
+
 export function initHero() {
   const hero = document.querySelector<HTMLElement>('.sr-hero');
   const original = hero?.querySelector<HTMLElement>('.sr-inside');
   const ring = original?.querySelector<SVGElement>('.halo');
-  if (!hero || !original || !ring) return;
+  const controls = hero?.querySelector<HTMLElement>('.sr-hero-controls');
+  if (!hero || !original || !ring || !controls) return;
+  const prev = controls.querySelector<HTMLButtonElement>('[data-hero="prev"]')!;
+  const toggle = controls.querySelector<HTMLButtonElement>('[data-hero="toggle"]')!;
+  const next = controls.querySelector<HTMLButtonElement>('[data-hero="next"]')!;
+  const status = controls.querySelector<HTMLElement>('[role="status"]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches;
   let language: Language = 'en';
-  let current: Awaited<ReturnType<typeof prepare>> | undefined;
   let previous = '';
   try { previous = sessionStorage.getItem('sr-first-motif') ?? ''; } catch { /* Optional. */ }
-  let order = itinerary(previous);
-  let next = 0;
+  // Keep the shuffle stable while the page is open so Back always retraces Forward.
+  const order = itinerary(previous);
+  let index = -1;
+  let requested = -1;
+  let current: Awaited<ReturnType<typeof prepare>> | undefined;
+  let preload: {group: Motif[], ready: Promise<typeof current>} | undefined;
   let timer: number | undefined;
   let inView = true;
   let generation = 0;
 
+  const labelControls = () => {
+    const [group, back, pause, play, forward] = controlLabels[language];
+    controls.setAttribute('aria-label', group);
+    controls.toggleAttribute('data-paused', paused);
+    for (const [button, text] of [[prev, back], [toggle, paused ? play : pause], [next, forward]] as const) {
+      button.title = text;
+      button.setAttribute('aria-label', text);
+    }
+  };
   translated(lang => {
     language = lang === 'la' || lang === 'it' ? 'en' : lang;
     current?.translate(language);
+    labelControls();
   });
 
-  // Keep the original in normal flow to anchor the layout, even between fades.
-  const schedule = () => {
-    clearTimeout(timer);
-    const token = ++generation;
-    if (reduced.matches) {
-      current?.panel.remove();
-      current = undefined;
-      original.classList.remove('sr-away');
-      next = 0;
-      return;
+  const load = (visit: Visit) => {
+    if (current?.group === visit.group) return current;
+    if (preload?.group !== visit.group) {
+      preload = {group:visit.group, ready:prepare(visit, ring).catch(() => undefined)};
     }
-    if (document.hidden || !inView) return;
-    const visit = order[next]!;
-    const ready = current?.group === visit.group ? current : prepare(visit, ring).catch(() => undefined);
-    timer = window.setTimeout(async () => {
-      const slide = await ready;
-      if (token !== generation) return;
-      if (slide) {
-        slide.show(visit.position, language);
-        if (slide !== current) {
-          const previousPanel = current?.panel;
-          (previousPanel ?? original).classList.add('sr-away');
-          previousPanel?.setAttribute('aria-hidden', 'true');
-          if (!current) {
-            try { sessionStorage.setItem('sr-first-motif', visit.group[visit.position]!.id); } catch { /* Optional. */ }
-          }
-          hero.append(slide.panel);
-          current = slide;
-          if (previousPanel) window.setTimeout(() => previousPanel.remove(), 1000);
-        }
-      }
-      next++;
-      if (next === order.length) {
-        order = itinerary(visit.group[visit.position]!.id);
-        next = 0;
-      }
-      schedule();
-    }, current ? prayerMs : introMs);
+    return preload.ready;
   };
 
+  const schedule = () => {
+    clearTimeout(timer);
+    if (paused || document.hidden || !inView) return;
+    void load(order[stepIndex(requested, 1, order.length)]!);
+    timer = window.setTimeout(() => move(1, false), current ? prayerMs : introMs);
+  };
+
+  const move = async (direction: -1 | 1, manual: boolean) => {
+    clearTimeout(timer);
+    const token = ++generation;
+    requested = stepIndex(requested, direction, order.length);
+    const visit = order[requested]!;
+    const slide = await load(visit);
+    if (token !== generation) return;
+    if (!manual && (paused || document.hidden || !inView)) {
+      requested = index;
+      return;
+    }
+    if (slide) {
+      index = requested;
+      slide.show(visit.position, language);
+      if (slide !== current) {
+        const outgoing = current?.panel;
+        (outgoing ?? original).classList.add('sr-away');
+        outgoing?.setAttribute('aria-hidden', 'true');
+        if (!current) {
+          try { sessionStorage.setItem('sr-first-motif', visit.group[visit.position]!.id); } catch { /* Optional. */ }
+        }
+        hero.append(slide.panel);
+        current = slide;
+        if (outgoing) window.setTimeout(() => outgoing.remove(), 1000);
+      }
+      if (manual) status.textContent = slide.panel.querySelector<HTMLElement>('.sr-copy')!.innerText;
+    }
+    schedule();
+  };
+
+  const setPaused = (value: boolean) => {
+    paused = value;
+    labelControls();
+    schedule();
+  };
+  prev.addEventListener('click', () => move(-1, true));
+  next.addEventListener('click', () => move(1, true));
+  toggle.addEventListener('click', () => setPaused(!paused));
+  controls.hidden = false;
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', schedule);
+  reduced.addEventListener('change', () => setPaused(reduced.matches));
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       if (!entry || entry.isIntersecting === inView) return;

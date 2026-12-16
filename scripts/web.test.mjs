@@ -422,6 +422,21 @@ test('hero covers every local image with one distinct prayer per subject in each
   for(const name of assets) assert.equal(readFileSync('dist/design/hero/'+name).toString('ascii',8,12),'WEBP');
 });
 
+test('hero controls have translated labels and navigate a reversible loop from either end',async()=>{
+  const { stepIndex, controlLabels } = await featureExports('hero');
+  const { headings, motifs } = await featureExports('hero-prayers');
+  const total = motifs.length;
+  assert.deepEqual(Object.keys(controlLabels).sort(),Object.keys(headings).sort());
+  for (const labels of Object.values(controlLabels)) assert.equal(new Set(labels).size,5);
+  assert.equal(stepIndex(-1,1,total),0);
+  assert.equal(stepIndex(-1,-1,total),total-1);
+  for(let i=0;i<total;i++) {
+    const forward = stepIndex(i,1,total);
+    assert.equal(forward,(i+1)%total);
+    assert.equal(stepIndex(forward,-1,total),i);
+  }
+});
+
 test('shuffled rounds cover every painted motif once and alternate categories',async()=>{
   const { itinerary } = await featureExports('hero');
   const { motifs } = await featureExports('hero-prayers');

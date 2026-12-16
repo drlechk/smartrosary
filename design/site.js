@@ -1551,71 +1551,114 @@
     }
     return { panel, group, show, translate: (lang) => show(position, lang) };
   }
+  var controlLabels = {
+    de: ["Diashow", "Vorheriges Motiv", "Diashow anhalten", "Diashow abspielen", "N\xE4chstes Motiv"],
+    pl: ["Pokaz slajd\xF3w", "Poprzedni obraz", "Wstrzymaj pokaz", "Odtw\xF3rz pokaz", "Nast\u0119pny obraz"],
+    en: ["Slideshow", "Previous image", "Pause slideshow", "Play slideshow", "Next image"],
+    fr: ["Diaporama", "Image pr\xE9c\xE9dente", "Mettre en pause", "Lire le diaporama", "Image suivante"],
+    es: ["Presentaci\xF3n", "Imagen anterior", "Pausar la presentaci\xF3n", "Reproducir la presentaci\xF3n", "Imagen siguiente"],
+    pt: ["Apresenta\xE7\xE3o", "Imagem anterior", "Pausar a apresenta\xE7\xE3o", "Reproduzir a apresenta\xE7\xE3o", "Pr\xF3xima imagem"]
+  };
+  function stepIndex(index, direction, total) {
+    if (index < 0) return direction === 1 ? 0 : total - 1;
+    return (index + direction + total) % total;
+  }
   function initHero() {
     const hero = document.querySelector(".sr-hero");
     const original = hero?.querySelector(".sr-inside");
     const ring = original?.querySelector(".halo");
-    if (!hero || !original || !ring) return;
+    const controls2 = hero?.querySelector(".sr-hero-controls");
+    if (!hero || !original || !ring || !controls2) return;
+    const prev = controls2.querySelector('[data-hero="prev"]');
+    const toggle = controls2.querySelector('[data-hero="toggle"]');
+    const next = controls2.querySelector('[data-hero="next"]');
+    const status = controls2.querySelector('[role="status"]');
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = reduced.matches;
     let language = "en";
-    let current;
     let previous = "";
     try {
       previous = sessionStorage.getItem("sr-first-motif") ?? "";
     } catch {
     }
-    let order = itinerary(previous);
-    let next = 0;
+    const order = itinerary(previous);
+    let index = -1;
+    let requested = -1;
+    let current;
+    let preload;
     let timer;
     let inView = true;
     let generation = 0;
+    const labelControls = () => {
+      const [group, back, pause, play, forward] = controlLabels[language];
+      controls2.setAttribute("aria-label", group);
+      controls2.toggleAttribute("data-paused", paused);
+      for (const [button, text] of [[prev, back], [toggle, paused ? play : pause], [next, forward]]) {
+        button.title = text;
+        button.setAttribute("aria-label", text);
+      }
+    };
     translated((lang) => {
       language = lang === "la" || lang === "it" ? "en" : lang;
       current?.translate(language);
+      labelControls();
     });
+    const load = (visit) => {
+      if (current?.group === visit.group) return current;
+      if (preload?.group !== visit.group) {
+        preload = { group: visit.group, ready: prepare(visit, ring).catch(() => void 0) };
+      }
+      return preload.ready;
+    };
     const schedule = () => {
       clearTimeout(timer);
+      if (paused || document.hidden || !inView) return;
+      void load(order[stepIndex(requested, 1, order.length)]);
+      timer = window.setTimeout(() => move(1, false), current ? prayerMs : introMs);
+    };
+    const move = async (direction, manual) => {
+      clearTimeout(timer);
       const token = ++generation;
-      if (reduced.matches) {
-        current?.panel.remove();
-        current = void 0;
-        original.classList.remove("sr-away");
-        next = 0;
+      requested = stepIndex(requested, direction, order.length);
+      const visit = order[requested];
+      const slide = await load(visit);
+      if (token !== generation) return;
+      if (!manual && (paused || document.hidden || !inView)) {
+        requested = index;
         return;
       }
-      if (document.hidden || !inView) return;
-      const visit = order[next];
-      const ready = current?.group === visit.group ? current : prepare(visit, ring).catch(() => void 0);
-      timer = window.setTimeout(async () => {
-        const slide = await ready;
-        if (token !== generation) return;
-        if (slide) {
-          slide.show(visit.position, language);
-          if (slide !== current) {
-            const previousPanel = current?.panel;
-            (previousPanel ?? original).classList.add("sr-away");
-            previousPanel?.setAttribute("aria-hidden", "true");
-            if (!current) {
-              try {
-                sessionStorage.setItem("sr-first-motif", visit.group[visit.position].id);
-              } catch {
-              }
+      if (slide) {
+        index = requested;
+        slide.show(visit.position, language);
+        if (slide !== current) {
+          const outgoing = current?.panel;
+          (outgoing ?? original).classList.add("sr-away");
+          outgoing?.setAttribute("aria-hidden", "true");
+          if (!current) {
+            try {
+              sessionStorage.setItem("sr-first-motif", visit.group[visit.position].id);
+            } catch {
             }
-            hero.append(slide.panel);
-            current = slide;
-            if (previousPanel) window.setTimeout(() => previousPanel.remove(), 1e3);
           }
+          hero.append(slide.panel);
+          current = slide;
+          if (outgoing) window.setTimeout(() => outgoing.remove(), 1e3);
         }
-        next++;
-        if (next === order.length) {
-          order = itinerary(visit.group[visit.position].id);
-          next = 0;
-        }
-        schedule();
-      }, current ? prayerMs : introMs);
+        if (manual) status.textContent = slide.panel.querySelector(".sr-copy").innerText;
+      }
+      schedule();
     };
+    const setPaused = (value) => {
+      paused = value;
+      labelControls();
+      schedule();
+    };
+    prev.addEventListener("click", () => move(-1, true));
+    next.addEventListener("click", () => move(1, true));
+    toggle.addEventListener("click", () => setPaused(!paused));
+    controls2.hidden = false;
     document.addEventListener("visibilitychange", schedule);
-    reduced.addEventListener("change", schedule);
+    reduced.addEventListener("change", () => setPaused(reduced.matches));
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         if (!entry || entry.isIntersecting === inView) return;
