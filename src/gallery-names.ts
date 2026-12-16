@@ -1,10 +1,10 @@
-// Localized names shared with the Smart Rosary dashboard wallpaper picker.
+// Standalone wallpaper captions for the landing page and gallery.
 export const names: Record<string, Record<string,string>> = {
   "de": {
-    "joyful": "Freudenreiche",
-    "luminous": "Lichtreiche",
-    "sorrowful": "Schmerzhafte",
-    "glorious": "Glorreiche",
+    "joyful": "Freudenreiche Geheimnisse",
+    "luminous": "Lichtreiche Geheimnisse",
+    "sorrowful": "Schmerzhafte Geheimnisse",
+    "glorious": "Glorreiche Geheimnisse",
     "jezus": "Barmherziger Jesus",
     "acutis": "Hl. Carlo Acutis",
     "jp2": "Hl. Johannes Paul II.",
@@ -33,10 +33,10 @@ export const names: Record<string, Record<string,string>> = {
     "stanislaus": "Hl. Stanislaus von Krakau"
   },
   "en": {
-    "joyful": "Joyful",
-    "luminous": "Luminous",
-    "sorrowful": "Sorrowful",
-    "glorious": "Glorious",
+    "joyful": "Joyful Mysteries",
+    "luminous": "Luminous Mysteries",
+    "sorrowful": "Sorrowful Mysteries",
+    "glorious": "Glorious Mysteries",
     "jezus": "Divine Mercy",
     "acutis": "St. Carlo Acutis",
     "jp2": "St. John Paul II",
@@ -65,10 +65,10 @@ export const names: Record<string, Record<string,string>> = {
     "stanislaus": "St. Stanislaus of Kraków"
   },
   "pl": {
-    "joyful": "Radosne",
-    "luminous": "Światła",
-    "sorrowful": "Bolesne",
-    "glorious": "Chwalebne",
+    "joyful": "Tajemnice radosne",
+    "luminous": "Tajemnice światła",
+    "sorrowful": "Tajemnice bolesne",
+    "glorious": "Tajemnice chwalebne",
     "jezus": "Jezus Miłosierny",
     "acutis": "św. Carlo Acutis",
     "jp2": "św. Jan Paweł II",
@@ -97,10 +97,10 @@ export const names: Record<string, Record<string,string>> = {
     "stanislaus": "św. Stanisław ze Szczepanowa"
   },
   "fr": {
-    "joyful": "Joyeux",
-    "luminous": "Lumineux",
-    "sorrowful": "Douloureux",
-    "glorious": "Glorieux",
+    "joyful": "Mystères joyeux",
+    "luminous": "Mystères lumineux",
+    "sorrowful": "Mystères douloureux",
+    "glorious": "Mystères glorieux",
     "jezus": "Jésus miséricordieux",
     "acutis": "St Carlo Acutis",
     "jp2": "St Jean-Paul II",
@@ -129,10 +129,10 @@ export const names: Record<string, Record<string,string>> = {
     "stanislaus": "St Stanislas de Cracovie"
   },
   "es": {
-    "joyful": "Gozosos",
-    "luminous": "Luminosos",
-    "sorrowful": "Dolorosos",
-    "glorious": "Gloriosos",
+    "joyful": "Misterios gozosos",
+    "luminous": "Misterios luminosos",
+    "sorrowful": "Misterios dolorosos",
+    "glorious": "Misterios gloriosos",
     "jezus": "Jesús misericordioso",
     "acutis": "S. Carlo Acutis",
     "jp2": "S. Juan Pablo II",
@@ -161,10 +161,10 @@ export const names: Record<string, Record<string,string>> = {
     "stanislaus": "S. Estanislao de Cracovia"
   },
   "pt": {
-    "joyful": "Gozosos",
-    "luminous": "Luminosos",
-    "sorrowful": "Dolorosos",
-    "glorious": "Gloriosos",
+    "joyful": "Mistérios gozosos",
+    "luminous": "Mistérios luminosos",
+    "sorrowful": "Mistérios dolorosos",
+    "glorious": "Mistérios gloriosos",
     "jezus": "Jesus misericordioso",
     "acutis": "S. Carlo Acutis",
     "jp2": "S. João Paulo II",

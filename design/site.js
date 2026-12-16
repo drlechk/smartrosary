@@ -2089,10 +2089,10 @@
   // src/gallery-names.ts
   var names = {
     "de": {
-      "joyful": "Freudenreiche",
-      "luminous": "Lichtreiche",
-      "sorrowful": "Schmerzhafte",
-      "glorious": "Glorreiche",
+      "joyful": "Freudenreiche Geheimnisse",
+      "luminous": "Lichtreiche Geheimnisse",
+      "sorrowful": "Schmerzhafte Geheimnisse",
+      "glorious": "Glorreiche Geheimnisse",
       "jezus": "Barmherziger Jesus",
       "acutis": "Hl. Carlo Acutis",
       "jp2": "Hl. Johannes Paul II.",
@@ -2121,10 +2121,10 @@
       "stanislaus": "Hl. Stanislaus von Krakau"
     },
     "en": {
-      "joyful": "Joyful",
-      "luminous": "Luminous",
-      "sorrowful": "Sorrowful",
-      "glorious": "Glorious",
+      "joyful": "Joyful Mysteries",
+      "luminous": "Luminous Mysteries",
+      "sorrowful": "Sorrowful Mysteries",
+      "glorious": "Glorious Mysteries",
       "jezus": "Divine Mercy",
       "acutis": "St. Carlo Acutis",
       "jp2": "St. John Paul II",
@@ -2153,10 +2153,10 @@
       "stanislaus": "St. Stanislaus of Krak\xF3w"
     },
     "pl": {
-      "joyful": "Radosne",
-      "luminous": "\u015Awiat\u0142a",
-      "sorrowful": "Bolesne",
-      "glorious": "Chwalebne",
+      "joyful": "Tajemnice radosne",
+      "luminous": "Tajemnice \u015Bwiat\u0142a",
+      "sorrowful": "Tajemnice bolesne",
+      "glorious": "Tajemnice chwalebne",
       "jezus": "Jezus Mi\u0142osierny",
       "acutis": "\u015Bw. Carlo Acutis",
       "jp2": "\u015Bw. Jan Pawe\u0142 II",
@@ -2185,10 +2185,10 @@
       "stanislaus": "\u015Bw. Stanis\u0142aw ze Szczepanowa"
     },
     "fr": {
-      "joyful": "Joyeux",
-      "luminous": "Lumineux",
-      "sorrowful": "Douloureux",
-      "glorious": "Glorieux",
+      "joyful": "Myst\xE8res joyeux",
+      "luminous": "Myst\xE8res lumineux",
+      "sorrowful": "Myst\xE8res douloureux",
+      "glorious": "Myst\xE8res glorieux",
       "jezus": "J\xE9sus mis\xE9ricordieux",
       "acutis": "St Carlo Acutis",
       "jp2": "St Jean-Paul II",
@@ -2217,10 +2217,10 @@
       "stanislaus": "St Stanislas de Cracovie"
     },
     "es": {
-      "joyful": "Gozosos",
-      "luminous": "Luminosos",
-      "sorrowful": "Dolorosos",
-      "glorious": "Gloriosos",
+      "joyful": "Misterios gozosos",
+      "luminous": "Misterios luminosos",
+      "sorrowful": "Misterios dolorosos",
+      "glorious": "Misterios gloriosos",
       "jezus": "Jes\xFAs misericordioso",
       "acutis": "S. Carlo Acutis",
       "jp2": "S. Juan Pablo II",
@@ -2249,10 +2249,10 @@
       "stanislaus": "S. Estanislao de Cracovia"
     },
     "pt": {
-      "joyful": "Gozosos",
-      "luminous": "Luminosos",
-      "sorrowful": "Dolorosos",
-      "glorious": "Gloriosos",
+      "joyful": "Mist\xE9rios gozosos",
+      "luminous": "Mist\xE9rios luminosos",
+      "sorrowful": "Mist\xE9rios dolorosos",
+      "glorious": "Mist\xE9rios gloriosos",
       "jezus": "Jesus misericordioso",
       "acutis": "S. Carlo Acutis",
       "jp2": "S. Jo\xE3o Paulo II",

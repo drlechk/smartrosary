@@ -524,6 +524,20 @@ test('browse-only gallery joins sizes without dropping single-format images and 
   assert.match(readFileSync('dist/index.html','utf8'),/id="browse-wallpapers"/);
 });
 
+test('mystery wallpaper captions stand on their own in both styles',async()=>{
+  const {describe}=await featureExports('gallery');
+  const polish={joyful:'Tajemnice radosne',luminous:'Tajemnice światła',sorrowful:'Tajemnice bolesne',glorious:'Tajemnice chwalebne'};
+  for(const [id,title] of Object.entries(polish)) {
+    for(const suffix of ['', '-graphic']) {
+      const row={id:id+suffix,category:'mysteries',label:title};
+      assert.equal(describe(row,'pl').title,title);
+      for(const [lang,noun] of Object.entries({de:'Geheimnisse',en:'Mysteries',fr:'Mystères',es:'Misterios',pt:'Mistérios'})) {
+        assert.ok(describe(row,lang).title.split(' ').includes(noun));
+      }
+    }
+  }
+});
+
 test('wallpaper preview draws six distinct subjects across categories, ignoring variant duplicates',async()=>{
   const {sampleMotifs}=await featureExports('wallpapers');
   const pictures=[1,2,3,4,5,1,2,3,4].flatMap((category,i)=>
