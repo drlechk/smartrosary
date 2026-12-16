@@ -215,7 +215,7 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
 .sr-marian {display:block; width:100%; aspect-ratio:1; filter:drop-shadow(0 6px 12px #08356222)}
 
 .sr-scene {display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(24px,5vw,76px); align-items:center}
-.sr-hand {grid-template-columns:1fr 1.25fr}
+.sr-hand, .sr-discretion {grid-template-columns:1fr 1.25fr}
 .sr-moments {grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(28px,4vw,52px)}
 .sr-moments h2 {margin-top:22px; font-size:clamp(28px,3vw,38px)}
 .sr-moments p {margin:10px 0 0}
@@ -234,45 +234,52 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
   display:block; width:100%; height:auto; border-radius:inherit;
   filter:saturate(.68) contrast(.94) brightness(1.025);
 }
-/* Native 368 × 448 simulator captures. Only the four images for the
+/* Native 368 × 448 simulator captures. Only the five images for the
    active page language are requested. Preserve each photo's perspective. */
 html:lang(de) {
   --sr-hand:url("displays/hand-de.webp");
   --sr-train:url("displays/train-de.webp");
+  --sr-exam:url("displays/exam-de.webp");
   --sr-evening:url("displays/evening-de.webp");
   --sr-car:url("displays/car-de.webp");
 }
 html:lang(en) {
   --sr-hand:url("displays/hand-en.webp");
   --sr-train:url("displays/train-en.webp");
+  --sr-exam:url("displays/exam-en.webp");
   --sr-evening:url("displays/evening-en.webp");
   --sr-car:url("displays/car-en.webp");
 }
 html:lang(pl) {
   --sr-hand:url("displays/hand-pl.webp");
   --sr-train:url("displays/train-pl.webp");
+  --sr-exam:url("displays/exam-pl.webp");
   --sr-evening:url("displays/evening-pl.webp");
   --sr-car:url("displays/car-pl.webp");
 }
 html:lang(fr) {
   --sr-hand:url("displays/hand-fr.webp");
   --sr-train:url("displays/train-fr.webp");
+  --sr-exam:url("displays/exam-fr.webp");
   --sr-evening:url("displays/evening-fr.webp");
   --sr-car:url("displays/car-fr.webp");
 }
 html:lang(es) {
   --sr-hand:url("displays/hand-es.webp");
   --sr-train:url("displays/train-es.webp");
+  --sr-exam:url("displays/exam-es.webp");
   --sr-evening:url("displays/evening-es.webp");
   --sr-car:url("displays/car-es.webp");
 }
 html:lang(pt) {
   --sr-hand:url("displays/hand-pt.webp");
   --sr-train:url("displays/train-pt.webp");
+  --sr-exam:url("displays/exam-pt.webp");
   --sr-evening:url("displays/evening-pt.webp");
   --sr-car:url("displays/car-pt.webp");
 }
 .sr-photo--hand {--sr-display:var(--sr-hand)}
+.sr-photo--exam {--sr-display:var(--sr-exam); --sr-focus:42% 55%}
 .sr-photo--train {--sr-display:var(--sr-train)}
 .sr-photo--evening {--sr-display:var(--sr-evening)}
 .sr-photo--car {--sr-display:var(--sr-car)}
@@ -284,6 +291,7 @@ html:lang(pt) {
   border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
 }
 .sr-photo--hand::before {left:27.23%; top:21.38%; width:13%; height:26.15%; transform:matrix(1,.008,0,1,0,0)}
+.sr-photo--exam::before {left:37.83%; top:45.9%; width:8.92%; height:18.55%; border-radius:20% / 15%}
 .sr-photo--train::before {left:40.04%; top:42.1%; width:15.65%; height:32%; border-radius:17% 17% 15% 15% / 13% 13% 11% 11%; transform:matrix(1,.05,0,1,0,0)}
 .sr-photo--evening::before {
   /* Project the 368 × 448 screen onto the glass. Perspective scales with the photo. */

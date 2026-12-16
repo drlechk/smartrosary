@@ -120,7 +120,7 @@ test('hardware and contribution links work without a browser gate', () => {
   assert.ok(html.includes('Buy me a coffee'));
   assert.equal(html.split('          coffeeInvite: ').length - 1, 6);
   assert.doesNotMatch(html,/waveshare-amoled-18\.jpg/);
-  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-train', 'waveshare-evening']) {
+  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-exam', 'waveshare-train', 'waveshare-evening']) {
     assert.ok(html.includes('src="design/' + file + '.webp"'));
     const bytes = readFileSync('dist/design/' + file + '.webp');
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
@@ -153,9 +153,9 @@ test('each website language supplies localized highlights, motto, mission and ca
     de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
     es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
   };
-  const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
-  const images = {'.sr-hand img': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
+  const images = {'.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
   runInNewContext(bundle.outputFiles[0].text,context);
   const seen = new Set();
@@ -163,7 +163,7 @@ test('each website language supplies localized highlights, motto, mission and ca
     for (const node of nodes) node.textContent = '';
     screen.alt = '';
     context.ui.hardware(lang);
-    for (const [selector,key] of [['.sr-hand img','handAlt'],['.sr-train','trainAlt'],['.sr-evening','eveningAlt'],['.sr-road img','example']]) {
+    for (const [selector,key] of [['.sr-hand img','handAlt'],['.sr-exam','examAlt'],['.sr-train','trainAlt'],['.sr-evening','eveningAlt'],['.sr-road img','example']]) {
       assert.equal(images[selector].alt, nodes.find(node => node.dataset.hardware === key).textContent);
     }
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
@@ -247,7 +247,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   assert.match(page, /<a href="#hardware-title" data-hardware="requirements">[^<]+<\/a>/);
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
-    'hand-title', 'hardware-title', 'product-heading', 'train-title', 'evening-title',
+    'hand-title', 'hardware-title', 'product-heading', 'train-title', 'evening-title', 'exam-title',
     'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
@@ -256,10 +256,10 @@ test('new visitors can see the rosary and find the required hardware before the 
   }
 });
 
-test('the three daily prayer scenes precede the parked-car example', () => {
+test('the four daily prayer scenes precede the parked-car example', () => {
   const page = readFileSync('dist/index.html','utf8');
   const car = page.indexOf('src="design/waveshare-car.webp"');
-  for(const name of ['hand', 'train', 'evening']) {
+  for(const name of ['hand', 'train', 'evening', 'exam']) {
     const pos = page.indexOf('src="design/waveshare-' + name + '.webp"');
     assert.ok(pos > 0 && pos < car);
   }
@@ -334,12 +334,12 @@ test('each photo has a separate localized device screen for every page language'
   assert.ok(languages.length >= 6);
   for (const language of languages) {
     const rules = css.split('html:lang(' + language + ') {')[1].split('}')[0];
-    const screens = ['hand','train','evening','car'].map(scene => {
+    const screens = ['hand','train','evening','exam','car'].map(scene => {
       const file = 'displays/' + scene + '-' + language + '.webp';
       assert.ok(rules.includes('--sr-' + scene + ':url("' + file + '")'));
       assert.ok(css.includes('--sr-display:var(--sr-' + scene + ')'));
       return createHash('sha256').update(readFileSync('dist/design/'+file)).digest('hex');
     });
-    assert.equal(new Set(screens).size,4);
+    assert.equal(new Set(screens).size,5);
   }
 });
