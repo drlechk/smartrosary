@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pl" data-site="landing-page" id="anfang" data-locale="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- search:start -->
+  <title>O nas · Smart Rosary</title>
+  <meta id="meta-description" name="description" content="Nazywam się Lech Kolonko. Opowiem Wam, jak z pomysłu, który przyszedł mi do głowy w sali wykładowej, powstał mój cyfrowy różaniec.">
+  <link rel="canonical" href="https://drlechk.github.io/smartrosary/about-pl.html">
+  <link rel="alternate" hreflang="pl" href="https://drlechk.github.io/smartrosary/about-pl.html">
+  <link rel="alternate" hreflang="en" href="https://drlechk.github.io/smartrosary/about-en.html">
+  <link rel="alternate" hreflang="de" href="https://drlechk.github.io/smartrosary/about-de.html">
+  <link rel="alternate" hreflang="fr" href="https://drlechk.github.io/smartrosary/about-fr.html">
+  <link rel="alternate" hreflang="es" href="https://drlechk.github.io/smartrosary/about-es.html">
+  <link rel="alternate" hreflang="pt" href="https://drlechk.github.io/smartrosary/about-pt.html">
+  <link rel="alternate" hreflang="x-default" href="https://drlechk.github.io/smartrosary/about.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smart Rosary">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://drlechk.github.io/smartrosary/about-pl.html">
+  <meta property="og:title" content="O nas · Smart Rosary">
+  <meta property="og:description" content="Nazywam się Lech Kolonko. Opowiem Wam, jak z pomysłu, który przyszedł mi do głowy w sali wykładowej, powstał mój cyfrowy różaniec.">
+  <meta property="og:image" content="https://drlechk.github.io/smartrosary/design/about/werkbank.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Drewniany różaniec i mikrokontroler na szkicu układu elektronicznego.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://drlechk.github.io/smartrosary/design/about/werkbank.webp">
+  <meta name="twitter:image:alt" content="Drewniany różaniec i mikrokontroler na szkicu układu elektronicznego.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://drlechk.github.io/smartrosary/about-pl.html",
+  "name": "O nas · Smart Rosary",
+  "description": "Nazywam się Lech Kolonko. Opowiem Wam, jak z pomysłu, który przyszedł mi do głowy w sali wykładowej, powstał mój cyfrowy różaniec.",
+  "inLanguage": "pl",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://drlechk.github.io/smartrosary/#website",
+    "url": "https://drlechk.github.io/smartrosary/",
+    "name": "Smart Rosary",
+    "alternateName": "SmartRosary"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://drlechk.github.io/smartrosary/design/about/werkbank.webp",
+    "width": 1536,
+    "height": 1024,
+    "caption": "Drewniany różaniec i mikrokontroler na szkicu układu elektronicznego."
+  },
+  "image": "https://drlechk.github.io/smartrosary/design/about/werkbank.webp"
+}
+  </script>
+  <!-- search:end -->
+  <script>
+    (() => {
+      const current = document.documentElement.dataset.locale;
+      let saved;
+      try { saved = localStorage.getItem('sr_lang'); } catch {}
+      const query = new URLSearchParams(location.search).get('lang');
+      const lang = [query, current, saved, navigator.language.split('-')[0]]
+        .find(code => ['pl','en','de','fr','es','pt'].includes(code)) || 'pl';
+      if (lang !== current) location.replace('about-' + lang + '.html' + location.hash);
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg">
+  <script>
+    let mode;
+    try { mode = localStorage.getItem('dashboard-theme'); } catch {}
+    document.documentElement.dataset.srTheme = mode === 'dark' || mode === 'light' ? mode :
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="design/about.css">
+  <script defer src="design/site.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt="" width="42" height="42">Smart Rosary</a>
+  <button type="button" aria-label="Theme" id="sr-mode">☾</button>
+  <select id="lang" aria-label="Język"><option value="pl" selected>PL</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option><option value="pt">PT</option></select>
+</div></header>
+<script>
+  document.getElementById('lang').addEventListener('change', event => {
+    const lang = event.target.value;
+    try { localStorage.setItem('sr_lang', lang); } catch {}
+    location.assign('about-' + lang + '.html' + location.hash);
+  });
+</script>
+<main>
+<section id="intro" class="row"><div>
+<p class="over">O nas</p>
+<h1>Właściwie powinno tu być <em>„O mnie”.</em></h1>
+<p>Kiedy w Smart Rosary dział rozwoju zwołuje spotkanie z projektantami, rozmawiam sam ze sobą.</p>
+<p>Nazywam się <strong>Lech Kolonko</strong>. Opowiem Wam, jak z pomysłu, który przyszedł mi do głowy w sali wykładowej, powstał mój cyfrowy różaniec.</p>
+</div><figure class="photo"><img alt="Drewniany różaniec i mikrokontroler na szkicu układu elektronicznego." src="design/about/werkbank.webp" width="1536" height="1024"></figure></section>
+<div class="band"><section class="row" id="gemeinde">
+<div><p class="over">Moje korzenie</p><h2>Z Polski do Niemiec</h2>
+<p>Urodziłem się w Polsce. Jeszcze jako dziecko uciekłem z rodzicami z ówczesnej socjalistycznej Polski do Niemiec. Tu spędziłem większość dzieciństwa.</p>
+<p>Mam doktorat z elektrotechniki. Pracuję na niemieckim uniwersytecie jako wykładowca i badacz na stażu podoktorskim. Elektronika towarzyszy mi od wielu lat.</p>
+<p>Jestem katolikiem i należę do <strong>Polskiej Misji Katolickiej w Düsseldorfie</strong>. Teraz już wiecie, dlaczego język polski zajmuje w Smart Rosary tak szczególne miejsce.</p></div>
+<aside class="community"><img src="design/about/pmk.svg" alt="Maryjne logo Polskiej Misji Katolickiej w Düsseldorfie."><h3 lang="pl">Polska Misja Katolicka<br>w Düsseldorfie</h3>
+<p>Jeśli chcecie bliżej poznać wspólnotę, do której należę, zapraszam do odwiedzenia jej stron.</p>
+<div class="links"><a href="https://www.pmkduesseldorf.de/">Strona parafii</a><a href="https://www.facebook.com/pmk.duesseldorf">Facebook</a><a href="https://www.instagram.com/pmk_dus/">Instagram</a></div>
+</aside></section></div>
+<section id="idee" class="row"><figure class="photo exam"><img src="design/waveshare-exam.webp" width="1536" height="1024" alt="Dłoń dyskretnie trzyma Smart Rosary w sali, w której studenci piszą egzamin."></figure>
+<div><p class="over">Jak to się zaczęło</p><h2>Kiedy w sali słychać tylko szelest kartek</h2>
+<p>Podczas egzaminów lubię modlić się za moich studentów. Żeby zachowali spokój, przypomnieli sobie to, czego się nauczyli, i mogli pokazać, na co ich stać.</p>
+<p>Nie chciałbym ich rozpraszać. Gdybym podczas egzaminu przesuwał w palcach paciorki, ktoś mógłby zacząć się zastanawiać, co robię, albo poczuć się nieswojo.</p>
+<p>Jak więc niepostrzeżenie pomodlić się za ludzi, których mam przed sobą? Inżynier we mnie dostał zadanie.</p></div></section>
+<section class="row" id="reisen"><div>
+<p class="over">W drodze</p><h2>Czas nad chmurami</h2>
+<p>Często podróżuję służbowo. Na konferencje nieraz lecę wiele godzin. Kiedy po starcie robi się spokojnie, a pode mną widać już tylko chmury, mam wreszcie czas na różaniec.</p>
+<p>Tylko że gdybym w połowie lotu wyjął różaniec, sąsiad mógłby pomyśleć, że wiem coś, czego pilot nam jeszcze nie powiedział.</p>
+<p>Dlatego w samolocie i w pociągu cenię dyskrecję. W samochodzie lubię słuchać modlitw, trzymając obie ręce na kierownicy.</p></div>
+<figure class="photo"><img src="design/about/flug.webp" width="1536" height="1024" alt="Skrzydło samolotu nad chmurami w porannym świetle."></figure></section>
+<div class="band"><section class="center" id="pause"><p class="over">Na co dzień</p><h2>Na którym paciorku skończyłem?</h2>
+<p>Kto upuścił różaniec w trakcie modlitwy, pewnie zna to pytanie. Czasem wystarczy telefon albo pociąg wjeżdża na stację i trzeba wysiadać.</p>
+<p>W tradycyjnym różańcu uwielbiam dotyk paciorków. W Smart Rosary cenię to, że mogę go odłożyć i później wrócić do tej samej modlitwy. Jeśli zechcę, zapamięta miejsce nawet po wyłączeniu.</p></section>
+</div>
+<section class="center" id="anliegen"><p class="over">Moje intencje</p><h2>Za kogo dziś się modlę</h2>
+<p>Często odmawiam różaniec w czyjejś intencji. Czasem towarzyszy mu modlitwa, której tekst chciałbym mieć pod ręką również w podróży.</p>
+<p>Przykładem jest <a href="https://centrumzawierzenia.jasnagora.pl/dziela/duchowa-adopcja-dziecka-poczetego/" hreflang="pl">Duchowa Adopcja Dziecka Poczętego</a>. Przez dziewięć miesięcy codziennie odmawiamy dziesiątkę różańca i krótką modlitwę za dziecko i jego rodziców.</p>
+<p>W ramach <a href="https://archwwa.pl/wspolnota/stowarzyszenie-zywy-rozaniec/" hreflang="pl">Żywego Różańca</a> modlimy się we wspólnocie. Każdy odmawia codziennie jedną dziesiątkę, rozważając jedną tajemnicę. Nawet tysiące kilometrów od Düsseldorfu czuję tę więź.</p>
+<p>Po wybraniu urządzenia w <a href="https://drlechk.github.io/smartrosary-web-installer/?lang=pl#usbBox">instalatorze</a> mogę w sekcji intencji przesłać polski tekst adopcji oraz miesięczne intencje Żywego Różańca PMK w Düsseldorfie. Na urządzeniu przeczytam je bez telefonu i internetu.</p>
+<p class="more"><a href="https://drlechk.github.io/smartrosary-intentions/?lang=pl">Zobacz modlitwę i intencje miesięczne ↗</a></p>
+</section>
+<section id="beispiel">
+<div class="einsatz"><div>
+<p class="over">Przykład z naszej parafii</p>
+<h3>Intencja na grudzień 2026</h3>
+<p>Wybrałem wszystkie 25 intencji, czyli Duchową Adopcję i po dwanaście intencji na lata 2025 i 2026. Na urządzeniu wybieram „Grudzień 2026”.</p>
+</div>
+<figure><img class="auswahl hell" src="design/about/auswahl.png" width="426" height="217" alt="W instalatorze zaznaczono 25 z 32 pozycji, w tym Duchową Adopcję i dwa roczniki intencji."><img class="auswahl dunkel" src="design/about/auswahl-dunkel.png" width="426" height="217" alt="W instalatorze zaznaczono 25 z 32 pozycji, w tym Duchową Adopcję i dwa roczniki intencji."></figure></div>
+<div class="folge">
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/duchowa.png" width="368" height="448" alt="Duchowa Adopcja jest pierwszą z 25 intencji."></div></div></div><figcaption>Duchowa Adopcja</figcaption></figure>
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/dezember.png" width="368" height="448" alt="Zaznaczony grudzień 2026."></div></div></div><figcaption>Wybrano grudzień 2026</figcaption></figure>
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/monatstext.png" width="368" height="448" alt="Modlitwa po polsku za rodziny, w których brakuje matki lub ojca."></div></div></div><figcaption>Intencja na ekranie</figcaption></figure></div>
+<p class="sinn">Módlmy się za rodziny doświadczające braku obecności matki lub ojca, aby znajdowały wsparcie i towarzyszenie w Kościele oraz pomoc i siłę w wierze w trudnych chwilach.</p>
+</section>
+<section class="row" id="intention">
+  <div>
+    <h2>Czasem intencja pojawia się nagle</h2>
+    <p>Jeśli ktoś wieczorem prosi mnie o modlitwę, mogę od razu dopisać intencję. W edytorze otwieram obecną listę z różańca i dodaję tytuł oraz modlitwę. Sprawdzam całą listę, bo przy wysyłaniu zastąpi poprzednią. Potem mogę od razu wybrać nową intencję na urządzeniu i się pomodlić.</p>
+    <p class="more"><a href="https://drlechk.github.io/smartrosary-dashboard/?lang=pl#intentionsEditorTitle">Dodaj intencję w panelu ↗</a></p>
+  </div>
+  <div class="prayer-card">
+    <img src="favicon.svg" width="48" height="48" alt="">
+    <h3>Jutro egzamin</h3>
+    <p>Panie, daj moim studentom spokój i ufność. Pomóż im przypomnieć sobie to, czego się nauczyli.</p>
+  </div>
+</section>
+<section class="row" id="statistik">
+  <div class="app-views"><figure><img loading="lazy" src="design/companion/pl-light-statistics.webp" width="550" height="1143" class="hell" alt="Statystyki modlitwy w aplikacji"><img loading="lazy" src="design/companion/pl-dark-statistics.webp" width="550" height="1143" class="dunkel" alt="Statystyki modlitwy w aplikacji"><figcaption>Statystyki modlitwy w aplikacji</figcaption></figure>
+<figure><img loading="lazy" src="design/companion/pl-light-history.webp" width="550" height="1143" class="hell" alt="Historia tygodnia w aplikacji"><img loading="lazy" src="design/companion/pl-dark-history.webp" width="550" height="1143" class="dunkel" alt="Historia tygodnia w aplikacji"><figcaption>Historia tygodnia w aplikacji</figcaption></figure></div>
+  <div>
+    <h2>Czy już dziś się w tej intencji modliłem?</h2>
+    <p>Po stresującym dniu pamiętam, że chciałem się pomodlić. Ale czy to zrobiłem? Wieczorem zegarek sportowy pokazuje, ile kilometrów przeszedłem. Przy modlitwie też przydaje mi się taka pomoc dla pamięci.</p>
+    <p>Statystyki pokazują, ile się modliłem. W historii mogę sprawdzić, czy dziś zapisała się modlitwa z intencją. Która to była intencja, muszę jednak pamiętać sam.</p>
+    <p class="more"><a href="https://drlechk.github.io/smartrosary-dashboard/?lang=pl#historyEditorTitle">Otwórz historię w panelu ↗</a></p>
+  </div>
+</section>
+<div class="band"><section class="row" id="motiv"><div>
+<p class="over">PMK Düsseldorf</p><h2>Cząstka parafii w podróży</h2>
+<p>Mogę wybrać wizerunki bliskich mi świętych i sanktuariów.</p>
+<p>W drogę szczególnie chętnie zabieram maryjne logo Polskiej Misji Katolickiej na tle kościoła St. Maria in den Benden w Düsseldorfie.</p>
+<p>Bardzo zależało mi na tym, by stworzyć tapetę <strong>dla naszej parafii</strong>. To dla mnie zaszczyt, że mogę ją Wam udostępnić.</p>
+</div><figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/pmk.png" width="368" height="448" alt="Ekran różańca z Maryją i Dzieciątkiem oraz kościołem w Düsseldorfie."></div></div></div><figcaption>PMK Düsseldorf · Widok modlitwy na makiecie</figcaption></figure></section></div>
+<section class="center" id="geschenk"><p class="over">Dlaczego Smart Rosary jest bezpłatny</p>
+<h2>Czym chcę się podzielić</h2>
+<p>Nie chcę zarabiać na tym, że ułatwiam innym modlitwę. Osobiście nie czułbym się z tym dobrze.</p>
+<p>Korzystam więc z programowalnego urządzenia niezależnego producenta. Kupujecie je sami. Produkcję, testowanie, sprzedaż i obsługę gwarancji pozostawiam dostawcom sprzętu. Ja zajmuję się oprogramowaniem i czasem zdążę nawet odmówić różaniec.</p>
+<p>Możecie przeglądać, zmieniać i udostępniać kod. <a href="https://github.com/drlechk/smartrosary/blob/main/LICENSE">Licencja</a> dopuszcza wyłącznie użytek niekomercyjny i wymaga podania nazwy projektu i jego współtwórców.</p>
+<p>Jeśli stworzycie coś własnego, proszę, zachowajcie tę ideę i również dzielcie się tym bez zarobku.</p></section>
+<section class="center" id="mitmachen">
+<p class="over">Zaproszenie</p>
+<h2>Może jednak z „O mnie” zrobi się „O nas”?</h2>
+<p>Zapraszam programistki i programistów z całego świata do <strong>wspólnego rozwijania Smart Rosary.</strong></p>
+<p>Czy jest w Waszej parafii modlitwa, której tutaj brakuje? A może coś dałoby się uprościć? Napiszcie do mnie. Chętnie sprawdzę i zrealizuję Wasze pomysły razem z Wami.</p>
+<p>Jako inżynierowie zwykle znajdujemy wspólny język w kodzie. Jako katolików łączy nas jeszcze coś. Mogę nie rozumieć ani słowa Waszego „Zdrowaś Maryjo”, a przecież mogę modlić się z Wami po polsku.</p>
+<p>Chciałbym, żebyśmy dzięki temu byli sobie bliżsi także w modlitwie, ponad granicami.</p>
+<p class="more"><a href="https://github.com/drlechk/smartrosary">Dołącz do Smart Rosary na GitHubie ↗</a></p>
+</section>
+<div class="band"><section id="danke">
+<img src="favicon.svg" alt="" width="62" height="62">
+<blockquote>„Cieszę się z każdego dodatkowego <em>Zdrowaś Maryjo</em> odmówionego dzięki Smart Rosary”.</blockquote>
+<p>Jeśli chcecie sprawić mi radość, odmówcie czasem jedno za mnie. I może za kogoś, za kogo nikt się nie modli.</p>
+<p>Z Bogiem i z radością na modlitwie!</p>
+<p class="signature">Lech Kolonko</p><small>Programista, projektant i od czasu do czasu użytkownik Smart Rosary.</small>
+</section></div>
+<section id="hinweise" class="center" aria-labelledby="nutzung">
+<p class="over">Informacje o projekcie</p>
+<h2 id="nutzung">Korzystanie, gwarancja i odpowiedzialność</h2>
+<p>Smart Rosary to prywatny, niekomercyjny projekt do samodzielnej instalacji. Oprogramowanie udostępniam bezpłatnie. Nie sprzedaję oprogramowania ani urządzeń. Sprzęt kupujecie u niezależnego dostawcy.</p>
+<h3>Instalacja i użytkowanie</h3>
+<p>Sami decydujecie o instalacji, urządzeniu i sposobie korzystania. Sprawdźcie zgodność modelu i oprogramowania, przeczytajcie instrukcje i ostrzeżenia, wykonajcie kopię danych. Instalacja może zastąpić istniejące oprogramowanie, usunąć dane lub czasowo unieruchomić urządzenie.</p>
+<p>Przestrzegajcie zaleceń producenta i miejscowych przepisów. Nie obsługujcie urządzenia podczas prowadzenia pojazdu. Obserwujcie drogę.</p>
+<h3>Brak dobrowolnej gwarancji</h3>
+<p>Oprogramowanie udostępniam w aktualnym stanie. Nie udzielam dobrowolnej gwarancji braku błędów, stałej dostępności, przydatności do określonego celu ani zgodności ze sprzętem. Ustawowe prawa z tytułu wad oraz roszczenia wobec sprzedawcy sprzętu pozostają bez zmian.</p>
+<h3>Błędy i rozwój</h3>
+<p>Chętnie przyjmuję zgłoszenia i sugestie. Zajmuję się nimi w miarę możliwości, bez obietnicy terminów, poprawek czy nowych funkcji. Ustawowe obowiązki, w tym wymagane aktualizacje, pozostają w mocy.</p>
+<h3>Granice odpowiedzialności</h3>
+<p>W przypadku działania umyślnego, rażącego niedbalstwa, utraty życia, uszkodzenia ciała lub rozstroju zdrowia, podstępnego zatajenia wady lub wyraźnie udzielonej gwarancji obowiązują pełne zasady ustawowe. Dotyczy to również bezwzględnie obowiązującej odpowiedzialności za produkt.</p>
+<p>W pozostałych przypadkach przy zwykłym niedbalstwie odpowiadam tylko za naruszenie istotnego obowiązku umownego, od którego zależy prawidłowe wykonanie umowy i na którym można zwykle polegać. Odpowiedzialność ogranicza się wtedy do typowej szkody przewidywalnej przy zawarciu umowy.</p>
+<p>Ograniczenia obowiązują wyłącznie w zakresie dopuszczonym przez właściwe prawo. Bezwzględnie obowiązujące prawa, zwłaszcza konsumentów, pozostają nienaruszone w każdym kraju.</p>
+</section></main>
+<footer><span>© 2026 SmartRosary and its contributors</span><a href="#hinweise">Korzystanie, gwarancja i odpowiedzialność</a><a href="https://github.com/drlechk/smartrosary/blob/main/LICENSE">Licencja</a><a href="#anfang">Do góry ↑</a></footer>
+</body>
+</html>

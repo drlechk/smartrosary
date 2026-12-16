@@ -61,6 +61,7 @@ async function translated(html,page,lang) {
     for (const a of target.querySelectorAll('a[href]')) {
       const path = a.getAttribute('href').split('?')[0];
       if (path === base || path === './') a.href = localized('index',lang);
+      if (path === 'about.html') a.href = localized('about',lang);
       if (path === 'app.html') a.href = localized('app',lang);
       if (path === 'privacy.html') a.href = localized('privacy',lang);
       if (a.href.includes('010_onoff.html?lang=')) a.href = a.href.replace('lang=pl','lang='+lang);
@@ -78,6 +79,7 @@ function search(html, page, locale, {title,description,alt}) {
   const lang = locale || 'pl';
   const url = pageUrl(page,locale);
   const image = page === 'index' ? {url:base+'design/smartrosary-hand-pl.jpg',width:1200,height:800} :
+    page === 'about' ? {url:base+'design/about/werkbank.webp',width:1536,height:1024} :
     page === 'app' ? {url:base+'design/companion/'+lang+'-light-statistics.webp',width:550,height:1143} : null;
   const data = {
     '@context':'https://schema.org','@type':'WebPage',url,name:title,description,
@@ -119,8 +121,33 @@ for (const page of ['index','app','privacy']) {
       images.map(path => '<image:image><image:loc>'+base+'design/'+path+'</image:loc></image:image>').join('')+'</url>');
   }
 }
-entries.push('  <url><loc>'+base+'about.html</loc>'+
-  ['werkbank.webp','flug.webp'].map(file => '<image:image><image:loc>'+base+'design/about/'+file+'</image:loc></image:image>').join('')+'</url>');
+function about(locale) {
+  const lang = locale || 'pl';
+  const copy = JSON.parse(read('scripts/about/'+lang+'.json'));
+  const options = languages.map(code =>
+    '<option value="'+code+'"'+(lang===code?' selected':'')+'>'+code.toUpperCase()+'</option>').join('');
+  const screens = ['statistics','history'].map(view => {
+    const caption = view==='history' ? copy.week : copy.stats;
+    const photo = mode => '<img loading="lazy" src="design/companion/'+lang+'-'+mode+'-'+view+
+      '.webp" width="550" height="1143" class="'+(mode==='light'?'hell':'dunkel')+'" alt="'+escape(caption)+'">';
+    return '<figure>'+photo('light')+photo('dark')+'<figcaption>'+caption+'</figcaption></figure>';
+  }).join('\n');
+  const fields = {lang,options,screens,locale:locale?' data-locale="'+lang+'"':''};
+  const html = read('scripts/about/template.html').replace(/{{([\w.]+)}}/g, (_,key) => {
+    const text = key.startsWith('copy.') ? copy[key.slice(5)] : fields[key];
+    if (text == null) throw Error('Missing about translation '+key+' in '+lang);
+    return text;
+  });
+  const title = copy.about+' · Smart Rosary';
+  const description = copy.name.replace(/<[^>]*>/g,'');
+  return search(html,'about',locale,{title,description,alt:copy.desk});
+}
+
+for (const lang of [null,...languages]) {
+  save(lang ? localized('about',lang) : 'about.html',about(lang));
+  entries.push('  <url><loc>'+pageUrl('about',lang)+'</loc>'+
+    ['werkbank.webp','flug.webp'].map(file => '<image:image><image:loc>'+base+'design/about/'+file+'</image:loc></image:image>').join('')+'</url>');
+}
 save('sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ...entries,'</urlset>',''].join('\n'));

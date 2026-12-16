@@ -3478,7 +3478,7 @@
       const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
       const local = root.dataset.site === "landing-page" && url.origin === location.origin;
       if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
-      const page = url.pathname.match(/^\/smartrosary\/(?:(app|privacy)(?:-[a-z]{2})?\.html|[a-z]{2}\.html)?$/);
+      const page = url.pathname.match(/^\/smartrosary\/(?:(app|privacy|about)(?:-[a-z]{2})?\.html|[a-z]{2}\.html)?$/);
       if (published && page && root.dataset.locale) {
         url.pathname = "/smartrosary/" + (page[1] ? page[1] + "-" : "") + lang + ".html";
         url.searchParams.delete("lang");

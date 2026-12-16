@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-site="landing-page" id="anfang" data-locale="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- search:start -->
+  <title>About us · Smart Rosary</title>
+  <meta id="meta-description" name="description" content="I’m Lech Kolonko. Here’s how an idea in a lecture hall became my digital rosary.">
+  <link rel="canonical" href="https://drlechk.github.io/smartrosary/about-en.html">
+  <link rel="alternate" hreflang="pl" href="https://drlechk.github.io/smartrosary/about-pl.html">
+  <link rel="alternate" hreflang="en" href="https://drlechk.github.io/smartrosary/about-en.html">
+  <link rel="alternate" hreflang="de" href="https://drlechk.github.io/smartrosary/about-de.html">
+  <link rel="alternate" hreflang="fr" href="https://drlechk.github.io/smartrosary/about-fr.html">
+  <link rel="alternate" hreflang="es" href="https://drlechk.github.io/smartrosary/about-es.html">
+  <link rel="alternate" hreflang="pt" href="https://drlechk.github.io/smartrosary/about-pt.html">
+  <link rel="alternate" hreflang="x-default" href="https://drlechk.github.io/smartrosary/about.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smart Rosary">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://drlechk.github.io/smartrosary/about-en.html">
+  <meta property="og:title" content="About us · Smart Rosary">
+  <meta property="og:description" content="I’m Lech Kolonko. Here’s how an idea in a lecture hall became my digital rosary.">
+  <meta property="og:image" content="https://drlechk.github.io/smartrosary/design/about/werkbank.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="A wooden rosary and microcontroller on a notebook of circuit sketches.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://drlechk.github.io/smartrosary/design/about/werkbank.webp">
+  <meta name="twitter:image:alt" content="A wooden rosary and microcontroller on a notebook of circuit sketches.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://drlechk.github.io/smartrosary/about-en.html",
+  "name": "About us · Smart Rosary",
+  "description": "I’m Lech Kolonko. Here’s how an idea in a lecture hall became my digital rosary.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://drlechk.github.io/smartrosary/#website",
+    "url": "https://drlechk.github.io/smartrosary/",
+    "name": "Smart Rosary",
+    "alternateName": "SmartRosary"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://drlechk.github.io/smartrosary/design/about/werkbank.webp",
+    "width": 1536,
+    "height": 1024,
+    "caption": "A wooden rosary and microcontroller on a notebook of circuit sketches."
+  },
+  "image": "https://drlechk.github.io/smartrosary/design/about/werkbank.webp"
+}
+  </script>
+  <!-- search:end -->
+  <script>
+    (() => {
+      const current = document.documentElement.dataset.locale;
+      let saved;
+      try { saved = localStorage.getItem('sr_lang'); } catch {}
+      const query = new URLSearchParams(location.search).get('lang');
+      const lang = [query, current, saved, navigator.language.split('-')[0]]
+        .find(code => ['pl','en','de','fr','es','pt'].includes(code)) || 'pl';
+      if (lang !== current) location.replace('about-' + lang + '.html' + location.hash);
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg">
+  <script>
+    let mode;
+    try { mode = localStorage.getItem('dashboard-theme'); } catch {}
+    document.documentElement.dataset.srTheme = mode === 'dark' || mode === 'light' ? mode :
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="design/about.css">
+  <script defer src="design/site.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt="" width="42" height="42">Smart Rosary</a>
+  <button type="button" aria-label="Theme" id="sr-mode">☾</button>
+  <select id="lang" aria-label="Language"><option value="pl">PL</option><option value="en" selected>EN</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option><option value="pt">PT</option></select>
+</div></header>
+<script>
+  document.getElementById('lang').addEventListener('change', event => {
+    const lang = event.target.value;
+    try { localStorage.setItem('sr_lang', lang); } catch {}
+    location.assign('about-' + lang + '.html' + location.hash);
+  });
+</script>
+<main>
+<section id="intro" class="row"><div>
+<p class="over">About us</p>
+<h1>It really ought to say <em>“About me”.</em></h1>
+<p>When the Smart Rosary engineering and design teams get together, I’m talking to myself.</p>
+<p>I’m <strong>Lech Kolonko</strong>. Here’s how an idea in a lecture hall became my digital rosary.</p>
+</div><figure class="photo"><img alt="A wooden rosary and microcontroller on a notebook of circuit sketches." src="design/about/werkbank.webp" width="1536" height="1024"></figure></section>
+<div class="band"><section class="row" id="gemeinde">
+<div><p class="over">My roots</p><h2>From Poland to Germany</h2>
+<p>I was born in Poland. As a child, I fled socialist Poland with my parents and grew up mostly in Germany.</p>
+<p>I have a doctorate in electrical engineering and work as a postdoctoral researcher and lecturer at a German university. Electronics has been part of my life for many years.</p>
+<p>I’m Catholic and belong to the <strong>Polish Catholic Mission in Düsseldorf</strong>. Now you know why Polish has a little place of honour in Smart Rosary.</p></div>
+<aside class="community"><img src="design/about/pmk.svg" alt="Marian emblem of the Polish Catholic Mission in Düsseldorf."><h3 lang="pl">Polska Misja Katolicka<br>w Düsseldorfie</h3>
+<p>To get to know the community I belong to, come and visit our parish online.</p>
+<div class="links"><a href="https://www.pmkduesseldorf.de/">Website</a><a href="https://www.facebook.com/pmk.duesseldorf">Facebook</a><a href="https://www.instagram.com/pmk_dus/">Instagram</a></div>
+</aside></section></div>
+<section id="idee" class="row"><figure class="photo exam"><img src="design/waveshare-exam.webp" width="1536" height="1024" alt="A hand discreetly holding Smart Rosary during a university exam."></figure>
+<div><p class="over">How it began</p><h2>The sound of pens on paper</h2>
+<p>During exams I like to pray for my students. I hope they stay calm, remember what they’ve learned and show what they can do.</p>
+<p>I’d hate to distract them. Seeing me run beads through my fingers while supervising might leave someone curious or uncomfortable.</p>
+<p>How could I quietly pray for the people in front of me? Suddenly the engineer in me had a job to do.</p></div></section>
+<section class="row" id="reisen"><div>
+<p class="over">On the road</p><h2>Time above the clouds</h2>
+<p>I travel a lot for work, often on long flights to conferences. Once the bustle of take-off has passed and all I see below is cloud, I finally have time to pray the Rosary.</p>
+<p>Of course, if I pull out a rosary halfway through a flight, my neighbour might wonder if I know something the pilot hasn’t told us yet.</p>
+<p>I appreciate discretion on planes and trains. On long drives I listen to the prayers and keep both hands on the wheel.</p></div>
+<figure class="photo"><img src="design/about/flug.webp" width="1536" height="1024" alt="An aircraft wing above the clouds in morning light."></figure></section>
+<div class="band"><section class="center" id="pause"><p class="over">Everyday life</p><h2>Which bead was I on?</h2>
+<p>Anyone who has dropped a rosary mid-prayer knows that question. Sometimes the phone rings or the train pulls into my station.</p>
+<p>I love the feel of traditional beads. With Smart Rosary I can set it down and pick up where I left off. I can even ask it to remember my place after I switch it off.</p></section>
+</div>
+<section class="center" id="anliegen"><p class="over">Prayer intentions</p><h2>Who I’m praying for today</h2>
+<p>I often pray for someone or for a particular intention. Sometimes there’s a prayer I’d like to have word for word when I’m away.</p>
+<p>One example is the <a href="https://centrumzawierzenia.jasnagora.pl/dziela/duchowa-adopcja-dziecka-poczetego/" hreflang="pl">spiritual adoption of an unborn child</a>. For nine months, you offer a decade of the Rosary and a short prayer every day for the child and parents.</p>
+<p>In the <a href="https://archwwa.pl/wspolnota/stowarzyszenie-zywy-rozaniec/" hreflang="pl">Living Rosary</a> we pray together, each offering a daily decade while meditating on a mystery. Even thousands of miles from Düsseldorf I feel close to the others.</p>
+<p>After choosing a device in the <a href="https://drlechk.github.io/smartrosary-web-installer/?lang=en#usbBox">installer</a>, I can transfer the Polish adoption prayer and our parish’s monthly intentions under Intentions. I can then read them on the rosary without a phone or internet connection.</p>
+<p class="more"><a href="https://drlechk.github.io/smartrosary-intentions/?lang=en">Read the prayer and monthly intentions ↗</a></p>
+</section>
+<section id="beispiel">
+<div class="einsatz"><div>
+<p class="over">From our parish</p>
+<h3>The intention for December 2026</h3>
+<p>I selected all 25 intentions, the adoption prayer and twelve monthly intentions each for 2025 and 2026. On the device I choose “Grudzień 2026”, Polish for December 2026.</p>
+</div>
+<figure><img class="auswahl hell" src="design/about/auswahl.png" width="426" height="217" alt="The USB installer shows 25 of 32 slots in use for the prayer and two annual collections."><img class="auswahl dunkel" src="design/about/auswahl-dunkel.png" width="426" height="217" alt="The USB installer shows 25 of 32 slots in use for the prayer and two annual collections."></figure></div>
+<div class="folge">
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/duchowa.png" width="368" height="448" alt="Spiritual adoption is the first of 25 intentions."></div></div></div><figcaption>Spiritual adoption</figcaption></figure>
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/dezember.png" width="368" height="448" alt="December 2026 highlighted."></div></div></div><figcaption>December 2026 selected</figcaption></figure>
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/monatstext.png" width="368" height="448" alt="Polish prayer for families missing a mother or father."></div></div></div><figcaption>The intention on the display</figcaption></figure></div>
+<p class="sinn">This month we pray for families where a mother or father is absent. May they find support and companionship in the Church and help and strength in faith when times are hard.</p>
+</section>
+<section class="row" id="intention">
+  <div>
+    <h2>Sometimes an intention comes up out of the blue</h2>
+    <p>If someone asks me for a prayer in the evening, I can add it straight away. I open the current list from my rosary in the editor and add a title and prayer. I check the whole list because sending it replaces the previous one. Then I can select the new intention on the rosary and pray for it immediately.</p>
+    <p class="more"><a href="https://drlechk.github.io/smartrosary-dashboard/?lang=en#intentionsEditorTitle">Add an intention in the dashboard ↗</a></p>
+  </div>
+  <div class="prayer-card">
+    <img src="favicon.svg" width="48" height="48" alt="">
+    <h3>Tomorrow’s exam</h3>
+    <p>Lord, give my students peace and confidence. Help them remember what they’ve learned.</p>
+  </div>
+</section>
+<section class="row" id="statistik">
+  <div class="app-views"><figure><img loading="lazy" src="design/companion/en-light-statistics.webp" width="550" height="1143" class="hell" alt="Prayer statistics in the app"><img loading="lazy" src="design/companion/en-dark-statistics.webp" width="550" height="1143" class="dunkel" alt="Prayer statistics in the app"><figcaption>Prayer statistics in the app</figcaption></figure>
+<figure><img loading="lazy" src="design/companion/en-light-history.webp" width="550" height="1143" class="hell" alt="Weekly history in the app"><img loading="lazy" src="design/companion/en-dark-history.webp" width="550" height="1143" class="dunkel" alt="Weekly history in the app"><figcaption>Weekly history in the app</figcaption></figure></div>
+  <div>
+    <h2>Have I prayed for that today?</h2>
+    <p>After a hectic day, I remember meaning to pray. But did I actually do it? My fitness tracker tells me how many miles I walked. Sometimes I’d like a similar little reminder for prayer.</p>
+    <p>Statistics show how much I’ve prayed. I can check today’s history for a prayer recorded with an intention. It doesn’t say which intention, so that part is still up to my memory.</p>
+    <p class="more"><a href="https://drlechk.github.io/smartrosary-dashboard/?lang=en#historyEditorTitle">Open history in the dashboard ↗</a></p>
+  </div>
+</section>
+<div class="band"><section class="row" id="motiv"><div>
+<p class="over">PMK Düsseldorf</p><h2>A little bit of home</h2>
+<p>I can choose images of saints and pilgrimage sites dear to me.</p>
+<p>On my travels I especially like to take the Marian emblem of the Polish Catholic Mission against the backdrop of St. Maria in den Benden in Düsseldorf.</p>
+<p>Creating a wallpaper <strong>for our parish</strong> meant a great deal to me. It’s an honour to share it with you.</p>
+</div><figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/pmk.png" width="368" height="448" alt="Rosary display with Mary and the Child beside the church in Düsseldorf."></div></div></div><figcaption>PMK Düsseldorf · Prayer screen on a device mockup</figcaption></figure></section></div>
+<section class="center" id="geschenk"><p class="over">Why Smart Rosary is free</p>
+<h2>What I’d like to share</h2>
+<p>I don’t want to make money from Smart Rosary. Personally I wouldn’t feel right making a profit from helping others pray.</p>
+<p>I use a programmable device from an independent manufacturer. You buy it yourself. Hardware suppliers take care of production, testing, sales and warranty claims. I can focus on the software and occasionally even find time to pray a rosary myself.</p>
+<p>You can read, adapt and share the code. The <a href="https://github.com/drlechk/smartrosary/blob/main/LICENSE">licence</a> permits non-commercial use only and requires credit to the project and its contributors.</p>
+<p>If you make something of your own, please keep that spirit alive and share it without making a profit.</p></section>
+<section class="center" id="mitmachen">
+<p class="over">An invitation</p>
+<h2>Perhaps “About me” will become “About us” after all.</h2>
+<p>Developers everywhere, I’d love you to <strong>help me build Smart Rosary.</strong></p>
+<p>Is there a prayer from your parish you’d like to see here? Something we could simplify? Tell me about it. Let’s try out your ideas together.</p>
+<p>As engineers we often find a common language in code. As Catholics we also share something else. I may not understand a word of your Hail Mary, yet I can join you in Polish.</p>
+<p>I hope that across borders we can grow closer in prayer too.</p>
+<p class="more"><a href="https://github.com/drlechk/smartrosary">Join Smart Rosary on GitHub ↗</a></p>
+</section>
+<div class="band"><section id="danke">
+<img src="favicon.svg" alt="" width="62" height="62">
+<blockquote>“Every extra <em>Hail Mary</em> someone prays thanks to Smart Rosary makes me happy.”</blockquote>
+<p>If you’d like to make my day, say one for me now and then. And perhaps one for someone who has nobody to pray for them.</p>
+<p>God bless you and bring you joy in prayer!</p>
+<p class="signature">Lech Kolonko</p><small>Developer, designer and occasional Smart Rosary user.</small>
+</section></div>
+<section id="hinweise" class="center" aria-labelledby="nutzung">
+<p class="over">Project information</p>
+<h2 id="nutzung">Use, warranty and liability</h2>
+<p>Smart Rosary is a private, non-commercial project you install yourself. I provide the software free of charge. I sell neither software nor devices. You obtain hardware independently.</p>
+<h3>Installation and use</h3>
+<p>You decide whether, where and how to use Smart Rosary. Check compatibility, read the instructions and warnings and back up your data. Installation may overwrite software, erase data or temporarily disable the device.</p>
+<p>Follow the manufacturer’s guidance and local rules. Do not operate the device while driving. Pay attention to traffic.</p>
+<h3>No voluntary warranty</h3>
+<p>I provide the software as it stands, without a voluntary guarantee of error-free operation, continuous availability, fitness for a particular purpose or hardware compatibility. Statutory remedies for defects and claims against the hardware seller remain unaffected.</p>
+<h3>Bugs and improvements</h3>
+<p>I welcome reports and ideas and address them as time permits. I promise no response time, fix or future feature. Statutory obligations, including required updates, remain unaffected.</p>
+<h3>Limits of liability</h3>
+<p>Statutory liability applies in full to intent, gross negligence, death, personal injury or harm to health, fraudulent concealment of defects and any express guarantee within its scope. Mandatory product liability law also applies.</p>
+<p>In other cases of ordinary negligence, liability is limited to breach of a material contractual duty essential to proper performance and on which you may normally rely. Liability is then limited to typical losses foreseeable when the contract was made.</p>
+<p>These limits apply only where permitted by applicable law. Mandatory rights, particularly consumer rights, remain unaffected in every country.</p>
+</section></main>
+<footer><span>© 2026 SmartRosary and its contributors</span><a href="#hinweise">Use, warranty and liability</a><a href="https://github.com/drlechk/smartrosary/blob/main/LICENSE">Licence</a><a href="#anfang">Back to top ↑</a></footer>
+</body>
+</html>

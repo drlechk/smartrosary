@@ -45,7 +45,7 @@ The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP
 
 - `index.html` - main SmartRosary website with a six-language directory above the legal footer. Keep public project links and both dashboard editor bookmarks in sync. The separate `sitemap.xml` lists only pages served from this site.
 - `app.html` - SmartRosary Companion APK download page with version metadata and changelog UI.
-- [About us](about.html) - the German project story, parish, prayer examples and terms of use. Keep the header, directory and XML sitemap aligned.
+- [About us](about.html) - the project story in six languages, parish, prayer examples and terms of use. Keep the header, directory and XML sitemap aligned.
 - `privacy.html` - multilingual privacy policy page.
 - `app-changelog.js` - APK metadata and changelog entries consumed by `app.html`.
 - `downloads/` - versioned Android APK files plus `smartrosary-companion-latest.apk`.
@@ -79,7 +79,7 @@ Check `index.html`, `app.html`, and `privacy.html` in a browser after changes. R
 
 ## Search and translations
 
-Run `npm run compile` after editing the three original HTML pages, translation sources or APK metadata. Commit the regenerated language pages and sitemap together. The original addresses still accept `?lang=` and act as the default destinations. Each translated page has a stable address, rendered text, a canonical link and reciprocal language links. The landing page uses the hand photo as its preferred preview. The app uses the localized statistics screen. Keep the WhatsApp redirects out of the sitemap.
+Run `npm run compile` after editing the three original HTML pages, the template and translations in `scripts/about/`, translation sources or APK metadata. Commit the regenerated language pages and sitemap together. The original addresses still accept `?lang=` and act as the default destinations. Each translated page has a stable address, rendered text, a canonical link and reciprocal language links. The landing page uses the hand photo as its preferred preview. The app uses the localized statistics screen. Keep the WhatsApp redirects out of the sitemap.
 
 The [host sitemap](https://drlechk.github.io/sitemap.xml) covers the related projects as well. If the set of URLs or images changes, run `node build-sitemap.mjs` in the drlechk.github.io repository after deployment and publish the updated sitemap there.
 

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr" data-site="landing-page" id="anfang" data-locale="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- search:start -->
+  <title>À propos · Smart Rosary</title>
+  <meta id="meta-description" name="description" content="Je m’appelle Lech Kolonko. Voici comment une idée née dans un amphithéâtre est devenue mon chapelet numérique.">
+  <link rel="canonical" href="https://drlechk.github.io/smartrosary/about-fr.html">
+  <link rel="alternate" hreflang="pl" href="https://drlechk.github.io/smartrosary/about-pl.html">
+  <link rel="alternate" hreflang="en" href="https://drlechk.github.io/smartrosary/about-en.html">
+  <link rel="alternate" hreflang="de" href="https://drlechk.github.io/smartrosary/about-de.html">
+  <link rel="alternate" hreflang="fr" href="https://drlechk.github.io/smartrosary/about-fr.html">
+  <link rel="alternate" hreflang="es" href="https://drlechk.github.io/smartrosary/about-es.html">
+  <link rel="alternate" hreflang="pt" href="https://drlechk.github.io/smartrosary/about-pt.html">
+  <link rel="alternate" hreflang="x-default" href="https://drlechk.github.io/smartrosary/about.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smart Rosary">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://drlechk.github.io/smartrosary/about-fr.html">
+  <meta property="og:title" content="À propos · Smart Rosary">
+  <meta property="og:description" content="Je m’appelle Lech Kolonko. Voici comment une idée née dans un amphithéâtre est devenue mon chapelet numérique.">
+  <meta property="og:image" content="https://drlechk.github.io/smartrosary/design/about/werkbank.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Un chapelet en bois et un microcontrôleur sur un carnet de schémas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://drlechk.github.io/smartrosary/design/about/werkbank.webp">
+  <meta name="twitter:image:alt" content="Un chapelet en bois et un microcontrôleur sur un carnet de schémas.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://drlechk.github.io/smartrosary/about-fr.html",
+  "name": "À propos · Smart Rosary",
+  "description": "Je m’appelle Lech Kolonko. Voici comment une idée née dans un amphithéâtre est devenue mon chapelet numérique.",
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://drlechk.github.io/smartrosary/#website",
+    "url": "https://drlechk.github.io/smartrosary/",
+    "name": "Smart Rosary",
+    "alternateName": "SmartRosary"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://drlechk.github.io/smartrosary/design/about/werkbank.webp",
+    "width": 1536,
+    "height": 1024,
+    "caption": "Un chapelet en bois et un microcontrôleur sur un carnet de schémas."
+  },
+  "image": "https://drlechk.github.io/smartrosary/design/about/werkbank.webp"
+}
+  </script>
+  <!-- search:end -->
+  <script>
+    (() => {
+      const current = document.documentElement.dataset.locale;
+      let saved;
+      try { saved = localStorage.getItem('sr_lang'); } catch {}
+      const query = new URLSearchParams(location.search).get('lang');
+      const lang = [query, current, saved, navigator.language.split('-')[0]]
+        .find(code => ['pl','en','de','fr','es','pt'].includes(code)) || 'pl';
+      if (lang !== current) location.replace('about-' + lang + '.html' + location.hash);
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg">
+  <script>
+    let mode;
+    try { mode = localStorage.getItem('dashboard-theme'); } catch {}
+    document.documentElement.dataset.srTheme = mode === 'dark' || mode === 'light' ? mode :
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="design/about.css">
+  <script defer src="design/site.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="favicon.svg" alt="" width="42" height="42">Smart Rosary</a>
+  <button type="button" aria-label="Theme" id="sr-mode">☾</button>
+  <select id="lang" aria-label="Langue"><option value="pl">PL</option><option value="en">EN</option><option value="de">DE</option><option value="fr" selected>FR</option><option value="es">ES</option><option value="pt">PT</option></select>
+</div></header>
+<script>
+  document.getElementById('lang').addEventListener('change', event => {
+    const lang = event.target.value;
+    try { localStorage.setItem('sr_lang', lang); } catch {}
+    location.assign('about-' + lang + '.html' + location.hash);
+  });
+</script>
+<main>
+<section id="intro" class="row"><div>
+<p class="over">À propos</p>
+<h1>Il faudrait plutôt écrire <em>« À propos de moi ».</em></h1>
+<p>Quand les ingénieurs de Smart Rosary se réunissent avec les designers, je parle tout seul.</p>
+<p>Je m’appelle <strong>Lech Kolonko</strong>. Voici comment une idée née dans un amphithéâtre est devenue mon chapelet numérique.</p>
+</div><figure class="photo"><img alt="Un chapelet en bois et un microcontrôleur sur un carnet de schémas." src="design/about/werkbank.webp" width="1536" height="1024"></figure></section>
+<div class="band"><section class="row" id="gemeinde">
+<div><p class="over">Mes racines</p><h2>De la Pologne à l’Allemagne</h2>
+<p>Je suis né en Pologne. Enfant, j’ai fui avec mes parents la Pologne alors socialiste pour l’Allemagne, où j’ai grandi en grande partie.</p>
+<p>Docteur en génie électrique, je suis chercheur postdoctoral et enseignant dans une université allemande. L’électronique m’accompagne depuis bien longtemps.</p>
+<p>Je suis catholique et membre de la <strong>Mission catholique polonaise de Düsseldorf</strong>. Voilà pourquoi le polonais occupe une place d’honneur dans Smart Rosary.</p></div>
+<aside class="community"><img src="design/about/pmk.svg" alt="Emblème marial de la Mission catholique polonaise de Düsseldorf."><h3 lang="pl">Polska Misja Katolicka<br>w Düsseldorfie</h3>
+<p>Pour découvrir la communauté dont je fais partie, venez faire un tour sur nos pages.</p>
+<div class="links"><a href="https://www.pmkduesseldorf.de/">Site de la paroisse</a><a href="https://www.facebook.com/pmk.duesseldorf">Facebook</a><a href="https://www.instagram.com/pmk_dus/">Instagram</a></div>
+</aside></section></div>
+<section id="idee" class="row"><figure class="photo exam"><img src="design/waveshare-exam.webp" width="1536" height="1024" alt="Une main tient discrètement Smart Rosary pendant un examen universitaire."></figure>
+<div><p class="over">Les débuts</p><h2>Le bruit des stylos sur le papier</h2>
+<p>Pendant les examens, j’aime prier pour mes étudiants. Qu’ils gardent leur calme, se souviennent de ce qu’ils ont appris et puissent donner le meilleur d’eux-mêmes.</p>
+<p>Je ne voudrais distraire personne. Me voir égrener un chapelet pendant la surveillance pourrait intriguer ou gêner quelqu’un.</p>
+<p>Comment prier discrètement pour ceux qui sont devant moi ? L’ingénieur en moi venait de trouver de quoi s’occuper.</p></div></section>
+<section class="row" id="reisen"><div>
+<p class="over">En voyage</p><h2>Du temps au-dessus des nuages</h2>
+<p>Je me déplace beaucoup pour mon travail. Les conférences sont souvent à des heures de vol. Quand l’agitation du départ retombe et que je ne vois plus que des nuages, j’ai enfin le temps de dire mon chapelet.</p>
+<p>Si je sors un chapelet en plein vol, mon voisin risque de se demander si je sais quelque chose que le pilote nous cache encore.</p>
+<p>J’apprécie donc la discrétion en avion et en train. En voiture, j’écoute les prières et je garde les mains sur le volant.</p></div>
+<figure class="photo"><img src="design/about/flug.webp" width="1536" height="1024" alt="Une aile d’avion au-dessus des nuages dans la lumière du matin."></figure></section>
+<div class="band"><section class="center" id="pause"><p class="over">Au quotidien</p><h2>J’en étais à quel grain ?</h2>
+<p>Vous avez déjà laissé tomber un chapelet en pleine prière ? Il suffit parfois d’un appel ou d’un train qui entre en gare.</p>
+<p>J’aime sentir les grains entre mes doigts. Avec Smart Rosary, je peux aussi poser le chapelet et reprendre au même endroit, même après l’avoir éteint si j’active cette option.</p></section>
+</div>
+<section class="center" id="anliegen"><p class="over">Mes intentions</p><h2>Pour qui je prie aujourd’hui</h2>
+<p>Je prie souvent pour une personne ou une intention précise. En voyage, j’aime avoir sous la main le texte exact de certaines prières.</p>
+<p>Pour <a href="https://centrumzawierzenia.jasnagora.pl/dziela/duchowa-adopcja-dziecka-poczetego/" hreflang="pl">l’adoption spirituelle d’un enfant à naître</a>, on prie chaque jour pendant neuf mois une dizaine et une courte prière pour l’enfant et ses parents.</p>
+<p>Dans le <a href="https://archwwa.pl/wspolnota/stowarzyszenie-zywy-rozaniec/" hreflang="pl">Rosaire vivant</a>, chacun prie une dizaine par jour en méditant un mystère. Même à des milliers de kilomètres de Düsseldorf, je me sens uni aux autres.</p>
+<p>Après avoir choisi l’appareil dans <a href="https://drlechk.github.io/smartrosary-web-installer/?lang=fr#usbBox">l’installateur</a>, je transfère depuis la rubrique des intentions la prière d’adoption en polonais et les intentions mensuelles de la paroisse. Je peux les lire sans téléphone ni connexion.</p>
+<p class="more"><a href="https://drlechk.github.io/smartrosary-intentions/?lang=fr">Lire la prière et les intentions mensuelles ↗</a></p>
+</section>
+<section id="beispiel">
+<div class="einsatz"><div>
+<p class="over">Dans notre paroisse</p>
+<h3>L’intention de décembre 2026</h3>
+<p>J’ai sélectionné les 25 intentions, la prière d’adoption et douze intentions pour chacune des années 2025 et 2026. Sur le chapelet, je choisis « Grudzień 2026 », décembre en polonais.</p>
+</div>
+<figure><img class="auswahl hell" src="design/about/auswahl.png" width="426" height="217" alt="L’installateur affiche 25 places sur 32 occupées par la prière et les deux années."><img class="auswahl dunkel" src="design/about/auswahl-dunkel.png" width="426" height="217" alt="L’installateur affiche 25 places sur 32 occupées par la prière et les deux années."></figure></div>
+<div class="folge">
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/duchowa.png" width="368" height="448" alt="L’adoption spirituelle est la première des 25 intentions."></div></div></div><figcaption>Adoption spirituelle</figcaption></figure>
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/dezember.png" width="368" height="448" alt="Décembre 2026 en surbrillance."></div></div></div><figcaption>Décembre 2026 sélectionné</figcaption></figure>
+<figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/monatstext.png" width="368" height="448" alt="Prière en polonais pour les familles privées d’un père ou d’une mère."></div></div></div><figcaption>L’intention à l’écran</figcaption></figure></div>
+<p class="sinn">Ce mois-ci, prions pour les familles où manque une mère ou un père. Qu’elles trouvent dans l’Église soutien et accompagnement, et dans la foi aide et force aux heures difficiles.</p>
+</section>
+<section class="row" id="intention">
+  <div>
+    <h2>Parfois une intention arrive à l’improviste</h2>
+    <p>Si quelqu’un me demande une prière le soir, je peux l’ajouter aussitôt. J’ouvre dans l’éditeur la liste de mon chapelet et je saisis le titre et la prière. Je vérifie toute la liste car son envoi remplace la précédente. Je peux ensuite choisir cette intention sur le chapelet et prier tout de suite.</p>
+    <p class="more"><a href="https://drlechk.github.io/smartrosary-dashboard/?lang=fr#intentionsEditorTitle">Ajouter une intention au tableau de bord ↗</a></p>
+  </div>
+  <div class="prayer-card">
+    <img src="favicon.svg" width="48" height="48" alt="">
+    <h3>L’examen de demain</h3>
+    <p>Seigneur, donne à mes étudiants calme et confiance. Aide-les à se souvenir de ce qu’ils ont appris.</p>
+  </div>
+</section>
+<section class="row" id="statistik">
+  <div class="app-views"><figure><img loading="lazy" src="design/companion/fr-light-statistics.webp" width="550" height="1143" class="hell" alt="Statistiques dans l’application"><img loading="lazy" src="design/companion/fr-dark-statistics.webp" width="550" height="1143" class="dunkel" alt="Statistiques dans l’application"><figcaption>Statistiques dans l’application</figcaption></figure>
+<figure><img loading="lazy" src="design/companion/fr-light-history.webp" width="550" height="1143" class="hell" alt="Historique de la semaine dans l’application"><img loading="lazy" src="design/companion/fr-dark-history.webp" width="550" height="1143" class="dunkel" alt="Historique de la semaine dans l’application"><figcaption>Historique de la semaine dans l’application</figcaption></figure></div>
+  <div>
+    <h2>Ai-je déjà prié pour cela aujourd’hui ?</h2>
+    <p>Après une journée chargée, je me rappelle avoir voulu prier. Mais l’ai-je fait ? Ma montre me dit combien de kilomètres j’ai parcourus. Pour la prière aussi, un petit aide-mémoire est parfois utile.</p>
+    <p>Les statistiques donnent un aperçu de mes prières. L’historique indique si une prière avec intention a été enregistrée aujourd’hui. À moi de me rappeler laquelle.</p>
+    <p class="more"><a href="https://drlechk.github.io/smartrosary-dashboard/?lang=fr#historyEditorTitle">Consulter l’historique du tableau de bord ↗</a></p>
+  </div>
+</section>
+<div class="band"><section class="row" id="motiv"><div>
+<p class="over">PMK Düsseldorf</p><h2>Un peu de ma paroisse en voyage</h2>
+<p>Je peux choisir des images des saints et des sanctuaires qui me sont chers.</p>
+<p>J’emporte volontiers l’emblème marial de la Mission catholique polonaise devant l’église St. Maria in den Benden à Düsseldorf.</p>
+<p>Je tenais à créer un fond d’écran <strong>pour notre paroisse</strong>. C’est un honneur de le partager avec vous.</p>
+</div><figure><div class="rosary-stage" data-shape="portrait"><div class="rosary-case"><i class="case-key aux"></i><i class="case-port"></i><i class="case-key"></i><div class="rosary-glass"><img src="design/about/pmk.png" width="368" height="448" alt="Marie et l’Enfant près de l’église de Düsseldorf à l’écran."></div></div></div><figcaption>PMK Düsseldorf · Vue de prière sur une maquette</figcaption></figure></section></div>
+<section class="center" id="geschenk"><p class="over">Pourquoi Smart Rosary est gratuit</p>
+<h2>Ce que je souhaite partager</h2>
+<p>Je ne souhaite pas gagner d’argent avec Smart Rosary. Je me sentirais mal à l’aise de tirer profit de la prière des autres.</p>
+<p>J’utilise un appareil programmable d’un fabricant indépendant. Vous l’achetez vous-mêmes. Les fournisseurs assurent la production, les essais, la vente et la garantie. Je me consacre au logiciel et il me reste parfois même le temps de dire mon chapelet.</p>
+<p>Vous pouvez consulter, adapter et partager le code. La <a href="https://github.com/drlechk/smartrosary/blob/main/LICENSE">licence</a> réserve l’usage aux fins non commerciales et impose de citer le projet et ses contributeurs.</p>
+<p>Si vous créez quelque chose à votre tour, gardez cet esprit de partage gratuit.</p></section>
+<section class="center" id="mitmachen">
+<p class="over">Une invitation</p>
+<h2>Et si « moi » devenait « nous » ?</h2>
+<p>Développeuses et développeurs du monde entier, je vous invite à <strong>faire grandir Smart Rosary avec moi.</strong></p>
+<p>Une prière de votre paroisse vous manque ? Une manipulation pourrait être plus simple ? Écrivez-moi. Essayons vos idées ensemble.</p>
+<p>Entre ingénieurs, nous trouvons souvent un langage commun dans le code. Comme catholiques, nous partageons autre chose. Même si je ne comprends pas un mot de votre Je vous salue Marie, je peux le prier avec vous en polonais.</p>
+<p>J’espère que la prière aussi nous rapprochera par-delà les frontières.</p>
+<p class="more"><a href="https://github.com/drlechk/smartrosary">Participer sur GitHub ↗</a></p>
+</section>
+<div class="band"><section id="danke">
+<img src="favicon.svg" alt="" width="62" height="62">
+<blockquote>« Chaque <em>Je vous salue Marie</em> de plus grâce à Smart Rosary me réjouit. »</blockquote>
+<p>Pour me faire plaisir, dites-en un pour moi de temps en temps. Et peut-être pour quelqu’un qui n’a personne pour prier pour lui.</p>
+<p>Que Dieu vous bénisse et vous donne la joie de prier !</p>
+<p class="signature">Lech Kolonko</p><small>Développeur, designer et utilisateur occasionnel de Smart Rosary.</small>
+</section></div>
+<section id="hinweise" class="center" aria-labelledby="nutzung">
+<p class="over">À propos du projet</p>
+<h2 id="nutzung">Utilisation, garantie et responsabilité</h2>
+<p>Smart Rosary est un projet privé et non commercial à installer soi-même. J’offre le logiciel gratuitement. Je ne vends ni logiciel ni appareil. Vous achetez le matériel à un fournisseur indépendant.</p>
+<h3>Installation et utilisation</h3>
+<p>Vous choisissez votre matériel et son utilisation. Vérifiez la compatibilité, lisez les instructions et avertissements et sauvegardez vos données. L’installation peut remplacer le logiciel, effacer les données ou rendre l’appareil temporairement inutilisable.</p>
+<p>Respectez les indications du fabricant et les règles locales. Ne manipulez pas l’appareil au volant. Restez attentifs à la circulation.</p>
+<h3>Aucune garantie volontaire</h3>
+<p>Le logiciel est fourni en l’état sans garantie volontaire d’absence d’erreurs, de disponibilité continue, d’adéquation à un usage donné ou de compatibilité. Les garanties légales et recours contre le vendeur du matériel restent intacts.</p>
+<h3>Erreurs et améliorations</h3>
+<p>Vos remarques et idées sont bienvenues. J’y donne suite selon mes possibilités, sans promettre de délai, de correction ou de fonction future. Les obligations légales, notamment les mises à jour requises, demeurent.</p>
+<h3>Limites de responsabilité</h3>
+<p>Les règles légales s’appliquent pleinement en cas de faute intentionnelle ou lourde, d’atteinte à la vie, à l’intégrité physique ou à la santé, de dissimulation frauduleuse d’un défaut et dans les limites d’une garantie expresse. Il en va de même de la responsabilité impérative du fait des produits.</p>
+<p>Dans les autres cas de négligence simple, ma responsabilité se limite au manquement à une obligation essentielle à la bonne exécution du contrat sur laquelle vous pouvez normalement compter. Elle couvre alors les dommages typiques prévisibles à la conclusion du contrat.</p>
+<p>Ces limites ne valent que dans la mesure permise par la loi applicable. Les droits impératifs, notamment ceux des consommateurs, restent intacts dans chaque pays.</p>
+</section></main>
+<footer><span>© 2026 SmartRosary and its contributors</span><a href="#hinweise">Utilisation, garantie et responsabilité</a><a href="https://github.com/drlechk/smartrosary/blob/main/LICENSE">Licence</a><a href="#anfang">Retour en haut ↑</a></footer>
+</body>
+</html>

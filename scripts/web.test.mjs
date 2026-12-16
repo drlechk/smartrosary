@@ -647,8 +647,8 @@ test('search pages are localized before JavaScript, point back to each other and
   const xml = readFileSync('dist/sitemap.xml','utf8');
   const languages = ['de','en','es','fr','pl','pt'];
   const locations = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
-  assert.equal(locations.length,22);
-  assert.equal(new Set(locations).size,22);
+  assert.equal(locations.length,28);
+  assert.equal(new Set(locations).size,28);
   assert.ok(locations.includes(root+'about.html'));
   const story = new JSDOM(readFileSync('dist/about.html','utf8')).window.document;
   assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
@@ -659,7 +659,7 @@ test('search pages are localized before JavaScript, point back to each other and
   for (const [,uri] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
     assert.ok(uri.startsWith(root+'design/') && existsSync('dist/'+uri.slice(root.length)),uri);
   }
-  for (const prefix of ['', 'app-', 'privacy-']) {
+  for (const prefix of ['', 'app-', 'privacy-', 'about-']) {
     const fallback = root+(prefix ? prefix.slice(0,-1)+'.html' : '');
     const headings = new Set();
     for (const lang of languages) {
@@ -677,10 +677,17 @@ test('search pages are localized before JavaScript, point back to each other and
       assert.equal(doc.querySelector('link[hreflang=x-default]').href,fallback);
       for (const code of languages) assert.equal(doc.querySelector('link[hreflang='+code+']').href,root+prefix+code+'.html');
       assert.ok(doc.querySelector('meta[name=robots]').content.includes('max-image-preview:large'));
-      headings.add(doc.querySelector('[data-product="0"],.lead,#privacy-content h1').textContent);
+      headings.add(doc.querySelector('[data-product="0"],.lead,#privacy-content h1,#intro h1').textContent);
+      if (prefix === 'about-') {
+        assert.match(doc.querySelector('#intention a').href, /#intentionsEditorTitle$/);
+        assert.equal(doc.querySelectorAll('#statistik img').length,4);
+        assert.match(doc.querySelector('main').textContent,/Lech Kolonko/);
+        assert.doesNotMatch(doc.body.textContent,/technische[rn] Support|pomoc techniczn|technical support|{{/i);
+        for (const img of doc.images) assert.ok(existsSync('dist/'+img.getAttribute('src')));
+      }
       if (prefix !== 'privacy-') {
         assert.equal(meta.primaryImageOfPage.url,doc.querySelector('meta[property="og:image"]').content);
-        assert.equal(meta.image,root+'design/'+(prefix ? 'companion/'+lang+'-light-statistics.webp' : 'smartrosary-hand-pl.jpg'));
+        assert.equal(meta.image,root+'design/'+(prefix==='about-' ? 'about/werkbank.webp' : prefix ? 'companion/'+lang+'-light-statistics.webp' : 'smartrosary-hand-pl.jpg'));
         assert.ok(xml.includes('<image:loc>'+meta.image+'</image:loc>'));
       }
       dom.window.close();
