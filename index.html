@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="design/landing.css?v=blend-7">
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
-  <link rel="stylesheet" href="design/discover.css?v=gallery-7">
-  <script defer src="design/site.js?v=christ-8"></script>
+  <link rel="stylesheet" href="design/discover.css?v=gallery-8">
+  <script defer src="design/site.js?v=art-10"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -104,7 +104,7 @@
       <figure>
         <div class="sr-waveshare">
           <img class="sr-case" loading="lazy" src="design/waveshare-case.webp" width="1086" height="1448" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8-EN">
-          <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp?v=a85f56ea29" width="368" height="448" alt="">
+          <img class="sr-display" loading="lazy" src="design/rosary-portrait.webp?v=1d0059c001" width="368" height="448" alt="">
         </div>
         <figcaption data-hardware="credit">Smart Rosary na urządzeniu Waveshare · Widok pionowy</figcaption>
       </figure>
@@ -132,6 +132,19 @@
         <p data-hardware="custom">Większość pozostałych modeli wykorzystuje autorską elektronikę i wymaga obudowy wydrukowanej w 3D. Pliki do druku będziemy udostępniać stopniowo.</p>
       </div>
     </section>
+    <dialog id="sr-purchase" class="sr-gallery" aria-labelledby="purchase-title" aria-describedby="purchase-demo purchase-usb">
+      <div class="sr-pop-head">
+        <img src="favicon.svg" alt="" width="50" height="50">
+        <button type="button" aria-label="Zamknij" autofocus>×</button>
+      </div>
+      <h2 id="purchase-title" data-hardware="purchaseTitle"></h2>
+      <p id="purchase-demo" data-hardware="purchaseDemo"></p>
+      <p id="purchase-usb" data-hardware="purchaseUsb"></p>
+      <div class="sr-purchase-actions">
+        <a data-hardware="purchaseShop" target="_blank" rel="noopener noreferrer"></a>
+        <a data-hardware="purchaseInstaller"></a>
+      </div>
+    </dialog>
     <section class="sr-story" aria-labelledby="product-heading">
       <h2 id="product-heading" data-product="1">Módl się we własnym rytmie</h2>
       <div class="sr-highlights">

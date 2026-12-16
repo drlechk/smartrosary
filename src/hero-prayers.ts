@@ -33,6 +33,14 @@ export function heroTitle(motif: Motif, lang: Language) {
 }
 
 export const motifs = [
+  shrine('pmkdus', 'PMK Düsseldorf', {
+    de: ['Heimat', 'Maria, Königin der Polen im Ausland, lass uns in unserer Pfarrei füreinander da sein.'],
+    pl: ['modlitwę za Polonię', 'Maryjo, Królowo Polonii Zagranicznej, pomóż nam tworzyć w naszej parafii dom dla każdego.'],
+    en: ['belonging', 'Mary, Queen of Poles abroad, help us make our parish a home for everyone.'],
+    fr: ['accueillir', 'Marie, Reine des Polonais à l’étranger, aide-nous à accueillir chacun dans notre paroisse.'],
+    es: ['acoger', 'María, Reina de los polacos en el extranjero, ayúdanos a hacer de nuestra parroquia un hogar para todos.'],
+    pt: ['acolher', 'Maria, Rainha dos polacos no estrangeiro, ajuda-nos a fazer da nossa paróquia uma casa para todos.']
+  }),
   shrine('fatima', 'Fátima', {
     de: ['Hoffnung', 'Maria, lass aus jedem Ave Maria eine Bitte um Frieden werden.'],
     pl: ['nadzieję', 'Maryjo, niech każde Zdrowaś Maryjo będzie prośbą o pokój.'],
@@ -568,6 +576,102 @@ export const motifs = [
     fr: ['Charbel', 'Seigneur, apaise le bruit du jour le temps de quelques respirations.'],
     es: ['Chárbel', 'Señor, acalla el ruido del día mientras respiro en tu presencia.'],
     pt: ['Charbel', 'Senhor, silencia o ruído do dia enquanto respiro na tua presença.']
+  }),
+  saint('andrew', 'm', {
+    de: ['Andreas', 'Jesus, zeig mir, wen ich heute zu dir führen kann.'],
+    pl: ['Andrzejem', 'Jezu, pokaż mi, kogo dziś mogę przyprowadzić do Ciebie.'],
+    en: ['Andrew', 'Jesus, show me whom I can bring to you today.'],
+    fr: ['André', 'Jésus, montre-moi qui je peux conduire à toi aujourd’hui.'],
+    es: ['Andrés', 'Jesús, muéstrame a quién puedo acercar hoy a ti.'],
+    pt: ['André', 'Jesus, mostra-me quem posso levar hoje até ti.']
+  }),
+  saint('james', 'm', {
+    de: ['Jakobus dem Älteren', 'Jesus, begleite mich auf dem nächsten Stück meines Weges.'],
+    pl: ['Jakubem Starszym', 'Jezu, towarzysz mi na kolejnym odcinku drogi.'],
+    en: ['James the Greater', 'Jesus, walk beside me on the next stretch of my journey.'],
+    fr: ['Jacques le Majeur', 'Jésus, marche avec moi à la prochaine étape.'],
+    es: ['Santiago el Mayor', 'Jesús, acompáñame en la próxima etapa del camino.'],
+    pt: ['Tiago Maior', 'Jesus, acompanha-me na próxima etapa do caminho.']
+  }),
+  saint('john', 'm', {
+    de: ['Johannes', 'Jesus, lass mich bei denen bleiben, die unter dem Kreuz stehen.'],
+    pl: ['Janem', 'Jezu, pomóż mi zostać przy tych, którzy stoją pod krzyżem.'],
+    en: ['John the Apostle', 'Jesus, help me stay with those who stand beneath the cross.'],
+    fr: ['Jean apôtre', 'Jésus, aide-moi à rester auprès de ceux qui sont au pied de la croix.'],
+    es: ['Juan apóstol', 'Jesús, ayúdame a quedarme con quienes están al pie de la cruz.'],
+    pt: ['João Apóstolo', 'Jesus, ajuda-me a ficar com quem está aos pés da cruz.']
+  }),
+  saint('philip', 'm', {
+    de: ['Philippus', 'Jesus, zeig mir in deinem Blick die Güte des Vaters.'],
+    pl: ['Filipem', 'Jezu, ukaż mi w swoim spojrzeniu dobroć Ojca.'],
+    en: ['Philip', 'Jesus, let me see the Father’s kindness in your eyes.'],
+    fr: ['Philippe', 'Jésus, révèle-moi dans ton regard la bonté du Père.'],
+    es: ['Felipe', 'Jesús, déjame ver en tu mirada la bondad del Padre.'],
+    pt: ['Filipe', 'Jesus, mostra-me no teu olhar a bondade do Pai.']
+  }),
+  saint('barthol', 'm', {
+    de: ['Bartholomäus', 'Jesus, du kennst mich. Hilf mir, ehrlich zu sprechen.'],
+    pl: ['Bartłomiejem', 'Jezu, Ty mnie znasz. Naucz mnie mówić szczerze.'],
+    en: ['Bartholomew', 'Jesus, you know me. Help me speak honestly.'],
+    fr: ['Barthélemy', 'Jésus, tu me connais. Apprends-moi à parler avec sincérité.'],
+    es: ['Bartolomé', 'Jesús, tú me conoces. Enséñame a hablar con sinceridad.'],
+    pt: ['Bartolomeu', 'Jesus, tu conheces-me. Ensina-me a falar com sinceridade.']
+  }),
+  saint('thomas', 'm', {
+    de: ['Apostel Thomas', 'Mein Herr und mein Gott, bleib mir in meinen Zweifeln nahe.'],
+    pl: ['Tomaszem Apostołem', 'Pan mój i Bóg mój, bądź blisko w moich wątpliwościach.'],
+    en: ['Thomas the Apostle', 'My Lord and my God, stay close when I doubt.'],
+    fr: ['Thomas apôtre', 'Mon Seigneur et mon Dieu, reste près de moi dans le doute.'],
+    es: ['Tomás apóstol', 'Señor mío y Dios mío, quédate a mi lado cuando dude.'],
+    pt: ['Tomé Apóstolo', 'Meu Senhor e meu Deus, fica perto de mim quando duvido.']
+  }),
+  saint('matthew', 'm', {
+    de: ['Matthäus', 'Jesus, ruf mich mitten in meiner Arbeit zu dir.'],
+    pl: ['Mateuszem', 'Jezu, wołaj mnie do siebie pośród pracy.'],
+    en: ['Matthew', 'Jesus, call me to you in the middle of my work.'],
+    fr: ['Matthieu', 'Jésus, appelle-moi à toi au milieu de mon travail.'],
+    es: ['Mateo', 'Jesús, llámame en medio de mi trabajo.'],
+    pt: ['Mateus', 'Jesus, chama-me no meio do meu trabalho.']
+  }),
+  saint('jamesless', 'm', {
+    de: ['Jakobus dem Jüngeren', 'Jesus, segne das Gute, das im Verborgenen geschieht.'],
+    pl: ['Jakubem Młodszym', 'Jezu, pobłogosław dobro czynione w ukryciu.'],
+    en: ['James the Less', 'Jesus, bless the good done in secret.'],
+    fr: ['Jacques le Mineur', 'Jésus, bénis le bien accompli en secret.'],
+    es: ['Santiago el Menor', 'Jesús, bendice el bien que se hace en secreto.'],
+    pt: ['Tiago Menor', 'Jesus, abençoa o bem feito em segredo.']
+  }),
+  saint('jude', 'm', {
+    de: ['Judas Thaddäus', 'Jesus, ich vertraue dir an, was mir aussichtslos erscheint.'],
+    pl: ['Judą Tadeuszem', 'Jezu, powierzam Ci sprawę, która wydaje mi się beznadziejna.'],
+    en: ['Jude Thaddeus', 'Jesus, I entrust to you what seems hopeless to me.'],
+    fr: ['Jude Thaddée', 'Jésus, je te confie ce qui me semble sans issue.'],
+    es: ['Judas Tadeo', 'Jesús, te confío lo que me parece imposible.'],
+    pt: ['Judas Tadeu', 'Jesus, confio-te aquilo que me parece sem saída.']
+  }),
+  saint('simon', 'm', {
+    de: ['Simon dem Zeloten', 'Jesus, lenke meinen Eifer auf das, was Frieden schafft.'],
+    pl: ['Szymonem Gorliwym', 'Jezu, skieruj moją gorliwość ku temu, co służy pokojowi.'],
+    en: ['Simon the Zealot', 'Jesus, turn my zeal toward the work of peace.'],
+    fr: ['Simon le Zélote', 'Jésus, oriente mon zèle vers ce qui construit la paix.'],
+    es: ['Simón el Zelote', 'Jesús, orienta mi entusiasmo hacia lo que construye la paz.'],
+    pt: ['Simão, o Zelote', 'Jesus, orienta o meu zelo para aquilo que constrói a paz.']
+  }),
+  saint('matthias', 'm', {
+    de: ['Matthias', 'Jesus, gib mir Mut, wenn mir eine neue Aufgabe zufällt.'],
+    pl: ['Maciejem', 'Jezu, dodaj mi odwagi, gdy powierzysz mi nowe zadanie.'],
+    en: ['Matthias', 'Jesus, give me courage when a new task falls to me.'],
+    fr: ['Matthias', 'Jésus, donne-moi du courage face à une nouvelle mission.'],
+    es: ['Matías', 'Jesús, dame valor cuando reciba una nueva tarea.'],
+    pt: ['Matias', 'Jesus, dá-me coragem quando receber uma nova missão.']
+  }),
+  saint('barnabas', 'm', {
+    de: ['Barnabas', 'Jesus, schenke mir ein Wort, das einem anderen Mut macht.'],
+    pl: ['Barnabą', 'Jezu, daj mi słowo, którym dodam komuś otuchy.'],
+    en: ['Barnabas', 'Jesus, give me a word of encouragement for someone today.'],
+    fr: ['Barnabé', 'Jésus, donne-moi une parole qui redonne courage.'],
+    es: ['Bernabé', 'Jesús, dame una palabra de aliento para quien la necesite.'],
+    pt: ['Barnabé', 'Jesus, dá-me uma palavra de ânimo para quem dela precisa.']
   }),
   saint('peter', 'm', {
     de: ['Petrus', 'Jesus, reich mir die Hand, wenn mir der Mut ausgeht.'],

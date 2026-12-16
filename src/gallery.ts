@@ -5,42 +5,42 @@ import { names } from './gallery-names';
 const strings = {
   de: {
     open:'Alle Hintergründe ansehen', title:'Hintergrundgalerie', search:'Name, Ort oder Motiv suchen', style:'Stil',
-    categories:['Alle','Maria','Jesus','Geheimnisse','Heilige','Gemeinde'], styles:['Alle Stile','Malerisch','Grafisch'],
+    categories:['Alle','Maria','Jesus','Geheimnisse','Heilige','Pfarrei'], styles:['Alle Stile','Malerisch','Grafisch'],
     close:'Schließen', next:'Nächstes Bild', previous:'Vorheriges Bild', format:'Bildformat', count:'Bilder',
     empty:'Keine passenden Bilder gefunden.', reset:'Filter zurücksetzen', loading:'Bilder werden geladen …',
     error:'Die Bilder konnten nicht geladen werden.', retry:'Erneut versuchen'
   },
   pl: {
     open:'Zobacz wszystkie tapety', title:'Galeria tapet', search:'Szukaj imienia, miejsca lub motywu', style:'Styl',
-    categories:['Wszystkie','Maryja','Jezus','Tajemnice','Święci','Wspólnota'], styles:['Wszystkie style','Malarskie','Graficzne'],
+    categories:['Wszystkie','Maryja','Jezus','Tajemnice','Święci','Parafia'], styles:['Wszystkie style','Malarskie','Graficzne'],
     close:'Zamknij', next:'Następny obraz', previous:'Poprzedni obraz', format:'Format obrazu', count:'Obrazy',
     empty:'Brak pasujących obrazów.', reset:'Wyczyść filtry', loading:'Ładowanie obrazów…',
     error:'Nie udało się wczytać obrazów.', retry:'Spróbuj ponownie'
   },
   en: {
     open:'View all wallpapers', title:'Wallpaper gallery', search:'Search by name, place or subject', style:'Style',
-    categories:['All','Mary','Jesus','Mysteries','Saints','Community'], styles:['All styles','Painted','Graphic'],
+    categories:['All','Mary','Jesus','Mysteries','Saints','Parish'], styles:['All styles','Painted','Graphic'],
     close:'Close', next:'Next image', previous:'Previous image', format:'Image format', count:'Images',
     empty:'No matching images.', reset:'Clear filters', loading:'Loading images…',
     error:'Could not load the images.', retry:'Try again'
   },
   fr: {
     open:'Voir tous les fonds d’écran', title:'Galerie de fonds d’écran', search:'Nom, lieu ou thème', style:'Style',
-    categories:['Tous','Marie','Jésus','Mystères','Saints','Communauté'], styles:['Tous les styles','Peinture','Graphique'],
+    categories:['Tous','Marie','Jésus','Mystères','Saints','Paroisse'], styles:['Tous les styles','Peinture','Graphique'],
     close:'Fermer', next:'Image suivante', previous:'Image précédente', format:'Format de l’image', count:'Images',
     empty:'Aucune image ne correspond.', reset:'Réinitialiser les filtres', loading:'Chargement des images…',
     error:'Impossible de charger les images.', retry:'Réessayer'
   },
   es: {
     open:'Ver todos los fondos de pantalla', title:'Galería de fondos', search:'Buscar por nombre, lugar o tema', style:'Estilo',
-    categories:['Todos','María','Jesús','Misterios','Santos','Comunidad'], styles:['Todos los estilos','Pictórico','Gráfico'],
+    categories:['Todos','María','Jesús','Misterios','Santos','Parroquia'], styles:['Todos los estilos','Pictórico','Gráfico'],
     close:'Cerrar', next:'Imagen siguiente', previous:'Imagen anterior', format:'Formato de imagen', count:'Imágenes',
     empty:'No se han encontrado imágenes.', reset:'Quitar filtros', loading:'Cargando imágenes…',
     error:'No se pudieron cargar las imágenes.', retry:'Reintentar'
   },
   pt: {
     open:'Ver todos os fundos de ecrã', title:'Galeria de fundos', search:'Pesquisar nome, lugar ou tema', style:'Estilo',
-    categories:['Todos','Maria','Jesus','Mistérios','Santos','Comunidade'], styles:['Todos os estilos','Pintura','Gráfico'],
+    categories:['Todos','Maria','Jesus','Mistérios','Santos','Paróquia'], styles:['Todos os estilos','Pintura','Gráfico'],
     close:'Fechar', next:'Imagem seguinte', previous:'Imagem anterior', format:'Formato da imagem', count:'Imagens',
     empty:'Não foram encontradas imagens.', reset:'Limpar filtros', loading:'A carregar imagens…',
     error:'Não foi possível carregar as imagens.', retry:'Tentar novamente'
@@ -75,15 +75,37 @@ export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
   return [...entries.values()];
 }
 
+type Category = {id:string,names:Record<string,string>,include?:string[]};
+let categories:Category[]=[];
+export function categoryRows(data:{version?:number,categories?:Category[]} | null) {
+  if(data?.version!==1 || !Array.isArray(data.categories))return [];
+  const seen=new Set(['all']);
+  return data.categories.filter(row=>{
+    if(!/^[a-z][a-z0-9_-]*$/.test(row?.id||'') || seen.has(row.id) ||
+        typeof row.names?.en!=='string' || (row.include && !Array.isArray(row.include))) return false;
+    seen.add(row.id);
+    return true;
+  });
+}
+function groupLabels(lang:Language,groups=categories) {
+  const local=strings[lang].categories;
+  return groups.length?[local[0]!,...groups.map(g=>g.names[lang]||g.names.en!)]:local;
+}
+
 async function loadGallery(){
   for(const [root,file] of [[repository,'manifest.json'],[installer,'wallpaper/gallery/catalog.json']] as const){
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),9000);
     try {
-      const response=await fetch(root+file,{signal:controller.signal,cache:'no-cache'});
+      const options={signal:controller.signal,cache:'no-cache'} as const;
+      const [response,groups]=await Promise.all([
+        fetch(root+file,options),
+        fetch(root+file.replace(/[^/]+$/, 'categories.json'),{...options,signal:AbortSignal.timeout(4000)})
+          .then(r=>r.ok?r.json():null).then(categoryRows).catch(()=>[])
+      ]);
       if(!response.ok) continue;
       const entries=collectImages(await response.json(),root);
-      if(entries.length) return entries;
+      if(entries.length){categories=groups;return entries;}
     } catch { /* Try the other public catalog. */ }
     finally {clearTimeout(timeout);}
   }
@@ -94,19 +116,22 @@ function fold(input:string) {
   return input.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').replaceAll('đ','d');
 }
 
-export function describe(entry:Entry,lang:Language) {
+export function describe(entry:Entry,lang:Language,groups=categories) {
   const id=entry.id.replace(/-graphic$/,'');
   const style=id===entry.id?1:2;
   // The manifest owns the category. Only known legacy IDs may fall back to Saints.
-  const category=entry.category==='mary'?1:entry.category==='jesus'?2:
+  const legacy=entry.category==='mary'?1:entry.category==='jesus'?2:
       entry.category==='mysteries'?3:entry.category==='saints'?4:entry.category==='community'?5:
       id==='pmkdus'?5:places[id]?1:id==='jezus'?2:
       ['joyful','luminous','sorrowful','glorious'].includes(id)?3:names.en?.[id]?4:0;
+  const key=entry.category??['','mary','jesus','mysteries','saints','community'][legacy];
+  const memberships=groups.length?groups.flatMap((g,i)=>g.id===key||g.include?.includes(id)?[i+1]:[]):[legacy];
+  const category=memberships[0]??0;
   const title=places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
   const t=strings[lang];
-  const keywords=fold([title,id,entry.label,t.categories[category],t.styles[style],
+  const keywords=fold([title,id,entry.label,...memberships.map(i=>groupLabels(lang,groups)[i]),t.styles[style],
     ...Object.values(entry.names??{}),...Object.values(names).map(list=>list[id])].join(' '));
-  return {...entry,category,style,title,keywords};
+  return {...entry,category,memberships,style,title,keywords};
 }
 type Picture=ReturnType<typeof describe>;
 
@@ -213,13 +238,19 @@ function browse(lang:Language,initial=0){
   t.styles.forEach((s,i)=>styles.add(new Option(s,String(i))));
   const tabs=create(dialog,'div','sr-categories');
   let category=initial;
-  const buttons=t.categories.map((label,i)=>{
+  const buttons:HTMLButtonElement[]=[];
+  function buildTabs(){
+    buttons.length=0;
+    tabs.replaceChildren();
+    groupLabels(lang).forEach((label,i)=>{
     const button=create(tabs,'button','',label);
     const badge=create(button,'b','sr-count');
     badge.setAttribute('aria-hidden','true');
     button.onclick=()=>{category=i;filter()};
-    return button;
-  });
+    buttons.push(button);
+    });
+    tabs.append(count);
+  }
   const count=create(tabs,'span');
   count.setAttribute('role','status');
   const grid=create(dialog,'div','sr-wall-grid');
@@ -235,11 +266,11 @@ function browse(lang:Language,initial=0){
     const style=Number(styles.value);
     const matches=items.filter(pic=>(!style||pic.style===style)&&words.every(word=>pic.keywords.includes(word)));
     buttons.forEach((button,i)=>{
-      const n=i?matches.filter(pic=>pic.category===i).length:matches.length;
+      const n=i?matches.filter(pic=>pic.memberships.includes(i)).length:matches.length;
       button.querySelector('b')!.textContent='('+n+')';
       button.setAttribute('aria-description',t.count+' · '+n);
     });
-    const results=category?matches.filter(pic=>pic.category===category):matches;
+    const results=category?matches.filter(pic=>pic.memberships.includes(category)):matches;
     count.textContent=t.count+' · '+results.length;
     grid.hidden=!results.length;
     notice.hidden=!!results.length;
@@ -277,6 +308,7 @@ function browse(lang:Language,initial=0){
       action.onclick=load;
       return;
     }
+    buildTabs();
     const compare=new Intl.Collator(lang);
     items=catalog.map(entry=>describe(entry,lang)).sort((a,b)=>
       a.category-b.category || compare.compare(a.title,b.title) || a.style-b.style);
@@ -310,9 +342,9 @@ export function initGallery(){
       wallpaperPreview(lang, pictures);
       total.textContent='('+pictures.length+')';
       summary.replaceChildren();
-      strings[lang].categories.forEach((label,i)=>{
+      groupLabels(lang).forEach((label,i)=>{
         if(!i)return;
-        const n=pictures.filter(pic=>pic.category===i).length;
+        const n=pictures.filter(pic=>pic.memberships.includes(i)).length;
         if(!n)return;
         const link=create(summary,'button','',label);
         link.type='button';

@@ -379,6 +379,14 @@
     return [opening + article, prefix + "\xA0" + name];
   }
   var motifs = [
+    shrine("pmkdus", "PMK D\xFCsseldorf", {
+      de: ["Heimat", "Maria, K\xF6nigin der Polen im Ausland, lass uns in unserer Pfarrei f\xFCreinander da sein."],
+      pl: ["modlitw\u0119 za Poloni\u0119", "Maryjo, Kr\xF3lowo Polonii Zagranicznej, pom\xF3\u017C nam tworzy\u0107 w naszej parafii dom dla ka\u017Cdego."],
+      en: ["belonging", "Mary, Queen of Poles abroad, help us make our parish a home for everyone."],
+      fr: ["accueillir", "Marie, Reine des Polonais \xE0 l\u2019\xE9tranger, aide-nous \xE0 accueillir chacun dans notre paroisse."],
+      es: ["acoger", "Mar\xEDa, Reina de los polacos en el extranjero, ay\xFAdanos a hacer de nuestra parroquia un hogar para todos."],
+      pt: ["acolher", "Maria, Rainha dos polacos no estrangeiro, ajuda-nos a fazer da nossa par\xF3quia uma casa para todos."]
+    }),
     shrine("fatima", "F\xE1tima", {
       de: ["Hoffnung", "Maria, lass aus jedem Ave Maria eine Bitte um Frieden werden."],
       pl: ["nadziej\u0119", "Maryjo, niech ka\u017Cde Zdrowa\u015B Maryjo b\u0119dzie pro\u015Bb\u0105 o pok\xF3j."],
@@ -914,6 +922,102 @@
       fr: ["Charbel", "Seigneur, apaise le bruit du jour le temps de quelques respirations."],
       es: ["Ch\xE1rbel", "Se\xF1or, acalla el ruido del d\xEDa mientras respiro en tu presencia."],
       pt: ["Charbel", "Senhor, silencia o ru\xEDdo do dia enquanto respiro na tua presen\xE7a."]
+    }),
+    saint("andrew", "m", {
+      de: ["Andreas", "Jesus, zeig mir, wen ich heute zu dir f\xFChren kann."],
+      pl: ["Andrzejem", "Jezu, poka\u017C mi, kogo dzi\u015B mog\u0119 przyprowadzi\u0107 do Ciebie."],
+      en: ["Andrew", "Jesus, show me whom I can bring to you today."],
+      fr: ["Andr\xE9", "J\xE9sus, montre-moi qui je peux conduire \xE0 toi aujourd\u2019hui."],
+      es: ["Andr\xE9s", "Jes\xFAs, mu\xE9strame a qui\xE9n puedo acercar hoy a ti."],
+      pt: ["Andr\xE9", "Jesus, mostra-me quem posso levar hoje at\xE9 ti."]
+    }),
+    saint("james", "m", {
+      de: ["Jakobus dem \xC4lteren", "Jesus, begleite mich auf dem n\xE4chsten St\xFCck meines Weges."],
+      pl: ["Jakubem Starszym", "Jezu, towarzysz mi na kolejnym odcinku drogi."],
+      en: ["James the Greater", "Jesus, walk beside me on the next stretch of my journey."],
+      fr: ["Jacques le Majeur", "J\xE9sus, marche avec moi \xE0 la prochaine \xE9tape."],
+      es: ["Santiago el Mayor", "Jes\xFAs, acomp\xE1\xF1ame en la pr\xF3xima etapa del camino."],
+      pt: ["Tiago Maior", "Jesus, acompanha-me na pr\xF3xima etapa do caminho."]
+    }),
+    saint("john", "m", {
+      de: ["Johannes", "Jesus, lass mich bei denen bleiben, die unter dem Kreuz stehen."],
+      pl: ["Janem", "Jezu, pom\xF3\u017C mi zosta\u0107 przy tych, kt\xF3rzy stoj\u0105 pod krzy\u017Cem."],
+      en: ["John the Apostle", "Jesus, help me stay with those who stand beneath the cross."],
+      fr: ["Jean ap\xF4tre", "J\xE9sus, aide-moi \xE0 rester aupr\xE8s de ceux qui sont au pied de la croix."],
+      es: ["Juan ap\xF3stol", "Jes\xFAs, ay\xFAdame a quedarme con quienes est\xE1n al pie de la cruz."],
+      pt: ["Jo\xE3o Ap\xF3stolo", "Jesus, ajuda-me a ficar com quem est\xE1 aos p\xE9s da cruz."]
+    }),
+    saint("philip", "m", {
+      de: ["Philippus", "Jesus, zeig mir in deinem Blick die G\xFCte des Vaters."],
+      pl: ["Filipem", "Jezu, uka\u017C mi w swoim spojrzeniu dobro\u0107 Ojca."],
+      en: ["Philip", "Jesus, let me see the Father\u2019s kindness in your eyes."],
+      fr: ["Philippe", "J\xE9sus, r\xE9v\xE8le-moi dans ton regard la bont\xE9 du P\xE8re."],
+      es: ["Felipe", "Jes\xFAs, d\xE9jame ver en tu mirada la bondad del Padre."],
+      pt: ["Filipe", "Jesus, mostra-me no teu olhar a bondade do Pai."]
+    }),
+    saint("barthol", "m", {
+      de: ["Bartholom\xE4us", "Jesus, du kennst mich. Hilf mir, ehrlich zu sprechen."],
+      pl: ["Bart\u0142omiejem", "Jezu, Ty mnie znasz. Naucz mnie m\xF3wi\u0107 szczerze."],
+      en: ["Bartholomew", "Jesus, you know me. Help me speak honestly."],
+      fr: ["Barth\xE9lemy", "J\xE9sus, tu me connais. Apprends-moi \xE0 parler avec sinc\xE9rit\xE9."],
+      es: ["Bartolom\xE9", "Jes\xFAs, t\xFA me conoces. Ens\xE9\xF1ame a hablar con sinceridad."],
+      pt: ["Bartolomeu", "Jesus, tu conheces-me. Ensina-me a falar com sinceridade."]
+    }),
+    saint("thomas", "m", {
+      de: ["Apostel Thomas", "Mein Herr und mein Gott, bleib mir in meinen Zweifeln nahe."],
+      pl: ["Tomaszem Aposto\u0142em", "Pan m\xF3j i B\xF3g m\xF3j, b\u0105d\u017A blisko w moich w\u0105tpliwo\u015Bciach."],
+      en: ["Thomas the Apostle", "My Lord and my God, stay close when I doubt."],
+      fr: ["Thomas ap\xF4tre", "Mon Seigneur et mon Dieu, reste pr\xE8s de moi dans le doute."],
+      es: ["Tom\xE1s ap\xF3stol", "Se\xF1or m\xEDo y Dios m\xEDo, qu\xE9date a mi lado cuando dude."],
+      pt: ["Tom\xE9 Ap\xF3stolo", "Meu Senhor e meu Deus, fica perto de mim quando duvido."]
+    }),
+    saint("matthew", "m", {
+      de: ["Matth\xE4us", "Jesus, ruf mich mitten in meiner Arbeit zu dir."],
+      pl: ["Mateuszem", "Jezu, wo\u0142aj mnie do siebie po\u015Br\xF3d pracy."],
+      en: ["Matthew", "Jesus, call me to you in the middle of my work."],
+      fr: ["Matthieu", "J\xE9sus, appelle-moi \xE0 toi au milieu de mon travail."],
+      es: ["Mateo", "Jes\xFAs, ll\xE1mame en medio de mi trabajo."],
+      pt: ["Mateus", "Jesus, chama-me no meio do meu trabalho."]
+    }),
+    saint("jamesless", "m", {
+      de: ["Jakobus dem J\xFCngeren", "Jesus, segne das Gute, das im Verborgenen geschieht."],
+      pl: ["Jakubem M\u0142odszym", "Jezu, pob\u0142ogos\u0142aw dobro czynione w ukryciu."],
+      en: ["James the Less", "Jesus, bless the good done in secret."],
+      fr: ["Jacques le Mineur", "J\xE9sus, b\xE9nis le bien accompli en secret."],
+      es: ["Santiago el Menor", "Jes\xFAs, bendice el bien que se hace en secreto."],
+      pt: ["Tiago Menor", "Jesus, aben\xE7oa o bem feito em segredo."]
+    }),
+    saint("jude", "m", {
+      de: ["Judas Thadd\xE4us", "Jesus, ich vertraue dir an, was mir aussichtslos erscheint."],
+      pl: ["Jud\u0105 Tadeuszem", "Jezu, powierzam Ci spraw\u0119, kt\xF3ra wydaje mi si\u0119 beznadziejna."],
+      en: ["Jude Thaddeus", "Jesus, I entrust to you what seems hopeless to me."],
+      fr: ["Jude Thadd\xE9e", "J\xE9sus, je te confie ce qui me semble sans issue."],
+      es: ["Judas Tadeo", "Jes\xFAs, te conf\xEDo lo que me parece imposible."],
+      pt: ["Judas Tadeu", "Jesus, confio-te aquilo que me parece sem sa\xEDda."]
+    }),
+    saint("simon", "m", {
+      de: ["Simon dem Zeloten", "Jesus, lenke meinen Eifer auf das, was Frieden schafft."],
+      pl: ["Szymonem Gorliwym", "Jezu, skieruj moj\u0105 gorliwo\u015B\u0107 ku temu, co s\u0142u\u017Cy pokojowi."],
+      en: ["Simon the Zealot", "Jesus, turn my zeal toward the work of peace."],
+      fr: ["Simon le Z\xE9lote", "J\xE9sus, oriente mon z\xE8le vers ce qui construit la paix."],
+      es: ["Sim\xF3n el Zelote", "Jes\xFAs, orienta mi entusiasmo hacia lo que construye la paz."],
+      pt: ["Sim\xE3o, o Zelote", "Jesus, orienta o meu zelo para aquilo que constr\xF3i a paz."]
+    }),
+    saint("matthias", "m", {
+      de: ["Matthias", "Jesus, gib mir Mut, wenn mir eine neue Aufgabe zuf\xE4llt."],
+      pl: ["Maciejem", "Jezu, dodaj mi odwagi, gdy powierzysz mi nowe zadanie."],
+      en: ["Matthias", "Jesus, give me courage when a new task falls to me."],
+      fr: ["Matthias", "J\xE9sus, donne-moi du courage face \xE0 une nouvelle mission."],
+      es: ["Mat\xEDas", "Jes\xFAs, dame valor cuando reciba una nueva tarea."],
+      pt: ["Matias", "Jesus, d\xE1-me coragem quando receber uma nova miss\xE3o."]
+    }),
+    saint("barnabas", "m", {
+      de: ["Barnabas", "Jesus, schenke mir ein Wort, das einem anderen Mut macht."],
+      pl: ["Barnab\u0105", "Jezu, daj mi s\u0142owo, kt\xF3rym dodam komu\u015B otuchy."],
+      en: ["Barnabas", "Jesus, give me a word of encouragement for someone today."],
+      fr: ["Barnab\xE9", "J\xE9sus, donne-moi une parole qui redonne courage."],
+      es: ["Bernab\xE9", "Jes\xFAs, dame una palabra de aliento para quien la necesite."],
+      pt: ["Barnab\xE9", "Jesus, d\xE1-me uma palavra de \xE2nimo para quem dela precisa."]
     }),
     saint("peter", "m", {
       de: ["Petrus", "Jesus, reich mir die Hand, wenn mir der Mut ausgeht."],
@@ -1790,7 +1894,7 @@
       saints,
       motifs.filter((entry) => entry.category === "jesus")
     ]);
-    const count = Math.min(Math.floor(saints.length / 3), ...pools.map((pool) => pool.length));
+    const count = Math.max(1, Math.ceil(saints.length / 4));
     if (pools[0].some((entry) => entry.id === previous)) pools.push(pools.shift());
     pools.forEach(shuffle);
     const visits = [];
@@ -1839,7 +1943,7 @@
     const images = group.map(({ id, blessed }) => {
       const img = new Image();
       img.alt = "";
-      const version = blessed ? "?v=portrait-2" : category === "mary" ? "?v=round-2" : "";
+      const version = blessed ? "?v=portrait-2" : category === "mary" || id === "jezus" ? "?v=art-3" : "";
       img.src = "design/hero/" + id + ".webp" + version;
       if (windows) {
         const arch = element("div", "sr-portrait");
@@ -2456,7 +2560,7 @@
       title: "Hintergrundgalerie",
       search: "Name, Ort oder Motiv suchen",
       style: "Stil",
-      categories: ["Alle", "Maria", "Jesus", "Geheimnisse", "Heilige", "Gemeinde"],
+      categories: ["Alle", "Maria", "Jesus", "Geheimnisse", "Heilige", "Pfarrei"],
       styles: ["Alle Stile", "Malerisch", "Grafisch"],
       close: "Schlie\xDFen",
       next: "N\xE4chstes Bild",
@@ -2474,7 +2578,7 @@
       title: "Galeria tapet",
       search: "Szukaj imienia, miejsca lub motywu",
       style: "Styl",
-      categories: ["Wszystkie", "Maryja", "Jezus", "Tajemnice", "\u015Awi\u0119ci", "Wsp\xF3lnota"],
+      categories: ["Wszystkie", "Maryja", "Jezus", "Tajemnice", "\u015Awi\u0119ci", "Parafia"],
       styles: ["Wszystkie style", "Malarskie", "Graficzne"],
       close: "Zamknij",
       next: "Nast\u0119pny obraz",
@@ -2492,7 +2596,7 @@
       title: "Wallpaper gallery",
       search: "Search by name, place or subject",
       style: "Style",
-      categories: ["All", "Mary", "Jesus", "Mysteries", "Saints", "Community"],
+      categories: ["All", "Mary", "Jesus", "Mysteries", "Saints", "Parish"],
       styles: ["All styles", "Painted", "Graphic"],
       close: "Close",
       next: "Next image",
@@ -2510,7 +2614,7 @@
       title: "Galerie de fonds d\u2019\xE9cran",
       search: "Nom, lieu ou th\xE8me",
       style: "Style",
-      categories: ["Tous", "Marie", "J\xE9sus", "Myst\xE8res", "Saints", "Communaut\xE9"],
+      categories: ["Tous", "Marie", "J\xE9sus", "Myst\xE8res", "Saints", "Paroisse"],
       styles: ["Tous les styles", "Peinture", "Graphique"],
       close: "Fermer",
       next: "Image suivante",
@@ -2528,7 +2632,7 @@
       title: "Galer\xEDa de fondos",
       search: "Buscar por nombre, lugar o tema",
       style: "Estilo",
-      categories: ["Todos", "Mar\xEDa", "Jes\xFAs", "Misterios", "Santos", "Comunidad"],
+      categories: ["Todos", "Mar\xEDa", "Jes\xFAs", "Misterios", "Santos", "Parroquia"],
       styles: ["Todos los estilos", "Pict\xF3rico", "Gr\xE1fico"],
       close: "Cerrar",
       next: "Imagen siguiente",
@@ -2546,7 +2650,7 @@
       title: "Galeria de fundos",
       search: "Pesquisar nome, lugar ou tema",
       style: "Estilo",
-      categories: ["Todos", "Maria", "Jesus", "Mist\xE9rios", "Santos", "Comunidade"],
+      categories: ["Todos", "Maria", "Jesus", "Mist\xE9rios", "Santos", "Par\xF3quia"],
       styles: ["Todos os estilos", "Pintura", "Gr\xE1fico"],
       close: "Fechar",
       next: "Imagem seguinte",
@@ -2589,15 +2693,36 @@
     }
     return [...entries.values()];
   }
+  var categories = [];
+  function categoryRows(data) {
+    if (data?.version !== 1 || !Array.isArray(data.categories)) return [];
+    const seen = /* @__PURE__ */ new Set(["all"]);
+    return data.categories.filter((row) => {
+      if (!/^[a-z][a-z0-9_-]*$/.test(row?.id || "") || seen.has(row.id) || typeof row.names?.en !== "string" || row.include && !Array.isArray(row.include)) return false;
+      seen.add(row.id);
+      return true;
+    });
+  }
+  function groupLabels(lang, groups = categories) {
+    const local = strings[lang].categories;
+    return groups.length ? [local[0], ...groups.map((g) => g.names[lang] || g.names.en)] : local;
+  }
   async function loadGallery() {
     for (const [root, file] of [[repository, "manifest.json"], [installer, "wallpaper/gallery/catalog.json"]]) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 9e3);
       try {
-        const response = await fetch(root + file, { signal: controller.signal, cache: "no-cache" });
+        const options = { signal: controller.signal, cache: "no-cache" };
+        const [response, groups] = await Promise.all([
+          fetch(root + file, options),
+          fetch(root + file.replace(/[^/]+$/, "categories.json"), { ...options, signal: AbortSignal.timeout(4e3) }).then((r) => r.ok ? r.json() : null).then(categoryRows).catch(() => [])
+        ]);
         if (!response.ok) continue;
         const entries = collectImages(await response.json(), root);
-        if (entries.length) return entries;
+        if (entries.length) {
+          categories = groups;
+          return entries;
+        }
       } catch {
       } finally {
         clearTimeout(timeout);
@@ -2608,22 +2733,25 @@
   function fold(input) {
     return input.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\u0142", "l").replaceAll("\u0111", "d");
   }
-  function describe(entry, lang) {
+  function describe(entry, lang, groups = categories) {
     const id = entry.id.replace(/-graphic$/, "");
     const style = id === entry.id ? 1 : 2;
-    const category = entry.category === "mary" ? 1 : entry.category === "jesus" ? 2 : entry.category === "mysteries" ? 3 : entry.category === "saints" ? 4 : entry.category === "community" ? 5 : id === "pmkdus" ? 5 : places[id] ? 1 : id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : names.en?.[id] ? 4 : 0;
+    const legacy = entry.category === "mary" ? 1 : entry.category === "jesus" ? 2 : entry.category === "mysteries" ? 3 : entry.category === "saints" ? 4 : entry.category === "community" ? 5 : id === "pmkdus" ? 5 : places[id] ? 1 : id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : names.en?.[id] ? 4 : 0;
+    const key = entry.category ?? ["", "mary", "jesus", "mysteries", "saints", "community"][legacy];
+    const memberships = groups.length ? groups.flatMap((g, i) => g.id === key || g.include?.includes(id) ? [i + 1] : []) : [legacy];
+    const category = memberships[0] ?? 0;
     const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
     const t = strings[lang];
     const keywords = fold([
       title,
       id,
       entry.label,
-      t.categories[category],
+      ...memberships.map((i) => groupLabels(lang, groups)[i]),
       t.styles[style],
       ...Object.values(entry.names ?? {}),
       ...Object.values(names).map((list) => list[id])
     ].join(" "));
-    return { ...entry, category, style, title, keywords };
+    return { ...entry, category, memberships, style, title, keywords };
   }
   function create(parent, tag, cls = "", text = "") {
     const el = document.createElement(tag);
@@ -2730,16 +2858,22 @@
     t.styles.forEach((s, i) => styles.add(new Option(s, String(i))));
     const tabs = create(dialog, "div", "sr-categories");
     let category = initial;
-    const buttons = t.categories.map((label, i) => {
-      const button = create(tabs, "button", "", label);
-      const badge = create(button, "b", "sr-count");
-      badge.setAttribute("aria-hidden", "true");
-      button.onclick = () => {
-        category = i;
-        filter();
-      };
-      return button;
-    });
+    const buttons = [];
+    function buildTabs() {
+      buttons.length = 0;
+      tabs.replaceChildren();
+      groupLabels(lang).forEach((label, i) => {
+        const button = create(tabs, "button", "", label);
+        const badge = create(button, "b", "sr-count");
+        badge.setAttribute("aria-hidden", "true");
+        button.onclick = () => {
+          category = i;
+          filter();
+        };
+        buttons.push(button);
+      });
+      tabs.append(count);
+    }
     const count = create(tabs, "span");
     count.setAttribute("role", "status");
     const grid = create(dialog, "div", "sr-wall-grid");
@@ -2755,11 +2889,11 @@
       const style = Number(styles.value);
       const matches = items.filter((pic) => (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
       buttons.forEach((button, i) => {
-        const n = i ? matches.filter((pic) => pic.category === i).length : matches.length;
+        const n = i ? matches.filter((pic) => pic.memberships.includes(i)).length : matches.length;
         button.querySelector("b").textContent = "(" + n + ")";
         button.setAttribute("aria-description", t.count + " \xB7 " + n);
       });
-      const results = category ? matches.filter((pic) => pic.category === category) : matches;
+      const results = category ? matches.filter((pic) => pic.memberships.includes(category)) : matches;
       count.textContent = t.count + " \xB7 " + results.length;
       grid.hidden = !results.length;
       notice.hidden = !!results.length;
@@ -2802,6 +2936,7 @@
         action.onclick = load;
         return;
       }
+      buildTabs();
       const compare = new Intl.Collator(lang);
       items = catalog.map((entry) => describe(entry, lang)).sort((a, b) => a.category - b.category || compare.compare(a.title, b.title) || a.style - b.style);
       filter();
@@ -2833,9 +2968,9 @@
         wallpaperPreview(lang, pictures);
         total.textContent = "(" + pictures.length + ")";
         summary.replaceChildren();
-        strings[lang].categories.forEach((label, i) => {
+        groupLabels(lang).forEach((label, i) => {
           if (!i) return;
-          const n = pictures.filter((pic) => pic.category === i).length;
+          const n = pictures.filter((pic) => pic.memberships.includes(i)).length;
           if (!n) return;
           const link = create(summary, "button", "", label);
           link.type = "button";
@@ -2893,6 +3028,12 @@
   // src/hardware.ts
   var copy2 = {
     de: {
+      purchaseTitle: "Erst installieren, dann beten",
+      purchaseDemo: "Waveshare liefert das Ger\xE4t mit einer Demo der Ger\xE4tefunktionen aus. Damit kannst du noch keinen Rosenkranz beten.",
+      purchaseUsb: "Verbinde das Ger\xE4t nach der Lieferung \xFCber ein USB-C-Datenkabel mit dem Computer. Installiere dann die Smart Rosary-Software mit dem Web-Installer.",
+      purchaseShop: "Weiter zu Waveshare",
+      purchaseInstaller: "Zum USB-Installer",
+      purchaseClose: "Schlie\xDFen",
       requirements: "Was brauche ich daf\xFCr?",
       languagesTitle: "Mehrsprachig",
       languagesText: "Die Ger\xE4temen\xFCs und die gesprochenen Gebete gibt es in acht Sprachen.",
@@ -2941,6 +3082,12 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      purchaseTitle: "Install Smart Rosary before you pray",
+      purchaseDemo: "Waveshare ships the device with a demo of its hardware features. You can\u2019t use it as a rosary yet.",
+      purchaseUsb: "When it arrives, connect it to your computer with a USB-C data cable. Then use the web installer to install the Smart Rosary software.",
+      purchaseShop: "Continue to Waveshare",
+      purchaseInstaller: "Open USB installer",
+      purchaseClose: "Close",
       requirements: "What do I need?",
       languagesTitle: "Multilingual",
       languagesText: "Device menus and spoken prayers are available in eight languages.",
@@ -2989,6 +3136,12 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      purchaseTitle: "Najpierw zainstaluj Smart Rosary",
+      purchaseDemo: "Urz\u0105dzenie z Waveshare ma fabrycznie wgrany program demonstracyjny. Pokazuje on tylko funkcje sprz\u0119tu i nie pozwala jeszcze odmawia\u0107 r\xF3\u017Ca\u0144ca.",
+      purchaseUsb: "Po otrzymaniu urz\u0105dzenia pod\u0142\u0105cz je do komputera kablem USB-C do transmisji danych. Nast\u0119pnie zainstaluj oprogramowanie Smart Rosary za pomoc\u0105 instalatora internetowego.",
+      purchaseShop: "Przejd\u017A do Waveshare",
+      purchaseInstaller: "Otw\xF3rz instalator USB",
+      purchaseClose: "Zamknij",
       requirements: "Czego potrzebuj\u0119?",
       languagesTitle: "Wiele j\u0119zyk\xF3w",
       languagesText: "Menu urz\u0105dzenia i nagrania modlitw s\u0105 dost\u0119pne w o\u015Bmiu j\u0119zykach.",
@@ -3037,6 +3190,12 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      purchaseTitle: "Installez Smart Rosary avant de prier",
+      purchaseDemo: "Waveshare livre l\u2019appareil avec une d\xE9monstration de ses fonctions. Elle ne permet pas de prier le chapelet.",
+      purchaseUsb: "\xC0 la r\xE9ception, reliez l\u2019appareil \xE0 votre ordinateur avec un c\xE2ble USB-C de transfert de donn\xE9es. Installez ensuite le logiciel Smart Rosary avec l\u2019installateur en ligne.",
+      purchaseShop: "Continuer vers Waveshare",
+      purchaseInstaller: "Ouvrir l\u2019installateur USB",
+      purchaseClose: "Fermer",
       requirements: "De quoi ai-je besoin\u202F?",
       languagesTitle: "Multilingue",
       languagesText: "Les menus de l\u2019appareil et les pri\xE8res audio sont disponibles en huit langues.",
@@ -3085,6 +3244,12 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      purchaseTitle: "Instala Smart Rosary antes de rezar",
+      purchaseDemo: "Waveshare entrega el dispositivo con una demostraci\xF3n de sus funciones. Todav\xEDa no permite rezar el rosario.",
+      purchaseUsb: "Cuando lo recibas, con\xE9ctalo al ordenador con un cable USB-C de datos. A continuaci\xF3n, instala el software de Smart Rosary con el instalador web.",
+      purchaseShop: "Ir a Waveshare",
+      purchaseInstaller: "Abrir el instalador USB",
+      purchaseClose: "Cerrar",
       requirements: "\xBFQu\xE9 necesito?",
       languagesTitle: "Multiling\xFCe",
       languagesText: "Los men\xFAs del dispositivo y las oraciones en audio est\xE1n disponibles en ocho idiomas.",
@@ -3133,6 +3298,12 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      purchaseTitle: "Instale o Smart Rosary antes de rezar",
+      purchaseDemo: "A Waveshare envia o dispositivo com uma demonstra\xE7\xE3o das suas fun\xE7\xF5es. Ainda n\xE3o \xE9 poss\xEDvel rezar o ter\xE7o com ele.",
+      purchaseUsb: "Quando o receber, ligue-o ao computador com um cabo USB-C de dados. Depois, instale o software Smart Rosary com o instalador online.",
+      purchaseShop: "Continuar para a Waveshare",
+      purchaseInstaller: "Abrir o instalador USB",
+      purchaseClose: "Fechar",
       requirements: "Do que preciso?",
       languagesTitle: "Multilingue",
       languagesText: "Os menus do dispositivo e as ora\xE7\xF5es em \xE1udio est\xE3o dispon\xEDveis em oito idiomas.",
@@ -3203,6 +3374,23 @@
     if (screen) screen.alt = labels2.display;
     for (const element2 of document.querySelectorAll("[data-hardware]")) {
       element2.textContent = labels2[element2.dataset.hardware];
+    }
+    const dialog = document.querySelector("#sr-purchase");
+    const shop = document.querySelector('[data-hardware="details"]');
+    const installer2 = document.querySelector('[data-hardware="flash"]');
+    if (dialog?.showModal && shop && installer2) {
+      const close = dialog.querySelector("button");
+      const proceed = dialog.querySelector('[data-hardware="purchaseShop"]');
+      const install = dialog.querySelector('[data-hardware="purchaseInstaller"]');
+      close.setAttribute("aria-label", labels2.purchaseClose);
+      close.onclick = proceed.onclick = install.onclick = () => dialog.close();
+      shop.setAttribute("aria-haspopup", "dialog");
+      shop.onclick = (event) => {
+        event.preventDefault();
+        proceed.href = shop.href;
+        install.href = installer2.href;
+        dialog.showModal();
+      };
     }
   }
 

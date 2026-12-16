@@ -93,7 +93,7 @@ Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-i
 
 The welcome emblem stays for three seconds. The following eight-second views alternate between groups of Marian sites, saints and images of Jesus. The order is shuffled on page load. Previous and Next step through that same sequence and preserve the pause setting. Playback stops off screen. With reduced motion enabled the banner starts paused and visitors can still browse or start playback.
 
-Run `node scripts/sync-hero.mjs --check` to compare the six-language entries in `src/hero-prayers.ts` with the 466 px catalog in `../smartrosary-wallpaper`. Add localized titles and prayers for new subjects, then run `node scripts/sync-hero.mjs` with `cwebp` installed to import the painted illustrations. Run `npm run compile`, `npm run build` and `npm test` before publishing.
+Run `node scripts/sync-hero.mjs --check` to compare the six-language entries in `src/hero-prayers.ts` with the 466 px catalog in `../smartrosary-wallpaper`. Add localized titles and prayers for new subjects, then run `node scripts/sync-hero.mjs` with `cwebp` installed to import the painted illustrations. The circular header uses the first dedicated round original in the source index where available. The parish of PMK Düsseldorf joins the Marian prayers and has its own gallery filter. Check the crown, face and shrine inside the circle on phones and desktops. Run `npm run compile`, `npm run build` and `npm test` before publishing.
 
 ## License and credits
 
@@ -113,4 +113,4 @@ The centre phone uses the Flutter Live View with a simulated Waveshare 1.8 V2 po
 
 The sharing section at `#share` above the contribution and coffee links follows the page language. Its platform links use the static `wa/<language>/` entries so readers reach the localized homepage and preview crawlers can read the correct Open Graph metadata without executing JavaScript. Keep the image, caption and alt text in `src/share-cards.ts` in sync with those entries when replacing a preview. The Instagram post (1080 × 1350), story (1080 × 1920) and Pinterest pin (1000 × 1500) are in `design/share/`. Instagram uses the system file share sheet where supported. The image download and caption copy work independently.
 
-The gallery in `#wallpapers` fetches the published installer catalog on first opening and falls back to the wallpaper manifest. The same image ID across screen sizes appears once. Add localized names in `src/gallery-names.ts` when adding new subjects. Browsing, filtering and viewing full images are independent of device pairing and the dashboard link.
+The gallery in `#wallpapers` reads manifest.json and categories.json from the wallpaper repository and falls back to the installer catalog. The same image ID across screen sizes appears once. Keep names and category memberships in the shared manifests. Browsing, filtering and viewing full images are independent of device pairing and the dashboard link.

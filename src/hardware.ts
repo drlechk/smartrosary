@@ -2,6 +2,12 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    purchaseTitle: "Erst installieren, dann beten",
+    purchaseDemo: "Waveshare liefert das Gerät mit einer Demo der Gerätefunktionen aus. Damit kannst du noch keinen Rosenkranz beten.",
+    purchaseUsb: "Verbinde das Gerät nach der Lieferung über ein USB-C-Datenkabel mit dem Computer. Installiere dann die Smart Rosary-Software mit dem Web-Installer.",
+    purchaseShop: "Weiter zu Waveshare",
+    purchaseInstaller: "Zum USB-Installer",
+    purchaseClose: "Schließen",
     requirements: 'Was brauche ich dafür?',
     languagesTitle: 'Mehrsprachig',
     languagesText: 'Die Gerätemenüs und die gesprochenen Gebete gibt es in acht Sprachen.',
@@ -48,6 +54,12 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    purchaseTitle: "Install Smart Rosary before you pray",
+    purchaseDemo: "Waveshare ships the device with a demo of its hardware features. You can’t use it as a rosary yet.",
+    purchaseUsb: "When it arrives, connect it to your computer with a USB-C data cable. Then use the web installer to install the Smart Rosary software.",
+    purchaseShop: "Continue to Waveshare",
+    purchaseInstaller: "Open USB installer",
+    purchaseClose: "Close",
     requirements: 'What do I need?',
     languagesTitle: 'Multilingual',
     languagesText: 'Device menus and spoken prayers are available in eight languages.',
@@ -94,6 +106,12 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    purchaseTitle: "Najpierw zainstaluj Smart Rosary",
+    purchaseDemo: "Urządzenie z Waveshare ma fabrycznie wgrany program demonstracyjny. Pokazuje on tylko funkcje sprzętu i nie pozwala jeszcze odmawiać różańca.",
+    purchaseUsb: "Po otrzymaniu urządzenia podłącz je do komputera kablem USB-C do transmisji danych. Następnie zainstaluj oprogramowanie Smart Rosary za pomocą instalatora internetowego.",
+    purchaseShop: "Przejdź do Waveshare",
+    purchaseInstaller: "Otwórz instalator USB",
+    purchaseClose: "Zamknij",
     requirements: 'Czego potrzebuję?',
     languagesTitle: 'Wiele języków',
     languagesText: 'Menu urządzenia i nagrania modlitw są dostępne w ośmiu językach.',
@@ -140,6 +158,12 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    purchaseTitle: "Installez Smart Rosary avant de prier",
+    purchaseDemo: "Waveshare livre l’appareil avec une démonstration de ses fonctions. Elle ne permet pas de prier le chapelet.",
+    purchaseUsb: "À la réception, reliez l’appareil à votre ordinateur avec un câble USB-C de transfert de données. Installez ensuite le logiciel Smart Rosary avec l’installateur en ligne.",
+    purchaseShop: "Continuer vers Waveshare",
+    purchaseInstaller: "Ouvrir l’installateur USB",
+    purchaseClose: "Fermer",
     requirements: 'De quoi ai-je besoin ?',
     languagesTitle: 'Multilingue',
     languagesText: 'Les menus de l’appareil et les prières audio sont disponibles en huit langues.',
@@ -186,6 +210,12 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    purchaseTitle: "Instala Smart Rosary antes de rezar",
+    purchaseDemo: "Waveshare entrega el dispositivo con una demostración de sus funciones. Todavía no permite rezar el rosario.",
+    purchaseUsb: "Cuando lo recibas, conéctalo al ordenador con un cable USB-C de datos. A continuación, instala el software de Smart Rosary con el instalador web.",
+    purchaseShop: "Ir a Waveshare",
+    purchaseInstaller: "Abrir el instalador USB",
+    purchaseClose: "Cerrar",
     requirements: '¿Qué necesito?',
     languagesTitle: 'Multilingüe',
     languagesText: 'Los menús del dispositivo y las oraciones en audio están disponibles en ocho idiomas.',
@@ -232,6 +262,12 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    purchaseTitle: "Instale o Smart Rosary antes de rezar",
+    purchaseDemo: "A Waveshare envia o dispositivo com uma demonstração das suas funções. Ainda não é possível rezar o terço com ele.",
+    purchaseUsb: "Quando o receber, ligue-o ao computador com um cabo USB-C de dados. Depois, instale o software Smart Rosary com o instalador online.",
+    purchaseShop: "Continuar para a Waveshare",
+    purchaseInstaller: "Abrir o instalador USB",
+    purchaseClose: "Fechar",
     requirements: 'Do que preciso?',
     languagesTitle: 'Multilingue',
     languagesText: 'Os menus do dispositivo e as orações em áudio estão disponíveis em oito idiomas.',
@@ -301,5 +337,23 @@ export function hardware(locale: Locale) {
   if (screen) screen.alt = labels.display;
   for (const element of document.querySelectorAll<HTMLElement>('[data-hardware]')) {
     element.textContent = labels[element.dataset.hardware as keyof typeof labels];
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>('#sr-purchase');
+  const shop = document.querySelector<HTMLAnchorElement>('[data-hardware="details"]');
+  const installer = document.querySelector<HTMLAnchorElement>('[data-hardware="flash"]');
+  if (dialog?.showModal && shop && installer) {
+    const close = dialog.querySelector('button')!;
+    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-hardware="purchaseShop"]')!;
+    const install = dialog.querySelector<HTMLAnchorElement>('[data-hardware="purchaseInstaller"]')!;
+    close.setAttribute('aria-label', labels.purchaseClose);
+    close.onclick = proceed.onclick = install.onclick = () => dialog.close();
+    shop.setAttribute('aria-haspopup', 'dialog');
+    shop.onclick = event => {
+      event.preventDefault();
+      proceed.href = shop.href;
+      install.href = installer.href;
+      dialog.showModal();
+    };
   }
 }

@@ -291,7 +291,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   assert.match(page, /<a href="#hardware-title" data-hardware="requirements">[^<]+<\/a>/);
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
-    'hand-title', 'hardware-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
+    'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
     'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
@@ -398,6 +398,10 @@ test('hero covers every local image with one distinct prayer per subject in each
   const page = readFileSync('dist/index.html','utf8');
   const languages = [...page.matchAll(/<option value="([a-z]{2})"/g)].map(m=>m[1]).sort();
   assert.deepEqual(Object.keys(headings).sort(), languages);
+  const parish = motifs.filter(entry=>entry.id==='pmkdus');
+  assert.equal(parish.length,1);
+  assert.equal(parish[0].place,'PMK Düsseldorf');
+  assert.match(parish[0].text.pl[1],/Królowo Polonii Zagranicznej/);
   const chiara = motifs.find(entry => entry.id === 'chiara');
   assert.equal(heroTitle(chiara,'pl')[0], 'Módl się z');
   assert.equal(heroTitle(chiara,'de').join(' '), 'Beten mit der sel.\u00a0Chiara Luce Badano');
@@ -589,4 +593,15 @@ test('wallpaper preview draws six distinct subjects across categories, ignoring 
   assert.ok(ids.every(id=>!id.endsWith('-graphic')));
   assert.equal(new Set(ids.map(id=>pictures.find(pic=>pic.id===id).category)).size,5);
   assert.equal(sampleMotifs(pictures.slice(0,4),6).length,2);
+});
+
+test('additional filters from the catalog match both versions of a saint',async()=>{
+  const {categoryRows,describe}=await featureExports('gallery');
+  const groups=categoryRows({version:1,categories:[
+    {id:'saints',names:{en:'Saints'}},
+    {id:'example',names:{en:'Example'},include:['peter']}
+  ]});
+  for (const id of ['peter','peter-graphic']) {
+    assert.deepEqual([...describe({id,label:id,category:'saints'},'en',groups).memberships],[1,2]);
+  }
 });

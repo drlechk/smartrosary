@@ -21,8 +21,9 @@ export function itinerary(previous = '') {
     saints,
     motifs.filter(entry => entry.category === 'jesus')
   ]);
-  // Each round needs at least one entry from every category.
-  const count = Math.min(Math.floor(saints.length / 3), ...pools.map(pool => pool.length));
+  // Keep saint portraits in groups of three or four. Shorter pools can
+  // skip a turn, with the Marian and saint groups still alternating.
+  const count = Math.max(1, Math.ceil(saints.length / 4));
   // On reload, begin with a different category when storage is available.
   if (pools[0]!.some(entry => entry.id === previous)) pools.push(pools.shift()!);
   pools.forEach(shuffle);
@@ -77,7 +78,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
   const images = group.map(({id, blessed}) => {
     const img = new Image();
     img.alt = '';
-    const version = blessed ? '?v=portrait-2' : category === 'mary' ? '?v=round-2' : '';
+    const version = blessed ? '?v=portrait-2' : category === 'mary' || id === 'jezus' ? '?v=art-3' : '';
     img.src = 'design/hero/' + id + '.webp' + version;
     if (windows) {
       const arch = element('div', 'sr-portrait');
