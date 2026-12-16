@@ -258,7 +258,7 @@
         output.textContent = labels[lang].manual;
       }
     }
-    async function prepare(format) {
+    async function prepare2(format) {
       const current = ++request;
       attachment = void 0;
       send.hidden = true;
@@ -288,12 +288,12 @@
     get("#ig-copy").onclick = () => copy3(caption, igStatus);
     get("#sr-instagram").onclick = () => {
       igStatus.textContent = "";
-      void prepare("post");
+      void prepare2("post");
       dialog.showModal();
     };
     get("[data-dismiss]").onclick = () => dialog.close();
-    get("[data-format=post]").onclick = () => prepare("post");
-    get("[data-format=story]").onclick = () => prepare("story");
+    get("[data-format=post]").onclick = () => prepare2("post");
+    get("[data-format=story]").onclick = () => prepare2("story");
     send.onclick = async () => {
       if (!attachment) return;
       try {
@@ -344,373 +344,1208 @@
 
   // src/hero-prayers.ts
   var headings = {
-    de: ["Zeit f\xFCr", "Beten mit"],
-    pl: ["Czas na", "M\xF3dl si\u0119"],
-    en: ["Time for", "Pray with"],
-    fr: ["Un temps pour", "Prier avec"],
-    es: ["Tiempo de", "Reza con"],
-    pt: ["Tempo de", "Reze com"]
+    de: { mary: "Zeit f\xFCr", saints: "Beten mit", jesus: "Jesus Christus" },
+    pl: { mary: "Czas na", saints: "M\xF3dl si\u0119", jesus: "Jezus Chrystus" },
+    en: { mary: "Time for", saints: "Pray with", jesus: "Jesus Christ" },
+    fr: { mary: "Un temps pour", saints: "Prier avec", jesus: "J\xE9sus-Christ" },
+    es: { mary: "Tiempo de", saints: "Reza con", jesus: "Jesucristo" },
+    pt: { mary: "Tempo de", saints: "Reze com", jesus: "Jesus Cristo" }
   };
-  var shrine = (id, zoom, place, text) => ({ id, zoom, place, text });
-  var saint = (id, zoom, text) => ({ id, zoom, text });
-  var journeys = [
-    [
-      shrine("fatima", 135, "F\xE1tima", {
-        de: ["Hoffnung", "Maria, lass aus jedem Ave Maria eine Bitte um Frieden werden."],
-        pl: ["nadziej\u0119", "Maryjo, niech ka\u017Cde Zdrowa\u015B Maryjo b\u0119dzie pro\u015Bb\u0105 o pok\xF3j."],
-        en: ["hope", "Mary, let every Hail Mary become a prayer for peace."],
-        fr: ["esp\xE9rer", "Marie, que chaque Je vous salue Marie soit une pri\xE8re pour la paix."],
-        es: ["esperanza", "Mar\xEDa, que cada avemar\xEDa sea una oraci\xF3n por la paz."],
-        pt: ["esperan\xE7a", "Maria, que cada ave-maria seja uma ora\xE7\xE3o pela paz."]
-      }),
-      shrine("guadalupe", 142, "Guadalupe", {
-        de: ["Vertrauen", "Maria, erinnere mich daran, dass ich bei dir geborgen bin."],
-        pl: ["ufno\u015B\u0107", "Maryjo, przypomnij mi, \u017Ce jestem pod Twoj\u0105 opiek\u0105."],
-        en: ["trust", "Mary, remind me that I am safe in your care."],
-        fr: ["la confiance", "Marie, rappelle-moi que je suis sous ta protection."],
-        es: ["confianza", "Mar\xEDa, recu\xE9rdame que estoy bajo tu amparo."],
-        pt: ["confian\xE7a", "Maria, lembra-me que estou sob a tua prote\xE7\xE3o."]
-      }),
-      shrine("lourdes", 162, "Lourdes", {
-        de: ["Stille", "Maria, sei bei denen, die heute auf eine Diagnose warten."],
-        pl: ["cisz\u0119", "Maryjo, b\u0105d\u017A przy tych, kt\xF3rzy dzi\u015B czekaj\u0105 na diagnoz\u0119."],
-        en: ["stillness", "Mary, stay with those waiting for a diagnosis today."],
-        fr: ["le silence", "Marie, reste aupr\xE8s de ceux qui attendent un diagnostic."],
-        es: ["silencio", "Mar\xEDa, acompa\xF1a a quienes hoy esperan un diagn\xF3stico."],
-        pt: ["sil\xEAncio", "Maria, acompanha quem hoje espera um diagn\xF3stico."]
-      }),
-      saint("francis", 219, {
-        de: ["Franziskus", "Herr, zeig mir, wo ich heute den ersten Schritt zum Frieden tun kann."],
-        pl: ["z Franciszkiem", "Panie, poka\u017C mi, gdzie dzi\u015B mog\u0119 zrobi\u0107 pierwszy krok ku zgodzie."],
-        en: ["Francis", "Lord, show me where I can take the first step towards peace today."],
-        fr: ["Fran\xE7ois", "Seigneur, montre-moi o\xF9 faire le premier pas vers la paix."],
-        es: ["Francisco", "Se\xF1or, mu\xE9strame d\xF3nde puedo dar hoy el primer paso hacia la paz."],
-        pt: ["Francisco", "Senhor, mostra-me onde posso dar hoje o primeiro passo para a paz."]
-      }),
-      saint("clare", 218, {
-        de: ["Klara von Assisi", "Jesus, lass mich in der Stille vor dir zur Ruhe kommen."],
-        pl: ["z Klar\u0105 z Asy\u017Cu", "Jezu, pozw\xF3l mi odpocz\u0105\u0107 w ciszy przed Tob\u0105."],
-        en: ["Clare of Assisi", "Jesus, let me rest in the silence of your presence."],
-        fr: ["Claire d\u2019Assise", "J\xE9sus, donne-moi de go\xFBter le silence en ta pr\xE9sence."],
-        es: ["Clara de As\xEDs", "Jes\xFAs, d\xE9jame descansar en silencio ante ti."],
-        pt: ["Clara de Assis", "Jesus, deixa-me descansar em sil\xEAncio na tua presen\xE7a."]
-      }),
-      saint("bernadette", 230, {
-        de: ["Bernadette", "Herr, gib mir den Mut, auch dann die Wahrheit zu sagen, wenn mir keiner glaubt."],
-        pl: ["z Bernadet\u0105", "Panie, daj mi odwag\u0119 m\xF3wi\u0107 prawd\u0119, nawet gdy nikt mi nie wierzy."],
-        en: ["Bernadette", "Lord, give me courage to tell the truth even when no one believes me."],
-        fr: ["Bernadette", "Seigneur, aide-moi \xE0 dire la v\xE9rit\xE9 m\xEAme si personne ne me croit."],
-        es: ["Bernadette", "Se\xF1or, dame valor para decir la verdad aunque nadie me crea."],
-        pt: ["Bernadete", "Senhor, d\xE1-me coragem para dizer a verdade mesmo que ningu\xE9m acredite em mim."]
-      })
-    ],
-    [
-      shrine("czestochowa", 136, "Cz\u0119stochowa", {
-        de: ["Geborgenheit", "Schwarze Madonna, nimm meine Familie unter deinen Schutz."],
-        pl: ["blisko\u015B\u0107", "Czarna Madonno, we\u017A moj\u0105 rodzin\u0119 pod swoj\u0105 opiek\u0119."],
-        en: ["comfort", "Black Madonna, hold my family close and keep us safe."],
-        fr: ["le r\xE9confort", "Vierge noire, prends ma famille sous ta protection."],
-        es: ["consuelo", "Virgen Negra, acoge a mi familia bajo tu protecci\xF3n."],
-        pt: ["consolo", "Virgem Negra, acolhe a minha fam\xEDlia sob a tua prote\xE7\xE3o."]
-      }),
-      shrine("mariazell", 126, "Mariazell", {
-        de: ["Dankbarkeit", "Maria, danke f\xFCr die Menschen, die ein St\xFCck Weg mit mir gehen."],
-        pl: ["wdzi\u0119czno\u015B\u0107", "Maryjo, dzi\u0119kuj\u0119 za ludzi, kt\xF3rzy id\u0105 ze mn\u0105 przez \u017Cycie."],
-        en: ["gratitude", "Mary, thank you for the people who walk beside me."],
-        fr: ["dire merci", "Marie, merci pour ceux qui font un bout de chemin avec moi."],
-        es: ["dar gracias", "Mar\xEDa, gracias por quienes caminan a mi lado."],
-        pt: ["gratid\xE3o", "Maria, agrade\xE7o por quem caminha ao meu lado."]
-      }),
-      shrine("aparecida", 119, "Aparecida", {
-        de: ["Zuversicht", "Maria, steh denen bei, die heute mit leeren H\xE4nden heimkehren."],
-        pl: ["otuch\u0119", "Maryjo, b\u0105d\u017A przy tych, kt\xF3rzy dzi\u015B wracaj\u0105 z pustymi r\u0119kami."],
-        en: ["courage", "Mary, be with all who come home empty-handed today."],
-        fr: ["le courage", "Marie, accompagne ceux qui rentrent les mains vides ce soir."],
-        es: ["\xE1nimo", "Mar\xEDa, acompa\xF1a a quienes hoy vuelven a casa con las manos vac\xEDas."],
-        pt: ["\xE2nimo", "Maria, acompanha quem hoje volta para casa de m\xE3os vazias."]
-      }),
-      saint("faustina", 213, {
-        de: ["Faustina", "Jesus, ich vertraue dir auch das an, was ich mir selbst schwer vergeben kann."],
-        pl: ["z Faustyn\u0105", "Jezu, powierzam Ci tak\u017Ce to, czego trudno mi sobie wybaczy\u0107."],
-        en: ["Faustina", "Jesus, I entrust to you even what I find hard to forgive in myself."],
-        fr: ["Faustine", "J\xE9sus, je te confie m\xEAme ce que j\u2019ai du mal \xE0 me pardonner."],
-        es: ["Faustina", "Jes\xFAs, te conf\xEDo incluso lo que me cuesta perdonarme."],
-        pt: ["Faustina", "Jesus, confio a ti at\xE9 aquilo que me custa perdoar em mim."]
-      }),
-      saint("joseph", 219, {
-        de: ["Josef", "Herr, segne die H\xE4nde, die Tag f\xFCr Tag f\xFCr andere arbeiten."],
-        pl: ["z J\xF3zefem", "Panie, b\u0142ogos\u0142aw d\u0142oniom, kt\xF3re ka\u017Cdego dnia pracuj\u0105 dla innych."],
-        en: ["Joseph", "Lord, bless the hands that work for others day after day."],
-        fr: ["Joseph", "Seigneur, b\xE9nis les mains qui travaillent chaque jour pour les autres."],
-        es: ["Jos\xE9", "Se\xF1or, bendice las manos que d\xEDa a d\xEDa trabajan por los dem\xE1s."],
-        pt: ["Jos\xE9", "Senhor, aben\xE7oa as m\xE3os que trabalham pelos outros todos os dias."]
-      }),
-      saint("therese", 222, {
-        de: ["Th\xE9r\xE8se", "Jesus, zeig mir eine kleine Geste, die heute jemandem guttut."],
-        pl: ["z Teres\u0105 z Lisieux", "Jezu, podpowiedz mi drobny gest, kt\xF3ry dzi\u015B kogo\u015B ucieszy."],
-        en: ["Th\xE9r\xE8se", "Jesus, show me one small kindness I can offer today."],
-        fr: ["Th\xE9r\xE8se", "J\xE9sus, inspire-moi un petit geste qui fera du bien \xE0 quelqu\u2019un."],
-        es: ["Teresita", "Jes\xFAs, insp\xEDrame un peque\xF1o gesto que hoy alegre a alguien."],
-        pt: ["Teresinha", "Jesus, inspira-me um pequeno gesto que alegre algu\xE9m hoje."]
-      })
-    ],
-    [
-      shrine("knock", 122, "Knock", {
-        de: ["N\xE4he", "Maria, bleib bei mir, wenn mir die Worte zum Beten fehlen."],
-        pl: ["obecno\u015B\u0107", "Maryjo, zosta\u0144 przy mnie, gdy brakuje mi s\u0142\xF3w do modlitwy."],
-        en: ["closeness", "Mary, stay beside me when I cannot find the words to pray."],
-        fr: ["\xEAtre l\xE0", "Marie, reste pr\xE8s de moi quand les mots me manquent pour prier."],
-        es: ["cercan\xEDa", "Mar\xEDa, qu\xE9date conmigo cuando me falten palabras para rezar."],
-        pt: ["proximidade", "Maria, fica comigo quando me faltarem palavras para rezar."]
-      }),
-      shrine("gietrzwald", 133, "Gietrzwa\u0142d", {
-        de: ["Gebet", "Maria, hilf mir, heute eine Perle lang ganz bei Jesus zu sein."],
-        pl: ["modlitw\u0119", "Maryjo, pom\xF3\u017C mi przy tym paciorku skupi\u0107 si\u0119 tylko na Jezusie."],
-        en: ["prayer", "Mary, help me give Jesus my full attention for this one bead."],
-        fr: ["prier", "Marie, que je sois tout \xE0 J\xE9sus le temps d\u2019un grain du chapelet."],
-        es: ["oraci\xF3n", "Mar\xEDa, ay\xFAdame a pensar solo en Jes\xFAs al pasar esta cuenta."],
-        pt: ["ora\xE7\xE3o", "Maria, ajuda-me a pensar s\xF3 em Jesus ao passar esta conta do ter\xE7o."]
-      }),
-      shrine("loreto", 123, "Loreto", {
-        de: ["Familie", "Maria, lass an unserem Tisch immer Platz f\xFCr einen Gast sein."],
-        pl: ["dom", "Maryjo, niech przy naszym stole zawsze b\u0119dzie miejsce dla go\u015Bcia."],
-        en: ["home", "Mary, may there always be room for a guest at our table."],
-        fr: ["accueillir", "Marie, qu\u2019il y ait toujours une place \xE0 notre table pour un invit\xE9."],
-        es: ["acoger", "Mar\xEDa, que siempre haya sitio para un invitado en nuestra mesa."],
-        pt: ["acolher", "Maria, que sempre haja lugar para mais algu\xE9m \xE0 nossa mesa."]
-      }),
-      saint("benedict", 212, {
-        de: ["Benedikt", "Gott, gib meinem Tag einen guten Rhythmus von Arbeit und Gebet."],
-        pl: ["z Benedyktem", "Bo\u017Ce, nadaj mojemu dniu dobry rytm pracy i modlitwy."],
-        en: ["Benedict", "God, give my day a gentle rhythm of work and prayer."],
-        fr: ["Beno\xEEt", "Seigneur, donne \xE0 ma journ\xE9e un juste rythme de travail et de pri\xE8re."],
-        es: ["Benito", "Se\xF1or, ay\xFAdame a encontrar tiempo para el trabajo y la oraci\xF3n."],
-        pt: ["Bento", "Senhor, ajuda-me a encontrar tempo para o trabalho e a ora\xE7\xE3o."]
-      }),
-      saint("hildegard", 221, {
-        de: ["Hildegard", "Sch\xF6pfer, lass mich im kleinsten Blatt deine Lebenskraft erkennen."],
-        pl: ["z Hildegard\u0105", "Stw\xF3rco, daj mi dostrzec Twoj\u0105 \u017Cyciodajn\u0105 moc w najmniejszym li\u015Bciu."],
-        en: ["Hildegard", "Creator, let me see your life-giving power in the smallest leaf."],
-        fr: ["Hildegarde", "Cr\xE9ateur, fais-moi voir ta force de vie dans la plus petite feuille."],
-        es: ["Hildegarda", "Creador, d\xE9jame ver tu fuerza vital en la hoja m\xE1s peque\xF1a."],
-        pt: ["Hildegarda", "Criador, deixa-me ver a tua for\xE7a de vida na menor das folhas."]
-      }),
-      saint("anthony", 224, {
-        de: ["Antonius", "Herr, hilf mir, den Menschen wiederzufinden, den ich aus den Augen verloren habe."],
-        pl: ["z Antonim", "Panie, pom\xF3\u017C mi odnowi\u0107 wi\u0119\u017A z kim\u015B, kogo od dawna nie widuj\u0119."],
-        en: ["Anthony", "Lord, help me reconnect with someone I have lost touch with."],
-        fr: ["Antoine", "Seigneur, aide-moi \xE0 retrouver une personne perdue de vue."],
-        es: ["Antonio", "Se\xF1or, ay\xFAdame a reencontrarme con alguien de quien me alej\xE9."],
-        pt: ["Ant\xF4nio", "Senhor, ajuda-me a reencontrar algu\xE9m de quem me afastei."]
-      })
-    ],
-    [
-      shrine("montserrat", 124, "Montserrat", {
-        de: ["Weitblick", "Maria, lass mich \xFCber die Sorgen dieses Tages hinausblicken."],
-        pl: ["refleksj\u0119", "Maryjo, pom\xF3\u017C mi spojrze\u0107 dalej ni\u017C dzisiejsze troski."],
-        en: ["perspective", "Mary, help me see beyond the worries of this day."],
-        fr: ["voir plus loin", "Marie, aide-moi \xE0 voir au-del\xE0 des soucis de ce jour."],
-        es: ["mirar lejos", "Mar\xEDa, ay\xFAdame a ver m\xE1s all\xE1 de las preocupaciones de hoy."],
-        pt: ["olhar adiante", "Maria, ajuda-me a ver al\xE9m das preocupa\xE7\xF5es de hoje."]
-      }),
-      shrine("kibeho", 145, "Kibeho", {
-        de: ["Vers\xF6hnung", "Maria, gib mir den Mut, um Verzeihung zu bitten."],
-        pl: ["pojednanie", "Maryjo, dodaj mi odwagi, by poprosi\u0107 o przebaczenie."],
-        en: ["reconciliation", "Mary, give me the courage to ask for forgiveness."],
-        fr: ["le pardon", "Marie, donne-moi le courage de demander pardon."],
-        es: ["reconciliaci\xF3n", "Mar\xEDa, dame la valent\xEDa de pedir perd\xF3n."],
-        pt: ["reconcilia\xE7\xE3o", "Maria, d\xE1-me coragem para pedir perd\xE3o."]
-      }),
-      shrine("velankanni", 118, "Velankanni", {
-        de: ["F\xFCrsorge", "Maria, st\xE4rke alle, die diese Nacht an einem Krankenbett wachen."],
-        pl: ["trosk\u0119", "Maryjo, umocnij tych, kt\xF3rzy tej nocy czuwaj\u0105 przy chorych."],
-        en: ["care", "Mary, give strength to those keeping watch at a bedside tonight."],
-        fr: ["prendre soin", "Marie, soutiens ceux qui veillent cette nuit au chevet d\u2019un malade."],
-        es: ["cuidar", "Mar\xEDa, fortalece a quienes esta noche velan junto a un enfermo."],
-        pt: ["cuidar", "Maria, fortalece quem passa esta noite \xE0 cabeceira de um doente."]
-      }),
-      saint("dominic", 217, {
-        de: ["Dominikus", "Jesus, lass mich beim Rosenkranz dein Leben mit Marias Augen sehen."],
-        pl: ["z Dominikiem", "Jezu, pozw\xF3l mi w r\xF3\u017Ca\u0144cu patrze\u0107 na Twoje \u017Cycie oczami Maryi."],
-        en: ["Dominic", "Jesus, as I pray the Rosary, let me see your life through Mary\u2019s eyes."],
-        fr: ["Dominique", "J\xE9sus, au fil du rosaire, fais-moi voir ta vie avec les yeux de Marie."],
-        es: ["Domingo", "Jes\xFAs, al rezar el rosario, d\xE9jame ver tu vida con los ojos de Mar\xEDa."],
-        pt: ["Domingos", "Jesus, ao rezar o ter\xE7o, deixa-me ver a tua vida com os olhos de Maria."]
-      }),
-      saint("bakhita", 225, {
-        de: ["Bakhita", "Gott, \xF6ffne mir die Augen f\xFCr Menschen, denen die Freiheit genommen wird."],
-        pl: ["z Bakhit\u0105", "Bo\u017Ce, otw\xF3rz mi oczy na ludzi, kt\xF3rym odbiera si\u0119 wolno\u015B\u0107."],
-        en: ["Bakhita", "God, open my eyes to people whose freedom is taken from them."],
-        fr: ["Bakhita", "Seigneur, ouvre mes yeux sur ceux que l\u2019on prive de libert\xE9."],
-        es: ["Bakhita", "Dios m\xEDo, abre mis ojos a quienes se ven privados de libertad."],
-        pt: ["Bakhita", "Senhor, abre os meus olhos para quem perdeu a liberdade."]
-      }),
-      saint("charbel", 208, {
-        de: ["Scharbel", "Herr, hilf mir, den L\xE4rm des Tages f\xFCr ein paar Atemz\xFCge loszulassen."],
-        pl: ["z Szarbelem", "Panie, pozw\xF3l mi na kilka oddech\xF3w zapomnie\u0107 o zgie\u0142ku dnia."],
-        en: ["Charbel", "Lord, let the noise of the day fall away for a few quiet breaths."],
-        fr: ["Charbel", "Seigneur, apaise le bruit du jour le temps de quelques respirations."],
-        es: ["Ch\xE1rbel", "Se\xF1or, acalla el ruido del d\xEDa mientras respiro en tu presencia."],
-        pt: ["Charbel", "Senhor, silencia o ru\xEDdo do dia enquanto respiro na tua presen\xE7a."]
-      })
-    ],
-    [
-      shrine("einsiedeln", 120, "Einsiedeln", {
-        de: ["Einkehr", "Maria, hilf mir zu h\xF6ren, was im Alltag so leicht untergeht."],
-        pl: ["skupienie", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 to, co ginie w codziennym zgie\u0142ku."],
-        en: ["reflection", "Mary, help me hear what the bustle of daily life drowns out."],
-        fr: ["se recueillir", "Marie, aide-moi \xE0 entendre ce que couvre le bruit du quotidien."],
-        es: ["recogimiento", "Mar\xEDa, ay\xFAdame a escuchar lo que el ruido de cada d\xEDa oculta."],
-        pt: ["recolhimento", "Maria, ajuda-me a ouvir o que o barulho do dia a dia abafa."]
-      }),
-      shrine("banneux", 150, "Banneux", {
-        de: ["Mitgef\xFChl", "Maria, zeig mir, wer heute meine Hilfe braucht und nicht darum bittet."],
-        pl: ["wsp\xF3\u0142czucie", "Maryjo, poka\u017C mi, kto dzi\u015B potrzebuje pomocy, cho\u0107 o ni\u0105 nie prosi."],
-        en: ["compassion", "Mary, show me who needs my help today but cannot ask."],
-        fr: ["la compassion", "Marie, montre-moi qui a besoin de mon aide sans oser la demander."],
-        es: ["compasi\xF3n", "Mar\xEDa, mu\xE9strame qui\xE9n necesita mi ayuda y no se atreve a pedirla."],
-        pt: ["compaix\xE3o", "Maria, mostra-me quem precisa de ajuda e n\xE3o ousa pedir."]
-      }),
-      shrine("harissa", 143, "Harissa", {
-        de: ["Frieden", "Maria, breite deine Arme \xFCber die Familien im Libanon aus."],
-        pl: ["pok\xF3j", "Maryjo, otocz ramionami rodziny w Libanie."],
-        en: ["peace", "Mary, wrap your arms around the families of Lebanon."],
-        fr: ["la paix", "Marie, serre dans tes bras les familles du Liban."],
-        es: ["paz", "Mar\xEDa, abraza a las familias del L\xEDbano."],
-        pt: ["paz", "Maria, abra\xE7a as fam\xEDlias do L\xEDbano."]
-      }),
-      saint("peter", 225, {
-        de: ["Petrus", "Jesus, reich mir die Hand, wenn mir der Mut ausgeht."],
-        pl: ["z Piotrem", "Jezu, podaj mi r\u0119k\u0119, gdy brakuje mi odwagi."],
-        en: ["Peter", "Jesus, reach out your hand when my courage fails."],
-        fr: ["Pierre", "J\xE9sus, tends-moi la main quand le courage me manque."],
-        es: ["Pedro", "Jes\xFAs, ti\xE9ndeme la mano cuando me falte valor."],
-        pt: ["Pedro", "Jesus, estende-me a m\xE3o quando me faltar coragem."]
-      }),
-      saint("paul", 219, {
-        de: ["Paulus", "Herr, schenke mir ein Wort, das einem anderen Menschen Mut macht."],
-        pl: ["z Paw\u0142em", "Panie, daj mi s\u0142owo, kt\xF3rym dodam komu\u015B otuchy."],
-        en: ["Paul", "Lord, give me words that will lift someone\u2019s spirits."],
-        fr: ["Paul", "Seigneur, donne-moi un mot qui redonne courage \xE0 quelqu\u2019un."],
-        es: ["Pablo", "Se\xF1or, dame una palabra que pueda animar a alguien."],
-        pt: ["Paulo", "Senhor, d\xE1-me uma palavra que leve \xE2nimo a algu\xE9m."]
-      }),
-      saint("magdalene", 215, {
-        de: ["Maria Magdalena", "Jesus, lass mich deine Stimme erkennen, wenn du mich beim Namen rufst."],
-        pl: ["z Mari\u0105 Magdalen\u0105", "Jezu, daj mi rozpozna\u0107 Tw\xF3j g\u0142os, gdy wo\u0142asz mnie po imieniu."],
-        en: ["Mary Magdalene", "Jesus, let me know your voice when you call me by name."],
-        fr: ["Marie Madeleine", "J\xE9sus, fais-moi reconna\xEEtre ta voix quand tu m\u2019appelles par mon nom."],
-        es: ["Mar\xEDa Magdalena", "Jes\xFAs, ay\xFAdame a reconocer tu voz cuando me llamas por mi nombre."],
-        pt: ["Maria Madalena", "Jesus, ajuda-me a reconhecer a tua voz quando me chamas pelo nome."]
-      })
-    ],
-    [
-      shrine("lasalette", 157, "La Salette", {
-        de: ["Trost", "Maria, weine mit denen, die ihre Trauer vor anderen verbergen."],
-        pl: ["pocieszenie", "Maryjo, p\u0142acz z tymi, kt\xF3rzy ukrywaj\u0105 sw\xF3j smutek przed innymi."],
-        en: ["solace", "Mary, weep with those who hide their grief from others."],
-        fr: ["la consolation", "Marie, pleure avec ceux qui cachent leur peine aux autres."],
-        es: ["consuelo", "Mar\xEDa, llora con quienes esconden su dolor a los dem\xE1s."],
-        pt: ["consolo", "Maria, chora com quem esconde a sua dor dos outros."]
-      }),
-      shrine("vilnius", 119, "Vilnius", {
-        de: ["Erbarmen", "Maria, lass mich heute milder \xFCber andere urteilen."],
-        pl: ["mi\u0142osierdzie", "Maryjo, pom\xF3\u017C mi dzi\u015B patrze\u0107 na innych z wi\u0119ksz\u0105 \u0142agodno\u015Bci\u0105."],
-        en: ["mercy", "Mary, help me judge others less harshly today."],
-        fr: ["la mis\xE9ricorde", "Marie, aide-moi \xE0 porter un regard plus doux sur les autres."],
-        es: ["misericordia", "Mar\xEDa, ay\xFAdame a mirar a los dem\xE1s con m\xE1s ternura."],
-        pt: ["miseric\xF3rdia", "Maria, ajuda-me a olhar para os outros com mais ternura."]
-      }),
-      shrine("lujan", 119, "Luj\xE1n", {
-        de: ["Aufbruch", "Maria, begleite alle, die heute fern von zu Hause neu anfangen."],
-        pl: ["nowy pocz\u0105tek", "Maryjo, b\u0105d\u017A z tymi, kt\xF3rzy dzi\u015B zaczynaj\u0105 od nowa daleko od domu."],
-        en: ["a fresh start", "Mary, walk with those starting over far from home today."],
-        fr: ["repartir", "Marie, accompagne ceux qui recommencent leur vie loin de chez eux."],
-        es: ["empezar", "Mar\xEDa, acompa\xF1a a quienes hoy empiezan de nuevo lejos de casa."],
-        pt: ["recome\xE7ar", "Maria, acompanha quem hoje recome\xE7a a vida longe de casa."]
-      }),
-      saint("rita", 214, {
-        de: ["Rita", "Gott, ich lege dir ans Herz, wof\xFCr ich selbst keinen Ausweg sehe."],
-        pl: ["z Rit\u0105", "Bo\u017Ce, powierzam Ci spraw\u0119, w kt\xF3rej nie widz\u0119 wyj\u015Bcia."],
-        en: ["Rita", "God, I place in your hands the situation where I see no way forward."],
-        fr: ["Rita", "Seigneur, je te confie cette situation qui me para\xEEt sans issue."],
-        es: ["Rita", "Se\xF1or, pongo en tus manos esta situaci\xF3n en la que no veo salida."],
-        pt: ["Rita", "Senhor, entrego-te esta situa\xE7\xE3o em que n\xE3o vejo sa\xEDda."]
-      }),
-      saint("avila", 221, {
-        de: ["Teresa von \xC1vila", "Jesus, lass mich mit dir sprechen wie mit einem vertrauten Freund."],
-        pl: ["z Teres\u0105 z \xC1vili", "Jezu, pozw\xF3l mi rozmawia\u0107 z Tob\u0105 jak z bliskim przyjacielem."],
-        en: ["Teresa of \xC1vila", "Jesus, let me speak to you as I would to a dear friend."],
-        fr: ["Th\xE9r\xE8se d\u2019Avila", "J\xE9sus, apprends-moi \xE0 te parler comme \xE0 un ami proche."],
-        es: ["Teresa de \xC1vila", "Jes\xFAs, ens\xE9\xF1ame a hablar contigo como con un amigo cercano."],
-        pt: ["Teresa de \xC1vila", "Jesus, ensina-me a falar contigo como com um amigo querido."]
-      }),
-      saint("augustine", 221, {
-        de: ["Augustinus", "Gott, bei dir darf mein unruhiges Herz ausruhen."],
-        pl: ["z Augustynem", "Bo\u017Ce, przy Tobie moje niespokojne serce mo\u017Ce odpocz\u0105\u0107."],
-        en: ["Augustine", "God, let my restless heart find rest in you."],
-        fr: ["Augustin", "Seigneur, que mon c\u0153ur inquiet trouve en toi son repos."],
-        es: ["Agust\xEDn", "Se\xF1or, que mi coraz\xF3n inquieto encuentre descanso en ti."],
-        pt: ["Agostinho", "Senhor, que o meu cora\xE7\xE3o inquieto encontre descanso em ti."]
-      })
-    ]
+  var shrine = (id, place, text) => ({ id, category: "mary", place, text });
+  var saint = (id, text) => ({ id, category: "saints", text });
+  var christ = (id, text) => ({ id, category: "jesus", text });
+  var motifs = [
+    shrine("fatima", "F\xE1tima", {
+      de: ["Hoffnung", "Maria, lass aus jedem Ave Maria eine Bitte um Frieden werden."],
+      pl: ["nadziej\u0119", "Maryjo, niech ka\u017Cde Zdrowa\u015B Maryjo b\u0119dzie pro\u015Bb\u0105 o pok\xF3j."],
+      en: ["hope", "Mary, let every Hail Mary become a prayer for peace."],
+      fr: ["esp\xE9rer", "Marie, que chaque Je vous salue Marie soit une pri\xE8re pour la paix."],
+      es: ["esperanza", "Mar\xEDa, que cada avemar\xEDa sea una oraci\xF3n por la paz."],
+      pt: ["esperan\xE7a", "Maria, que cada ave-maria seja uma ora\xE7\xE3o pela paz."]
+    }),
+    shrine("guadalupe", "Guadalupe", {
+      de: ["Vertrauen", "Maria, erinnere mich daran, dass ich bei dir geborgen bin."],
+      pl: ["ufno\u015B\u0107", "Maryjo, przypomnij mi, \u017Ce jestem pod Twoj\u0105 opiek\u0105."],
+      en: ["trust", "Mary, remind me that I am safe in your care."],
+      fr: ["la confiance", "Marie, rappelle-moi que je suis sous ta protection."],
+      es: ["confianza", "Mar\xEDa, recu\xE9rdame que estoy bajo tu amparo."],
+      pt: ["confian\xE7a", "Maria, lembra-me que estou sob a tua prote\xE7\xE3o."]
+    }),
+    shrine("lourdes", "Lourdes", {
+      de: ["Stille", "Maria, sei bei denen, die heute auf eine Diagnose warten."],
+      pl: ["cisz\u0119", "Maryjo, b\u0105d\u017A przy tych, kt\xF3rzy dzi\u015B czekaj\u0105 na diagnoz\u0119."],
+      en: ["stillness", "Mary, stay with those waiting for a diagnosis today."],
+      fr: ["le silence", "Marie, reste aupr\xE8s de ceux qui attendent un diagnostic."],
+      es: ["silencio", "Mar\xEDa, acompa\xF1a a quienes hoy esperan un diagn\xF3stico."],
+      pt: ["sil\xEAncio", "Maria, acompanha quem hoje espera um diagn\xF3stico."]
+    }),
+    shrine("czestochowa", "Cz\u0119stochowa", {
+      de: ["Geborgenheit", "Schwarze Madonna, nimm meine Familie unter deinen Schutz."],
+      pl: ["blisko\u015B\u0107", "Czarna Madonno, we\u017A moj\u0105 rodzin\u0119 pod swoj\u0105 opiek\u0119."],
+      en: ["comfort", "Black Madonna, hold my family close and keep us safe."],
+      fr: ["le r\xE9confort", "Vierge noire, prends ma famille sous ta protection."],
+      es: ["consuelo", "Virgen Negra, acoge a mi familia bajo tu protecci\xF3n."],
+      pt: ["consolo", "Virgem Negra, acolhe a minha fam\xEDlia sob a tua prote\xE7\xE3o."]
+    }),
+    shrine("mariazell", "Mariazell", {
+      de: ["Dankbarkeit", "Maria, danke f\xFCr die Menschen, die ein St\xFCck Weg mit mir gehen."],
+      pl: ["wdzi\u0119czno\u015B\u0107", "Maryjo, dzi\u0119kuj\u0119 za ludzi, kt\xF3rzy id\u0105 ze mn\u0105 przez \u017Cycie."],
+      en: ["gratitude", "Mary, thank you for the people who walk beside me."],
+      fr: ["dire merci", "Marie, merci pour ceux qui font un bout de chemin avec moi."],
+      es: ["dar gracias", "Mar\xEDa, gracias por quienes caminan a mi lado."],
+      pt: ["gratid\xE3o", "Maria, agrade\xE7o por quem caminha ao meu lado."]
+    }),
+    shrine("aparecida", "Aparecida", {
+      de: ["Zuversicht", "Maria, steh denen bei, die heute mit leeren H\xE4nden heimkehren."],
+      pl: ["otuch\u0119", "Maryjo, b\u0105d\u017A przy tych, kt\xF3rzy dzi\u015B wracaj\u0105 z pustymi r\u0119kami."],
+      en: ["courage", "Mary, be with all who come home empty-handed today."],
+      fr: ["le courage", "Marie, accompagne ceux qui rentrent les mains vides ce soir."],
+      es: ["\xE1nimo", "Mar\xEDa, acompa\xF1a a quienes hoy vuelven a casa con las manos vac\xEDas."],
+      pt: ["\xE2nimo", "Maria, acompanha quem hoje volta para casa de m\xE3os vazias."]
+    }),
+    shrine("knock", "Knock", {
+      de: ["N\xE4he", "Maria, bleib bei mir, wenn mir die Worte zum Beten fehlen."],
+      pl: ["obecno\u015B\u0107", "Maryjo, zosta\u0144 przy mnie, gdy brakuje mi s\u0142\xF3w do modlitwy."],
+      en: ["closeness", "Mary, stay beside me when I cannot find the words to pray."],
+      fr: ["\xEAtre l\xE0", "Marie, reste pr\xE8s de moi quand les mots me manquent pour prier."],
+      es: ["cercan\xEDa", "Mar\xEDa, qu\xE9date conmigo cuando me falten palabras para rezar."],
+      pt: ["proximidade", "Maria, fica comigo quando me faltarem palavras para rezar."]
+    }),
+    shrine("gietrzwald", "Gietrzwa\u0142d", {
+      de: ["Gebet", "Maria, hilf mir, heute eine Perle lang ganz bei Jesus zu sein."],
+      pl: ["modlitw\u0119", "Maryjo, pom\xF3\u017C mi przy tym paciorku skupi\u0107 si\u0119 tylko na Jezusie."],
+      en: ["prayer", "Mary, help me give Jesus my full attention for this one bead."],
+      fr: ["prier", "Marie, que je sois tout \xE0 J\xE9sus le temps d\u2019un grain du chapelet."],
+      es: ["oraci\xF3n", "Mar\xEDa, ay\xFAdame a pensar solo en Jes\xFAs al pasar esta cuenta."],
+      pt: ["ora\xE7\xE3o", "Maria, ajuda-me a pensar s\xF3 em Jesus ao passar esta conta do ter\xE7o."]
+    }),
+    shrine("loreto", "Loreto", {
+      de: ["Familie", "Maria, lass an unserem Tisch immer Platz f\xFCr einen Gast sein."],
+      pl: ["dom", "Maryjo, niech przy naszym stole zawsze b\u0119dzie miejsce dla go\u015Bcia."],
+      en: ["home", "Mary, may there always be room for a guest at our table."],
+      fr: ["accueillir", "Marie, qu\u2019il y ait toujours une place \xE0 notre table pour un invit\xE9."],
+      es: ["acoger", "Mar\xEDa, que siempre haya sitio para un invitado en nuestra mesa."],
+      pt: ["acolher", "Maria, que sempre haja lugar para mais algu\xE9m \xE0 nossa mesa."]
+    }),
+    shrine("montserrat", "Montserrat", {
+      de: ["Weitblick", "Maria, lass mich \xFCber die Sorgen dieses Tages hinausblicken."],
+      pl: ["refleksj\u0119", "Maryjo, pom\xF3\u017C mi spojrze\u0107 dalej ni\u017C dzisiejsze troski."],
+      en: ["perspective", "Mary, help me see beyond the worries of this day."],
+      fr: ["voir plus loin", "Marie, aide-moi \xE0 voir au-del\xE0 des soucis de ce jour."],
+      es: ["mirar lejos", "Mar\xEDa, ay\xFAdame a ver m\xE1s all\xE1 de las preocupaciones de hoy."],
+      pt: ["olhar adiante", "Maria, ajuda-me a ver al\xE9m das preocupa\xE7\xF5es de hoje."]
+    }),
+    shrine("kibeho", "Kibeho", {
+      de: ["Vers\xF6hnung", "Maria, gib mir den Mut, um Verzeihung zu bitten."],
+      pl: ["pojednanie", "Maryjo, dodaj mi odwagi, by poprosi\u0107 o przebaczenie."],
+      en: ["reconciliation", "Mary, give me the courage to ask for forgiveness."],
+      fr: ["le pardon", "Marie, donne-moi le courage de demander pardon."],
+      es: ["reconciliaci\xF3n", "Mar\xEDa, dame la valent\xEDa de pedir perd\xF3n."],
+      pt: ["reconcilia\xE7\xE3o", "Maria, d\xE1-me coragem para pedir perd\xE3o."]
+    }),
+    shrine("velankanni", "Velankanni", {
+      de: ["F\xFCrsorge", "Maria, st\xE4rke alle, die diese Nacht an einem Krankenbett wachen."],
+      pl: ["trosk\u0119", "Maryjo, umocnij tych, kt\xF3rzy tej nocy czuwaj\u0105 przy chorych."],
+      en: ["care", "Mary, give strength to those keeping watch at a bedside tonight."],
+      fr: ["prendre soin", "Marie, soutiens ceux qui veillent cette nuit au chevet d\u2019un malade."],
+      es: ["cuidar", "Mar\xEDa, fortalece a quienes esta noche velan junto a un enfermo."],
+      pt: ["cuidar", "Maria, fortalece quem passa esta noite \xE0 cabeceira de um doente."]
+    }),
+    shrine("einsiedeln", "Einsiedeln", {
+      de: ["Einkehr", "Maria, hilf mir zu h\xF6ren, was im Alltag so leicht untergeht."],
+      pl: ["skupienie", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 to, co ginie w codziennym zgie\u0142ku."],
+      en: ["reflection", "Mary, help me hear what the bustle of daily life drowns out."],
+      fr: ["se recueillir", "Marie, aide-moi \xE0 entendre ce que couvre le bruit du quotidien."],
+      es: ["recogimiento", "Mar\xEDa, ay\xFAdame a escuchar lo que el ruido de cada d\xEDa oculta."],
+      pt: ["recolhimento", "Maria, ajuda-me a ouvir o que o barulho do dia a dia abafa."]
+    }),
+    shrine("banneux", "Banneux", {
+      de: ["Mitgef\xFChl", "Maria, zeig mir, wer heute meine Hilfe braucht und nicht darum bittet."],
+      pl: ["wsp\xF3\u0142czucie", "Maryjo, poka\u017C mi, kto dzi\u015B potrzebuje pomocy, cho\u0107 o ni\u0105 nie prosi."],
+      en: ["compassion", "Mary, show me who needs my help today but cannot ask."],
+      fr: ["la compassion", "Marie, montre-moi qui a besoin de mon aide sans oser la demander."],
+      es: ["compasi\xF3n", "Mar\xEDa, mu\xE9strame qui\xE9n necesita mi ayuda y no se atreve a pedirla."],
+      pt: ["compaix\xE3o", "Maria, mostra-me quem precisa de ajuda e n\xE3o ousa pedir."]
+    }),
+    shrine("harissa", "Harissa", {
+      de: ["Frieden", "Maria, breite deine Arme \xFCber die Familien im Libanon aus."],
+      pl: ["pok\xF3j", "Maryjo, otocz ramionami rodziny w Libanie."],
+      en: ["peace", "Mary, wrap your arms around the families of Lebanon."],
+      fr: ["la paix", "Marie, serre dans tes bras les familles du Liban."],
+      es: ["paz", "Mar\xEDa, abraza a las familias del L\xEDbano."],
+      pt: ["paz", "Maria, abra\xE7a as fam\xEDlias do L\xEDbano."]
+    }),
+    shrine("lasalette", "La Salette", {
+      de: ["Trost", "Maria, weine mit denen, die ihre Trauer vor anderen verbergen."],
+      pl: ["pocieszenie", "Maryjo, p\u0142acz z tymi, kt\xF3rzy ukrywaj\u0105 sw\xF3j smutek przed innymi."],
+      en: ["solace", "Mary, weep with those who hide their grief from others."],
+      fr: ["la consolation", "Marie, pleure avec ceux qui cachent leur peine aux autres."],
+      es: ["consuelo", "Mar\xEDa, llora con quienes esconden su dolor a los dem\xE1s."],
+      pt: ["consolo", "Maria, chora com quem esconde a sua dor dos outros."]
+    }),
+    shrine("vilnius", "Vilnius", {
+      de: ["Erbarmen", "Maria, lass mich heute milder \xFCber andere urteilen."],
+      pl: ["mi\u0142osierdzie", "Maryjo, pom\xF3\u017C mi dzi\u015B patrze\u0107 na innych z wi\u0119ksz\u0105 \u0142agodno\u015Bci\u0105."],
+      en: ["mercy", "Mary, help me judge others less harshly today."],
+      fr: ["la mis\xE9ricorde", "Marie, aide-moi \xE0 porter un regard plus doux sur les autres."],
+      es: ["misericordia", "Mar\xEDa, ay\xFAdame a mirar a los dem\xE1s con m\xE1s ternura."],
+      pt: ["miseric\xF3rdia", "Maria, ajuda-me a olhar para os outros com mais ternura."]
+    }),
+    shrine("lujan", "Luj\xE1n", {
+      de: ["Aufbruch", "Maria, begleite alle, die heute fern von zu Hause neu anfangen."],
+      pl: ["nowy pocz\u0105tek", "Maryjo, b\u0105d\u017A z tymi, kt\xF3rzy dzi\u015B zaczynaj\u0105 od nowa daleko od domu."],
+      en: ["a fresh start", "Mary, walk with those starting over far from home today."],
+      fr: ["repartir", "Marie, accompagne ceux qui recommencent leur vie loin de chez eux."],
+      es: ["empezar", "Mar\xEDa, acompa\xF1a a quienes hoy empiezan de nuevo lejos de casa."],
+      pt: ["recome\xE7ar", "Maria, acompanha quem hoje recome\xE7a a vida longe de casa."]
+    }),
+    shrine("medjugorje", "Me\u0111ugorje", {
+      de: ["Umkehr", "Maria, begleite mich auf dem Weg zur\xFCck zu deinem Sohn."],
+      pl: ["nawr\xF3cenie", "Maryjo, prowad\u017A mnie z powrotem do Twojego Syna."],
+      en: ["conversion", "Mary, walk with me on my way back to your Son."],
+      fr: ["se convertir", "Marie, accompagne-moi sur le chemin du retour vers ton Fils."],
+      es: ["conversi\xF3n", "Mar\xEDa, acomp\xE1\xF1ame de vuelta a tu Hijo."],
+      pt: ["convers\xE3o", "Maria, acompanha-me no caminho de volta ao teu Filho."]
+    }),
+    shrine("neviges", "Neviges", {
+      de: ["Zuflucht", "Maria, gib allen ein Dach, die heute vor verschlossenen T\xFCren stehen."],
+      pl: ["schronienie", "Maryjo, daj dach nad g\u0142ow\u0105 tym, kt\xF3rzy dzi\u015B zastali zamkni\u0119te drzwi."],
+      en: ["shelter", "Mary, shelter those who have found every door closed today."],
+      fr: ["s\u2019abriter", "Marie, abrite ceux qui trouvent toutes les portes ferm\xE9es."],
+      es: ["refugio", "Mar\xEDa, cobija a quienes encuentran todas las puertas cerradas."],
+      pt: ["ref\xFAgio", "Maria, abriga quem encontra todas as portas fechadas."]
+    }),
+    shrine("elcobre", "El Cobre", {
+      de: ["N\xE4chstenliebe", "Maria, lass mich die Not meines Nachbarn sehen und handeln."],
+      pl: ["mi\u0142o\u015B\u0107 bli\u017Aniego", "Maryjo, pom\xF3\u017C mi dostrzec potrzeb\u0119 s\u0105siada i przyj\u015B\u0107 z pomoc\u0105."],
+      en: ["charity", "Mary, help me notice when my neighbour needs a hand and offer mine."],
+      fr: ["la charit\xE9", "Marie, aide-moi \xE0 voir les besoins de mon prochain et \xE0 agir."],
+      es: ["caridad", "Mar\xEDa, ay\xFAdame a ver la necesidad de mi vecino y a tenderle la mano."],
+      pt: ["caridade", "Maria, ajuda-me a perceber quem precisa de uma m\xE3o e a estender a minha."]
+    }),
+    shrine("lavang", "La Vang", {
+      de: ["Schutz", "Maria, sei den Familien nahe, die auf der Flucht zusammenbleiben wollen."],
+      pl: ["opiek\u0119", "Maryjo, czuwaj nad rodzinami, kt\xF3re w drodze na uchod\u017Astwo pragn\u0105 by\u0107 razem."],
+      en: ["protection", "Mary, keep families together as they flee danger."],
+      fr: ["se prot\xE9ger", "Marie, veille sur les familles qui fuient et veulent rester unies."],
+      es: ["protecci\xF3n", "Mar\xEDa, mant\xE9n unidas a las familias que huyen del peligro."],
+      pt: ["prote\xE7\xE3o", "Maria, mant\xE9m unidas as fam\xEDlias que fogem do perigo."]
+    }),
+    shrine("manaoag", "Manaoag", {
+      de: ["Zuh\xF6ren", "Maria, hilf mir, einen leisen Ruf um Hilfe zu h\xF6ren."],
+      pl: ["s\u0142uchanie", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 ciche wo\u0142anie o pomoc."],
+      en: ["listening", "Mary, help me hear a quiet cry for help."],
+      fr: ["\xE9couter", "Marie, aide-moi \xE0 entendre un appel discret au secours."],
+      es: ["escuchar", "Mar\xEDa, ay\xFAdame a escuchar a quien pide ayuda en voz baja."],
+      pt: ["escutar", "Maria, ajuda-me a ouvir quem pede socorro em voz baixa."]
+    }),
+    shrine("algiers", "Notre-Dame d\u2019Afrique", {
+      de: ["Begegnung", "Maria, \xF6ffne mein Herz f\xFCr Menschen, die anders glauben als ich."],
+      pl: ["spotkanie", "Maryjo, otw\xF3rz moje serce na ludzi innej wiary."],
+      en: ["encounter", "Mary, open my heart to people whose faith differs from mine."],
+      fr: ["se rencontrer", "Marie, ouvre mon c\u0153ur \xE0 ceux qui croient autrement que moi."],
+      es: ["encuentro", "Mar\xEDa, abre mi coraz\xF3n a quienes tienen otra fe."],
+      pt: ["encontro", "Maria, abre o meu cora\xE7\xE3o a quem tem outra f\xE9."]
+    }),
+    shrine("lichen", "Liche\u0144", {
+      de: ["Erinnerung", "Maria, ich nenne dir die Namen derer, die mir heute fehlen."],
+      pl: ["pami\u0119\u0107", "Maryjo, wymieniam przed Tob\u0105 imiona tych, za kt\xF3rymi dzi\u015B t\u0119skni\u0119."],
+      en: ["remembrance", "Mary, I bring you the names of those I miss today."],
+      fr: ["se souvenir", "Marie, je te confie les noms de ceux qui me manquent aujourd\u2019hui."],
+      es: ["recordar", "Mar\xEDa, te conf\xEDo los nombres de quienes hoy echo de menos."],
+      pt: ["lembrar", "Maria, entrego-te os nomes daqueles de quem hoje sinto saudade."]
+    }),
+    shrine("walsingham", "Walsingham", {
+      de: ["Gastfreundschaft", "Maria, lass sich der Fremde bei uns schon an der T\xFCr willkommen f\xFChlen."],
+      pl: ["go\u015Bcinno\u015B\u0107", "Maryjo, niech nieznajomy ju\u017C od progu czuje si\u0119 u nas mile widziany."],
+      en: ["hospitality", "Mary, may a stranger feel welcome from the moment we open the door."],
+      fr: ["l\u2019hospitalit\xE9", "Marie, que l\u2019\xE9tranger se sente accueilli d\xE8s le seuil de notre maison."],
+      es: ["hospitalidad", "Mar\xEDa, que el desconocido se sienta bienvenido desde la puerta."],
+      pt: ["hospitalidade", "Maria, que o desconhecido se sinta bem-vindo desde a porta."]
+    }),
+    shrine("sydney", "Sydney", {
+      de: ["Beistand", "Maria, schick mir heute jemanden, dem ich eine Last abnehmen kann."],
+      pl: ["wsparcie", "Maryjo, postaw dzi\u015B na mojej drodze kogo\u015B, komu mog\u0119 ul\u017Cy\u0107."],
+      en: ["support", "Mary, lead me to someone whose burden I can ease today."],
+      fr: ["s\u2019entraider", "Marie, conduis-moi vers quelqu\u2019un dont je peux all\xE9ger le fardeau."],
+      es: ["acompa\xF1ar", "Mar\xEDa, gu\xEDame hacia alguien cuya carga pueda aliviar hoy."],
+      pt: ["apoiar", "Maria, guia-me at\xE9 algu\xE9m cujo fardo eu possa aliviar hoje."]
+    }),
+    shrine("zaragoza", "Zaragoza", {
+      de: ["Halt", "Maria, sei mir eine feste S\xE4ule, wenn meine Pl\xE4ne ins Wanken geraten."],
+      pl: ["oparcie", "Maryjo, b\u0105d\u017A mi oparciem, gdy chwiej\u0105 si\u0119 moje plany."],
+      en: ["strength", "Mary, be my pillar when my plans begin to crumble."],
+      fr: ["tenir bon", "Marie, sois mon appui quand mes projets vacillent."],
+      es: ["firmeza", "Virgen del Pilar, sost\xE9nme cuando mis planes se tambaleen."],
+      pt: ["firmeza", "Maria, sustenta-me quando os meus planos vacilarem."]
+    }),
+    shrine("akita", "Akita", {
+      de: ["F\xFCrbitte", "Maria, ich bete heute f\xFCr einen Menschen, mit dem ich mich schwertue."],
+      pl: ["wstawiennictwo", "Maryjo, modl\u0119 si\u0119 dzi\u015B za osob\u0119, z kt\xF3r\u0105 trudno mi si\u0119 porozumie\u0107."],
+      en: ["intercession", "Mary, today I pray for someone I find hard to love."],
+      fr: ["interc\xE9der", "Marie, je prie aujourd\u2019hui pour une personne que j\u2019ai du mal \xE0 aimer."],
+      es: ["interceder", "Mar\xEDa, hoy rezo por alguien a quien me cuesta amar."],
+      pt: ["interceder", "Maria, hoje rezo por algu\xE9m que tenho dificuldade em amar."]
+    }),
+    shrine("sheshan", "Sheshan", {
+      de: ["Einheit", "Maria, verbinde uns im Gebet mit den Christen in China."],
+      pl: ["jedno\u015B\u0107", "Maryjo, z\u0142\u0105cz nas w modlitwie z chrze\u015Bcijanami w Chinach."],
+      en: ["unity", "Mary, unite us in prayer with Christians in China."],
+      fr: ["l\u2019unit\xE9", "Marie, unis-nous dans la pri\xE8re aux chr\xE9tiens de Chine."],
+      es: ["unidad", "Mar\xEDa, \xFAnenos en oraci\xF3n a los cristianos de China."],
+      pt: ["unidade", "Maria, une-nos em ora\xE7\xE3o aos crist\xE3os da China."]
+    }),
+    shrine("pompeii", "Pompei", {
+      de: ["Rosenkranzgebet", "Maria, nimm jede Bitte an, die ich Perle f\xFCr Perle vor dich bringe."],
+      pl: ["r\xF3\u017Caniec", "Maryjo, przyjmij ka\u017Cd\u0105 pro\u015Bb\u0119, kt\xF3r\u0105 przynosz\u0119 Ci paciorek po paciorku."],
+      en: ["the Rosary", "Mary, receive each intention I bring you, bead by bead."],
+      fr: ["le rosaire", "Marie, accueille chaque intention que je te confie, grain apr\xE8s grain."],
+      es: ["el rosario", "Mar\xEDa, acoge cada intenci\xF3n que te conf\xEDo, cuenta a cuenta."],
+      pt: ["o ter\xE7o", "Maria, acolhe cada inten\xE7\xE3o que te confio, conta por conta."]
+    }),
+    shrine("syracuse", "Siracusa", {
+      de: ["Tr\xE4nen", "Maria, bei dir muss ich meine Tr\xE4nen nicht zur\xFCckhalten."],
+      pl: ["\u0142zy", "Maryjo, przy Tobie nie musz\u0119 powstrzymywa\u0107 \u0142ez."],
+      en: ["tears", "Mary, with you I need not hold back my tears."],
+      fr: ["les larmes", "Marie, aupr\xE8s de toi je peux laisser couler mes larmes."],
+      es: ["l\xE1grimas", "Mar\xEDa, a tu lado puedo dejar que broten mis l\xE1grimas."],
+      pt: ["l\xE1grimas", "Maria, junto de ti posso deixar correr as l\xE1grimas."]
+    }),
+    shrine("altoet", "Alt\xF6tting", {
+      de: ["Heimkehr", "Maria, f\xFChre die Menschen sicher heim, auf die wir heute warten."],
+      pl: ["powr\xF3t", "Maryjo, przyprowad\u017A bezpiecznie do domu tych, na kt\xF3rych dzi\u015B czekamy."],
+      en: ["coming home", "Mary, bring home safely the people we are waiting for today."],
+      fr: ["le retour", "Marie, ram\xE8ne sains et saufs ceux que nous attendons aujourd\u2019hui."],
+      es: ["volver", "Mar\xEDa, trae a salvo a casa a quienes esperamos hoy."],
+      pt: ["voltar", "Maria, traz de volta em seguran\xE7a aqueles que esperamos hoje."]
+    }),
+    shrine("beauraing", "Beauraing", {
+      de: ["Herzensg\xFCte", "Maria mit dem goldenen Herzen, mach mein Herz gro\xDFz\xFCgig."],
+      pl: ["dobro\u0107", "Maryjo o z\u0142otym sercu, uczy\u0144 moje serce hojnym."],
+      en: ["kindness", "Mary of the golden heart, make my heart generous."],
+      fr: ["la bont\xE9", "Marie au c\u0153ur d\u2019or, rends mon c\u0153ur g\xE9n\xE9reux."],
+      es: ["bondad", "Mar\xEDa de coraz\xF3n de oro, haz generoso mi coraz\xF3n."],
+      pt: ["bondade", "Maria de cora\xE7\xE3o de ouro, torna generoso o meu cora\xE7\xE3o."]
+    }),
+    shrine("pontmain", "Pontmain", {
+      de: ["Ausdauer", "Maria, hilf mir weiterzubeten, auch wenn ich noch keine Antwort sehe."],
+      pl: ["wytrwa\u0142o\u015B\u0107", "Maryjo, pom\xF3\u017C mi trwa\u0107 w modlitwie, gdy nie widz\u0119 jeszcze odpowiedzi."],
+      en: ["perseverance", "Mary, help me keep praying while I wait for an answer."],
+      fr: ["pers\xE9v\xE9rer", "Marie, aide-moi \xE0 continuer de prier quand la r\xE9ponse tarde."],
+      es: ["perseverar", "Mar\xEDa, ay\xFAdame a seguir rezando mientras espero una respuesta."],
+      pt: ["perseverar", "Maria, ajuda-me a continuar a rezar enquanto espero uma resposta."]
+    }),
+    shrine("paris", "Rue du Bac \xB7 Paris", {
+      de: ["Gnade", "Maria, mit offenen H\xE4nden bitte ich um die Gnade f\xFCr diesen Tag."],
+      pl: ["\u0142ask\u0119", "Maryjo, z otwartymi d\u0142o\u0144mi prosz\u0119 o \u0142ask\u0119 na ten dzie\u0144."],
+      en: ["grace", "Mary, with open hands I ask for the grace I need today."],
+      fr: ["la gr\xE2ce", "Marie, les mains ouvertes, je demande la gr\xE2ce de ce jour."],
+      es: ["gracia", "Mar\xEDa, con las manos abiertas pido la gracia que necesito hoy."],
+      pt: ["gra\xE7a", "Maria, de m\xE3os abertas, pe\xE7o a gra\xE7a de que preciso hoje."]
+    }),
+    shrine("lepuy", "Le Puy-en-Velay", {
+      de: ["Pilgerschaft", "Maria, segne den ersten Schritt aller, die heute als Pilger aufbrechen."],
+      pl: ["pielgrzymk\u0119", "Maryjo, pob\u0142ogos\u0142aw pierwszy krok tych, kt\xF3rzy dzi\u015B ruszaj\u0105 na pielgrzymk\u0119."],
+      en: ["pilgrimage", "Mary, bless the first step of every pilgrim setting out today."],
+      fr: ["le p\xE8lerinage", "Marie, b\xE9nis le premier pas des p\xE8lerins qui partent aujourd\u2019hui."],
+      es: ["peregrinar", "Mar\xEDa, bendice el primer paso de quienes hoy salen de peregrinaci\xF3n."],
+      pt: ["peregrinar", "Maria, aben\xE7oa o primeiro passo de quem hoje parte em peregrina\xE7\xE3o."]
+    }),
+    shrine("rocamadour", "Rocamadour", {
+      de: ["Mut", "Maria, gib mir Kraft f\xFCr die n\xE4chste Stufe, wenn der Weg steil wird."],
+      pl: ["odwag\u0119", "Maryjo, daj mi si\u0142\u0119 na kolejny stopie\u0144, gdy droga staje si\u0119 stroma."],
+      en: ["courage", "Mary, give me strength for one more step when the path grows steep."],
+      fr: ["oser", "Marie, donne-moi la force de gravir encore une marche quand la pente se raidit."],
+      es: ["valor", "Mar\xEDa, dame fuerzas para subir un pelda\xF1o m\xE1s cuando el camino se empine."],
+      pt: ["coragem", "Maria, d\xE1-me for\xE7a para subir mais um degrau quando o caminho for \xEDngreme."]
+    }),
+    shrine("siluva", "\u0160iluva", {
+      de: ["Glauben", "Maria, wecke neu in mir das Vertrauen, mit dem ich als Kind gebetet habe."],
+      pl: ["wiar\u0119", "Maryjo, obud\u017A we mnie dzieci\u0119c\u0105 ufno\u015B\u0107 w modlitwie."],
+      en: ["faith", "Mary, renew the trust with which I prayed as a child."],
+      fr: ["croire", "Marie, ravive en moi la confiance de mes pri\xE8res d\u2019enfant."],
+      es: ["creer", "Mar\xEDa, renueva en m\xED la confianza de mis oraciones de infancia."],
+      pt: ["crer", "Maria, renova em mim a confian\xE7a das minhas ora\xE7\xF5es de crian\xE7a."]
+    }),
+    shrine("mariabist", "Marija Bistrica", {
+      de: ["Gemeinschaft", "Maria, bring uns als Familie wieder zum gemeinsamen Gebet zusammen."],
+      pl: ["wsp\xF3lnot\u0119", "Maryjo, zgromad\u017A nasz\u0105 rodzin\u0119 na wsp\xF3lnej modlitwie."],
+      en: ["fellowship", "Mary, bring our family together again in prayer."],
+      fr: ["la communion", "Marie, rassemble \xE0 nouveau notre famille pour prier."],
+      es: ["comunidad", "Mar\xEDa, re\xFAne de nuevo a nuestra familia para rezar."],
+      pt: ["comunh\xE3o", "Maria, re\xFAne de novo a nossa fam\xEDlia em ora\xE7\xE3o."]
+    }),
+    shrine("zarvany", "Zarvanytsia", {
+      de: ["Frieden", "Maria, beh\xFCte die Kinder der Ukraine und schenke ihnen eine ruhige Nacht."],
+      pl: ["pok\xF3j", "Maryjo, strze\u017C dzieci Ukrainy i daj im spokojn\u0105 noc."],
+      en: ["peace", "Mary, protect the children of Ukraine and grant them a quiet night."],
+      fr: ["la paix", "Marie, prot\xE8ge les enfants d\u2019Ukraine et donne-leur une nuit paisible."],
+      es: ["paz", "Mar\xEDa, protege a los ni\xF1os de Ucrania y dales una noche tranquila."],
+      pt: ["paz", "Maria, protege as crian\xE7as da Ucr\xE2nia e d\xE1-lhes uma noite tranquila."]
+    }),
+    shrine("levoca", "Levo\u010Da", {
+      de: ["Weggef\xE4hrten", "Maria, zeige mir, wer auf dem Weg zur\xFCckbleibt und mich braucht."],
+      pl: ["towarzyszy", "Maryjo, poka\u017C mi, kto zostaje w tyle i potrzebuje mojej pomocy."],
+      en: ["companions", "Mary, show me who is falling behind and needs a companion."],
+      fr: ["cheminer", "Marie, montre-moi qui reste en arri\xE8re et a besoin de moi."],
+      es: ["caminar juntos", "Mar\xEDa, mu\xE9strame qui\xE9n se queda atr\xE1s y necesita compa\xF1\xEDa."],
+      pt: ["caminhar juntos", "Maria, mostra-me quem fica para tr\xE1s e precisa de companhia."]
+    }),
+    shrine("kalwaria", "Kalwaria Zebrzydowska", {
+      de: ["Beistand", "Maria, lehre mich, bei einem leidenden Menschen auszuharren."],
+      pl: ["blisko\u015B\u0107", "Maryjo, naucz mnie trwa\u0107 przy cz\u0142owieku, kt\xF3ry cierpi."],
+      en: ["presence", "Mary, teach me to stay beside someone who is suffering."],
+      fr: ["\xEAtre l\xE0", "Marie, apprends-moi \xE0 rester aupr\xE8s de celui qui souffre."],
+      es: ["acompa\xF1ar", "Mar\xEDa, ens\xE9\xF1ame a permanecer junto a quien sufre."],
+      pt: ["acompanhar", "Maria, ensina-me a permanecer ao lado de quem sofre."]
+    }),
+    shrine("nazareth", "Nazareth", {
+      de: ["ein Ja", "Maria, hilf mir, Gottes Ruf auch im ganz gew\xF6hnlichen Alltag zu h\xF6ren."],
+      pl: ["zgod\u0119", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 g\u0142os Boga w zwyk\u0142ych sprawach dnia."],
+      en: ["saying yes", "Mary, help me hear God\u2019s call in the ordinary tasks of today."],
+      fr: ["dire oui", "Marie, aide-moi \xE0 entendre l\u2019appel de Dieu dans les t\xE2ches du jour."],
+      es: ["decir s\xED", "Mar\xEDa, ay\xFAdame a o\xEDr la llamada de Dios en las tareas de cada d\xEDa."],
+      pt: ["dizer sim", "Maria, ajuda-me a ouvir o chamado de Deus nas tarefas de cada dia."]
+    }),
+    shrine("carmel", "Haifa", {
+      de: ["Sammlung", "Maria, sammle meine zerstreuten Gedanken zum Gebet."],
+      pl: ["skupienie", "Maryjo, zbierz moje rozproszone my\u015Bli do modlitwy."],
+      en: ["quiet", "Mary, gather my scattered thoughts into prayer."],
+      fr: ["se recueillir", "Marie, rassemble mes pens\xE9es dispers\xE9es pour la pri\xE8re."],
+      es: ["recogimiento", "Mar\xEDa, recoge mis pensamientos dispersos para la oraci\xF3n."],
+      pt: ["recolhimento", "Maria, re\xFAne os meus pensamentos dispersos para a ora\xE7\xE3o."]
+    }),
+    shrine("zeitoun", "Zeitoun", {
+      de: ["Licht", "Maria, zeig mir in dieser Nacht ein Zeichen der Hoffnung."],
+      pl: ["\u015Bwiat\u0142o", "Maryjo, uka\u017C mi tej nocy znak nadziei."],
+      en: ["light", "Mary, show me a sign of hope in the night."],
+      fr: ["la lumi\xE8re", "Marie, montre-moi dans la nuit un signe d\u2019esp\xE9rance."],
+      es: ["luz", "Mar\xEDa, mu\xE9strame en la noche una se\xF1al de esperanza."],
+      pt: ["luz", "Maria, mostra-me nesta noite um sinal de esperan\xE7a."]
+    }),
+    shrine("yama", "Yamoussoukro", {
+      de: ["Frieden", "Maria, segne die Menschen, die zwischen verfeindeten Nachbarn vermitteln."],
+      pl: ["pok\xF3j", "Maryjo, b\u0142ogos\u0142aw tym, kt\xF3rzy godz\u0105 zwa\u015Bnionych s\u0105siad\xF3w."],
+      en: ["peace", "Mary, bless those who bring feuding neighbours together."],
+      fr: ["la paix", "Marie, b\xE9nis ceux qui rapprochent des voisins en conflit."],
+      es: ["paz", "Mar\xEDa, bendice a quienes ayudan a reconciliar a vecinos enfrentados."],
+      pt: ["paz", "Maria, aben\xE7oa quem ajuda a reconciliar vizinhos em conflito."]
+    }),
+    shrine("kiwamir", "Kiwamirembe", {
+      de: ["Verst\xE4ndigung", "Maria, bewahre mich vor dem Wort, das den Streit neu entfacht."],
+      pl: ["porozumienie", "Maryjo, powstrzymaj mnie przed s\u0142owem, kt\xF3re na nowo rozpali sp\xF3r."],
+      en: ["understanding", "Mary, keep me from saying the word that would rekindle a quarrel."],
+      fr: ["le dialogue", "Marie, retiens le mot qui rallumerait la dispute."],
+      es: ["entendernos", "Mar\xEDa, ay\xFAdame a callar la palabra que reavivar\xEDa la pelea."],
+      pt: ["o di\xE1logo", "Maria, ajuda-me a calar a palavra que reacenderia a discuss\xE3o."]
+    }),
+    shrine("meryemana", "Meryem Ana Evi", {
+      de: ["Ruhe", "Maria, lass mich bei dir wie in einem stillen Haus ausruhen."],
+      pl: ["odpoczynek", "Maryjo, pozw\xF3l mi odpocz\u0105\u0107 przy Tobie jak w zaciszu domu."],
+      en: ["rest", "Mary, let me rest with you as in a quiet home."],
+      fr: ["le repos", "Marie, laisse-moi me reposer pr\xE8s de toi comme dans une maison paisible."],
+      es: ["descanso", "Mar\xEDa, d\xE9jame descansar contigo como en un hogar tranquilo."],
+      pt: ["descanso", "Maria, deixa-me descansar junto de ti como numa casa tranquila."]
+    }),
+    shrine("chiquin", "Chiquinquir\xE1", {
+      de: ["Erneuerung", "Maria, gib den verblassten Farben meines Glaubens neuen Glanz."],
+      pl: ["odnow\u0119", "Maryjo, przywr\xF3\u0107 blask wyblak\u0142ym barwom mojej wiary."],
+      en: ["renewal", "Mary, restore the faded colours of my faith."],
+      fr: ["le renouveau", "Marie, ravive les couleurs effac\xE9es de ma foi."],
+      es: ["renovaci\xF3n", "Mar\xEDa, devuelve el brillo a los colores apagados de mi fe."],
+      pt: ["renova\xE7\xE3o", "Maria, devolve o brilho \xE0s cores desbotadas da minha f\xE9."]
+    }),
+    shrine("lajas", "Las Lajas", {
+      de: ["Br\xFCcken", "Maria, hilf mir, die Kluft zwischen uns mit einem ersten Wort zu \xFCberbr\xFCcken."],
+      pl: ["mosty", "Maryjo, pom\xF3\u017C mi pierwszym s\u0142owem przerzuci\u0107 most nad tym, co nas dzieli."],
+      en: ["bridges", "Mary, help me bridge the distance between us with a first word."],
+      fr: ["b\xE2tir des ponts", "Marie, aide-moi \xE0 franchir d\u2019un premier mot la distance entre nous."],
+      es: ["tender puentes", "Mar\xEDa, ay\xFAdame a salvar con una palabra la distancia que nos separa."],
+      pt: ["criar pontes", "Maria, ajuda-me a vencer com uma palavra a dist\xE2ncia entre n\xF3s."]
+    }),
+    shrine("copacabana", "Copacabana", {
+      de: ["Geleit", "Maria, begleite alle, die heute auf dem Wasser unterwegs sind."],
+      pl: ["bezpieczn\u0105 drog\u0119", "Maryjo, miej w opiece wszystkich, kt\xF3rzy dzi\u015B p\u0142yn\u0105 po wodzie."],
+      en: ["safe passage", "Mary, watch over everyone travelling by water today."],
+      fr: ["traverser", "Marie, veille sur tous ceux qui naviguent aujourd\u2019hui."],
+      es: ["viajar", "Mar\xEDa, cuida de quienes hoy navegan."],
+      pt: ["viajar", "Maria, protege todos os que hoje navegam."]
+    }),
+    shrine("cartago", "Cartago", {
+      de: ["Demut", "Maria, lass mich das Kleine achten, an dem ich sonst vorbeigehe."],
+      pl: ["pokor\u0119", "Maryjo, naucz mnie ceni\u0107 to, co ma\u0142e i tak \u0142atwe do przeoczenia."],
+      en: ["humility", "Mary, help me cherish the little things I walk past each day."],
+      fr: ["l\u2019humilit\xE9", "Marie, apprends-moi \xE0 aimer les petites choses que je n\xE9glige."],
+      es: ["humildad", "Mar\xEDa, ens\xE9\xF1ame a apreciar lo peque\xF1o que suelo pasar por alto."],
+      pt: ["humildade", "Maria, ensina-me a valorizar as pequenas coisas que costumo ignorar."]
+    }),
+    shrine("quebec", "Cap-de-la-Madeleine", {
+      de: ["Treue", "Maria, hilf mir, auch morgen wieder zum Rosenkranz zu greifen."],
+      pl: ["wierno\u015B\u0107", "Maryjo, pom\xF3\u017C mi jutro zn\xF3w si\u0119gn\u0105\u0107 po r\xF3\u017Caniec."],
+      en: ["faithfulness", "Mary, help me pick up my rosary again tomorrow."],
+      fr: ["la fid\xE9lit\xE9", "Marie, aide-moi \xE0 reprendre mon chapelet demain."],
+      es: ["fidelidad", "Mar\xEDa, ay\xFAdame a volver a tomar el rosario ma\xF1ana."],
+      pt: ["fidelidade", "Maria, ajuda-me a pegar no ter\xE7o de novo amanh\xE3."]
+    }),
+    shrine("champion", "Champion \xB7 Wisconsin", {
+      de: ["Weitergeben", "Maria, gib mir einfache Worte, wenn ein Kind nach Gott fragt."],
+      pl: ["dzielenie si\u0119", "Maryjo, daj mi proste s\u0142owa, gdy dziecko pyta o Boga."],
+      en: ["sharing", "Mary, give me simple words when a child asks about God."],
+      fr: ["transmettre", "Marie, inspire-moi des mots simples quand un enfant m\u2019interroge sur Dieu."],
+      es: ["compartir", "Mar\xEDa, dame palabras sencillas cuando un ni\xF1o me pregunte por Dios."],
+      pt: ["partilhar", "Maria, d\xE1-me palavras simples quando uma crian\xE7a perguntar por Deus."]
+    }),
+    saint("francis", {
+      de: ["Franziskus", "Herr, zeig mir, wo ich heute den ersten Schritt zum Frieden tun kann."],
+      pl: ["z Franciszkiem", "Panie, poka\u017C mi, gdzie dzi\u015B mog\u0119 zrobi\u0107 pierwszy krok ku zgodzie."],
+      en: ["Francis", "Lord, show me where I can take the first step towards peace today."],
+      fr: ["Fran\xE7ois", "Seigneur, montre-moi o\xF9 faire le premier pas vers la paix."],
+      es: ["Francisco", "Se\xF1or, mu\xE9strame d\xF3nde puedo dar hoy el primer paso hacia la paz."],
+      pt: ["Francisco", "Senhor, mostra-me onde posso dar hoje o primeiro passo para a paz."]
+    }),
+    saint("clare", {
+      de: ["Klara von Assisi", "Jesus, lass mich in der Stille vor dir zur Ruhe kommen."],
+      pl: ["z Klar\u0105 z Asy\u017Cu", "Jezu, pozw\xF3l mi odpocz\u0105\u0107 w ciszy przed Tob\u0105."],
+      en: ["Clare of Assisi", "Jesus, let me rest in the silence of your presence."],
+      fr: ["Claire d\u2019Assise", "J\xE9sus, donne-moi de go\xFBter le silence en ta pr\xE9sence."],
+      es: ["Clara de As\xEDs", "Jes\xFAs, d\xE9jame descansar en silencio ante ti."],
+      pt: ["Clara de Assis", "Jesus, deixa-me descansar em sil\xEAncio na tua presen\xE7a."]
+    }),
+    saint("bernadette", {
+      de: ["Bernadette", "Herr, gib mir den Mut, auch dann die Wahrheit zu sagen, wenn mir keiner glaubt."],
+      pl: ["z Bernadet\u0105", "Panie, daj mi odwag\u0119 m\xF3wi\u0107 prawd\u0119, nawet gdy nikt mi nie wierzy."],
+      en: ["Bernadette", "Lord, give me courage to tell the truth even when no one believes me."],
+      fr: ["Bernadette", "Seigneur, aide-moi \xE0 dire la v\xE9rit\xE9 m\xEAme si personne ne me croit."],
+      es: ["Bernadette", "Se\xF1or, dame valor para decir la verdad aunque nadie me crea."],
+      pt: ["Bernadete", "Senhor, d\xE1-me coragem para dizer a verdade mesmo que ningu\xE9m acredite em mim."]
+    }),
+    saint("faustina", {
+      de: ["Faustina", "Jesus, ich vertraue dir auch das an, was ich mir selbst schwer vergeben kann."],
+      pl: ["z Faustyn\u0105", "Jezu, powierzam Ci tak\u017Ce to, czego trudno mi sobie wybaczy\u0107."],
+      en: ["Faustina", "Jesus, I entrust to you even what I find hard to forgive in myself."],
+      fr: ["Faustine", "J\xE9sus, je te confie m\xEAme ce que j\u2019ai du mal \xE0 me pardonner."],
+      es: ["Faustina", "Jes\xFAs, te conf\xEDo incluso lo que me cuesta perdonarme."],
+      pt: ["Faustina", "Jesus, confio a ti at\xE9 aquilo que me custa perdoar em mim."]
+    }),
+    saint("joseph", {
+      de: ["Josef", "Herr, segne die H\xE4nde, die Tag f\xFCr Tag f\xFCr andere arbeiten."],
+      pl: ["z J\xF3zefem", "Panie, b\u0142ogos\u0142aw d\u0142oniom, kt\xF3re ka\u017Cdego dnia pracuj\u0105 dla innych."],
+      en: ["Joseph", "Lord, bless the hands that work for others day after day."],
+      fr: ["Joseph", "Seigneur, b\xE9nis les mains qui travaillent chaque jour pour les autres."],
+      es: ["Jos\xE9", "Se\xF1or, bendice las manos que d\xEDa a d\xEDa trabajan por los dem\xE1s."],
+      pt: ["Jos\xE9", "Senhor, aben\xE7oa as m\xE3os que trabalham pelos outros todos os dias."]
+    }),
+    saint("therese", {
+      de: ["Th\xE9r\xE8se", "Jesus, zeig mir eine kleine Geste, die heute jemandem guttut."],
+      pl: ["z Teres\u0105 z Lisieux", "Jezu, podpowiedz mi drobny gest, kt\xF3ry dzi\u015B kogo\u015B ucieszy."],
+      en: ["Th\xE9r\xE8se", "Jesus, show me one small kindness I can offer today."],
+      fr: ["Th\xE9r\xE8se", "J\xE9sus, inspire-moi un petit geste qui fera du bien \xE0 quelqu\u2019un."],
+      es: ["Teresita", "Jes\xFAs, insp\xEDrame un peque\xF1o gesto que hoy alegre a alguien."],
+      pt: ["Teresinha", "Jesus, inspira-me um pequeno gesto que alegre algu\xE9m hoje."]
+    }),
+    saint("benedict", {
+      de: ["Benedikt", "Gott, gib meinem Tag einen guten Rhythmus von Arbeit und Gebet."],
+      pl: ["z Benedyktem", "Bo\u017Ce, nadaj mojemu dniu dobry rytm pracy i modlitwy."],
+      en: ["Benedict", "God, give my day a gentle rhythm of work and prayer."],
+      fr: ["Beno\xEEt", "Seigneur, donne \xE0 ma journ\xE9e un juste rythme de travail et de pri\xE8re."],
+      es: ["Benito", "Se\xF1or, ay\xFAdame a encontrar tiempo para el trabajo y la oraci\xF3n."],
+      pt: ["Bento", "Senhor, ajuda-me a encontrar tempo para o trabalho e a ora\xE7\xE3o."]
+    }),
+    saint("hildegard", {
+      de: ["Hildegard", "Sch\xF6pfer, lass mich im kleinsten Blatt deine Lebenskraft erkennen."],
+      pl: ["z Hildegard\u0105", "Stw\xF3rco, daj mi dostrzec Twoj\u0105 \u017Cyciodajn\u0105 moc w najmniejszym li\u015Bciu."],
+      en: ["Hildegard", "Creator, let me see your life-giving power in the smallest leaf."],
+      fr: ["Hildegarde", "Cr\xE9ateur, fais-moi voir ta force de vie dans la plus petite feuille."],
+      es: ["Hildegarda", "Creador, d\xE9jame ver tu fuerza vital en la hoja m\xE1s peque\xF1a."],
+      pt: ["Hildegarda", "Criador, deixa-me ver a tua for\xE7a de vida na menor das folhas."]
+    }),
+    saint("anthony", {
+      de: ["Antonius", "Herr, hilf mir, den Menschen wiederzufinden, den ich aus den Augen verloren habe."],
+      pl: ["z Antonim", "Panie, pom\xF3\u017C mi odnowi\u0107 wi\u0119\u017A z kim\u015B, kogo od dawna nie widuj\u0119."],
+      en: ["Anthony", "Lord, help me reconnect with someone I have lost touch with."],
+      fr: ["Antoine", "Seigneur, aide-moi \xE0 retrouver une personne perdue de vue."],
+      es: ["Antonio", "Se\xF1or, ay\xFAdame a reencontrarme con alguien de quien me alej\xE9."],
+      pt: ["Ant\xF4nio", "Senhor, ajuda-me a reencontrar algu\xE9m de quem me afastei."]
+    }),
+    saint("dominic", {
+      de: ["Dominikus", "Jesus, lass mich beim Rosenkranz dein Leben mit Marias Augen sehen."],
+      pl: ["z Dominikiem", "Jezu, pozw\xF3l mi w r\xF3\u017Ca\u0144cu patrze\u0107 na Twoje \u017Cycie oczami Maryi."],
+      en: ["Dominic", "Jesus, as I pray the Rosary, let me see your life through Mary\u2019s eyes."],
+      fr: ["Dominique", "J\xE9sus, au fil du rosaire, fais-moi voir ta vie avec les yeux de Marie."],
+      es: ["Domingo", "Jes\xFAs, al rezar el rosario, d\xE9jame ver tu vida con los ojos de Mar\xEDa."],
+      pt: ["Domingos", "Jesus, ao rezar o ter\xE7o, deixa-me ver a tua vida com os olhos de Maria."]
+    }),
+    saint("bakhita", {
+      de: ["Bakhita", "Gott, \xF6ffne mir die Augen f\xFCr Menschen, denen die Freiheit genommen wird."],
+      pl: ["z Bakhit\u0105", "Bo\u017Ce, otw\xF3rz mi oczy na ludzi, kt\xF3rym odbiera si\u0119 wolno\u015B\u0107."],
+      en: ["Bakhita", "God, open my eyes to people whose freedom is taken from them."],
+      fr: ["Bakhita", "Seigneur, ouvre mes yeux sur ceux que l\u2019on prive de libert\xE9."],
+      es: ["Bakhita", "Dios m\xEDo, abre mis ojos a quienes se ven privados de libertad."],
+      pt: ["Bakhita", "Senhor, abre os meus olhos para quem perdeu a liberdade."]
+    }),
+    saint("charbel", {
+      de: ["Scharbel", "Herr, hilf mir, den L\xE4rm des Tages f\xFCr ein paar Atemz\xFCge loszulassen."],
+      pl: ["z Szarbelem", "Panie, pozw\xF3l mi na kilka oddech\xF3w zapomnie\u0107 o zgie\u0142ku dnia."],
+      en: ["Charbel", "Lord, let the noise of the day fall away for a few quiet breaths."],
+      fr: ["Charbel", "Seigneur, apaise le bruit du jour le temps de quelques respirations."],
+      es: ["Ch\xE1rbel", "Se\xF1or, acalla el ruido del d\xEDa mientras respiro en tu presencia."],
+      pt: ["Charbel", "Senhor, silencia o ru\xEDdo do dia enquanto respiro na tua presen\xE7a."]
+    }),
+    saint("peter", {
+      de: ["Petrus", "Jesus, reich mir die Hand, wenn mir der Mut ausgeht."],
+      pl: ["z Piotrem", "Jezu, podaj mi r\u0119k\u0119, gdy brakuje mi odwagi."],
+      en: ["Peter", "Jesus, reach out your hand when my courage fails."],
+      fr: ["Pierre", "J\xE9sus, tends-moi la main quand le courage me manque."],
+      es: ["Pedro", "Jes\xFAs, ti\xE9ndeme la mano cuando me falte valor."],
+      pt: ["Pedro", "Jesus, estende-me a m\xE3o quando me faltar coragem."]
+    }),
+    saint("paul", {
+      de: ["Paulus", "Herr, schenke mir ein Wort, das einem anderen Menschen Mut macht."],
+      pl: ["z Paw\u0142em", "Panie, daj mi s\u0142owo, kt\xF3rym dodam komu\u015B otuchy."],
+      en: ["Paul", "Lord, give me words that will lift someone\u2019s spirits."],
+      fr: ["Paul", "Seigneur, donne-moi un mot qui redonne courage \xE0 quelqu\u2019un."],
+      es: ["Pablo", "Se\xF1or, dame una palabra que pueda animar a alguien."],
+      pt: ["Paulo", "Senhor, d\xE1-me uma palavra que leve \xE2nimo a algu\xE9m."]
+    }),
+    saint("magdalene", {
+      de: ["Maria Magdalena", "Jesus, lass mich deine Stimme erkennen, wenn du mich beim Namen rufst."],
+      pl: ["z Mari\u0105 Magdalen\u0105", "Jezu, daj mi rozpozna\u0107 Tw\xF3j g\u0142os, gdy wo\u0142asz mnie po imieniu."],
+      en: ["Mary Magdalene", "Jesus, let me know your voice when you call me by name."],
+      fr: ["Marie Madeleine", "J\xE9sus, fais-moi reconna\xEEtre ta voix quand tu m\u2019appelles par mon nom."],
+      es: ["Mar\xEDa Magdalena", "Jes\xFAs, ay\xFAdame a reconocer tu voz cuando me llamas por mi nombre."],
+      pt: ["Maria Madalena", "Jesus, ajuda-me a reconhecer a tua voz quando me chamas pelo nome."]
+    }),
+    saint("rita", {
+      de: ["Rita", "Gott, ich lege dir ans Herz, wof\xFCr ich selbst keinen Ausweg sehe."],
+      pl: ["z Rit\u0105", "Bo\u017Ce, powierzam Ci spraw\u0119, w kt\xF3rej nie widz\u0119 wyj\u015Bcia."],
+      en: ["Rita", "God, I place in your hands the situation where I see no way forward."],
+      fr: ["Rita", "Seigneur, je te confie cette situation qui me para\xEEt sans issue."],
+      es: ["Rita", "Se\xF1or, pongo en tus manos esta situaci\xF3n en la que no veo salida."],
+      pt: ["Rita", "Senhor, entrego-te esta situa\xE7\xE3o em que n\xE3o vejo sa\xEDda."]
+    }),
+    saint("avila", {
+      de: ["Teresa von \xC1vila", "Jesus, lass mich mit dir sprechen wie mit einem vertrauten Freund."],
+      pl: ["z Teres\u0105 z \xC1vili", "Jezu, pozw\xF3l mi rozmawia\u0107 z Tob\u0105 jak z bliskim przyjacielem."],
+      en: ["Teresa of \xC1vila", "Jesus, let me speak to you as I would to a dear friend."],
+      fr: ["Th\xE9r\xE8se d\u2019Avila", "J\xE9sus, apprends-moi \xE0 te parler comme \xE0 un ami proche."],
+      es: ["Teresa de \xC1vila", "Jes\xFAs, ens\xE9\xF1ame a hablar contigo como con un amigo cercano."],
+      pt: ["Teresa de \xC1vila", "Jesus, ensina-me a falar contigo como com um amigo querido."]
+    }),
+    saint("augustine", {
+      de: ["Augustinus", "Gott, bei dir darf mein unruhiges Herz ausruhen."],
+      pl: ["z Augustynem", "Bo\u017Ce, przy Tobie moje niespokojne serce mo\u017Ce odpocz\u0105\u0107."],
+      en: ["Augustine", "God, let my restless heart find rest in you."],
+      fr: ["Augustin", "Seigneur, que mon c\u0153ur inquiet trouve en toi son repos."],
+      es: ["Agust\xEDn", "Se\xF1or, que mi coraz\xF3n inquieto encuentre descanso en ti."],
+      pt: ["Agostinho", "Senhor, que o meu cora\xE7\xE3o inquieto encontre descanso em ti."]
+    }),
+    saint("acutis", {
+      de: ["Carlo Acutis", "Jesus, erinnere mich beim Blick aufs Handy an die Stille vor dem Tabernakel."],
+      pl: ["z Carlem Acutisem", "Jezu, gdy patrz\u0119 na telefon, przypomnij mi cisz\u0119 przed tabernakulum."],
+      en: ["Carlo Acutis", "Jesus, when I look at my phone, remind me of the stillness before the tabernacle."],
+      fr: ["Carlo Acutis", "J\xE9sus, devant mon \xE9cran, rappelle-moi le silence du tabernacle."],
+      es: ["Carlo Acutis", "Jes\xFAs, al mirar el m\xF3vil, recu\xE9rdame el silencio ante el sagrario."],
+      pt: ["Carlo Acutis", "Jesus, ao olhar o celular, lembra-me do sil\xEAncio diante do sacr\xE1rio."]
+    }),
+    saint("jp2", {
+      de: ["Johannes Paul II", "Christus, hilf mir, dir die T\xFCr zu \xF6ffnen, vor der ich noch z\xF6gere."],
+      pl: ["z Janem Paw\u0142em II", "Chryste, pom\xF3\u017C mi otworzy\u0107 Ci drzwi, przy kt\xF3rych jeszcze si\u0119 waham."],
+      en: ["John Paul II", "Christ, help me open the door I still hesitate to unlock for you."],
+      fr: ["Jean-Paul II", "Christ, aide-moi \xE0 t\u2019ouvrir la porte que j\u2019h\xE9site encore \xE0 d\xE9verrouiller."],
+      es: ["Juan Pablo II", "Cristo, ay\xFAdame a abrirte la puerta que a\xFAn temo abrir."],
+      pt: ["Jo\xE3o Paulo II", "Cristo, ajuda-me a abrir a porta que ainda tenho medo de te abrir."]
+    }),
+    saint("bosco", {
+      de: ["Don Bosco", "Herr, schenk jedem Jugendlichen einen Menschen, der an ihn glaubt."],
+      pl: ["z Janem Bosko", "Panie, daj ka\u017Cdemu m\u0142odemu cz\u0142owiekowi kogo\u015B, kto w niego wierzy."],
+      en: ["Don Bosco", "Lord, give every young person someone who believes in them."],
+      fr: ["Don Bosco", "Seigneur, donne \xE0 chaque jeune quelqu\u2019un qui croit en lui."],
+      es: ["Don Bosco", "Se\xF1or, que cada joven tenga a alguien que crea en \xE9l."],
+      pt: ["Dom Bosco", "Senhor, d\xE1 a cada jovem algu\xE9m que acredite nele."]
+    }),
+    saint("pio", {
+      de: ["Pater Pio", "Jesus, gib mir den Mut, in der Beichte ehrlich auszusprechen, was mich belastet."],
+      pl: ["z Ojcem Pio", "Jezu, daj mi odwag\u0119 szczerze wyzna\u0107 na spowiedzi to, co mnie obci\u0105\u017Ca."],
+      en: ["Padre Pio", "Jesus, help me speak honestly in confession about what weighs on me."],
+      fr: ["Padre Pio", "J\xE9sus, donne-moi le courage de dire en confession ce qui me p\xE8se."],
+      es: ["el Padre P\xEDo", "Jes\xFAs, dame valor para decir en confesi\xF3n lo que me pesa."],
+      pt: ["Padre Pio", "Jesus, d\xE1-me coragem para dizer na confiss\xE3o o que me pesa."]
+    }),
+    saint("teresa", {
+      de: ["Mutter Teresa", "Jesus, lass mich dich in dem Menschen erkennen, an dem alle vorbeigehen."],
+      pl: ["z Matk\u0105 Teres\u0105", "Jezu, pozw\xF3l mi rozpozna\u0107 Ci\u0119 w cz\u0142owieku, kt\xF3rego wszyscy mijaj\u0105."],
+      en: ["Mother Teresa", "Jesus, let me recognise you in the person everyone walks past."],
+      fr: ["M\xE8re Teresa", "J\xE9sus, fais-moi te reconna\xEEtre en celui que tous ignorent."],
+      es: ["Madre Teresa", "Jes\xFAs, d\xE9jame reconocerte en la persona que todos pasan de largo."],
+      pt: ["Madre Teresa", "Jesus, faz-me reconhecer-te em quem todos ignoram."]
+    }),
+    saint("kolbe", {
+      de: ["Maximilian Kolbe", "Maria, hilf mir, mit dem, was ich schreibe, Hoffnung zu verbreiten."],
+      pl: ["z Maksymilianem Kolbem", "Maryjo, pom\xF3\u017C mi nie\u015B\u0107 nadziej\u0119 przez to, co pisz\u0119."],
+      en: ["Maximilian Kolbe", "Mary, let the words I write carry hope to others."],
+      fr: ["Maximilien Kolbe", "Marie, que mes \xE9crits portent l\u2019esp\xE9rance aux autres."],
+      es: ["Maximiliano Kolbe", "Mar\xEDa, que lo que escribo lleve esperanza a los dem\xE1s."],
+      pt: ["Maximiliano Kolbe", "Maria, que as minhas palavras escritas levem esperan\xE7a aos outros."]
+    }),
+    saint("kolbe41", {
+      de: ["Maximilian Kolbe", "Gott, im Gedenken an Auschwitz bitten wir um Mut, bedrohten Menschen beizustehen."],
+      pl: ["z Maksymilianem Kolbem", "Bo\u017Ce, pami\u0119taj\u0105c o Auschwitz, prosimy o odwag\u0119, by broni\u0107 zagro\u017Conych."],
+      en: ["Maximilian Kolbe", "God, as we remember Auschwitz, give us courage to stand by those in danger."],
+      fr: ["Maximilien Kolbe", "Seigneur, en m\xE9moire d\u2019Auschwitz, donne-nous le courage de d\xE9fendre les menac\xE9s."],
+      es: ["Maximiliano Kolbe", "Dios, al recordar Auschwitz, danos valor para defender a quienes corren peligro."],
+      pt: ["Maximiliano Kolbe", "Deus, ao recordar Auschwitz, d\xE1-nos coragem para defender quem corre perigo."]
+    }),
+    saint("nicholas", {
+      de: ["Nikolaus", "Herr, zeig mir, wem ich heute im Stillen eine Freude machen kann."],
+      pl: ["z Miko\u0142ajem", "Panie, poka\u017C mi, komu mog\u0119 dzi\u015B po cichu sprawi\u0107 rado\u015B\u0107."],
+      en: ["Nicholas", "Lord, show me someone I can surprise with a quiet gift today."],
+      fr: ["Nicolas", "Seigneur, montre-moi \xE0 qui faire un cadeau en secret aujourd\u2019hui."],
+      es: ["Nicol\xE1s", "Se\xF1or, mu\xE9strame a qui\xE9n puedo alegrar hoy con un regalo en secreto."],
+      pt: ["Nicolau", "Senhor, mostra-me a quem posso alegrar hoje com um presente em segredo."]
+    }),
+    saint("catherine", {
+      de: ["Katharina von Siena", "Herr, gib mir klare Worte, wenn der Friede eine mutige Stimme braucht."],
+      pl: ["z Katarzyn\u0105 ze Sieny", "Panie, daj mi jasne s\u0142owa, gdy pok\xF3j wymaga odwa\u017Cnego g\u0142osu."],
+      en: ["Catherine of Siena", "Lord, give me clear words when peace needs a courageous voice."],
+      fr: ["Catherine de Sienne", "Seigneur, donne-moi des mots justes quand la paix exige une voix courageuse."],
+      es: ["Catalina de Siena", "Se\xF1or, dame palabras claras cuando la paz necesite una voz valiente."],
+      pt: ["Catarina de Sena", "Senhor, d\xE1-me palavras claras quando a paz pedir uma voz corajosa."]
+    }),
+    saint("adalbert", {
+      de: ["Adalbert", "Jesus, lehre mich, deinen Namen in einer fremden Sprache auszusprechen."],
+      pl: ["z Wojciechem", "Jezu, naucz mnie wypowiada\u0107 Twoje imi\u0119 w obcym j\u0119zyku."],
+      en: ["Adalbert", "Jesus, teach me to speak your name in a language new to me."],
+      fr: ["Adalbert", "J\xE9sus, apprends-moi \xE0 dire ton nom dans une langue \xE9trang\xE8re."],
+      es: ["Adalberto", "Jes\xFAs, ens\xE9\xF1ame a pronunciar tu nombre en otra lengua."],
+      pt: ["Adalberto", "Jesus, ensina-me a dizer o teu nome em outra l\xEDngua."]
+    }),
+    saint("jadwiga", {
+      de: ["K\xF6nigin Hedwig", "Gott, lass mich meine M\xF6glichkeiten nutzen, damit andere lernen k\xF6nnen."],
+      pl: ["z Kr\xF3low\u0105 Jadwig\u0105", "Bo\u017Ce, pom\xF3\u017C mi dzieli\u0107 si\u0119 tym, co mam, by inni mogli si\u0119 uczy\u0107."],
+      en: ["Queen Jadwiga", "God, help me use what I have to give others a chance to learn."],
+      fr: ["Hedwige de Pologne", "Seigneur, que mes ressources permettent \xE0 d\u2019autres d\u2019\xE9tudier."],
+      es: ["Eduviges de Polonia", "Dios, ay\xFAdame a usar mis recursos para que otros puedan estudiar."],
+      pt: ["Edviges da Pol\xF4nia", "Deus, ajuda-me a usar o que tenho para que outros possam estudar."]
+    }),
+    saint("stanislaus", {
+      de: ["Stanislaus", "Herr, lass mich vor den M\xE4chtigen nicht schweigen, wenn Unrecht geschieht."],
+      pl: ["ze Stanis\u0142awem", "Panie, nie daj mi milcze\u0107 wobec mo\u017Cnych, gdy dzieje si\u0119 krzywda."],
+      en: ["Stanislaus", "Lord, help me speak up to those in power when I see injustice."],
+      fr: ["Stanislas", "Seigneur, aide-moi \xE0 d\xE9noncer l\u2019injustice devant les puissants."],
+      es: ["Estanislao", "Se\xF1or, que no calle ante los poderosos cuando vea una injusticia."],
+      pt: ["Estanislau", "Senhor, que eu n\xE3o me cale diante dos poderosos quando vir uma injusti\xE7a."]
+    }),
+    saint("aquinas", {
+      de: ["Thomas von Aquin", "Gott, schenk mir beim Lernen Geduld und beim Verstehen Demut."],
+      pl: ["z Tomaszem z Akwinu", "Bo\u017Ce, daj mi cierpliwo\u015B\u0107 w nauce i pokor\u0119, gdy zrozumiem."],
+      en: ["Thomas Aquinas", "God, give me patience as I study and humility when I understand."],
+      fr: ["Thomas d\u2019Aquin", "Seigneur, donne-moi la patience d\u2019\xE9tudier et l\u2019humilit\xE9 de comprendre."],
+      es: ["Tom\xE1s de Aquino", "Dios, dame paciencia al estudiar y humildad al comprender."],
+      pt: ["Tom\xE1s de Aquino", "Deus, d\xE1-me paci\xEAncia ao estudar e humildade ao compreender."]
+    }),
+    saint("albertus", {
+      de: ["Albert dem Gro\xDFen", "Sch\xF6pfer, lass mich deine Welt mit Neugier und Ehrfurcht erforschen."],
+      pl: ["z Albertem Wielkim", "Stw\xF3rco, daj mi poznawa\u0107 Tw\xF3j \u015Bwiat z ciekawo\u015Bci\u0105 i szacunkiem."],
+      en: ["Albert the Great", "Creator, let me explore your world with curiosity and reverence."],
+      fr: ["Albert le Grand", "Cr\xE9ateur, aide-moi \xE0 explorer ton monde avec curiosit\xE9 et respect."],
+      es: ["Alberto Magno", "Creador, ay\xFAdame a explorar tu mundo con curiosidad y respeto."],
+      pt: ["Alberto Magno", "Criador, ajuda-me a explorar o teu mundo com curiosidade e respeito."]
+    }),
+    saint("joan", {
+      de: ["Jeanne d\u2019Arc", "Herr, gib mir Mut, meinem Gewissen zu folgen, auch wenn ich allein bin."],
+      pl: ["z Joann\u0105 d\u2019Arc", "Panie, daj mi odwag\u0119 s\u0142ucha\u0107 sumienia, nawet gdy nikt mnie nie wspiera."],
+      en: ["Joan of Arc", "Lord, give me courage to follow my conscience even when I stand alone."],
+      fr: ["Jeanne d\u2019Arc", "Seigneur, donne-moi le courage de suivre ma conscience m\xEAme sans appui."],
+      es: ["Juana de Arco", "Se\xF1or, dame valor para seguir mi conciencia incluso sin apoyo."],
+      pt: ["Joana d\u2019Arc", "Senhor, d\xE1-me coragem para seguir a minha consci\xEAncia mesmo sem apoio."]
+    }),
+    saint("ignatius", {
+      de: ["Ignatius von Loyola", "Jesus, zeig mir am Abend, wann ich dir heute besonders nahe war."],
+      pl: ["z Ignacym Loyol\u0105", "Jezu, poka\u017C mi wieczorem, kiedy dzi\u015B by\u0142o mi najbli\u017Cej Ciebie."],
+      en: ["Ignatius of Loyola", "Jesus, show me tonight when I was closest to you today."],
+      fr: ["Ignace de Loyola", "J\xE9sus, montre-moi ce soir quand je me suis le plus approch\xE9 de toi."],
+      es: ["Ignacio de Loyola", "Jes\xFAs, mu\xE9strame esta noche cu\xE1ndo estuve hoy m\xE1s cerca de ti."],
+      pt: ["In\xE1cio de Loyola", "Jesus, mostra-me esta noite quando estive mais perto de ti hoje."]
+    }),
+    saint("vianney", {
+      de: ["Jean-Marie Vianney", "Jesus, st\xE4rke die Priester, die sich Zeit zum Zuh\xF6ren nehmen."],
+      pl: ["z Janem Vianneyem", "Jezu, umacniaj kap\u0142an\xF3w, kt\xF3rzy znajduj\u0105 czas, by s\u0142ucha\u0107."],
+      en: ["John Vianney", "Jesus, strengthen the priests who make time to listen."],
+      fr: ["le cur\xE9 d\u2019Ars", "J\xE9sus, soutiens les pr\xEAtres qui prennent le temps d\u2019\xE9couter."],
+      es: ["el cura de Ars", "Jes\xFAs, fortalece a los sacerdotes que dedican tiempo a escuchar."],
+      pt: ["o Cura d\u2019Ars", "Jesus, fortalece os sacerdotes que reservam tempo para escutar."]
+    }),
+    saint("gemma", {
+      de: ["Gemma Galgani", "Jesus, in deinem Leiden finde ich Platz f\xFCr meinen eigenen Schmerz."],
+      pl: ["z Gemm\u0105 Galgani", "Jezu, w Twojej m\u0119ce znajduj\u0119 miejsce na m\xF3j w\u0142asny b\xF3l."],
+      en: ["Gemma Galgani", "Jesus, in your suffering I find room for my own pain."],
+      fr: ["Gemma Galgani", "J\xE9sus, dans ta Passion je trouve une place pour ma propre douleur."],
+      es: ["Gema Galgani", "Jes\xFAs, en tu pasi\xF3n encuentro lugar para mi propio dolor."],
+      pt: ["Gema Galgani", "Jesus, na tua paix\xE3o encontro lugar para a minha dor."]
+    }),
+    saint("gabriel", {
+      de: ["Gabriel", "Schmerzensmutter, bleib bei den Eltern, die um ein Kind trauern."],
+      pl: ["z Gabrielem", "Matko Bolesna, b\u0105d\u017A przy rodzicach, kt\xF3rzy op\u0142akuj\u0105 dziecko."],
+      en: ["Gabriel", "Mother of Sorrows, stay with parents mourning a child."],
+      fr: ["Gabriel", "M\xE8re des douleurs, reste aupr\xE8s des parents qui pleurent un enfant."],
+      es: ["Gabriel", "Madre de los Dolores, acompa\xF1a a los padres que lloran a un hijo."],
+      pt: ["Gabriel", "M\xE3e das Dores, acompanha os pais que choram por um filho."]
+    }),
+    saint("neumann", {
+      de: ["Johannes Neumann", "Gott, schenk jedem Kind einen Ort, an dem es ohne Angst lernen kann."],
+      pl: ["z Janem Neumannem", "Bo\u017Ce, daj ka\u017Cdemu dziecku miejsce, gdzie mo\u017Ce uczy\u0107 si\u0119 bez l\u0119ku."],
+      en: ["John Neumann", "God, give every child a place to learn without fear."],
+      fr: ["Jean Neumann", "Seigneur, donne \xE0 chaque enfant un lieu o\xF9 apprendre sans peur."],
+      es: ["Juan Neumann", "Dios, da a cada ni\xF1o un lugar donde aprender sin miedo."],
+      pt: ["Jo\xE3o Neumann", "Deus, d\xE1 a cada crian\xE7a um lugar onde aprender sem medo."]
+    }),
+    saint("cabrini", {
+      de: ["Franziska Cabrini", "Herr, lass mich jemanden willkommen hei\xDFen, der erst gestern hier angekommen ist."],
+      pl: ["z Franciszk\u0105 Cabrini", "Panie, pom\xF3\u017C mi przyj\u0105\u0107 kogo\u015B, kto dopiero wczoraj tu przyby\u0142."],
+      en: ["Frances Cabrini", "Lord, help me welcome someone who only arrived here yesterday."],
+      fr: ["Fran\xE7oise Cabrini", "Seigneur, aide-moi \xE0 accueillir la personne arriv\xE9e ici hier seulement."],
+      es: ["Francisca Cabrini", "Se\xF1or, ay\xFAdame a recibir a quien acaba de llegar a este pa\xEDs."],
+      pt: ["Francisca Cabrini", "Senhor, ajuda-me a acolher quem acaba de chegar a este pa\xEDs."]
+    }),
+    saint("seton", {
+      de: ["Elisabeth Seton", "Gott, st\xE4rke alle, die nach einem Verlust ihre Kinder allein gro\xDFziehen."],
+      pl: ["z El\u017Cbiet\u0105 Seton", "Bo\u017Ce, wspieraj tych, kt\xF3rzy po stracie wsp\xF3\u0142ma\u0142\u017Conka sami wychowuj\u0105 dzieci."],
+      en: ["Elizabeth Seton", "God, strengthen those raising children alone after losing a spouse."],
+      fr: ["\xC9lisabeth Seton", "Seigneur, soutiens les parents qui \xE9l\xE8vent seuls leurs enfants apr\xE8s un deuil."],
+      es: ["Isabel Seton", "Dios, sost\xE9n a quienes cr\xEDan solos a sus hijos tras perder a su pareja."],
+      pt: ["Isabel Seton", "Deus, fortalece quem cria os filhos sem companhia ap\xF3s uma perda."]
+    }),
+    saint("stein", {
+      de: ["Edith Stein", "Gott, lass mich die Wahrheit auch dort suchen, wo sie mich ver\xE4ndert."],
+      pl: ["z Edyt\u0105 Stein", "Bo\u017Ce, pom\xF3\u017C mi szuka\u0107 prawdy, nawet gdy ona mnie zmienia."],
+      en: ["Edith Stein", "God, help me seek the truth even when it changes me."],
+      fr: ["\xC9dith Stein", "Seigneur, aide-moi \xE0 chercher la v\xE9rit\xE9 m\xEAme quand elle me transforme."],
+      es: ["Edith Stein", "Dios, ay\xFAdame a buscar la verdad aun cuando me transforme."],
+      pt: ["Edith Stein", "Deus, ajuda-me a buscar a verdade mesmo quando ela me transforma."]
+    }),
+    saint("chmiel", {
+      de: ["Bruder Albert", "Jesus, lass mich Brot und Zeit mit einem Menschen ohne Wohnung teilen."],
+      pl: ["z Bratem Albertem", "Jezu, pom\xF3\u017C mi dzieli\u0107 chleb i czas z osob\u0105 bez domu."],
+      en: ["Brother Albert", "Jesus, let me share bread and time with someone who has no home."],
+      fr: ["fr\xE8re Albert", "J\xE9sus, aide-moi \xE0 partager mon pain et mon temps avec une personne sans abri."],
+      es: ["el hermano Alberto", "Jes\xFAs, ay\xFAdame a compartir pan y tiempo con quien no tiene hogar."],
+      pt: ["o irm\xE3o Alberto", "Jesus, ajuda-me a partilhar p\xE3o e tempo com quem n\xE3o tem casa."]
+    }),
+    saint("raphael", {
+      de: ["Rafael Kalinowski", "Herr, lass im Gebet auch die Jahre fern der Heimat Frucht tragen."],
+      pl: ["z Rafa\u0142em Kalinowskim", "Panie, niech w modlitwie owocuj\u0105 nawet lata sp\u0119dzone z dala od ojczyzny."],
+      en: ["Raphael Kalinowski", "Lord, let even the years spent far from home bear fruit in prayer."],
+      fr: ["Rapha\xEBl Kalinowski", "Seigneur, que m\xEAme les ann\xE9es d\u2019exil portent du fruit dans la pri\xE8re."],
+      es: ["Rafael Kalinowski", "Se\xF1or, que hasta los a\xF1os de exilio den fruto en la oraci\xF3n."],
+      pt: ["Rafael Kalinowski", "Senhor, que at\xE9 os anos de ex\xEDlio deem fruto na ora\xE7\xE3o."]
+    }),
+    saint("lwanga", {
+      de: ["Karl Lwanga", "Gott, gib mir Entschlossenheit, junge Menschen vor \xDCbergriffen zu sch\xFCtzen."],
+      pl: ["z Karolem Lwang\u0105", "Bo\u017Ce, daj mi odwag\u0119 chroni\u0107 m\u0142odych ludzi przed krzywd\u0105."],
+      en: ["Charles Lwanga", "God, give me the resolve to protect young people from abuse."],
+      fr: ["Charles Lwanga", "Seigneur, donne-moi la force de prot\xE9ger les jeunes contre les abus."],
+      es: ["Carlos Lwanga", "Dios, dame firmeza para proteger a los j\xF3venes del abuso."],
+      pt: ["Carlos Lwanga", "Deus, d\xE1-me firmeza para proteger os jovens de abusos."]
+    }),
+    saint("porres", {
+      de: ["Martin de Porres", "Herr, lass mich auch die Arbeit gern tun, die niemand bemerkt."],
+      pl: ["z Marcinem de Porres", "Panie, pom\xF3\u017C mi z rado\u015Bci\u0105 wykona\u0107 prac\u0119, kt\xF3rej nikt nie zauwa\u017Cy."],
+      en: ["Martin de Porres", "Lord, help me do the unnoticed tasks with joy."],
+      fr: ["Martin de Porr\xE8s", "Seigneur, aide-moi \xE0 faire avec joie le travail que personne ne remarque."],
+      es: ["Mart\xEDn de Porres", "Se\xF1or, ay\xFAdame a hacer con alegr\xEDa las tareas que nadie nota."],
+      pt: ["Martinho de Porres", "Senhor, ajuda-me a fazer com alegria o trabalho que ningu\xE9m nota."]
+    }),
+    saint("couderc", {
+      de: ["Th\xE9r\xE8se Couderc", "Jesus, lass mich dir \xFCberlassen, was ich selbst nicht in der Hand habe."],
+      pl: ["z Teres\u0105 Couderc", "Jezu, pom\xF3\u017C mi odda\u0107 Ci to, na co nie mam wp\u0142ywu."],
+      en: ["Th\xE9r\xE8se Couderc", "Jesus, help me surrender to you what is beyond my control."],
+      fr: ["Th\xE9r\xE8se Couderc", "J\xE9sus, apprends-moi \xE0 te confier ce qui \xE9chappe \xE0 mon pouvoir."],
+      es: ["Teresa Couderc", "Jes\xFAs, ay\xFAdame a entregarte lo que no est\xE1 en mis manos."],
+      pt: ["Teresa Couderc", "Jesus, ajuda-me a entregar-te o que n\xE3o est\xE1 nas minhas m\xE3os."]
+    }),
+    saint("eymard", {
+      de: ["Peter Julian Eymard", "Jesus, ich bleibe einen Augenblick vor dir im Brot der Eucharistie."],
+      pl: ["z Piotrem Eymardem", "Jezu, zatrzymuj\u0119 si\u0119 na chwil\u0119 przed Tob\u0105 w Eucharystii."],
+      en: ["Peter Julian Eymard", "Jesus, I pause to adore you in the Eucharist."],
+      fr: ["Pierre-Julien Eymard", "J\xE9sus, je m\u2019arr\xEAte un instant pour t\u2019adorer dans l\u2019Eucharistie."],
+      es: ["Pedro Juli\xE1n Eymard", "Jes\xFAs, me detengo un momento para adorarte en la Eucarist\xEDa."],
+      pt: ["Pedro Juli\xE3o Eymard", "Jesus, paro um instante para te adorar na Eucaristia."]
+    }),
+    saint("goretti", {
+      de: ["Maria Goretti", "Gott, besch\xFCtze Kinder vor Gewalt und gib ihnen Menschen, die ihnen glauben."],
+      pl: ["z Mari\u0105 Goretti", "Bo\u017Ce, chro\u0144 dzieci przed przemoc\u0105 i daj im ludzi, kt\xF3rzy im uwierz\u0105."],
+      en: ["Maria Goretti", "God, protect children from violence and give them people who believe them."],
+      fr: ["Maria Goretti", "Seigneur, prot\xE8ge les enfants de la violence et donne-leur des adultes qui les croient."],
+      es: ["Mar\xEDa Goretti", "Dios, protege a los ni\xF1os de la violencia y dales personas que les crean."],
+      pt: ["Maria Goretti", "Deus, protege as crian\xE7as da viol\xEAncia e d\xE1-lhes pessoas que acreditem nelas."]
+    }),
+    saint("mazzarello", {
+      de: ["Maria Mazzarello", "Gott, lass jedes M\xE4dchen entdecken, was in ihm steckt."],
+      pl: ["z Mari\u0105 Mazzarello", "Bo\u017Ce, pom\xF3\u017C ka\u017Cdej dziewczynie odkry\u0107 jej talenty."],
+      en: ["Mary Mazzarello", "God, help every girl discover her gifts."],
+      fr: ["Marie Mazzarello", "Seigneur, aide chaque fille \xE0 d\xE9couvrir ses talents."],
+      es: ["Mar\xEDa Mazzarello", "Dios, ayuda a cada ni\xF1a a descubrir sus dones."],
+      pt: ["Maria Mazzarello", "Deus, ajuda cada menina a descobrir os seus dons."]
+    }),
+    saint("savio", {
+      de: ["Dominikus Savio", "Jesus, zeig mir auf dem Schulhof, wer noch einen Freund sucht."],
+      pl: ["z Dominikiem Savio", "Jezu, poka\u017C mi na szkolnym podw\xF3rku, kto potrzebuje przyjaciela."],
+      en: ["Dominic Savio", "Jesus, help me notice who needs a friend in the schoolyard."],
+      fr: ["Dominique Savio", "J\xE9sus, montre-moi qui cherche un ami dans la cour de r\xE9cr\xE9ation."],
+      es: ["Domingo Savio", "Jes\xFAs, mu\xE9strame qui\xE9n necesita un amigo en el patio del colegio."],
+      pt: ["Domingos S\xE1vio", "Jesus, mostra-me quem precisa de um amigo no p\xE1tio da escola."]
+    }),
+    saint("piusx", {
+      de: ["Pius X", "Jesus, begleite die Kinder, die dich zum ersten Mal in der Kommunion empfangen."],
+      pl: ["z Piusem X", "Jezu, b\u0105d\u017A z dzie\u0107mi, kt\xF3re przyjm\u0105 Ci\u0119 w Pierwszej Komunii \u015Awi\u0119tej."],
+      en: ["Pius X", "Jesus, be close to the children receiving you in their First Communion."],
+      fr: ["Pie X", "J\xE9sus, accompagne les enfants qui te re\xE7oivent pour la premi\xE8re fois \xE0 la communion."],
+      es: ["P\xEDo X", "Jes\xFAs, acompa\xF1a a los ni\xF1os que te reciben en su primera comuni\xF3n."],
+      pt: ["Pio X", "Jesus, acompanha as crian\xE7as que te recebem na primeira comunh\xE3o."]
+    }),
+    saint("claret", {
+      de: ["Antonius Claret", "Herr, lass ein Wort aus dem Evangelium heute durch mich weiterklingen."],
+      pl: ["z Antonim Claretem", "Panie, niech dzi\u015B przeze mnie zabrzmi s\u0142owo Ewangelii."],
+      en: ["Anthony Claret", "Lord, let a word of the Gospel echo through me today."],
+      fr: ["Antoine Claret", "Seigneur, fais r\xE9sonner par moi une parole de l\u2019\xC9vangile aujourd\u2019hui."],
+      es: ["Antonio Claret", "Se\xF1or, que hoy resuene en m\xED y en mis palabras tu Evangelio."],
+      pt: ["Ant\xF4nio Claret", "Senhor, que hoje uma palavra do Evangelho ecoe atrav\xE9s de mim."]
+    }),
+    saint("pallotti", {
+      de: ["Vinzenz Pallotti", "Jesus, zeig mir, welche Gabe ich in unserer Gemeinde einbringen kann."],
+      pl: ["z Wincentym Pallottim", "Jezu, poka\u017C mi, jakim darem mog\u0119 s\u0142u\u017Cy\u0107 w naszej parafii."],
+      en: ["Vincent Pallotti", "Jesus, show me which gift I can share with my parish."],
+      fr: ["Vincent Pallotti", "J\xE9sus, montre-moi quel don mettre au service de ma paroisse."],
+      es: ["Vicente Pallotti", "Jes\xFAs, mu\xE9strame qu\xE9 don puedo ofrecer a mi parroquia."],
+      pt: ["Vicente Pallotti", "Jesus, mostra-me que dom posso oferecer \xE0 minha par\xF3quia."]
+    }),
+    saint("bobola", {
+      de: ["Andreas Bobola", "Christus, f\xFChre getrennte Christen im Gebet zusammen."],
+      pl: ["z Andrzejem Bobol\u0105", "Chryste, zjednocz w modlitwie podzielonych chrze\u015Bcijan."],
+      en: ["Andrew Bobola", "Christ, bring divided Christians together in prayer."],
+      fr: ["Andr\xE9 Bobola", "Christ, rassemble dans la pri\xE8re les chr\xE9tiens divis\xE9s."],
+      es: ["Andr\xE9s Bobola", "Cristo, re\xFAne en oraci\xF3n a los cristianos divididos."],
+      pt: ["Andr\xE9 Bobola", "Cristo, re\xFAne em ora\xE7\xE3o os crist\xE3os divididos."]
+    }),
+    saint("kinga", {
+      de: ["Kinga", "Gott, beh\xFCte die Menschen, die tief unter der Erde arbeiten."],
+      pl: ["z King\u0105", "Bo\u017Ce, strze\u017C ludzi, kt\xF3rzy pracuj\u0105 g\u0142\u0119boko pod ziemi\u0105."],
+      en: ["Kinga", "God, watch over those who work deep underground."],
+      fr: ["Kinga", "Seigneur, veille sur ceux qui travaillent au fond des mines."],
+      es: ["Kinga", "Dios, cuida de quienes trabajan en las profundidades de la tierra."],
+      pt: ["Kinga", "Deus, protege quem trabalha nas profundezas da terra."]
+    }),
+    saint("frassati", {
+      de: ["Pier Giorgio Frassati", "Jesus, lass mich auf dem Weg zum Gipfel den Langsamsten nicht vergessen."],
+      pl: ["z Piotrem Jerzym Frassatim", "Jezu, w drodze na szczyt pom\xF3\u017C mi pami\u0119ta\u0107 o tych, kt\xF3rzy id\u0105 najwolniej."],
+      en: ["Pier Giorgio Frassati", "Jesus, on the way to the summit, keep me mindful of the slowest walker."],
+      fr: ["Pier Giorgio Frassati", "J\xE9sus, en montant au sommet, aide-moi \xE0 attendre ceux qui avancent moins vite."],
+      es: ["Pier Giorgio Frassati", "Jes\xFAs, camino de la cumbre, ay\xFAdame a esperar a quien va m\xE1s despacio."],
+      pt: ["Pier Giorgio Frassati", "Jesus, a caminho do cume, ajuda-me a esperar por quem anda mais devagar."]
+    }),
+    christ("jezus", {
+      de: ["Barmherzigkeit", "Jesus, durch dein Leiden erbarme dich unser und der ganzen Welt."],
+      pl: ["Mi\u0142osierdzie", "Jezu, przez swoj\u0105 m\u0119k\u0119 oka\u017C mi\u0142osierdzie nam i ca\u0142emu \u015Bwiatu."],
+      en: ["Divine Mercy", "Jesus, through your Passion, have mercy on us and on the whole world."],
+      fr: ["Mis\xE9ricorde", "J\xE9sus, par ta Passion, prends piti\xE9 de nous et du monde entier."],
+      es: ["Misericordia", "Jes\xFAs, por tu pasi\xF3n, ten misericordia de nosotros y del mundo entero."],
+      pt: ["Miseric\xF3rdia", "Jesus, pela tua paix\xE3o, tem miseric\xF3rdia de n\xF3s e do mundo inteiro."]
+    }),
+    christ("sacred", {
+      de: ["Heiliges Herz", "Herz Jesu, entz\xFCnde in mir Liebe, wo ich gleichg\xFCltig geworden bin."],
+      pl: ["\u015Awi\u0119te Serce", "Serce Jezusa, rozpal we mnie mi\u0142o\u015B\u0107 tam, gdzie pojawi\u0142a si\u0119 oboj\u0119tno\u015B\u0107."],
+      en: ["Sacred Heart", "Heart of Jesus, kindle love in me where I have grown indifferent."],
+      fr: ["Sacr\xE9-C\u0153ur", "C\u0153ur de J\xE9sus, ranime en moi l\u2019amour l\xE0 o\xF9 je suis devenu indiff\xE9rent."],
+      es: ["Sagrado Coraz\xF3n", "Coraz\xF3n de Jes\xFAs, enciende tu amor donde ha crecido mi indiferencia."],
+      pt: ["Sagrado Cora\xE7\xE3o", "Cora\xE7\xE3o de Jesus, acende o amor onde cresceu a minha indiferen\xE7a."]
+    }),
+    christ("blood", {
+      de: ["Kostbares Blut", "Jesus, durch dein vergossenes Blut befreie uns von der Last der Schuld."],
+      pl: ["Drogocenna Krew", "Jezu, przez przelan\u0105 Krew uwolnij nas od ci\u0119\u017Caru winy."],
+      en: ["Precious Blood", "Jesus, by the blood you shed, free us from the burden of guilt."],
+      fr: ["Pr\xE9cieux Sang", "J\xE9sus, par ton sang vers\xE9, d\xE9livre-nous du poids de nos fautes."],
+      es: ["Sangre preciosa", "Jes\xFAs, por tu sangre derramada, l\xEDbranos del peso de la culpa."],
+      pt: ["Sangue precioso", "Jesus, pelo sangue que derramaste, livra-nos do peso da culpa."]
+    }),
+    christ("holyname", {
+      de: ["Heiliger Name", "Jesus, dein Name sei mein Gebet, wenn mir jedes andere Wort fehlt."],
+      pl: ["\u015Awi\u0119te Imi\u0119", "Jezu, niech Twoje imi\u0119 b\u0119dzie moj\u0105 modlitw\u0105, gdy zabraknie innych s\u0142\xF3w."],
+      en: ["Holy Name", "Jesus, let your name be my prayer when no other words come."],
+      fr: ["Saint Nom", "J\xE9sus, que ton nom soit ma pri\xE8re quand les mots me manquent."],
+      es: ["Santo Nombre", "Jes\xFAs, que tu nombre sea mi oraci\xF3n cuando me falten las palabras."],
+      pt: ["Santo Nome", "Jesus, que teu nome seja minha ora\xE7\xE3o quando me faltarem palavras."]
+    }),
+    christ("king", {
+      de: ["Christus K\xF6nig", "Jesus, regiere in meinem Herzen und lehre mich zu dienen."],
+      pl: ["Chrystus Kr\xF3l", "Jezu, kr\xF3luj w moim sercu i ucz mnie s\u0142u\u017Cy\u0107."],
+      en: ["Christ the King", "Jesus, reign in my heart and teach me to serve."],
+      fr: ["Christ Roi", "J\xE9sus, r\xE8gne dans mon c\u0153ur et apprends-moi \xE0 servir."],
+      es: ["Cristo Rey", "Jes\xFAs, reina en mi coraz\xF3n y ens\xE9\xF1ame a servir."],
+      pt: ["Cristo Rei", "Jesus, reina no meu cora\xE7\xE3o e ensina-me a servir."]
+    }),
+    christ("peace", {
+      de: ["Friedensf\xFCrst", "Jesus, schenke den Menschen Frieden, die heute mit Angst einschlafen."],
+      pl: ["Ksi\u0105\u017C\u0119 Pokoju", "Jezu, daj pok\xF3j tym, kt\xF3rzy dzi\u015B zasypiaj\u0105 w l\u0119ku."],
+      en: ["Prince of Peace", "Jesus, give peace to those who fall asleep afraid tonight."],
+      fr: ["Prince de la paix", "J\xE9sus, donne la paix \xE0 ceux qui s\u2019endorment dans la peur ce soir."],
+      es: ["Pr\xEDncipe de la Paz", "Jes\xFAs, da paz a quienes esta noche se duermen con miedo."],
+      pt: ["Pr\xEDncipe da Paz", "Jesus, d\xE1 paz aos que adormecem com medo esta noite."]
+    }),
+    christ("shepherd", {
+      de: ["Guter Hirte", "Jesus, geh dem einen nach, den wir aus dem Blick verloren haben."],
+      pl: ["Dobry Pasterz", "Jezu, odszukaj tego, kogo stracili\u015Bmy z oczu."],
+      en: ["Good Shepherd", "Jesus, seek out the one we have lost sight of."],
+      fr: ["Bon Pasteur", "J\xE9sus, pars \xE0 la recherche de celui que nous avons perdu de vue."],
+      es: ["Buen Pastor", "Jes\xFAs, busca a quien hemos perdido de vista."],
+      pt: ["Bom Pastor", "Jesus, procura aquele que perdemos de vista."]
+    }),
+    christ("gethsemane", {
+      de: ["Am \xD6lberg", "Jesus, lass mich bei dir wachen, wenn Angst und Einsamkeit schwer auf mir liegen."],
+      pl: ["W Ogr\xF3jcu", "Jezu, pozw\xF3l mi czuwa\u0107 z Tob\u0105, gdy ci\u0105\u017Cy mi l\u0119k i samotno\u015B\u0107."],
+      en: ["Gethsemane", "Jesus, let me keep watch with you when fear and loneliness weigh on me."],
+      fr: ["\xC0 Geths\xE9mani", "J\xE9sus, laisse-moi veiller avec toi quand la peur et la solitude me p\xE8sent."],
+      es: ["En Getseman\xED", "Jes\xFAs, d\xE9jame velar contigo cuando me pesen el miedo y la soledad."],
+      pt: ["No Gets\xEAmani", "Jesus, deixa-me vigiar contigo quando o medo e a solid\xE3o pesarem sobre mim."]
+    }),
+    christ("eccehomo", {
+      de: ["Ecce Homo", "Jesus, du hast Spott ertragen. Lass mich die W\xFCrde der Gedem\xFCtigten sch\xFCtzen."],
+      pl: ["Ecce Homo", "Jezu wy\u015Bmiany, naucz mnie broni\u0107 godno\u015Bci poni\u017Canych."],
+      en: ["Ecce Homo", "Jesus, you endured mockery. Help me defend the dignity of those humiliated."],
+      fr: ["Ecce Homo", "J\xE9sus humili\xE9, apprends-moi \xE0 d\xE9fendre la dignit\xE9 de ceux que l\u2019on m\xE9prise."],
+      es: ["Ecce Homo", "Jes\xFAs, sufriste burlas. Ay\xFAdame a defender la dignidad de los humillados."],
+      pt: ["Ecce Homo", "Jesus, sofreste zombarias. Ajuda-me a defender a dignidade dos humilhados."]
+    }),
+    christ("cross", {
+      de: ["Kreuzweg", "Jesus, zeig mir, wessen Kreuz ich heute ein St\xFCck mittragen kann."],
+      pl: ["Droga krzy\u017Cowa", "Jezu, poka\u017C mi, komu mog\u0119 dzi\u015B pom\xF3c nie\u015B\u0107 krzy\u017C."],
+      en: ["Way of the Cross", "Jesus, show me whose cross I can help carry today."],
+      fr: ["Chemin de croix", "J\xE9sus, montre-moi qui je peux aider \xE0 porter sa croix aujourd\u2019hui."],
+      es: ["V\xEDa crucis", "Jes\xFAs, mu\xE9strame a qui\xE9n puedo ayudar hoy a llevar su cruz."],
+      pt: ["Via-sacra", "Jesus, mostra-me quem posso ajudar hoje a carregar a sua cruz."]
+    }),
+    christ("risen", {
+      de: ["Auferstehung", "Auferstandener Herr, lass mich auch am Grab eines geliebten Menschen hoffen."],
+      pl: ["Zmartwychwstanie", "Zmartwychwsta\u0142y Panie, daj mi nadziej\u0119 tak\u017Ce przy grobie bliskiej osoby."],
+      en: ["Resurrection", "Risen Lord, sustain my hope even at the grave of someone I love."],
+      fr: ["R\xE9surrection", "Seigneur ressuscit\xE9, garde mon esp\xE9rance devant la tombe d\u2019un \xEAtre aim\xE9."],
+      es: ["Resurrecci\xF3n", "Se\xF1or resucitado, sost\xE9n mi esperanza ante la tumba de un ser querido."],
+      pt: ["Ressurrei\xE7\xE3o", "Senhor ressuscitado, sustenta a minha esperan\xE7a junto ao t\xFAmulo de quem amo."]
+    }),
+    christ("ascension", {
+      de: ["Himmelfahrt", "Jesus, richte meinen Blick zum Himmel und meine Schritte zum N\xE4chsten."],
+      pl: ["Wniebowst\u0105pienie", "Jezu, skieruj m\xF3j wzrok ku niebu, a moje kroki ku bli\u017Aniemu."],
+      en: ["Ascension", "Jesus, turn my eyes towards heaven and my steps towards my neighbour."],
+      fr: ["Ascension", "J\xE9sus, tourne mes yeux vers le ciel et mes pas vers mon prochain."],
+      es: ["Ascensi\xF3n", "Jes\xFAs, dirige mi mirada al cielo y mis pasos al pr\xF3jimo."],
+      pt: ["Ascens\xE3o", "Jesus, dirige o meu olhar para o c\xE9u e os meus passos para o pr\xF3ximo."]
+    }),
+    christ("bread", {
+      de: ["Brot des Lebens", "Jesus, stille meinen Hunger nach dir und lass mich mein Brot teilen."],
+      pl: ["Chleb \u017Cycia", "Jezu, nasy\u0107 m\xF3j g\u0142\xF3d Ciebie i naucz mnie dzieli\u0107 si\u0119 chlebem."],
+      en: ["Bread of Life", "Jesus, satisfy my hunger for you and teach me to share my bread."],
+      fr: ["Pain de vie", "J\xE9sus, comble ma faim de toi et apprends-moi \xE0 partager mon pain."],
+      es: ["Pan de vida", "Jes\xFAs, sacia mi hambre de ti y ens\xE9\xF1ame a compartir el pan."],
+      pt: ["P\xE3o da vida", "Jesus, sacia a minha fome de ti e ensina-me a partilhar o p\xE3o."]
+    }),
+    christ("light", {
+      de: ["Licht der Welt", "Jesus, schenke mir genug Licht f\xFCr den n\xE4chsten Schritt."],
+      pl: ["\u015Awiat\u0142o\u015B\u0107 \u015Bwiata", "Jezu, daj mi tyle \u015Bwiat\u0142a, ile trzeba na nast\u0119pny krok."],
+      en: ["Light of the World", "Jesus, give me enough light for the next step."],
+      fr: ["Lumi\xE8re du monde", "J\xE9sus, donne-moi assez de lumi\xE8re pour le prochain pas."],
+      es: ["Luz del mundo", "Jes\xFAs, dame luz suficiente para el siguiente paso."],
+      pt: ["Luz do mundo", "Jesus, d\xE1-me luz suficiente para o pr\xF3ximo passo."]
+    }),
+    christ("teacher", {
+      de: ["Unser Lehrer", "Jesus, lass mich ein Wort aus deiner Lehre heute in die Tat umsetzen."],
+      pl: ["Nauczyciel", "Jezu, pom\xF3\u017C mi dzi\u015B wprowadzi\u0107 w \u017Cycie jedno z Twoich s\u0142\xF3w."],
+      en: ["Our Teacher", "Jesus, help me put one thing you taught into practice today."],
+      fr: ["Notre ma\xEEtre", "J\xE9sus, aide-moi \xE0 mettre en pratique une de tes paroles aujourd\u2019hui."],
+      es: ["Nuestro maestro", "Jes\xFAs, ay\xFAdame a poner hoy en pr\xE1ctica una de tus ense\xF1anzas."],
+      pt: ["Nosso mestre", "Jesus, ajuda-me a p\xF4r em pr\xE1tica hoje um dos teus ensinamentos."]
+    }),
+    christ("healer", {
+      de: ["Heiland", "Jesus, ber\xFChre in mir die Wunde, von der ich nur schwer sprechen kann."],
+      pl: ["Uzdrowiciel", "Jezu, dotknij we mnie rany, o kt\xF3rej tak trudno mi m\xF3wi\u0107."],
+      en: ["Healer", "Jesus, touch the wound I find hard to speak about."],
+      fr: ["Gu\xE9risseur", "J\xE9sus, touche en moi la blessure dont j\u2019ai du mal \xE0 parler."],
+      es: ["Sanador", "Jes\xFAs, toca en m\xED la herida de la que me cuesta hablar."],
+      pt: ["Aquele que cura", "Jesus, toca em mim a ferida de que me custa falar."]
+    }),
+    christ("nativity", {
+      de: ["In der Krippe", "Jesus, als Kind hast du dich uns anvertraut. Lehre uns, die Kleinsten zu sch\xFCtzen."],
+      pl: ["W \u017C\u0142\xF3bku", "Jezu, jako dziecko zaufa\u0142e\u015B ludziom. Naucz nas chroni\u0107 najmniejszych."],
+      en: ["In the manger", "Jesus, you came to us as a child. Teach us to protect the little ones."],
+      fr: ["Dans la cr\xE8che", "J\xE9sus, tu es venu enfant parmi nous. Apprends-nous \xE0 prot\xE9ger les petits."],
+      es: ["En el pesebre", "Jes\xFAs, viniste como ni\xF1o. Ens\xE9\xF1anos a cuidar de los m\xE1s peque\xF1os."],
+      pt: ["Na manjedoura", "Jesus, vieste como crian\xE7a. Ensina-nos a proteger os pequeninos."]
+    }),
+    christ("carpenter", {
+      de: ["In Nazaret", "Jesus, segne das Werk meiner H\xE4nde und die Menschen, denen es dient."],
+      pl: ["W Nazarecie", "Jezu, pob\u0142ogos\u0142aw prac\u0119 moich r\u0105k i tych, kt\xF3rym ona s\u0142u\u017Cy."],
+      en: ["In Nazareth", "Jesus, bless the work of my hands and the people it serves."],
+      fr: ["\xC0 Nazareth", "J\xE9sus, b\xE9nis le travail de mes mains et ceux \xE0 qui il profite."],
+      es: ["En Nazaret", "Jes\xFAs, bendice el trabajo de mis manos y a quienes sirve."],
+      pt: ["Em Nazar\xE9", "Jesus, aben\xE7oa o trabalho das minhas m\xE3os e aqueles a quem serve."]
+    }),
+    christ("baptism", {
+      de: ["Am Jordan", "Jesus, erinnere mich an die Taufe und daran, dass ich Gottes geliebtes Kind bin."],
+      pl: ["Nad Jordanem", "Jezu, przypomnij mi m\xF3j chrzest i to, \u017Ce jestem ukochanym dzieckiem Boga."],
+      en: ["At the Jordan", "Jesus, remind me of my baptism and that I am God\u2019s beloved child."],
+      fr: ["Au Jourdain", "J\xE9sus, rappelle-moi mon bapt\xEAme et que je suis l\u2019enfant bien-aim\xE9 de Dieu."],
+      es: ["En el Jord\xE1n", "Jes\xFAs, recu\xE9rdame mi bautismo y el amor que Dios me tiene como hijo suyo."],
+      pt: ["No Jord\xE3o", "Jesus, recorda-me o meu batismo e o amor de Deus por mim."]
+    }),
+    christ("priest", {
+      de: ["Ewiger Priester", "Jesus, trage unser Gebet vor den Vater, auch das unausgesprochene."],
+      pl: ["Wieczny Kap\u0142an", "Jezu, zanie\u015B Ojcu nasz\u0105 modlitw\u0119, tak\u017Ce t\u0119 niewypowiedzian\u0105."],
+      en: ["Eternal Priest", "Jesus, bring our prayers before the Father, even those we cannot voice."],
+      fr: ["Pr\xEAtre \xE9ternel", "J\xE9sus, porte au P\xE8re nos pri\xE8res, m\xEAme celles que nous ne savons pas dire."],
+      es: ["Sacerdote eterno", "Jes\xFAs, lleva al Padre nuestras oraciones, incluso las que no sabemos expresar."],
+      pt: ["Sacerdote eterno", "Jesus, leva ao Pai as nossas ora\xE7\xF5es, mesmo as que n\xE3o sabemos dizer."]
+    }),
+    christ("eucharist", {
+      de: ["Eucharistie", "Jesus, du schenkst dich uns am Altar. Mach uns zu einer Gemeinschaft."],
+      pl: ["Eucharystia", "Jezu, dajesz nam siebie przy o\u0142tarzu. Uczy\u0144 nas jedn\u0105 wsp\xF3lnot\u0105."],
+      en: ["Eucharist", "Jesus, you give yourself to us at the altar. Make us one community."],
+      fr: ["Eucharistie", "J\xE9sus, tu te donnes \xE0 nous \xE0 l\u2019autel. Fais de nous une seule communaut\xE9."],
+      es: ["Eucarist\xEDa", "Jes\xFAs, te entregas en el altar. Haz de nosotros una sola comunidad."],
+      pt: ["Eucaristia", "Jesus, tu te d\xE1s a n\xF3s no altar. Faz de n\xF3s uma s\xF3 comunidade."]
+    }),
+    christ("vine", {
+      de: ["Wahrer Weinstock", "Jesus, lass mich mit dir verbunden bleiben und Frucht bringen f\xFCr andere."],
+      pl: ["Winny krzew", "Jezu, pom\xF3\u017C mi trwa\u0107 w Tobie i wydawa\u0107 owoce dla innych."],
+      en: ["True Vine", "Jesus, keep me joined to you so my life bears fruit for others."],
+      fr: ["Vraie vigne", "J\xE9sus, que je demeure en toi et porte du fruit pour les autres."],
+      es: ["Vid verdadera", "Jes\xFAs, que permanezca unido a ti y d\xE9 fruto para los dem\xE1s."],
+      pt: ["Videira verdadeira", "Jesus, que eu permane\xE7a em ti e d\xEA fruto para os outros."]
+    }),
+    christ("comfort", {
+      de: ["Trost in der Not", "Jesus, setz dich zu mir in meiner Trauer, bis ich wieder aufatmen kann."],
+      pl: ["Pociecha w b\xF3lu", "Jezu, usi\u0105d\u017A przy mnie w smutku, a\u017C zn\xF3w odetchn\u0119 z ulg\u0105."],
+      en: ["Consolation", "Jesus, sit with me in my grief until I can breathe freely again."],
+      fr: ["Consolation", "J\xE9sus, reste aupr\xE8s de moi dans mon deuil jusqu\u2019\xE0 ce que je retrouve mon souffle."],
+      es: ["Consuelo", "Jes\xFAs, qu\xE9date conmigo en mi dolor hasta que pueda volver a respirar en paz."],
+      pt: ["Consolo", "Jesus, fica comigo na tristeza at\xE9 que eu possa respirar em paz."]
+    }),
+    christ("well", {
+      de: ["Quelle des Lebens", "Jesus, lass aus deiner Barmherzigkeit neues Leben in mir wachsen."],
+      pl: ["\u0179r\xF3d\u0142o \u017Cycia", "Jezu, niech z Twojego mi\u0142osierdzia zrodzi si\u0119 we mnie nowe \u017Cycie."],
+      en: ["Fountain of Life", "Jesus, let your mercy be the spring of new life in me."],
+      fr: ["Source de vie", "J\xE9sus, que ta mis\xE9ricorde soit en moi source de vie nouvelle."],
+      es: ["Fuente de vida", "Jes\xFAs, que tu misericordia sea en m\xED fuente de vida nueva."],
+      pt: ["Fonte da vida", "Jesus, que a tua miseric\xF3rdia seja em mim fonte de vida nova."]
+    }),
+    christ("pantocrat", {
+      de: ["Weltenherrscher", "Christus, in deine H\xE4nde lege ich die Welt und alles, was mir Sorgen macht."],
+      pl: ["Pantokrator", "Chryste, w Twoje r\u0119ce sk\u0142adam \u015Bwiat i wszystkie moje troski."],
+      en: ["Lord of all", "Christ, into your hands I place the world and all that troubles me."],
+      fr: ["Ma\xEEtre du monde", "Christ, je d\xE9pose entre tes mains le monde et tout ce qui m\u2019inqui\xE8te."],
+      es: ["Se\xF1or del mundo", "Cristo, pongo en tus manos el mundo y todo lo que me inquieta."],
+      pt: ["Senhor do mundo", "Cristo, entrego nas tuas m\xE3os o mundo e tudo o que me inquieta."]
+    })
   ];
 
   // src/hero.ts
-  var duration = 8e3;
-  var slides = journeys.flat();
-  function portraits(index) {
-    const motif = slides[index];
-    if (motif.place) return [motif];
-    const group = journeys[Math.floor(index / 6)];
-    const offset = index % 6 - 3;
-    return [2, 0, 1].map((delta) => group[3 + (offset + delta) % 3]);
+  var introMs = 3e3;
+  var prayerMs = 8e3;
+  function shuffle(values) {
+    for (let i = values.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [values[i], values[j]] = [values[j], values[i]];
+    }
+    return values;
+  }
+  function itinerary(previous = "") {
+    const saints = motifs.filter((entry) => entry.category === "saints");
+    const count = Math.floor(saints.length / 3);
+    const pools = shuffle([
+      motifs.filter((entry) => entry.category === "mary"),
+      saints,
+      motifs.filter((entry) => entry.category === "jesus")
+    ]);
+    const sets = pools.map((pool) => {
+      shuffle(pool);
+      if (pool[0].id === previous) pool.push(pool.shift());
+      const size = pool.length / count;
+      return Array.from({ length: count }, (_, i) => ({
+        group: pool.slice(Math.floor(i * size), Math.floor((i + 1) * size)),
+        graphic: Math.random() < 0.5
+      }));
+    });
+    const visits = [];
+    for (let pass = 0; pass < 2; pass++) {
+      if (pass) sets.forEach(shuffle);
+      for (let i = 0; i < count; i++) {
+        for (const set of sets) {
+          const batch = set[i];
+          const group = pass ? shuffle([...batch.group]) : batch.group;
+          const graphic = pass ? !batch.graphic : batch.graphic;
+          group.forEach((_, position) => visits.push({ group, position, graphic }));
+        }
+      }
+    }
+    return visits;
   }
   function element(tag, className) {
     const node = document.createElement(tag);
     node.className = className;
     return node;
   }
-  async function makeSlide(index, ring) {
-    const motif = slides[index];
+  async function prepare(visit, ring) {
+    const { group, graphic } = visit;
+    const category = group[0].category;
+    const windows = category === "saints";
     const panel = element("div", "sr-inside sr-slide");
     const copy3 = element("div", "sr-copy");
     const label = element("div", "sr-over");
+    const place = element("span", "sr-place");
     label.textContent = "Smart Rosary";
-    if (motif.place) {
-      const place = element("span", "sr-place");
-      place.textContent = motif.place;
-      label.append(place);
-    }
+    if (category === "mary") label.append(place);
     const title = document.createElement("h2");
     const emphasis = document.createElement("em");
     const prayer = document.createElement("p");
     copy3.append(label, title, prayer);
-    const art = element("div", motif.place ? "sr-product sr-shrine" : "sr-windows");
+    const art = element("div", windows ? "sr-windows" : category === "mary" ? "sr-product sr-shrine" : "sr-christ");
     art.setAttribute("aria-hidden", "true");
-    if (motif.place) art.append(ring.cloneNode(true));
+    if (category === "mary") art.append(ring.cloneNode(true));
     panel.append(copy3, art);
-    const images = portraits(index).map(({ id, zoom }) => {
-      const frame = element("div", "sr-portrait");
+    const frame = element("div", "sr-portrait");
+    if (!windows) art.append(frame);
+    const images = group.map(({ id }) => {
       const img = new Image();
       img.alt = "";
-      img.src = "design/hero/" + id + ".webp";
-      img.style.width = zoom + "%";
-      frame.append(img);
-      art.append(frame);
-      return img.decode();
+      img.src = "design/hero/" + id + (graphic ? "-graphic" : "") + ".webp";
+      if (windows) {
+        const arch = element("div", "sr-portrait");
+        arch.append(img);
+        art.append(arch);
+      } else frame.append(img);
+      return img;
     });
-    await Promise.all(images);
-    return {
-      panel,
-      translate(lang) {
-        const [word, line] = motif.text[lang];
-        emphasis.textContent = word + ".";
-        title.replaceChildren(headings[lang][motif.place ? 0 : 1] + " ", emphasis);
-        title.classList.toggle("sr-long", word.length >= 13);
-        prayer.textContent = line;
-      }
-    };
+    await Promise.all(images.map((img) => img.decode()));
+    let position = -1;
+    function show(index, language) {
+      const motif = group[index];
+      const [word, line] = motif.text[language];
+      place.textContent = motif.place ?? "";
+      emphasis.textContent = word + ".";
+      title.replaceChildren(headings[language][category] + " ", emphasis);
+      title.classList.toggle("sr-long", word.length >= 13);
+      title.classList.toggle("sr-longest", word.length >= 18);
+      title.classList.toggle("sr-extra-long", word.length > 21);
+      prayer.textContent = line;
+      if (position === index) return;
+      images.forEach((img, i) => {
+        if (windows) {
+          const offset = (i - index + group.length) % group.length;
+          img.parentElement.dataset.slot = offset === group.length - 1 ? "left" : ["center", "right", "back"][offset];
+        } else {
+          img.style.transform = "translateX(" + (i - index) * 100 + "%)";
+        }
+      });
+      position = index;
+    }
+    return { panel, group, show, translate: (lang) => show(position, lang) };
   }
   function initHero() {
     const hero = document.querySelector(".sr-hero");
@@ -720,6 +1555,12 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let language = "en";
     let current;
+    let previous = "";
+    try {
+      previous = sessionStorage.getItem("sr-first-motif") ?? "";
+    } catch {
+    }
+    let order = itinerary(previous);
     let next = 0;
     let timer;
     let inView = true;
@@ -739,22 +1580,35 @@
         return;
       }
       if (document.hidden || !inView) return;
-      const ready = makeSlide(next, ring).catch(() => void 0);
+      const visit = order[next];
+      const ready = current?.group === visit.group ? current : prepare(visit, ring).catch(() => void 0);
       timer = window.setTimeout(async () => {
         const slide = await ready;
         if (token !== generation) return;
-        next = (next + 1) % slides.length;
         if (slide) {
-          const previous = current?.panel;
-          (previous ?? original).classList.add("sr-away");
-          previous?.setAttribute("aria-hidden", "true");
-          slide.translate(language);
-          hero.append(slide.panel);
-          current = slide;
-          if (previous) window.setTimeout(() => previous.remove(), 1e3);
+          slide.show(visit.position, language);
+          if (slide !== current) {
+            const previousPanel = current?.panel;
+            (previousPanel ?? original).classList.add("sr-away");
+            previousPanel?.setAttribute("aria-hidden", "true");
+            if (!current) {
+              try {
+                sessionStorage.setItem("sr-first-motif", visit.group[visit.position].id);
+              } catch {
+              }
+            }
+            hero.append(slide.panel);
+            current = slide;
+            if (previousPanel) window.setTimeout(() => previousPanel.remove(), 1e3);
+          }
+        }
+        next++;
+        if (next === order.length) {
+          order = itinerary(visit.group[visit.position].id);
+          next = 0;
         }
         schedule();
-      }, duration);
+      }, current ? prayerMs : introMs);
     };
     document.addEventListener("visibilitychange", schedule);
     reduced.addEventListener("change", schedule);

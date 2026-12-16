@@ -393,30 +393,42 @@ async function featureExports(entry) {
   return runInNewContext(bundle.outputFiles[0].text+'\nfeature', {URL, URLSearchParams});
 }
 
-test('hero alternates shrines and saints with local artwork and a distinct prayer in every page language',async()=>{
-  const { journeys, headings } = await featureExports('hero-prayers');
-  const { portraits } = await featureExports('hero');
+test('hero covers every local image with one distinct prayer per subject in each language',async()=>{
+  const { motifs, headings } = await featureExports('hero-prayers');
   const page = readFileSync('dist/index.html','utf8');
   const languages = [...page.matchAll(/<option value="([a-z]{2})"/g)].map(m=>m[1]).sort();
   assert.deepEqual(Object.keys(headings).sort(), languages);
-  const slides = journeys.flat();
-  assert.equal(new Set(slides.map(s=>s.id)).size, slides.length);
+  const assets = [...motifs].flatMap(({id})=>[id+'.webp',id+'-graphic.webp']);
+  assert.deepEqual(assets.sort(),readdirSync('dist/design/hero').sort());
   for (const lang of languages) {
-    const prayers = slides.map(s=>s.text[lang][1]);
+    const prayers = motifs.map(s=>s.text[lang][1]);
     assert.ok(prayers.every(line=>line.trim().length>0));
-    assert.equal(new Set(prayers).size, slides.length);
+    assert.ok(motifs.every(s=>s.text[lang][0].trim() && headings[lang][s.category]));
+    assert.equal(new Set(prayers).size, motifs.length);
   }
-  for (const [index,slide] of slides.entries()) {
-    assert.equal(Boolean(slide.place),index%6<3);
-    const art = portraits(index);
-    assert.equal(art.length,slide.place?1:3);
-    assert.equal(art[slide.place?0:1].id,slide.id);
-    if (!slide.place) {
-      const group = journeys[Math.floor(index/6)];
-      assert.deepEqual([...art].map(s=>s.id).sort(),[...group].slice(3).map(s=>s.id).sort());
+  for(const name of assets) assert.equal(readFileSync('dist/design/hero/'+name).toString('ascii',8,12),'WEBP');
+});
+
+test('shuffled rounds cover every motif once, with matching groups and complementary styles',async()=>{
+  const { itinerary } = await featureExports('hero');
+  const { motifs } = await featureExports('hero-prayers');
+  let first = '';
+  for(let trial=0; trial<20; trial++){
+    const visits = itinerary(first);
+    const seen = new Set();
+    assert.equal(visits.length,2*motifs.length);
+    assert.notEqual(visits[0].group[0].id,first);
+    first = visits[0].group[0].id;
+    for (const [i,{group,position,graphic}] of visits.entries()) {
+      const {category,id} = group[position];
+      assert.ok(group.every(entry=>entry.category===category));
+      if(category==='saints') assert.ok(group.length>=3 && group.length<=4);
+      if(position) assert.equal(group,visits[i-1].group);
+      else if(i) assert.notEqual(category,visits[i-1].group[0].category);
+      seen.add(id+graphic);
     }
-    const file = readFileSync('dist/design/hero/'+slide.id+'.webp');
-    assert.equal(file.toString('ascii',8,12),'WEBP');
+    assert.equal(seen.size,visits.length);
+    assert.equal(new Set(visits.slice(0,motifs.length).map(v=>v.group[v.position].id)).size,motifs.length);
   }
 });
 

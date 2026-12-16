@@ -20,7 +20,7 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 
 The project license applies only to original material for which the contributors can grant rights. Third-party components, embedded art, fonts, model outputs and separately licensed files retain their original terms. This inventory does not grant rights to them.
 
-The banner uses WebP versions of the 466 px illustrations from [Smart Rosary Wallpapers](https://github.com/drlechk/smartrosary-wallpaper) in `design/hero/`. Its short prayers are original texts, not attributed quotations.
+The banner uses WebP versions of the painted and graphic 466 px illustrations by SmartRosary and its contributors from [Smart Rosary Wallpapers](https://github.com/drlechk/smartrosary-wallpaper) in `design/hero/`. Its short prayers draw on the [Litany of the Sacred Heart](https://www.usccb.org/prayers/litany-sacred-heart-jesus), [Litany of the Most Precious Blood](https://www.usccb.org/prayers/litany-most-precious-blood), [Litany of the Holy Name](https://www.usccb.org/prayers/litany-holy-name-jesus) and [Chaplet of Divine Mercy](https://www.usccb.org/prayers/how-pray-chaplet-divine-mercy).
 
 ## Web toolchain
 

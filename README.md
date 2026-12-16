@@ -89,6 +89,12 @@ python3 -m http.server 8080 --directory dist
 
 Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry for direct source hosting. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. CI uploads the static web artifact. The existing hosting configuration remains independent of this workflow.
 
+## Landing page banner
+
+The welcome emblem stays for three seconds. The following eight-second views alternate between groups of Marian sites, saints and images of Jesus. Each subject leads once before the second pass shows the other illustration style. The banner pauses off screen and keeps the welcome view when reduced motion is enabled.
+
+Run `node scripts/sync-hero.mjs --check` to compare the six-language entries in `src/hero-prayers.ts` with the 466 px catalog in `../smartrosary-wallpaper`. Add localized titles and prayers for new subjects, then run `node scripts/sync-hero.mjs` with `cwebp` installed to import both styles. Run `npm run compile`, `npm run build` and `npm test` before publishing.
+
 ## License and credits
 
 Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).
