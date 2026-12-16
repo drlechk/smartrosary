@@ -200,8 +200,12 @@ function browse(lang:Language,initial=0){
   const t=strings[lang];
   const {dialog}=popup('sr-browse',t.title,t.close);
   const tools=create(dialog,'div','sr-filters');
-  const search=create(tools,'input');
+  const search=create(create(tools,'label','sr-wall-search'),'input');
   search.type='search';
+  search.enterKeyHint='search';
+  search.onkeydown=event=>{
+    if(event.key==='Enter' && !event.isComposing) search.blur();
+  };
   search.placeholder=t.search;
   search.setAttribute('aria-label',t.search);
   const styles=create(tools,'select');
@@ -255,6 +259,11 @@ function browse(lang:Language,initial=0){
       card.onclick=()=>view(results,i,t);
     });
     grid.scrollTop=0;
+    // On short screens the dialog itself scrolls below the sticky search bar.
+    if(dialog.scrollTop && results.length){
+      const overlap=tools.getBoundingClientRect().bottom-grid.getBoundingClientRect().top;
+      if(overlap>0) dialog.scrollTop-=overlap;
+    }
   }
   async function load(){
     action.hidden=true;

@@ -65,7 +65,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
   const images = group.map(({id}) => {
     const img = new Image();
     img.alt = '';
-    img.src = 'design/hero/' + id + '.webp';
+    img.src = 'design/hero/' + id + '.webp' + (category === 'mary' ? '?v=round-2' : '');
     if (windows) {
       const arch = element('div', 'sr-portrait');
       arch.append(img);
