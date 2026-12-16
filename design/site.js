@@ -350,32 +350,31 @@
       "sorrowful": "Schmerzhafte",
       "glorious": "Glorreiche",
       "jezus": "Barmherziger Jesus",
-      "acutis": "Carlo Acutis",
-      "jp2": "Johannes Paul II.",
-      "faustina": "Faustina Kowalska",
-      "bernadette": "Bernadette Soubirous",
-      "therese": "Th\xE9r\xE8se von Lisieux",
-      "bosco": "Don Bosco",
-      "pio": "Pater Pio",
-      "teresa": "Mutter Teresa",
-      "kolbe": "Maximilian Kolbe",
-      "kolbe41": "Maximilian Kolbe \xB7 Auschwitz",
-      "joseph": "Josef von Nazaret",
-      "peter": "Petrus",
-      "paul": "Paulus",
-      "magdalene": "Maria Magdalena",
-      "augustine": "Augustinus von Hippo",
-      "nicholas": "Nikolaus von Myra",
-      "benedict": "Benedikt von Nursia",
-      "francis": "Franz von Assisi",
-      "anthony": "Antonius von Padua",
-      "clare": "Klara von Assisi",
-      "catherine": "Katharina von Siena",
-      "avila": "Teresa von \xC1vila",
-      "adalbert": "Adalbert von Prag",
-      "jadwiga": "Hedwig von Polen",
-      "stanislaus": "Stanislaus von Krakau",
-      "zywyrozaniec": "Lebendiger Rosenkranz"
+      "acutis": "Hl. Carlo Acutis",
+      "jp2": "Hl. Johannes Paul II.",
+      "faustina": "Hl. Faustina Kowalska",
+      "bernadette": "Hl. Bernadette Soubirous",
+      "therese": "Hl. Th\xE9r\xE8se von Lisieux",
+      "bosco": "Hl. Don Bosco",
+      "pio": "Hl. Pater Pio",
+      "teresa": "Hl. Mutter Teresa",
+      "kolbe": "Hl. Maximilian Kolbe",
+      "kolbe41": "Hl. Maximilian Kolbe \xB7 Auschwitz",
+      "joseph": "Hl. Josef von Nazaret",
+      "peter": "Hl. Petrus",
+      "paul": "Hl. Paulus",
+      "magdalene": "Hl. Maria Magdalena",
+      "augustine": "Hl. Augustinus von Hippo",
+      "nicholas": "Hl. Nikolaus von Myra",
+      "benedict": "Hl. Benedikt von Nursia",
+      "francis": "Hl. Franz von Assisi",
+      "anthony": "Hl. Antonius von Padua",
+      "clare": "Hl. Klara von Assisi",
+      "catherine": "Hl. Katharina von Siena",
+      "avila": "Hl. Teresa von \xC1vila",
+      "adalbert": "Hl. Adalbert von Prag",
+      "jadwiga": "Hl. Hedwig von Polen",
+      "stanislaus": "Hl. Stanislaus von Krakau"
     },
     "en": {
       "joyful": "Joyful",
@@ -383,32 +382,31 @@
       "sorrowful": "Sorrowful",
       "glorious": "Glorious",
       "jezus": "Divine Mercy",
-      "acutis": "Carlo Acutis",
-      "jp2": "John Paul II",
-      "faustina": "Faustina Kowalska",
-      "bernadette": "Bernadette Soubirous",
-      "therese": "Th\xE9r\xE8se of Lisieux",
-      "bosco": "John Bosco",
-      "pio": "Padre Pio",
-      "teresa": "Mother Teresa",
-      "kolbe": "Maximilian Kolbe",
-      "kolbe41": "Maximilian Kolbe \xB7 Auschwitz",
-      "joseph": "Joseph of Nazareth",
-      "peter": "Peter the Apostle",
-      "paul": "Paul the Apostle",
-      "magdalene": "Mary Magdalene",
-      "augustine": "Augustine of Hippo",
-      "nicholas": "Nicholas of Myra",
-      "benedict": "Benedict of Nursia",
-      "francis": "Francis of Assisi",
-      "anthony": "Anthony of Padua",
-      "clare": "Clare of Assisi",
-      "catherine": "Catherine of Siena",
-      "avila": "Teresa of \xC1vila",
-      "adalbert": "Adalbert of Prague",
-      "jadwiga": "Jadwiga of Poland",
-      "stanislaus": "Stanislaus of Krak\xF3w",
-      "zywyrozaniec": "Living Rosary"
+      "acutis": "St. Carlo Acutis",
+      "jp2": "St. John Paul II",
+      "faustina": "St. Faustina Kowalska",
+      "bernadette": "St. Bernadette Soubirous",
+      "therese": "St. Th\xE9r\xE8se of Lisieux",
+      "bosco": "St. John Bosco",
+      "pio": "St. Padre Pio",
+      "teresa": "St. Mother Teresa",
+      "kolbe": "St. Maximilian Kolbe",
+      "kolbe41": "St. Maximilian Kolbe \xB7 Auschwitz",
+      "joseph": "St. Joseph of Nazareth",
+      "peter": "St. Peter the Apostle",
+      "paul": "St. Paul the Apostle",
+      "magdalene": "St. Mary Magdalene",
+      "augustine": "St. Augustine of Hippo",
+      "nicholas": "St. Nicholas of Myra",
+      "benedict": "St. Benedict of Nursia",
+      "francis": "St. Francis of Assisi",
+      "anthony": "St. Anthony of Padua",
+      "clare": "St. Clare of Assisi",
+      "catherine": "St. Catherine of Siena",
+      "avila": "St. Teresa of \xC1vila",
+      "adalbert": "St. Adalbert of Prague",
+      "jadwiga": "St. Jadwiga of Poland",
+      "stanislaus": "St. Stanislaus of Krak\xF3w"
     },
     "pl": {
       "joyful": "Radosne",
@@ -416,32 +414,31 @@
       "sorrowful": "Bolesne",
       "glorious": "Chwalebne",
       "jezus": "Jezus Mi\u0142osierny",
-      "acutis": "Carlo Acutis",
-      "jp2": "Jan Pawe\u0142 II",
-      "faustina": "Faustyna Kowalska",
-      "bernadette": "Bernadetta Soubirous",
-      "therese": "Teresa z Lisieux",
-      "bosco": "Jan Bosko",
-      "pio": "Ojciec Pio",
-      "teresa": "Matka Teresa",
-      "kolbe": "Maksymilian Kolbe",
-      "kolbe41": "Maksymilian Kolbe \xB7 Auschwitz",
-      "joseph": "J\xF3zef z Nazaretu",
-      "peter": "Piotr Aposto\u0142",
-      "paul": "Pawe\u0142 Aposto\u0142",
-      "magdalene": "Maria Magdalena",
-      "augustine": "Augustyn z Hippony",
-      "nicholas": "Miko\u0142aj z Miry",
-      "benedict": "Benedykt z Nursji",
-      "francis": "Franciszek z Asy\u017Cu",
-      "anthony": "Antoni z Padwy",
-      "clare": "Klara z Asy\u017Cu",
-      "catherine": "Katarzyna ze Sieny",
-      "avila": "Teresa z \xC1vili",
-      "adalbert": "Wojciech",
-      "jadwiga": "Jadwiga Kr\xF3lowa",
-      "stanislaus": "Stanis\u0142aw ze Szczepanowa",
-      "zywyrozaniec": "\u017Bywy R\xF3\u017Caniec"
+      "acutis": "\u015Bw. Carlo Acutis",
+      "jp2": "\u015Bw. Jan Pawe\u0142 II",
+      "faustina": "\u015Bw. Faustyna Kowalska",
+      "bernadette": "\u015Bw. Bernadetta Soubirous",
+      "therese": "\u015Bw. Teresa z Lisieux",
+      "bosco": "\u015Bw. Jan Bosko",
+      "pio": "\u015Bw. Ojciec Pio",
+      "teresa": "\u015Bw. Matka Teresa",
+      "kolbe": "\u015Bw. Maksymilian Kolbe",
+      "kolbe41": "\u015Bw. Maksymilian Kolbe \xB7 Auschwitz",
+      "joseph": "\u015Bw. J\xF3zef z Nazaretu",
+      "peter": "\u015Bw. Piotr Aposto\u0142",
+      "paul": "\u015Bw. Pawe\u0142 Aposto\u0142",
+      "magdalene": "\u015Bw. Maria Magdalena",
+      "augustine": "\u015Bw. Augustyn z Hippony",
+      "nicholas": "\u015Bw. Miko\u0142aj z Miry",
+      "benedict": "\u015Bw. Benedykt z Nursji",
+      "francis": "\u015Bw. Franciszek z Asy\u017Cu",
+      "anthony": "\u015Bw. Antoni z Padwy",
+      "clare": "\u015Bw. Klara z Asy\u017Cu",
+      "catherine": "\u015Bw. Katarzyna ze Sieny",
+      "avila": "\u015Bw. Teresa z \xC1vili",
+      "adalbert": "\u015Bw. Wojciech",
+      "jadwiga": "\u015Bw. Jadwiga Kr\xF3lowa",
+      "stanislaus": "\u015Bw. Stanis\u0142aw ze Szczepanowa"
     },
     "fr": {
       "joyful": "Joyeux",
@@ -449,32 +446,31 @@
       "sorrowful": "Douloureux",
       "glorious": "Glorieux",
       "jezus": "J\xE9sus mis\xE9ricordieux",
-      "acutis": "Carlo Acutis",
-      "jp2": "Jean-Paul II",
-      "faustina": "Faustine Kowalska",
-      "bernadette": "Bernadette Soubirous",
-      "therese": "Th\xE9r\xE8se de Lisieux",
-      "bosco": "Jean Bosco",
-      "pio": "Padre Pio",
-      "teresa": "M\xE8re Teresa",
-      "kolbe": "Maximilien Kolbe",
-      "kolbe41": "Maximilien Kolbe \xB7 Auschwitz",
-      "joseph": "Joseph de Nazareth",
-      "peter": "Pierre ap\xF4tre",
-      "paul": "Paul ap\xF4tre",
-      "magdalene": "Marie Madeleine",
-      "augustine": "Augustin d\u2019Hippone",
-      "nicholas": "Nicolas de Myre",
-      "benedict": "Beno\xEEt de Nursie",
-      "francis": "Fran\xE7ois d\u2019Assise",
-      "anthony": "Antoine de Padoue",
-      "clare": "Claire d\u2019Assise",
-      "catherine": "Catherine de Sienne",
-      "avila": "Th\xE9r\xE8se d\u2019Avila",
-      "adalbert": "Adalbert de Prague",
-      "jadwiga": "Hedwige de Pologne",
-      "stanislaus": "Stanislas de Cracovie",
-      "zywyrozaniec": "Rosaire vivant"
+      "acutis": "St Carlo Acutis",
+      "jp2": "St Jean-Paul II",
+      "faustina": "Ste Faustine Kowalska",
+      "bernadette": "Ste Bernadette Soubirous",
+      "therese": "Ste Th\xE9r\xE8se de Lisieux",
+      "bosco": "St Jean Bosco",
+      "pio": "St Padre Pio",
+      "teresa": "Ste M\xE8re Teresa",
+      "kolbe": "St Maximilien Kolbe",
+      "kolbe41": "St Maximilien Kolbe \xB7 Auschwitz",
+      "joseph": "St Joseph de Nazareth",
+      "peter": "St Pierre ap\xF4tre",
+      "paul": "St Paul ap\xF4tre",
+      "magdalene": "Ste Marie Madeleine",
+      "augustine": "St Augustin d\u2019Hippone",
+      "nicholas": "St Nicolas de Myre",
+      "benedict": "St Beno\xEEt de Nursie",
+      "francis": "St Fran\xE7ois d\u2019Assise",
+      "anthony": "St Antoine de Padoue",
+      "clare": "Ste Claire d\u2019Assise",
+      "catherine": "Ste Catherine de Sienne",
+      "avila": "Ste Th\xE9r\xE8se d\u2019Avila",
+      "adalbert": "St Adalbert de Prague",
+      "jadwiga": "Ste Hedwige de Pologne",
+      "stanislaus": "St Stanislas de Cracovie"
     },
     "es": {
       "joyful": "Gozosos",
@@ -482,32 +478,31 @@
       "sorrowful": "Dolorosos",
       "glorious": "Gloriosos",
       "jezus": "Jes\xFAs misericordioso",
-      "acutis": "Carlo Acutis",
-      "jp2": "Juan Pablo II",
-      "faustina": "Faustina Kowalska",
-      "bernadette": "Bernadette Soubirous",
-      "therese": "Teresa de Lisieux",
-      "bosco": "Juan Bosco",
-      "pio": "Padre P\xEDo",
-      "teresa": "Madre Teresa",
-      "kolbe": "Maximiliano Kolbe",
-      "kolbe41": "Maximiliano Kolbe \xB7 Auschwitz",
-      "joseph": "Jos\xE9 de Nazaret",
-      "peter": "Pedro ap\xF3stol",
-      "paul": "Pablo ap\xF3stol",
-      "magdalene": "Mar\xEDa Magdalena",
-      "augustine": "Agust\xEDn de Hipona",
-      "nicholas": "Nicol\xE1s de Mira",
-      "benedict": "Benito de Nursia",
-      "francis": "Francisco de As\xEDs",
-      "anthony": "Antonio de Padua",
-      "clare": "Clara de As\xEDs",
-      "catherine": "Catalina de Siena",
-      "avila": "Teresa de \xC1vila",
-      "adalbert": "Adalberto de Praga",
-      "jadwiga": "Eduviges de Polonia",
-      "stanislaus": "Estanislao de Cracovia",
-      "zywyrozaniec": "Rosario vivo"
+      "acutis": "S. Carlo Acutis",
+      "jp2": "S. Juan Pablo II",
+      "faustina": "Sta. Faustina Kowalska",
+      "bernadette": "Sta. Bernadette Soubirous",
+      "therese": "Sta. Teresa de Lisieux",
+      "bosco": "S. Juan Bosco",
+      "pio": "S. Padre P\xEDo",
+      "teresa": "Sta. Madre Teresa",
+      "kolbe": "S. Maximiliano Kolbe",
+      "kolbe41": "S. Maximiliano Kolbe \xB7 Auschwitz",
+      "joseph": "S. Jos\xE9 de Nazaret",
+      "peter": "S. Pedro ap\xF3stol",
+      "paul": "S. Pablo ap\xF3stol",
+      "magdalene": "Sta. Mar\xEDa Magdalena",
+      "augustine": "S. Agust\xEDn de Hipona",
+      "nicholas": "S. Nicol\xE1s de Mira",
+      "benedict": "S. Benito de Nursia",
+      "francis": "S. Francisco de As\xEDs",
+      "anthony": "S. Antonio de Padua",
+      "clare": "Sta. Clara de As\xEDs",
+      "catherine": "Sta. Catalina de Siena",
+      "avila": "Sta. Teresa de \xC1vila",
+      "adalbert": "S. Adalberto de Praga",
+      "jadwiga": "Sta. Eduviges de Polonia",
+      "stanislaus": "S. Estanislao de Cracovia"
     },
     "pt": {
       "joyful": "Gozosos",
@@ -515,32 +510,31 @@
       "sorrowful": "Dolorosos",
       "glorious": "Gloriosos",
       "jezus": "Jesus misericordioso",
-      "acutis": "Carlo Acutis",
-      "jp2": "Jo\xE3o Paulo II",
-      "faustina": "Faustina Kowalska",
-      "bernadette": "Bernadette Soubirous",
-      "therese": "Teresa de Lisieux",
-      "bosco": "Jo\xE3o Bosco",
-      "pio": "Padre Pio",
-      "teresa": "Madre Teresa",
-      "kolbe": "Maximiliano Kolbe",
-      "kolbe41": "Maximiliano Kolbe \xB7 Auschwitz",
-      "joseph": "Jos\xE9 de Nazar\xE9",
-      "peter": "Pedro Ap\xF3stolo",
-      "paul": "Paulo Ap\xF3stolo",
-      "magdalene": "Maria Madalena",
-      "augustine": "Agostinho de Hipona",
-      "nicholas": "Nicolau de Mira",
-      "benedict": "Bento de N\xFArsia",
-      "francis": "Francisco de Assis",
-      "anthony": "Ant\xF3nio de P\xE1dua",
-      "clare": "Clara de Assis",
-      "catherine": "Catarina de Sena",
-      "avila": "Teresa de \xC1vila",
-      "adalbert": "Adalberto de Praga",
-      "jadwiga": "Jadwiga da Pol\xF3nia",
-      "stanislaus": "Estanislau de Crac\xF3via",
-      "zywyrozaniec": "Ros\xE1rio Vivo"
+      "acutis": "S. Carlo Acutis",
+      "jp2": "S. Jo\xE3o Paulo II",
+      "faustina": "Sta. Faustina Kowalska",
+      "bernadette": "Sta. Bernadette Soubirous",
+      "therese": "Sta. Teresa de Lisieux",
+      "bosco": "S. Jo\xE3o Bosco",
+      "pio": "S. Padre Pio",
+      "teresa": "Sta. Madre Teresa",
+      "kolbe": "S. Maximiliano Kolbe",
+      "kolbe41": "S. Maximiliano Kolbe \xB7 Auschwitz",
+      "joseph": "S. Jos\xE9 de Nazar\xE9",
+      "peter": "S. Pedro Ap\xF3stolo",
+      "paul": "S. Paulo Ap\xF3stolo",
+      "magdalene": "Sta. Maria Madalena",
+      "augustine": "S. Agostinho de Hipona",
+      "nicholas": "S. Nicolau de Mira",
+      "benedict": "S. Bento de N\xFArsia",
+      "francis": "S. Francisco de Assis",
+      "anthony": "S. Ant\xF3nio de P\xE1dua",
+      "clare": "Sta. Clara de Assis",
+      "catherine": "Sta. Catarina de Sena",
+      "avila": "Sta. Teresa de \xC1vila",
+      "adalbert": "S. Adalberto de Praga",
+      "jadwiga": "Sta. Jadwiga da Pol\xF3nia",
+      "stanislaus": "S. Estanislau de Crac\xF3via"
     }
   };
 
@@ -673,10 +667,10 @@
     const entries = /* @__PURE__ */ new Map();
     for (const size of sizes) {
       for (const row of data[size] ?? []) {
-        if (!/^[\w-]+$/.test(row.id) || typeof row.label !== "string") continue;
+        if (row.id === "zywyrozaniec" || !/^[\w-]+$/.test(row.id) || typeof row.label !== "string") continue;
         const address = new URL(row.url, base2);
         if (!address.href.startsWith(base2) || !address.pathname.endsWith(".png")) continue;
-        const item = entries.get(row.id) ?? { id: row.id, label: row.label, sources: {} };
+        const item = entries.get(row.id) ?? { id: row.id, label: row.label, category: row.category, name: row.name, names: row.names, sources: {} };
         item.sources[size] = address.href;
         entries.set(row.id, item);
       }
@@ -705,8 +699,8 @@
   function describe(entry, lang) {
     const id = entry.id.replace(/-graphic$/, "");
     const style = id === entry.id ? 1 : 2;
-    const category = id === "pmkdus" || id === "zywyrozaniec" ? 5 : places[id] ? 1 : id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : 4;
-    const title = places[id] ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
+    const category = id === "pmkdus" ? 5 : entry.category === "mary" || places[id] ? 1 : entry.category === "jesus" || id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : 4;
+    const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
     const t = strings[lang];
     const keywords = fold([
       title,
@@ -714,6 +708,7 @@
       entry.label,
       t.categories[category],
       t.styles[style],
+      ...Object.values(entry.names ?? {}),
       ...Object.values(names).map((list) => list[id])
     ].join(" "));
     return { ...entry, category, style, title, keywords };
@@ -799,8 +794,14 @@
     move(0);
     dialog.showModal();
   }
-  var catalog = [];
-  function browse(lang) {
+  var pending;
+  function getCatalog() {
+    return pending ??= loadGallery().then((items) => {
+      if (!items.length) pending = void 0;
+      return items;
+    });
+  }
+  function browse(lang, initial = 0) {
     const t = strings[lang];
     const { dialog } = popup("sr-browse", t.title, t.close);
     const tools = create(dialog, "div", "sr-filters");
@@ -812,9 +813,11 @@
     styles.setAttribute("aria-label", t.style);
     t.styles.forEach((s, i) => styles.add(new Option(s, String(i))));
     const tabs = create(dialog, "div", "sr-categories");
-    let category = 0;
+    let category = initial;
     const buttons = t.categories.map((label, i) => {
       const button = create(tabs, "button", "", label);
+      const badge = create(button, "b", "sr-count");
+      badge.setAttribute("aria-hidden", "true");
       button.onclick = () => {
         category = i;
         filter();
@@ -834,7 +837,13 @@
       if (!items.length) return;
       const words = fold(search.value.trim()).split(/\s+/);
       const style = Number(styles.value);
-      const results = items.filter((pic) => (!category || pic.category === category) && (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
+      const matches = items.filter((pic) => (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
+      buttons.forEach((button, i) => {
+        const n = i ? matches.filter((pic) => pic.category === i).length : matches.length;
+        button.querySelector("b").textContent = String(n);
+        button.setAttribute("aria-description", t.count + " \xB7 " + n);
+      });
+      const results = category ? matches.filter((pic) => pic.category === category) : matches;
       count.textContent = t.count + " \xB7 " + results.length;
       grid.hidden = !results.length;
       notice.hidden = !!results.length;
@@ -864,7 +873,7 @@
     async function load() {
       action.hidden = true;
       message.textContent = t.loading;
-      if (!catalog.length) catalog = await loadGallery();
+      const catalog = await getCatalog();
       if (!dialog.open) return;
       action.hidden = false;
       if (!catalog.length) {
@@ -887,11 +896,30 @@
   function initGallery() {
     const open = document.querySelector("#browse-wallpapers");
     if (!open) return;
+    const summary = create(open.parentElement, "div", "sr-counts");
+    open.before(summary);
+    const total = create(open, "b", "sr-count");
     translated((locale2) => {
       const lang = locale2 === "it" || locale2 === "la" ? "en" : locale2;
       open.querySelector("span").textContent = strings[lang].open;
       open.onclick = () => browse(lang);
       open.hidden = false;
+      void getCatalog().then((entries) => {
+        if (!entries.length) return;
+        const pictures = entries.map((e) => describe(e, lang));
+        total.textContent = String(pictures.length);
+        summary.replaceChildren();
+        strings[lang].categories.forEach((label, i) => {
+          if (!i) return;
+          const n = pictures.filter((pic) => pic.category === i).length;
+          if (!n) return;
+          const link = create(summary, "button", "", label);
+          link.type = "button";
+          link.setAttribute("aria-haspopup", "dialog");
+          create(link, "b", "sr-count", String(n));
+          link.onclick = () => browse(lang, i);
+        });
+      });
     });
   }
 
@@ -915,7 +943,7 @@
     const link = section.querySelector("a");
     const items = section.querySelectorAll("[data-motif]");
     const styles = section.querySelectorAll("[data-style]");
-    const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: "Carlo Acutis", jp2: pope, faustina: "Faustina Kowalska" };
+    const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: names[lang]?.acutis ?? "St. Carlo Acutis", jp2: names[lang]?.jp2 ?? "St. " + pope, faustina: names[lang]?.faustina ?? "St. Faustina Kowalska" };
     function render() {
       const current = section.dataset.selected || "lourdes";
       const mode = section.dataset.variant || "painted";

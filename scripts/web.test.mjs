@@ -431,15 +431,17 @@ test('browse-only gallery joins sizes without dropping single-format images and 
   const base='https://drlechk.github.io/smartrosary-web-installer/';
   const row=(id,size)=>({id,label:id,url:'wallpaper/gallery/'+size+'/'+id+'.png'});
   const entries=collectImages({
-    '240':[row('jp2','240'),row('zywyrozaniec','240'),{id:'bad',label:'',url:'https://example.org/a.png'}],
+    '240':[row('jp2','240'),row('zywyrozaniec','240'),{...row('akita','240'),category:'mary',name:'Akita'},{id:'bad',label:'',url:'https://example.org/a.png'}],
     '368x448':[row('jp2','368x448'),row('czestochowa-graphic','368x448')]
   },base);
   assert.equal(entries.length,3);
   assert.equal(Object.keys(entries[0].sources).length,2);
-  assert.equal(describe(entries[0],'de').title,'Johannes Paul II.');
+  assert.equal(describe(entries[0],'de').title,'Hl. Johannes Paul II.');
   assert.match(describe(entries[0],'en').keywords,/jan pawel ii/);
+  assert.equal(describe(entries[2],'fr').category,1);
+  assert.equal(describe({...entries[2],id:'frassati',category:'saints',names:{de:'Hl. Pier Giorgio Frassati'}},'de').title,'Hl. Pier Giorgio Frassati');
   assert.equal(describe(entries[1],'fr').style,2);
   assert.match(describe(entries[1],'de').keywords,/czestochowa/);
-  assert.equal(describe(entries[2],'pl').title,'Żywy Różaniec');
+  assert.equal(describe(entries[2],'pl').title,'Akita');
   assert.match(readFileSync('dist/index.html','utf8'),/id="browse-wallpapers"/);
 });

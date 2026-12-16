@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.39";
-window.SmartRosaryAppBuild = "40";
+window.SmartRosaryAppVersion = "v1.0.40";
+window.SmartRosaryAppBuild = "41";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.39.apk",
-  "size": "66.8 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.40.apk",
+  "size": "66.9 MiB",
   "buildDate": "2026-12-16",
-  "sha256": "de94d071077f922e4c6ab37575034a618f1212ddb025b67a5c3304bb369d5790"
+  "sha256": "8714f6204e0f3a40d04f8426403e9f0b264def3e3c2cee565f7713eecdf25504"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.40",
+  "date": "2026-12-16",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "Find Akita and Sheshan under Mary and Pier Giorgio Frassati under Saints. New images and categories come directly from the wallpaper catalog.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Unter „Maria“ findest du Akita und Sheshan, unter „Heilige“ Pier Giorgio Frassati. Neue Motive und ihre Kategorien kommen direkt aus dem Bilderkatalog."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "W kategorii Maryja znajdziesz Akitę i Sheshan, a wśród świętych Piotra Jerzego Frassatiego. Nowe obrazy i ich kategorie pochodzą bezpośrednio z katalogu tapet."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Retrouvez Akita et Sheshan dans la catégorie Marie et Pier Giorgio Frassati parmi les saints. Les images et leurs catégories proviennent directement du catalogue."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Encuentra Akita y Sheshan en la categoría María y a Pier Giorgio Frassati entre los santos. Las imágenes y sus categorías proceden directamente del catálogo."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Encontre Akita e Sheshan na categoria Maria e Pier Giorgio Frassati entre os santos. As imagens e as respetivas categorias vêm diretamente do catálogo."
+        }
+      }
+    },
+    {
+      "type": "Added",
+      "text": "The gallery downloads pictures as you browse and saves them for reuse on the same display format.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Die Galerie lädt die Bilder beim Durchblättern und speichert sie für das jeweilige Displayformat."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Galeria pobiera obrazy podczas przeglądania i zapisuje je dla danego formatu ekranu."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "La galerie charge les images au fil de la consultation et les conserve pour le format de votre écran."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "La galería descarga las imágenes a medida que las ves y las guarda para el formato de tu pantalla."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "A galeria transfere as imagens à medida que as vê e guarda-as para o formato do seu ecrã."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.39",
   "date": "2026-12-16",

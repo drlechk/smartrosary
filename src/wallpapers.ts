@@ -1,3 +1,4 @@
+import { names as catalogNames } from './gallery-names';
 const copy: Record<string, readonly [string,string,string,string,string,string,string]> = {
   de: ['Ein Bild für dein Gebet','Auf dem Weg nach Lourdes oder Fátima? Wähle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um Fürsprache bittest, kann dich sein Bild beim Beten begleiten.','Malerisch','Grafisch','Johannes Paul II.','Im Dashboard auswählen','Verbinde deinen Rosenkranz und öffne die Bildergalerie. Dort ist dein Motiv schon ausgewählt.'],
   pl: ['Obraz do Twojej modlitwy','Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako tło. Gdy prosisz świętego o wstawiennictwo, jego wizerunek może Ci towarzyszyć w modlitwie.','Malarskie','Graficzne','Jan Paweł II','Wybierz w panelu','Połącz różaniec i otwórz galerię tapet. Twój obraz będzie już zaznaczony.'],
@@ -18,7 +19,7 @@ export function wallpaperPreview(lang:string) {
   const link=section.querySelector('a')!;
   const items=section.querySelectorAll<HTMLButtonElement>('[data-motif]');
   const styles=section.querySelectorAll<HTMLButtonElement>('[data-style]');
-  const names:Record<string,string>={lourdes:'Lourdes',fatima:'Fátima',czestochowa:'Częstochowa',acutis:'Carlo Acutis',jp2:pope,faustina:'Faustina Kowalska'};
+  const names:Record<string,string>={lourdes:'Lourdes',fatima:'Fátima',czestochowa:'Częstochowa',acutis:catalogNames[lang]?.acutis ?? 'St. Carlo Acutis',jp2:catalogNames[lang]?.jp2 ?? 'St. '+pope,faustina:catalogNames[lang]?.faustina ?? 'St. Faustina Kowalska'};
   function render() {
     const current=section!.dataset.selected || 'lourdes';
     const mode=section!.dataset.variant || 'painted';

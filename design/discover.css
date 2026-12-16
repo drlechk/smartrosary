@@ -21,7 +21,7 @@ html[data-sr-theme="dark"] .sr-networks img {filter:brightness(1.35)}
 .sr-share [role=status] {color:var(--sr-muted);font-size:14px}
 #sr-copy-value {width:100%;font-size:16px}
 #browse-wallpapers {display:flex;order:4;align-self:center;color:var(--sr-blue);padding:10px 18px;margin:12px 0 5px}
-.sr-share :is(a,button):hover,.sr-gallery button:enabled:hover,#browse-wallpapers:hover {border-color:var(--sr-blue);color:var(--sr-blue)}
+.sr-share :is(a,button):hover,#browse-wallpapers:hover {border-color:var(--sr-blue);color:var(--sr-blue)}
 #sr-instagram-dialog a:last-child:hover {text-decoration:underline;text-underline-offset:4px}
 body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-gallery,#sr-instagram-dialog {
@@ -54,8 +54,8 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-categories {flex-wrap:wrap;gap:6px;justify-content:start;border-bottom:1px solid var(--sr-line)}
 .sr-categories button {padding:8px 15px;min-height:40px;border-radius:22px}
 .sr-categories span {margin-left:auto;color:var(--sr-muted);font-size:14px;font-weight:600}
-.sr-share [aria-pressed=true],.sr-categories [aria-pressed=true],.sr-share #ig-share,
-.sr-share [aria-pressed=true]:hover,.sr-categories [aria-pressed=true]:hover {
+.sr-share [aria-pressed=true],.sr-gallery .sr-categories button[aria-pressed=true],.sr-share #ig-share,
+.sr-share [aria-pressed=true]:hover,.sr-gallery .sr-categories button[aria-pressed=true]:hover {
   background:var(--sr-blue);border-color:var(--sr-blue);color:var(--sr-on)
 }
 .sr-wall-grid {
@@ -99,4 +99,13 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
   .sr-browse[open],.sr-view[open] {display:block;overflow:auto}
   .sr-wall-grid {overflow:visible}
   .sr-gallery .sr-pop-head {position:sticky;top:0;background:var(--sr-page);z-index:1}
+}
+
+.sr-counts {display:flex;order:3;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 2px}
+.sr-counts:empty,.sr-count:empty{display:none}
+.sr-wallpapers .sr-counts button {display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:18px;border:1px solid var(--sr-line);font-size:13px;color:var(--sr-ink);background:var(--sr-soft)}
+.sr-count {font-size:.85em;border-radius:16px;background:color-mix(in srgb,currentColor 10%,transparent);padding:2px 6px;font-weight:700;font-variant-numeric:tabular-nums}
+.sr-gallery .sr-categories button{gap:5px;padding-inline:10px}
+@media (hover:hover) and (pointer:fine) {
+  .sr-gallery button:enabled:not([aria-pressed=true]):hover,.sr-wallpapers .sr-counts button:hover {border-color:var(--sr-blue);color:var(--sr-blue)}
 }

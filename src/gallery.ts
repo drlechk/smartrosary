@@ -52,8 +52,9 @@ const places:Record<string,string> = {
 };
 const sizes=['368x448','466','448x368','240'] as const;
 type Size=typeof sizes[number];
-type Row={id:string,label:string,url:string};
-type Entry = {id:string, label:string, sources:Partial<Record<Size,string>>};
+type Metadata={category?:string,name?:string,names?:Record<string,string>};
+type Row=Metadata & {id:string,label:string,url:string};
+type Entry = Metadata & {id:string, label:string, sources:Partial<Record<Size,string>>};
 const installer='https://drlechk.github.io/smartrosary-web-installer/';
 const repository='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
 
@@ -61,10 +62,10 @@ export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
   const entries=new Map<string,Entry>();
   for (const size of sizes) {
     for(const row of data[size] ?? []) {
-      if (!/^[\w-]+$/.test(row.id) || typeof row.label!=='string') continue;
+      if (row.id==='zywyrozaniec' || !/^[\w-]+$/.test(row.id) || typeof row.label!=='string') continue;
       const address=new URL(row.url,base);
       if(!address.href.startsWith(base) || !address.pathname.endsWith('.png')) continue;
-      const item:Entry=entries.get(row.id) ?? {id:row.id,label:row.label,sources:{}};
+      const item:Entry=entries.get(row.id) ?? {id:row.id,label:row.label,category:row.category,name:row.name,names:row.names,sources:{}};
       item.sources[size]=address.href;
       entries.set(row.id,item);
     }
@@ -94,12 +95,12 @@ function fold(input:string) {
 export function describe(entry:Entry,lang:Language) {
   const id=entry.id.replace(/-graphic$/,'');
   const style=id===entry.id?1:2;
-  const category=id==='pmkdus'||id==='zywyrozaniec'?5:places[id]?1:id==='jezus'?2:
+  const category=id==='pmkdus'?5:entry.category==='mary'||places[id]?1:entry.category==='jesus'||id==='jezus'?2:
       ['joyful','luminous','sorrowful','glorious'].includes(id)?3:4;
-  const title=places[id] ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
+  const title=places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
   const t=strings[lang];
   const keywords=fold([title,id,entry.label,t.categories[category],t.styles[style],
-    ...Object.values(names).map(list=>list[id])].join(' '));
+    ...Object.values(entry.names??{}),...Object.values(names).map(list=>list[id])].join(' '));
   return {...entry,category,style,title,keywords};
 }
 type Picture=ReturnType<typeof describe>;
@@ -183,8 +184,14 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
   dialog.showModal();
 }
 
-let catalog:Entry[]=[];
-function browse(lang:Language){
+let pending:Promise<Entry[]>|undefined;
+function getCatalog(){
+  return pending ??= loadGallery().then(items=>{
+    if(!items.length)pending=undefined;
+    return items;
+  });
+}
+function browse(lang:Language,initial=0){
   const t=strings[lang];
   const {dialog}=popup('sr-browse',t.title,t.close);
   const tools=create(dialog,'div','sr-filters');
@@ -196,9 +203,11 @@ function browse(lang:Language){
   styles.setAttribute('aria-label',t.style);
   t.styles.forEach((s,i)=>styles.add(new Option(s,String(i))));
   const tabs=create(dialog,'div','sr-categories');
-  let category=0;
+  let category=initial;
   const buttons=t.categories.map((label,i)=>{
     const button=create(tabs,'button','',label);
+    const badge=create(button,'b','sr-count');
+    badge.setAttribute('aria-hidden','true');
     button.onclick=()=>{category=i;filter()};
     return button;
   });
@@ -215,8 +224,13 @@ function browse(lang:Language){
     if(!items.length)return;
     const words=fold(search.value.trim()).split(/\s+/);
     const style=Number(styles.value);
-    const results=items.filter(pic=>(!category||pic.category===category)&&(!style||pic.style===style)
-      &&words.every(word=>pic.keywords.includes(word)));
+    const matches=items.filter(pic=>(!style||pic.style===style)&&words.every(word=>pic.keywords.includes(word)));
+    buttons.forEach((button,i)=>{
+      const n=i?matches.filter(pic=>pic.category===i).length:matches.length;
+      button.querySelector('b')!.textContent=String(n);
+      button.setAttribute('aria-description',t.count+' · '+n);
+    });
+    const results=category?matches.filter(pic=>pic.category===category):matches;
     count.textContent=t.count+' · '+results.length;
     grid.hidden=!results.length;
     notice.hidden=!!results.length;
@@ -240,7 +254,7 @@ function browse(lang:Language){
   async function load(){
     action.hidden=true;
     message.textContent=t.loading;
-    if(!catalog.length)catalog=await loadGallery();
+    const catalog=await getCatalog();
     if(!dialog.open)return;
     action.hidden=false;
     if(!catalog.length){
@@ -265,10 +279,29 @@ function browse(lang:Language){
 export function initGallery(){
   const open=document.querySelector<HTMLButtonElement>('#browse-wallpapers');
   if(!open)return;
+  const summary=create(open.parentElement!,'div','sr-counts');
+  open.before(summary);
+  const total=create(open,'b','sr-count');
   translated(locale=>{
     const lang=locale==='it'||locale==='la'?'en':locale;
     open.querySelector('span')!.textContent=strings[lang].open;
     open.onclick=()=>browse(lang);
     open.hidden=false;
+    void getCatalog().then(entries=>{
+      if(!entries.length)return;
+      const pictures=entries.map(e=>describe(e,lang));
+      total.textContent=String(pictures.length);
+      summary.replaceChildren();
+      strings[lang].categories.forEach((label,i)=>{
+        if(!i)return;
+        const n=pictures.filter(pic=>pic.category===i).length;
+        if(!n)return;
+        const link=create(summary,'button','',label);
+        link.type='button';
+        link.setAttribute('aria-haspopup','dialog');
+        create(link,'b','sr-count',String(n));
+        link.onclick=()=>browse(lang,i);
+      });
+    });
   });
 }
