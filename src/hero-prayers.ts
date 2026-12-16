@@ -10,8 +10,21 @@ export const headings = {
 
 export type Language = keyof typeof headings;
 type Prayers = Record<Language, [emphasis: string, prayer: string, afterHeading?: ',']>;
-export type Motif = { id: string, category: keyof typeof headings.en, place?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
-const shrine = (id: string, place: string, text: Prayers): Motif => ({id, category:'mary', place, text});
+export type Motif = { id: string, category: keyof typeof headings.en, place?: string, country?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
+const shrine = (id: string, place: string, country: string, text: Prayers): Motif =>
+  ({id, category:'mary', place, country, text});
+
+const regions = new Map<Language, Intl.DisplayNames>();
+
+export function heroPlace(motif: Motif, lang: Language) {
+  if (!motif.place || !motif.country) return '';
+  let names = regions.get(lang);
+  if (!names) {
+    names = new Intl.DisplayNames(lang, {type: 'region'});
+    regions.set(lang, names);
+  }
+  return motif.place + ' · ' + names.of(motif.country);
+}
 const saint = (id: string, gender: 'm' | 'f', text: Prayers, blessed = false): Motif => ({id, category:'saints', gender, text, blessed});
 const christ = (id: string, text: Prayers): Motif => ({id, category:'jesus', text});
 
@@ -33,7 +46,7 @@ export function heroTitle(motif: Motif, lang: Language) {
 }
 
 export const motifs = [
-  shrine('pmkdus', 'PMK Düsseldorf', {
+  shrine('pmkdus', 'PMK Düsseldorf', 'DE', {
     de: ['Heimat', 'Maria, Königin der Polen im Ausland, lass uns in unserer Pfarrei füreinander da sein.'],
     pl: ['modlitwę za Polonię', 'Maryjo, Królowo Polonii Zagranicznej, pomóż nam tworzyć w naszej parafii dom dla każdego.'],
     en: ['belonging', 'Mary, Queen of Poles abroad, help us make our parish a home for everyone.'],
@@ -41,7 +54,7 @@ export const motifs = [
     es: ['acoger', 'María, Reina de los polacos en el extranjero, ayúdanos a hacer de nuestra parroquia un hogar para todos.'],
     pt: ['acolher', 'Maria, Rainha dos polacos no estrangeiro, ajuda-nos a fazer da nossa paróquia uma casa para todos.']
   }),
-  shrine('fatima', 'Fátima', {
+  shrine('fatima', 'Fátima', 'PT', {
     de: ['Hoffnung', 'Maria, lass aus jedem Ave Maria eine Bitte um Frieden werden.'],
     pl: ['nadzieję', 'Maryjo, niech każde Zdrowaś Maryjo będzie prośbą o pokój.'],
     en: ['hope', 'Mary, let every Hail Mary become a prayer for peace.'],
@@ -49,7 +62,7 @@ export const motifs = [
     es: ['esperanza', 'María, que cada avemaría sea una oración por la paz.'],
     pt: ['esperança', 'Maria, que cada ave-maria seja uma oração pela paz.']
   }),
-  shrine('guadalupe', 'Guadalupe', {
+  shrine('guadalupe', 'Guadalupe', 'MX', {
     de: ['Vertrauen', 'Maria, erinnere mich daran, dass ich bei dir geborgen bin.'],
     pl: ['ufność', 'Maryjo, przypomnij mi, że jestem pod Twoją opieką.'],
     en: ['trust', 'Mary, remind me that I am safe in your care.'],
@@ -57,7 +70,7 @@ export const motifs = [
     es: ['confianza', 'María, recuérdame que estoy bajo tu amparo.'],
     pt: ['confiança', 'Maria, lembra-me que estou sob a tua proteção.']
   }),
-  shrine('lourdes', 'Lourdes', {
+  shrine('lourdes', 'Lourdes', 'FR', {
     de: ['Stille', 'Maria, sei bei denen, die heute auf eine Diagnose warten.'],
     pl: ['ciszę', 'Maryjo, bądź przy tych, którzy dziś czekają na diagnozę.'],
     en: ['stillness', 'Mary, stay with those waiting for a diagnosis today.'],
@@ -65,7 +78,7 @@ export const motifs = [
     es: ['silencio', 'María, acompaña a quienes hoy esperan un diagnóstico.'],
     pt: ['silêncio', 'Maria, acompanha quem hoje espera um diagnóstico.']
   }),
-  shrine('czestochowa', 'Częstochowa', {
+  shrine('czestochowa', 'Częstochowa', 'PL', {
     de: ['Geborgenheit', 'Schwarze Madonna, nimm meine Familie unter deinen Schutz.'],
     pl: ['bliskość', 'Czarna Madonno, weź moją rodzinę pod swoją opiekę.'],
     en: ['comfort', 'Black Madonna, hold my family close and keep us safe.'],
@@ -73,7 +86,7 @@ export const motifs = [
     es: ['consuelo', 'Virgen Negra, acoge a mi familia bajo tu protección.'],
     pt: ['consolo', 'Virgem Negra, acolhe a minha família sob a tua proteção.']
   }),
-  shrine('mariazell', 'Mariazell', {
+  shrine('mariazell', 'Mariazell', 'AT', {
     de: ['Dankbarkeit', 'Maria, danke für die Menschen, die ein Stück Weg mit mir gehen.'],
     pl: ['wdzięczność', 'Maryjo, dziękuję za ludzi, którzy idą ze mną przez życie.'],
     en: ['gratitude', 'Mary, thank you for the people who walk beside me.'],
@@ -81,7 +94,7 @@ export const motifs = [
     es: ['dar gracias', 'María, gracias por quienes caminan a mi lado.'],
     pt: ['gratidão', 'Maria, agradeço por quem caminha ao meu lado.']
   }),
-  shrine('aparecida', 'Aparecida', {
+  shrine('aparecida', 'Aparecida', 'BR', {
     de: ['Zuversicht', 'Maria, steh denen bei, die heute mit leeren Händen heimkehren.'],
     pl: ['otuchę', 'Maryjo, bądź przy tych, którzy dziś wracają z pustymi rękami.'],
     en: ['courage', 'Mary, be with all who come home empty-handed today.'],
@@ -89,7 +102,7 @@ export const motifs = [
     es: ['ánimo', 'María, acompaña a quienes hoy vuelven a casa con las manos vacías.'],
     pt: ['ânimo', 'Maria, acompanha quem hoje volta para casa de mãos vazias.']
   }),
-  shrine('knock', 'Knock', {
+  shrine('knock', 'Knock', 'IE', {
     de: ['Nähe', 'Maria, bleib bei mir, wenn mir die Worte zum Beten fehlen.'],
     pl: ['obecność', 'Maryjo, zostań przy mnie, gdy brakuje mi słów do modlitwy.'],
     en: ['closeness', 'Mary, stay beside me when I cannot find the words to pray.'],
@@ -97,7 +110,7 @@ export const motifs = [
     es: ['cercanía', 'María, quédate conmigo cuando me falten palabras para rezar.'],
     pt: ['proximidade', 'Maria, fica comigo quando me faltarem palavras para rezar.']
   }),
-  shrine('gietrzwald', 'Gietrzwałd', {
+  shrine('gietrzwald', 'Gietrzwałd', 'PL', {
     de: ['Gebet', 'Maria, hilf mir, heute eine Perle lang ganz bei Jesus zu sein.'],
     pl: ['modlitwę', 'Maryjo, pomóż mi przy tym paciorku skupić się tylko na Jezusie.'],
     en: ['prayer', 'Mary, help me give Jesus my full attention for this one bead.'],
@@ -105,7 +118,7 @@ export const motifs = [
     es: ['oración', 'María, ayúdame a pensar solo en Jesús al pasar esta cuenta.'],
     pt: ['oração', 'Maria, ajuda-me a pensar só em Jesus ao passar esta conta do terço.']
   }),
-  shrine('loreto', 'Loreto', {
+  shrine('loreto', 'Loreto', 'IT', {
     de: ['Familie', 'Maria, lass an unserem Tisch immer Platz für einen Gast sein.'],
     pl: ['dom', 'Maryjo, niech przy naszym stole zawsze będzie miejsce dla gościa.'],
     en: ['home', 'Mary, may there always be room for a guest at our table.'],
@@ -113,7 +126,7 @@ export const motifs = [
     es: ['acoger', 'María, que siempre haya sitio para un invitado en nuestra mesa.'],
     pt: ['acolher', 'Maria, que sempre haja lugar para mais alguém à nossa mesa.']
   }),
-  shrine('montserrat', 'Montserrat', {
+  shrine('montserrat', 'Montserrat', 'ES', {
     de: ['Weitblick', 'Maria, lass mich über die Sorgen dieses Tages hinausblicken.'],
     pl: ['refleksję', 'Maryjo, pomóż mi spojrzeć dalej niż dzisiejsze troski.'],
     en: ['perspective', 'Mary, help me see beyond the worries of this day.'],
@@ -121,7 +134,7 @@ export const motifs = [
     es: ['mirar lejos', 'María, ayúdame a ver más allá de las preocupaciones de hoy.'],
     pt: ['olhar adiante', 'Maria, ajuda-me a ver além das preocupações de hoje.']
   }),
-  shrine('kibeho', 'Kibeho', {
+  shrine('kibeho', 'Kibeho', 'RW', {
     de: ['Versöhnung', 'Maria, gib mir den Mut, um Verzeihung zu bitten.'],
     pl: ['pojednanie', 'Maryjo, dodaj mi odwagi, by poprosić o przebaczenie.'],
     en: ['reconciliation', 'Mary, give me the courage to ask for forgiveness.'],
@@ -129,7 +142,7 @@ export const motifs = [
     es: ['reconciliación', 'María, dame la valentía de pedir perdón.'],
     pt: ['reconciliação', 'Maria, dá-me coragem para pedir perdão.']
   }),
-  shrine('velankanni', 'Velankanni', {
+  shrine('velankanni', 'Velankanni', 'IN', {
     de: ['Fürsorge', 'Maria, stärke alle, die diese Nacht an einem Krankenbett wachen.'],
     pl: ['troskę', 'Maryjo, umocnij tych, którzy tej nocy czuwają przy chorych.'],
     en: ['care', 'Mary, give strength to those keeping watch at a bedside tonight.'],
@@ -137,7 +150,7 @@ export const motifs = [
     es: ['cuidar', 'María, fortalece a quienes esta noche velan junto a un enfermo.'],
     pt: ['cuidar', 'Maria, fortalece quem passa esta noite à cabeceira de um doente.']
   }),
-  shrine('einsiedeln', 'Einsiedeln', {
+  shrine('einsiedeln', 'Einsiedeln', 'CH', {
     de: ['Einkehr', 'Maria, hilf mir zu hören, was im Alltag so leicht untergeht.'],
     pl: ['skupienie', 'Maryjo, pomóż mi usłyszeć to, co ginie w codziennym zgiełku.'],
     en: ['reflection', 'Mary, help me hear what the bustle of daily life drowns out.'],
@@ -145,7 +158,7 @@ export const motifs = [
     es: ['recogimiento', 'María, ayúdame a escuchar lo que el ruido de cada día oculta.'],
     pt: ['recolhimento', 'Maria, ajuda-me a ouvir o que o barulho do dia a dia abafa.']
   }),
-  shrine('banneux', 'Banneux', {
+  shrine('banneux', 'Banneux', 'BE', {
     de: ['Mitgefühl', 'Maria, zeig mir, wer heute meine Hilfe braucht und nicht darum bittet.'],
     pl: ['współczucie', 'Maryjo, pokaż mi, kto dziś potrzebuje pomocy, choć o nią nie prosi.'],
     en: ['compassion', 'Mary, show me who needs my help today but cannot ask.'],
@@ -153,7 +166,7 @@ export const motifs = [
     es: ['compasión', 'María, muéstrame quién necesita mi ayuda y no se atreve a pedirla.'],
     pt: ['compaixão', 'Maria, mostra-me quem precisa de ajuda e não ousa pedir.']
   }),
-  shrine('harissa', 'Harissa', {
+  shrine('harissa', 'Harissa', 'LB', {
     de: ['Frieden', 'Maria, breite deine Arme über die Familien im Libanon aus.'],
     pl: ['pokój', 'Maryjo, otocz ramionami rodziny w Libanie.'],
     en: ['peace', 'Mary, wrap your arms around the families of Lebanon.'],
@@ -161,7 +174,7 @@ export const motifs = [
     es: ['paz', 'María, abraza a las familias del Líbano.'],
     pt: ['paz', 'Maria, abraça as famílias do Líbano.']
   }),
-  shrine('lasalette', 'La Salette', {
+  shrine('lasalette', 'La Salette', 'FR', {
     de: ['Trost', 'Maria, weine mit denen, die ihre Trauer vor anderen verbergen.'],
     pl: ['pocieszenie', 'Maryjo, płacz z tymi, którzy ukrywają swój smutek przed innymi.'],
     en: ['solace', 'Mary, weep with those who hide their grief from others.'],
@@ -169,7 +182,7 @@ export const motifs = [
     es: ['consuelo', 'María, llora con quienes esconden su dolor a los demás.'],
     pt: ['consolo', 'Maria, chora com quem esconde a sua dor dos outros.']
   }),
-  shrine('vilnius', 'Vilnius', {
+  shrine('vilnius', 'Vilnius', 'LT', {
     de: ['Erbarmen', 'Maria, lass mich heute milder über andere urteilen.'],
     pl: ['miłosierdzie', 'Maryjo, pomóż mi dziś patrzeć na innych z większą łagodnością.'],
     en: ['mercy', 'Mary, help me judge others less harshly today.'],
@@ -177,7 +190,7 @@ export const motifs = [
     es: ['misericordia', 'María, ayúdame a mirar a los demás con más ternura.'],
     pt: ['misericórdia', 'Maria, ajuda-me a olhar para os outros com mais ternura.']
   }),
-  shrine('lujan', 'Luján', {
+  shrine('lujan', 'Luján', 'AR', {
     de: ['Aufbruch', 'Maria, begleite alle, die heute fern von zu Hause neu anfangen.'],
     pl: ['nowy początek', 'Maryjo, bądź z tymi, którzy dziś zaczynają od nowa daleko od domu.'],
     en: ['a fresh start', 'Mary, walk with those starting over far from home today.'],
@@ -185,7 +198,7 @@ export const motifs = [
     es: ['empezar', 'María, acompaña a quienes hoy empiezan de nuevo lejos de casa.'],
     pt: ['recomeçar', 'Maria, acompanha quem hoje recomeça a vida longe de casa.']
   }),
-  shrine('medjugorje', 'Međugorje', {
+  shrine('medjugorje', 'Međugorje', 'BA', {
     de: ['Umkehr', 'Maria, begleite mich auf dem Weg zurück zu deinem Sohn.'],
     pl: ['nawrócenie', 'Maryjo, prowadź mnie z powrotem do Twojego Syna.'],
     en: ['conversion', 'Mary, walk with me on my way back to your Son.'],
@@ -193,7 +206,7 @@ export const motifs = [
     es: ['conversión', 'María, acompáñame de vuelta a tu Hijo.'],
     pt: ['conversão', 'Maria, acompanha-me no caminho de volta ao teu Filho.']
   }),
-  shrine('neviges', 'Neviges', {
+  shrine('neviges', 'Neviges', 'DE', {
     de: ['Zuflucht', 'Maria, gib allen ein Dach, die heute vor verschlossenen Türen stehen.'],
     pl: ['schronienie', 'Maryjo, daj dach nad głową tym, którzy dziś zastali zamknięte drzwi.'],
     en: ['shelter', 'Mary, shelter those who have found every door closed today.'],
@@ -201,7 +214,7 @@ export const motifs = [
     es: ['refugio', 'María, cobija a quienes encuentran todas las puertas cerradas.'],
     pt: ['refúgio', 'Maria, abriga quem encontra todas as portas fechadas.']
   }),
-  shrine('elcobre', 'El Cobre', {
+  shrine('elcobre', 'El Cobre', 'CU', {
     de: ['Nächstenliebe', 'Maria, lass mich die Not meines Nachbarn sehen und handeln.'],
     pl: ['miłość bliźniego', 'Maryjo, pomóż mi dostrzec potrzebę sąsiada i przyjść z pomocą.'],
     en: ['charity', 'Mary, help me notice when my neighbour needs a hand and offer mine.'],
@@ -209,7 +222,7 @@ export const motifs = [
     es: ['caridad', 'María, ayúdame a ver la necesidad de mi vecino y a tenderle la mano.'],
     pt: ['caridade', 'Maria, ajuda-me a perceber quem precisa de uma mão e a estender a minha.']
   }),
-  shrine('lavang', 'La Vang', {
+  shrine('lavang', 'La Vang', 'VN', {
     de: ['Schutz', 'Maria, sei den Familien nahe, die auf der Flucht zusammenbleiben wollen.'],
     pl: ['opiekę', 'Maryjo, czuwaj nad rodzinami, które w drodze na uchodźstwo pragną być razem.'],
     en: ['protection', 'Mary, keep families together as they flee danger.'],
@@ -217,7 +230,7 @@ export const motifs = [
     es: ['protección', 'María, mantén unidas a las familias que huyen del peligro.'],
     pt: ['proteção', 'Maria, mantém unidas as famílias que fogem do perigo.']
   }),
-  shrine('manaoag', 'Manaoag', {
+  shrine('manaoag', 'Manaoag', 'PH', {
     de: ['Zuhören', 'Maria, hilf mir, einen leisen Ruf um Hilfe zu hören.'],
     pl: ['słuchanie', 'Maryjo, pomóż mi usłyszeć ciche wołanie o pomoc.'],
     en: ['listening', 'Mary, help me hear a quiet cry for help.'],
@@ -225,7 +238,7 @@ export const motifs = [
     es: ['escuchar', 'María, ayúdame a escuchar a quien pide ayuda en voz baja.'],
     pt: ['escutar', 'Maria, ajuda-me a ouvir quem pede socorro em voz baixa.']
   }),
-  shrine('algiers', 'Notre-Dame d’Afrique', {
+  shrine('algiers', 'Notre-Dame d’Afrique', 'DZ', {
     de: ['Begegnung', 'Maria, öffne mein Herz für Menschen, die anders glauben als ich.'],
     pl: ['spotkanie', 'Maryjo, otwórz moje serce na ludzi innej wiary.'],
     en: ['encounter', 'Mary, open my heart to people whose faith differs from mine.'],
@@ -233,7 +246,7 @@ export const motifs = [
     es: ['encuentro', 'María, abre mi corazón a quienes tienen otra fe.'],
     pt: ['encontro', 'Maria, abre o meu coração a quem tem outra fé.']
   }),
-  shrine('lichen', 'Licheń', {
+  shrine('lichen', 'Licheń', 'PL', {
     de: ['Erinnerung', 'Maria, ich nenne dir die Namen derer, die mir heute fehlen.'],
     pl: ['pamięć', 'Maryjo, wymieniam przed Tobą imiona tych, za którymi dziś tęsknię.'],
     en: ['remembrance', 'Mary, I bring you the names of those I miss today.'],
@@ -241,7 +254,7 @@ export const motifs = [
     es: ['recordar', 'María, te confío los nombres de quienes hoy echo de menos.'],
     pt: ['lembrar', 'Maria, entrego-te os nomes daqueles de quem hoje sinto saudade.']
   }),
-  shrine('walsingham', 'Walsingham', {
+  shrine('walsingham', 'Walsingham', 'GB', {
     de: ['Gastfreundschaft', 'Maria, lass sich der Fremde bei uns schon an der Tür willkommen fühlen.'],
     pl: ['gościnność', 'Maryjo, niech nieznajomy już od progu czuje się u nas mile widziany.'],
     en: ['hospitality', 'Mary, may a stranger feel welcome from the moment we open the door.'],
@@ -249,7 +262,7 @@ export const motifs = [
     es: ['hospitalidad', 'María, que el desconocido se sienta bienvenido desde la puerta.'],
     pt: ['hospitalidade', 'Maria, que o desconhecido se sinta bem-vindo desde a porta.']
   }),
-  shrine('sydney', 'Sydney', {
+  shrine('sydney', 'Sydney', 'AU', {
     de: ['Beistand', 'Maria, schick mir heute jemanden, dem ich eine Last abnehmen kann.'],
     pl: ['wsparcie', 'Maryjo, postaw dziś na mojej drodze kogoś, komu mogę ulżyć.'],
     en: ['support', 'Mary, lead me to someone whose burden I can ease today.'],
@@ -257,7 +270,7 @@ export const motifs = [
     es: ['acompañar', 'María, guíame hacia alguien cuya carga pueda aliviar hoy.'],
     pt: ['apoiar', 'Maria, guia-me até alguém cujo fardo eu possa aliviar hoje.']
   }),
-  shrine('zaragoza', 'Zaragoza', {
+  shrine('zaragoza', 'Zaragoza', 'ES', {
     de: ['Halt', 'Maria, sei mir eine feste Säule, wenn meine Pläne ins Wanken geraten.'],
     pl: ['oparcie', 'Maryjo, bądź mi oparciem, gdy chwieją się moje plany.'],
     en: ['strength', 'Mary, be my pillar when my plans begin to crumble.'],
@@ -265,7 +278,7 @@ export const motifs = [
     es: ['firmeza', 'Virgen del Pilar, sosténme cuando mis planes se tambaleen.'],
     pt: ['firmeza', 'Maria, sustenta-me quando os meus planos vacilarem.']
   }),
-  shrine('akita', 'Akita', {
+  shrine('akita', 'Akita', 'JP', {
     de: ['Fürbitte', 'Maria, ich bete heute für einen Menschen, mit dem ich mich schwertue.'],
     pl: ['wstawiennictwo', 'Maryjo, modlę się dziś za osobę, z którą trudno mi się porozumieć.'],
     en: ['intercession', 'Mary, today I pray for someone I find hard to love.'],
@@ -273,7 +286,7 @@ export const motifs = [
     es: ['interceder', 'María, hoy rezo por alguien a quien me cuesta amar.'],
     pt: ['interceder', 'Maria, hoje rezo por alguém que tenho dificuldade em amar.']
   }),
-  shrine('sheshan', 'Sheshan', {
+  shrine('sheshan', 'Sheshan', 'CN', {
     de: ['Einheit', 'Maria, verbinde uns im Gebet mit den Christen in China.'],
     pl: ['jedność', 'Maryjo, złącz nas w modlitwie z chrześcijanami w Chinach.'],
     en: ['unity', 'Mary, unite us in prayer with Christians in China.'],
@@ -281,7 +294,7 @@ export const motifs = [
     es: ['unidad', 'María, únenos en oración a los cristianos de China.'],
     pt: ['unidade', 'Maria, une-nos em oração aos cristãos da China.']
   }),
-  shrine('pompeii', 'Pompei', {
+  shrine('pompeii', 'Pompei', 'IT', {
     de: ['Rosenkranzgebet', 'Maria, nimm jede Bitte an, die ich Perle für Perle vor dich bringe.'],
     pl: ['różaniec', 'Maryjo, przyjmij każdą prośbę, którą przynoszę Ci paciorek po paciorku.'],
     en: ['the Rosary', 'Mary, receive each intention I bring you, bead by bead.'],
@@ -289,7 +302,7 @@ export const motifs = [
     es: ['el rosario', 'María, acoge cada intención que te confío, cuenta a cuenta.'],
     pt: ['o terço', 'Maria, acolhe cada intenção que te confio, conta por conta.']
   }),
-  shrine('syracuse', 'Siracusa', {
+  shrine('syracuse', 'Siracusa', 'IT', {
     de: ['Tränen', 'Maria, bei dir muss ich meine Tränen nicht zurückhalten.'],
     pl: ['łzy', 'Maryjo, przy Tobie nie muszę powstrzymywać łez.'],
     en: ['tears', 'Mary, with you I need not hold back my tears.'],
@@ -297,7 +310,7 @@ export const motifs = [
     es: ['lágrimas', 'María, a tu lado puedo dejar que broten mis lágrimas.'],
     pt: ['lágrimas', 'Maria, junto de ti posso deixar correr as lágrimas.']
   }),
-  shrine('altoet', 'Altötting', {
+  shrine('altoet', 'Altötting', 'DE', {
     de: ['Heimkehr', 'Maria, führe die Menschen sicher heim, auf die wir heute warten.'],
     pl: ['powrót', 'Maryjo, przyprowadź bezpiecznie do domu tych, na których dziś czekamy.'],
     en: ['coming home', 'Mary, bring home safely the people we are waiting for today.'],
@@ -305,7 +318,7 @@ export const motifs = [
     es: ['volver', 'María, trae a salvo a casa a quienes esperamos hoy.'],
     pt: ['voltar', 'Maria, traz de volta em segurança aqueles que esperamos hoje.']
   }),
-  shrine('beauraing', 'Beauraing', {
+  shrine('beauraing', 'Beauraing', 'BE', {
     de: ['Herzensgüte', 'Maria mit dem goldenen Herzen, mach mein Herz großzügig.'],
     pl: ['dobroć', 'Maryjo o złotym sercu, uczyń moje serce hojnym.'],
     en: ['kindness', 'Mary of the golden heart, make my heart generous.'],
@@ -313,7 +326,7 @@ export const motifs = [
     es: ['bondad', 'María de corazón de oro, haz generoso mi corazón.'],
     pt: ['bondade', 'Maria de coração de ouro, torna generoso o meu coração.']
   }),
-  shrine('pontmain', 'Pontmain', {
+  shrine('pontmain', 'Pontmain', 'FR', {
     de: ['Ausdauer', 'Maria, hilf mir weiterzubeten, auch wenn ich noch keine Antwort sehe.'],
     pl: ['wytrwałość', 'Maryjo, pomóż mi trwać w modlitwie, gdy nie widzę jeszcze odpowiedzi.'],
     en: ['perseverance', 'Mary, help me keep praying while I wait for an answer.'],
@@ -321,7 +334,7 @@ export const motifs = [
     es: ['perseverar', 'María, ayúdame a seguir rezando mientras espero una respuesta.'],
     pt: ['perseverar', 'Maria, ajuda-me a continuar a rezar enquanto espero uma resposta.']
   }),
-  shrine('paris', 'Rue du Bac · Paris', {
+  shrine('paris', 'Rue du Bac · Paris', 'FR', {
     de: ['Gnade', 'Maria, mit offenen Händen bitte ich um die Gnade für diesen Tag.'],
     pl: ['łaskę', 'Maryjo, z otwartymi dłońmi proszę o łaskę na ten dzień.'],
     en: ['grace', 'Mary, with open hands I ask for the grace I need today.'],
@@ -329,7 +342,7 @@ export const motifs = [
     es: ['gracia', 'María, con las manos abiertas pido la gracia que necesito hoy.'],
     pt: ['graça', 'Maria, de mãos abertas, peço a graça de que preciso hoje.']
   }),
-  shrine('lepuy', 'Le Puy-en-Velay', {
+  shrine('lepuy', 'Le Puy-en-Velay', 'FR', {
     de: ['Pilgerschaft', 'Maria, segne den ersten Schritt aller, die heute als Pilger aufbrechen.'],
     pl: ['pielgrzymkę', 'Maryjo, pobłogosław pierwszy krok tych, którzy dziś ruszają na pielgrzymkę.'],
     en: ['pilgrimage', 'Mary, bless the first step of every pilgrim setting out today.'],
@@ -337,7 +350,7 @@ export const motifs = [
     es: ['peregrinar', 'María, bendice el primer paso de quienes hoy salen de peregrinación.'],
     pt: ['peregrinar', 'Maria, abençoa o primeiro passo de quem hoje parte em peregrinação.']
   }),
-  shrine('rocamadour', 'Rocamadour', {
+  shrine('rocamadour', 'Rocamadour', 'FR', {
     de: ['Mut', 'Maria, gib mir Kraft für die nächste Stufe, wenn der Weg steil wird.'],
     pl: ['odwagę', 'Maryjo, daj mi siłę na kolejny stopień, gdy droga staje się stroma.'],
     en: ['courage', 'Mary, give me strength for one more step when the path grows steep.'],
@@ -345,7 +358,7 @@ export const motifs = [
     es: ['valor', 'María, dame fuerzas para subir un peldaño más cuando el camino se empine.'],
     pt: ['coragem', 'Maria, dá-me força para subir mais um degrau quando o caminho for íngreme.']
   }),
-  shrine('siluva', 'Šiluva', {
+  shrine('siluva', 'Šiluva', 'LT', {
     de: ['Glauben', 'Maria, wecke neu in mir das Vertrauen, mit dem ich als Kind gebetet habe.'],
     pl: ['wiarę', 'Maryjo, obudź we mnie dziecięcą ufność w modlitwie.'],
     en: ['faith', 'Mary, renew the trust with which I prayed as a child.'],
@@ -353,7 +366,7 @@ export const motifs = [
     es: ['creer', 'María, renueva en mí la confianza de mis oraciones de infancia.'],
     pt: ['crer', 'Maria, renova em mim a confiança das minhas orações de criança.']
   }),
-  shrine('mariabist', 'Marija Bistrica', {
+  shrine('mariabist', 'Marija Bistrica', 'HR', {
     de: ['Gemeinschaft', 'Maria, bring uns als Familie wieder zum gemeinsamen Gebet zusammen.'],
     pl: ['wspólnotę', 'Maryjo, zgromadź naszą rodzinę na wspólnej modlitwie.'],
     en: ['fellowship', 'Mary, bring our family together again in prayer.'],
@@ -361,7 +374,7 @@ export const motifs = [
     es: ['comunidad', 'María, reúne de nuevo a nuestra familia para rezar.'],
     pt: ['comunhão', 'Maria, reúne de novo a nossa família em oração.']
   }),
-  shrine('zarvany', 'Zarvanytsia', {
+  shrine('zarvany', 'Zarvanytsia', 'UA', {
     de: ['Frieden', 'Maria, behüte die Kinder der Ukraine und schenke ihnen eine ruhige Nacht.'],
     pl: ['pokój', 'Maryjo, strzeż dzieci Ukrainy i daj im spokojną noc.'],
     en: ['peace', 'Mary, protect the children of Ukraine and grant them a quiet night.'],
@@ -369,7 +382,7 @@ export const motifs = [
     es: ['paz', 'María, protege a los niños de Ucrania y dales una noche tranquila.'],
     pt: ['paz', 'Maria, protege as crianças da Ucrânia e dá-lhes uma noite tranquila.']
   }),
-  shrine('levoca', 'Levoča', {
+  shrine('levoca', 'Levoča', 'SK', {
     de: ['Weggefährten', 'Maria, zeige mir, wer auf dem Weg zurückbleibt und mich braucht.'],
     pl: ['towarzyszy', 'Maryjo, pokaż mi, kto zostaje w tyle i potrzebuje mojej pomocy.'],
     en: ['companions', 'Mary, show me who is falling behind and needs a companion.'],
@@ -377,7 +390,7 @@ export const motifs = [
     es: ['caminar juntos', 'María, muéstrame quién se queda atrás y necesita compañía.'],
     pt: ['caminhar juntos', 'Maria, mostra-me quem fica para trás e precisa de companhia.']
   }),
-  shrine('kalwaria', 'Kalwaria Zebrzydowska', {
+  shrine('kalwaria', 'Kalwaria Zebrzydowska', 'PL', {
     de: ['Beistand', 'Maria, lehre mich, bei einem leidenden Menschen auszuharren.'],
     pl: ['bliskość', 'Maryjo, naucz mnie trwać przy człowieku, który cierpi.'],
     en: ['presence', 'Mary, teach me to stay beside someone who is suffering.'],
@@ -385,7 +398,7 @@ export const motifs = [
     es: ['acompañar', 'María, enséñame a permanecer junto a quien sufre.'],
     pt: ['acompanhar', 'Maria, ensina-me a permanecer ao lado de quem sofre.']
   }),
-  shrine('nazareth', 'Nazareth', {
+  shrine('nazareth', 'Nazareth', 'IL', {
     de: ['ein Ja', 'Maria, hilf mir, Gottes Ruf auch im ganz gewöhnlichen Alltag zu hören.'],
     pl: ['zgodę', 'Maryjo, pomóż mi usłyszeć głos Boga w zwykłych sprawach dnia.'],
     en: ['saying yes', 'Mary, help me hear God’s call in the ordinary tasks of today.'],
@@ -393,7 +406,7 @@ export const motifs = [
     es: ['decir sí', 'María, ayúdame a oír la llamada de Dios en las tareas de cada día.'],
     pt: ['dizer sim', 'Maria, ajuda-me a ouvir o chamado de Deus nas tarefas de cada dia.']
   }),
-  shrine('carmel', 'Haifa', {
+  shrine('carmel', 'Haifa', 'IL', {
     de: ['Sammlung', 'Maria, sammle meine zerstreuten Gedanken zum Gebet.'],
     pl: ['skupienie', 'Maryjo, zbierz moje rozproszone myśli do modlitwy.'],
     en: ['quiet', 'Mary, gather my scattered thoughts into prayer.'],
@@ -401,7 +414,7 @@ export const motifs = [
     es: ['recogimiento', 'María, recoge mis pensamientos dispersos para la oración.'],
     pt: ['recolhimento', 'Maria, reúne os meus pensamentos dispersos para a oração.']
   }),
-  shrine('zeitoun', 'Zeitoun', {
+  shrine('zeitoun', 'Zeitoun', 'EG', {
     de: ['Licht', 'Maria, zeig mir in dieser Nacht ein Zeichen der Hoffnung.'],
     pl: ['światło', 'Maryjo, ukaż mi tej nocy znak nadziei.'],
     en: ['light', 'Mary, show me a sign of hope in the night.'],
@@ -409,7 +422,7 @@ export const motifs = [
     es: ['luz', 'María, muéstrame en la noche una señal de esperanza.'],
     pt: ['luz', 'Maria, mostra-me nesta noite um sinal de esperança.']
   }),
-  shrine('yama', 'Yamoussoukro', {
+  shrine('yama', 'Yamoussoukro', 'CI', {
     de: ['Frieden', 'Maria, segne die Menschen, die zwischen verfeindeten Nachbarn vermitteln.'],
     pl: ['pokój', 'Maryjo, błogosław tym, którzy godzą zwaśnionych sąsiadów.'],
     en: ['peace', 'Mary, bless those who bring feuding neighbours together.'],
@@ -417,7 +430,7 @@ export const motifs = [
     es: ['paz', 'María, bendice a quienes ayudan a reconciliar a vecinos enfrentados.'],
     pt: ['paz', 'Maria, abençoa quem ajuda a reconciliar vizinhos em conflito.']
   }),
-  shrine('kiwamir', 'Kiwamirembe', {
+  shrine('kiwamir', 'Kiwamirembe', 'UG', {
     de: ['Verständigung', 'Maria, bewahre mich vor dem Wort, das den Streit neu entfacht.'],
     pl: ['porozumienie', 'Maryjo, powstrzymaj mnie przed słowem, które na nowo rozpali spór.'],
     en: ['understanding', 'Mary, keep me from saying the word that would rekindle a quarrel.'],
@@ -425,7 +438,7 @@ export const motifs = [
     es: ['entendernos', 'María, ayúdame a callar la palabra que reavivaría la pelea.'],
     pt: ['o diálogo', 'Maria, ajuda-me a calar a palavra que reacenderia a discussão.']
   }),
-  shrine('meryemana', 'Meryem Ana Evi', {
+  shrine('meryemana', 'Meryem Ana Evi', 'TR', {
     de: ['Ruhe', 'Maria, lass mich bei dir wie in einem stillen Haus ausruhen.'],
     pl: ['odpoczynek', 'Maryjo, pozwól mi odpocząć przy Tobie jak w zaciszu domu.'],
     en: ['rest', 'Mary, let me rest with you as in a quiet home.'],
@@ -433,7 +446,7 @@ export const motifs = [
     es: ['descanso', 'María, déjame descansar contigo como en un hogar tranquilo.'],
     pt: ['descanso', 'Maria, deixa-me descansar junto de ti como numa casa tranquila.']
   }),
-  shrine('chiquin', 'Chiquinquirá', {
+  shrine('chiquin', 'Chiquinquirá', 'CO', {
     de: ['Erneuerung', 'Maria, gib den verblassten Farben meines Glaubens neuen Glanz.'],
     pl: ['odnowę', 'Maryjo, przywróć blask wyblakłym barwom mojej wiary.'],
     en: ['renewal', 'Mary, restore the faded colours of my faith.'],
@@ -441,7 +454,7 @@ export const motifs = [
     es: ['renovación', 'María, devuelve el brillo a los colores apagados de mi fe.'],
     pt: ['renovação', 'Maria, devolve o brilho às cores desbotadas da minha fé.']
   }),
-  shrine('lajas', 'Las Lajas', {
+  shrine('lajas', 'Las Lajas', 'CO', {
     de: ['Brücken', 'Maria, hilf mir, die Kluft zwischen uns mit einem ersten Wort zu überbrücken.'],
     pl: ['mosty', 'Maryjo, pomóż mi pierwszym słowem przerzucić most nad tym, co nas dzieli.'],
     en: ['bridges', 'Mary, help me bridge the distance between us with a first word.'],
@@ -449,7 +462,7 @@ export const motifs = [
     es: ['tender puentes', 'María, ayúdame a salvar con una palabra la distancia que nos separa.'],
     pt: ['criar pontes', 'Maria, ajuda-me a vencer com uma palavra a distância entre nós.']
   }),
-  shrine('copacabana', 'Copacabana', {
+  shrine('copacabana', 'Copacabana', 'BO', {
     de: ['Geleit', 'Maria, begleite alle, die heute auf dem Wasser unterwegs sind.'],
     pl: ['bezpieczną drogę', 'Maryjo, miej w opiece wszystkich, którzy dziś płyną po wodzie.'],
     en: ['safe passage', 'Mary, watch over everyone travelling by water today.'],
@@ -457,7 +470,7 @@ export const motifs = [
     es: ['viajar', 'María, cuida de quienes hoy navegan.'],
     pt: ['viajar', 'Maria, protege todos os que hoje navegam.']
   }),
-  shrine('cartago', 'Cartago', {
+  shrine('cartago', 'Cartago', 'CR', {
     de: ['Demut', 'Maria, lass mich das Kleine achten, an dem ich sonst vorbeigehe.'],
     pl: ['pokorę', 'Maryjo, naucz mnie cenić to, co małe i tak łatwe do przeoczenia.'],
     en: ['humility', 'Mary, help me cherish the little things I walk past each day.'],
@@ -465,7 +478,7 @@ export const motifs = [
     es: ['humildad', 'María, enséñame a apreciar lo pequeño que suelo pasar por alto.'],
     pt: ['humildade', 'Maria, ensina-me a valorizar as pequenas coisas que costumo ignorar.']
   }),
-  shrine('quebec', 'Cap-de-la-Madeleine', {
+  shrine('quebec', 'Cap-de-la-Madeleine', 'CA', {
     de: ['Treue', 'Maria, hilf mir, auch morgen wieder zum Rosenkranz zu greifen.'],
     pl: ['wierność', 'Maryjo, pomóż mi jutro znów sięgnąć po różaniec.'],
     en: ['faithfulness', 'Mary, help me pick up my rosary again tomorrow.'],
@@ -473,7 +486,7 @@ export const motifs = [
     es: ['fidelidad', 'María, ayúdame a volver a tomar el rosario mañana.'],
     pt: ['fidelidade', 'Maria, ajuda-me a pegar no terço de novo amanhã.']
   }),
-  shrine('champion', 'Champion · Wisconsin', {
+  shrine('champion', 'Champion · Wisconsin', 'US', {
     de: ['Weitergeben', 'Maria, gib mir einfache Worte, wenn ein Kind nach Gott fragt.'],
     pl: ['dzielenie się', 'Maryjo, daj mi proste słowa, gdy dziecko pyta o Boga.'],
     en: ['sharing', 'Mary, give me simple words when a child asks about God.'],

@@ -351,7 +351,17 @@
     es: { mary: "Tiempo de", saints: "Reza con", jesus: "Jesucristo" },
     pt: { mary: "Tempo de", saints: "Reze com", jesus: "Jesus Cristo" }
   };
-  var shrine = (id, place, text) => ({ id, category: "mary", place, text });
+  var shrine = (id, place, country, text) => ({ id, category: "mary", place, country, text });
+  var regions = /* @__PURE__ */ new Map();
+  function heroPlace(motif, lang) {
+    if (!motif.place || !motif.country) return "";
+    let names2 = regions.get(lang);
+    if (!names2) {
+      names2 = new Intl.DisplayNames(lang, { type: "region" });
+      regions.set(lang, names2);
+    }
+    return motif.place + " \xB7 " + names2.of(motif.country);
+  }
   var saint = (id, gender, text, blessed = false) => ({ id, category: "saints", gender, text, blessed });
   var christ = (id, text) => ({ id, category: "jesus", text });
   function heroTitle(motif, lang) {
@@ -379,7 +389,7 @@
     return [opening + article, prefix + "\xA0" + name];
   }
   var motifs = [
-    shrine("pmkdus", "PMK D\xFCsseldorf", {
+    shrine("pmkdus", "PMK D\xFCsseldorf", "DE", {
       de: ["Heimat", "Maria, K\xF6nigin der Polen im Ausland, lass uns in unserer Pfarrei f\xFCreinander da sein."],
       pl: ["modlitw\u0119 za Poloni\u0119", "Maryjo, Kr\xF3lowo Polonii Zagranicznej, pom\xF3\u017C nam tworzy\u0107 w naszej parafii dom dla ka\u017Cdego."],
       en: ["belonging", "Mary, Queen of Poles abroad, help us make our parish a home for everyone."],
@@ -387,7 +397,7 @@
       es: ["acoger", "Mar\xEDa, Reina de los polacos en el extranjero, ay\xFAdanos a hacer de nuestra parroquia un hogar para todos."],
       pt: ["acolher", "Maria, Rainha dos polacos no estrangeiro, ajuda-nos a fazer da nossa par\xF3quia uma casa para todos."]
     }),
-    shrine("fatima", "F\xE1tima", {
+    shrine("fatima", "F\xE1tima", "PT", {
       de: ["Hoffnung", "Maria, lass aus jedem Ave Maria eine Bitte um Frieden werden."],
       pl: ["nadziej\u0119", "Maryjo, niech ka\u017Cde Zdrowa\u015B Maryjo b\u0119dzie pro\u015Bb\u0105 o pok\xF3j."],
       en: ["hope", "Mary, let every Hail Mary become a prayer for peace."],
@@ -395,7 +405,7 @@
       es: ["esperanza", "Mar\xEDa, que cada avemar\xEDa sea una oraci\xF3n por la paz."],
       pt: ["esperan\xE7a", "Maria, que cada ave-maria seja uma ora\xE7\xE3o pela paz."]
     }),
-    shrine("guadalupe", "Guadalupe", {
+    shrine("guadalupe", "Guadalupe", "MX", {
       de: ["Vertrauen", "Maria, erinnere mich daran, dass ich bei dir geborgen bin."],
       pl: ["ufno\u015B\u0107", "Maryjo, przypomnij mi, \u017Ce jestem pod Twoj\u0105 opiek\u0105."],
       en: ["trust", "Mary, remind me that I am safe in your care."],
@@ -403,7 +413,7 @@
       es: ["confianza", "Mar\xEDa, recu\xE9rdame que estoy bajo tu amparo."],
       pt: ["confian\xE7a", "Maria, lembra-me que estou sob a tua prote\xE7\xE3o."]
     }),
-    shrine("lourdes", "Lourdes", {
+    shrine("lourdes", "Lourdes", "FR", {
       de: ["Stille", "Maria, sei bei denen, die heute auf eine Diagnose warten."],
       pl: ["cisz\u0119", "Maryjo, b\u0105d\u017A przy tych, kt\xF3rzy dzi\u015B czekaj\u0105 na diagnoz\u0119."],
       en: ["stillness", "Mary, stay with those waiting for a diagnosis today."],
@@ -411,7 +421,7 @@
       es: ["silencio", "Mar\xEDa, acompa\xF1a a quienes hoy esperan un diagn\xF3stico."],
       pt: ["sil\xEAncio", "Maria, acompanha quem hoje espera um diagn\xF3stico."]
     }),
-    shrine("czestochowa", "Cz\u0119stochowa", {
+    shrine("czestochowa", "Cz\u0119stochowa", "PL", {
       de: ["Geborgenheit", "Schwarze Madonna, nimm meine Familie unter deinen Schutz."],
       pl: ["blisko\u015B\u0107", "Czarna Madonno, we\u017A moj\u0105 rodzin\u0119 pod swoj\u0105 opiek\u0119."],
       en: ["comfort", "Black Madonna, hold my family close and keep us safe."],
@@ -419,7 +429,7 @@
       es: ["consuelo", "Virgen Negra, acoge a mi familia bajo tu protecci\xF3n."],
       pt: ["consolo", "Virgem Negra, acolhe a minha fam\xEDlia sob a tua prote\xE7\xE3o."]
     }),
-    shrine("mariazell", "Mariazell", {
+    shrine("mariazell", "Mariazell", "AT", {
       de: ["Dankbarkeit", "Maria, danke f\xFCr die Menschen, die ein St\xFCck Weg mit mir gehen."],
       pl: ["wdzi\u0119czno\u015B\u0107", "Maryjo, dzi\u0119kuj\u0119 za ludzi, kt\xF3rzy id\u0105 ze mn\u0105 przez \u017Cycie."],
       en: ["gratitude", "Mary, thank you for the people who walk beside me."],
@@ -427,7 +437,7 @@
       es: ["dar gracias", "Mar\xEDa, gracias por quienes caminan a mi lado."],
       pt: ["gratid\xE3o", "Maria, agrade\xE7o por quem caminha ao meu lado."]
     }),
-    shrine("aparecida", "Aparecida", {
+    shrine("aparecida", "Aparecida", "BR", {
       de: ["Zuversicht", "Maria, steh denen bei, die heute mit leeren H\xE4nden heimkehren."],
       pl: ["otuch\u0119", "Maryjo, b\u0105d\u017A przy tych, kt\xF3rzy dzi\u015B wracaj\u0105 z pustymi r\u0119kami."],
       en: ["courage", "Mary, be with all who come home empty-handed today."],
@@ -435,7 +445,7 @@
       es: ["\xE1nimo", "Mar\xEDa, acompa\xF1a a quienes hoy vuelven a casa con las manos vac\xEDas."],
       pt: ["\xE2nimo", "Maria, acompanha quem hoje volta para casa de m\xE3os vazias."]
     }),
-    shrine("knock", "Knock", {
+    shrine("knock", "Knock", "IE", {
       de: ["N\xE4he", "Maria, bleib bei mir, wenn mir die Worte zum Beten fehlen."],
       pl: ["obecno\u015B\u0107", "Maryjo, zosta\u0144 przy mnie, gdy brakuje mi s\u0142\xF3w do modlitwy."],
       en: ["closeness", "Mary, stay beside me when I cannot find the words to pray."],
@@ -443,7 +453,7 @@
       es: ["cercan\xEDa", "Mar\xEDa, qu\xE9date conmigo cuando me falten palabras para rezar."],
       pt: ["proximidade", "Maria, fica comigo quando me faltarem palavras para rezar."]
     }),
-    shrine("gietrzwald", "Gietrzwa\u0142d", {
+    shrine("gietrzwald", "Gietrzwa\u0142d", "PL", {
       de: ["Gebet", "Maria, hilf mir, heute eine Perle lang ganz bei Jesus zu sein."],
       pl: ["modlitw\u0119", "Maryjo, pom\xF3\u017C mi przy tym paciorku skupi\u0107 si\u0119 tylko na Jezusie."],
       en: ["prayer", "Mary, help me give Jesus my full attention for this one bead."],
@@ -451,7 +461,7 @@
       es: ["oraci\xF3n", "Mar\xEDa, ay\xFAdame a pensar solo en Jes\xFAs al pasar esta cuenta."],
       pt: ["ora\xE7\xE3o", "Maria, ajuda-me a pensar s\xF3 em Jesus ao passar esta conta do ter\xE7o."]
     }),
-    shrine("loreto", "Loreto", {
+    shrine("loreto", "Loreto", "IT", {
       de: ["Familie", "Maria, lass an unserem Tisch immer Platz f\xFCr einen Gast sein."],
       pl: ["dom", "Maryjo, niech przy naszym stole zawsze b\u0119dzie miejsce dla go\u015Bcia."],
       en: ["home", "Mary, may there always be room for a guest at our table."],
@@ -459,7 +469,7 @@
       es: ["acoger", "Mar\xEDa, que siempre haya sitio para un invitado en nuestra mesa."],
       pt: ["acolher", "Maria, que sempre haja lugar para mais algu\xE9m \xE0 nossa mesa."]
     }),
-    shrine("montserrat", "Montserrat", {
+    shrine("montserrat", "Montserrat", "ES", {
       de: ["Weitblick", "Maria, lass mich \xFCber die Sorgen dieses Tages hinausblicken."],
       pl: ["refleksj\u0119", "Maryjo, pom\xF3\u017C mi spojrze\u0107 dalej ni\u017C dzisiejsze troski."],
       en: ["perspective", "Mary, help me see beyond the worries of this day."],
@@ -467,7 +477,7 @@
       es: ["mirar lejos", "Mar\xEDa, ay\xFAdame a ver m\xE1s all\xE1 de las preocupaciones de hoy."],
       pt: ["olhar adiante", "Maria, ajuda-me a ver al\xE9m das preocupa\xE7\xF5es de hoje."]
     }),
-    shrine("kibeho", "Kibeho", {
+    shrine("kibeho", "Kibeho", "RW", {
       de: ["Vers\xF6hnung", "Maria, gib mir den Mut, um Verzeihung zu bitten."],
       pl: ["pojednanie", "Maryjo, dodaj mi odwagi, by poprosi\u0107 o przebaczenie."],
       en: ["reconciliation", "Mary, give me the courage to ask for forgiveness."],
@@ -475,7 +485,7 @@
       es: ["reconciliaci\xF3n", "Mar\xEDa, dame la valent\xEDa de pedir perd\xF3n."],
       pt: ["reconcilia\xE7\xE3o", "Maria, d\xE1-me coragem para pedir perd\xE3o."]
     }),
-    shrine("velankanni", "Velankanni", {
+    shrine("velankanni", "Velankanni", "IN", {
       de: ["F\xFCrsorge", "Maria, st\xE4rke alle, die diese Nacht an einem Krankenbett wachen."],
       pl: ["trosk\u0119", "Maryjo, umocnij tych, kt\xF3rzy tej nocy czuwaj\u0105 przy chorych."],
       en: ["care", "Mary, give strength to those keeping watch at a bedside tonight."],
@@ -483,7 +493,7 @@
       es: ["cuidar", "Mar\xEDa, fortalece a quienes esta noche velan junto a un enfermo."],
       pt: ["cuidar", "Maria, fortalece quem passa esta noite \xE0 cabeceira de um doente."]
     }),
-    shrine("einsiedeln", "Einsiedeln", {
+    shrine("einsiedeln", "Einsiedeln", "CH", {
       de: ["Einkehr", "Maria, hilf mir zu h\xF6ren, was im Alltag so leicht untergeht."],
       pl: ["skupienie", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 to, co ginie w codziennym zgie\u0142ku."],
       en: ["reflection", "Mary, help me hear what the bustle of daily life drowns out."],
@@ -491,7 +501,7 @@
       es: ["recogimiento", "Mar\xEDa, ay\xFAdame a escuchar lo que el ruido de cada d\xEDa oculta."],
       pt: ["recolhimento", "Maria, ajuda-me a ouvir o que o barulho do dia a dia abafa."]
     }),
-    shrine("banneux", "Banneux", {
+    shrine("banneux", "Banneux", "BE", {
       de: ["Mitgef\xFChl", "Maria, zeig mir, wer heute meine Hilfe braucht und nicht darum bittet."],
       pl: ["wsp\xF3\u0142czucie", "Maryjo, poka\u017C mi, kto dzi\u015B potrzebuje pomocy, cho\u0107 o ni\u0105 nie prosi."],
       en: ["compassion", "Mary, show me who needs my help today but cannot ask."],
@@ -499,7 +509,7 @@
       es: ["compasi\xF3n", "Mar\xEDa, mu\xE9strame qui\xE9n necesita mi ayuda y no se atreve a pedirla."],
       pt: ["compaix\xE3o", "Maria, mostra-me quem precisa de ajuda e n\xE3o ousa pedir."]
     }),
-    shrine("harissa", "Harissa", {
+    shrine("harissa", "Harissa", "LB", {
       de: ["Frieden", "Maria, breite deine Arme \xFCber die Familien im Libanon aus."],
       pl: ["pok\xF3j", "Maryjo, otocz ramionami rodziny w Libanie."],
       en: ["peace", "Mary, wrap your arms around the families of Lebanon."],
@@ -507,7 +517,7 @@
       es: ["paz", "Mar\xEDa, abraza a las familias del L\xEDbano."],
       pt: ["paz", "Maria, abra\xE7a as fam\xEDlias do L\xEDbano."]
     }),
-    shrine("lasalette", "La Salette", {
+    shrine("lasalette", "La Salette", "FR", {
       de: ["Trost", "Maria, weine mit denen, die ihre Trauer vor anderen verbergen."],
       pl: ["pocieszenie", "Maryjo, p\u0142acz z tymi, kt\xF3rzy ukrywaj\u0105 sw\xF3j smutek przed innymi."],
       en: ["solace", "Mary, weep with those who hide their grief from others."],
@@ -515,7 +525,7 @@
       es: ["consuelo", "Mar\xEDa, llora con quienes esconden su dolor a los dem\xE1s."],
       pt: ["consolo", "Maria, chora com quem esconde a sua dor dos outros."]
     }),
-    shrine("vilnius", "Vilnius", {
+    shrine("vilnius", "Vilnius", "LT", {
       de: ["Erbarmen", "Maria, lass mich heute milder \xFCber andere urteilen."],
       pl: ["mi\u0142osierdzie", "Maryjo, pom\xF3\u017C mi dzi\u015B patrze\u0107 na innych z wi\u0119ksz\u0105 \u0142agodno\u015Bci\u0105."],
       en: ["mercy", "Mary, help me judge others less harshly today."],
@@ -523,7 +533,7 @@
       es: ["misericordia", "Mar\xEDa, ay\xFAdame a mirar a los dem\xE1s con m\xE1s ternura."],
       pt: ["miseric\xF3rdia", "Maria, ajuda-me a olhar para os outros com mais ternura."]
     }),
-    shrine("lujan", "Luj\xE1n", {
+    shrine("lujan", "Luj\xE1n", "AR", {
       de: ["Aufbruch", "Maria, begleite alle, die heute fern von zu Hause neu anfangen."],
       pl: ["nowy pocz\u0105tek", "Maryjo, b\u0105d\u017A z tymi, kt\xF3rzy dzi\u015B zaczynaj\u0105 od nowa daleko od domu."],
       en: ["a fresh start", "Mary, walk with those starting over far from home today."],
@@ -531,7 +541,7 @@
       es: ["empezar", "Mar\xEDa, acompa\xF1a a quienes hoy empiezan de nuevo lejos de casa."],
       pt: ["recome\xE7ar", "Maria, acompanha quem hoje recome\xE7a a vida longe de casa."]
     }),
-    shrine("medjugorje", "Me\u0111ugorje", {
+    shrine("medjugorje", "Me\u0111ugorje", "BA", {
       de: ["Umkehr", "Maria, begleite mich auf dem Weg zur\xFCck zu deinem Sohn."],
       pl: ["nawr\xF3cenie", "Maryjo, prowad\u017A mnie z powrotem do Twojego Syna."],
       en: ["conversion", "Mary, walk with me on my way back to your Son."],
@@ -539,7 +549,7 @@
       es: ["conversi\xF3n", "Mar\xEDa, acomp\xE1\xF1ame de vuelta a tu Hijo."],
       pt: ["convers\xE3o", "Maria, acompanha-me no caminho de volta ao teu Filho."]
     }),
-    shrine("neviges", "Neviges", {
+    shrine("neviges", "Neviges", "DE", {
       de: ["Zuflucht", "Maria, gib allen ein Dach, die heute vor verschlossenen T\xFCren stehen."],
       pl: ["schronienie", "Maryjo, daj dach nad g\u0142ow\u0105 tym, kt\xF3rzy dzi\u015B zastali zamkni\u0119te drzwi."],
       en: ["shelter", "Mary, shelter those who have found every door closed today."],
@@ -547,7 +557,7 @@
       es: ["refugio", "Mar\xEDa, cobija a quienes encuentran todas las puertas cerradas."],
       pt: ["ref\xFAgio", "Maria, abriga quem encontra todas as portas fechadas."]
     }),
-    shrine("elcobre", "El Cobre", {
+    shrine("elcobre", "El Cobre", "CU", {
       de: ["N\xE4chstenliebe", "Maria, lass mich die Not meines Nachbarn sehen und handeln."],
       pl: ["mi\u0142o\u015B\u0107 bli\u017Aniego", "Maryjo, pom\xF3\u017C mi dostrzec potrzeb\u0119 s\u0105siada i przyj\u015B\u0107 z pomoc\u0105."],
       en: ["charity", "Mary, help me notice when my neighbour needs a hand and offer mine."],
@@ -555,7 +565,7 @@
       es: ["caridad", "Mar\xEDa, ay\xFAdame a ver la necesidad de mi vecino y a tenderle la mano."],
       pt: ["caridade", "Maria, ajuda-me a perceber quem precisa de uma m\xE3o e a estender a minha."]
     }),
-    shrine("lavang", "La Vang", {
+    shrine("lavang", "La Vang", "VN", {
       de: ["Schutz", "Maria, sei den Familien nahe, die auf der Flucht zusammenbleiben wollen."],
       pl: ["opiek\u0119", "Maryjo, czuwaj nad rodzinami, kt\xF3re w drodze na uchod\u017Astwo pragn\u0105 by\u0107 razem."],
       en: ["protection", "Mary, keep families together as they flee danger."],
@@ -563,7 +573,7 @@
       es: ["protecci\xF3n", "Mar\xEDa, mant\xE9n unidas a las familias que huyen del peligro."],
       pt: ["prote\xE7\xE3o", "Maria, mant\xE9m unidas as fam\xEDlias que fogem do perigo."]
     }),
-    shrine("manaoag", "Manaoag", {
+    shrine("manaoag", "Manaoag", "PH", {
       de: ["Zuh\xF6ren", "Maria, hilf mir, einen leisen Ruf um Hilfe zu h\xF6ren."],
       pl: ["s\u0142uchanie", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 ciche wo\u0142anie o pomoc."],
       en: ["listening", "Mary, help me hear a quiet cry for help."],
@@ -571,7 +581,7 @@
       es: ["escuchar", "Mar\xEDa, ay\xFAdame a escuchar a quien pide ayuda en voz baja."],
       pt: ["escutar", "Maria, ajuda-me a ouvir quem pede socorro em voz baixa."]
     }),
-    shrine("algiers", "Notre-Dame d\u2019Afrique", {
+    shrine("algiers", "Notre-Dame d\u2019Afrique", "DZ", {
       de: ["Begegnung", "Maria, \xF6ffne mein Herz f\xFCr Menschen, die anders glauben als ich."],
       pl: ["spotkanie", "Maryjo, otw\xF3rz moje serce na ludzi innej wiary."],
       en: ["encounter", "Mary, open my heart to people whose faith differs from mine."],
@@ -579,7 +589,7 @@
       es: ["encuentro", "Mar\xEDa, abre mi coraz\xF3n a quienes tienen otra fe."],
       pt: ["encontro", "Maria, abre o meu cora\xE7\xE3o a quem tem outra f\xE9."]
     }),
-    shrine("lichen", "Liche\u0144", {
+    shrine("lichen", "Liche\u0144", "PL", {
       de: ["Erinnerung", "Maria, ich nenne dir die Namen derer, die mir heute fehlen."],
       pl: ["pami\u0119\u0107", "Maryjo, wymieniam przed Tob\u0105 imiona tych, za kt\xF3rymi dzi\u015B t\u0119skni\u0119."],
       en: ["remembrance", "Mary, I bring you the names of those I miss today."],
@@ -587,7 +597,7 @@
       es: ["recordar", "Mar\xEDa, te conf\xEDo los nombres de quienes hoy echo de menos."],
       pt: ["lembrar", "Maria, entrego-te os nomes daqueles de quem hoje sinto saudade."]
     }),
-    shrine("walsingham", "Walsingham", {
+    shrine("walsingham", "Walsingham", "GB", {
       de: ["Gastfreundschaft", "Maria, lass sich der Fremde bei uns schon an der T\xFCr willkommen f\xFChlen."],
       pl: ["go\u015Bcinno\u015B\u0107", "Maryjo, niech nieznajomy ju\u017C od progu czuje si\u0119 u nas mile widziany."],
       en: ["hospitality", "Mary, may a stranger feel welcome from the moment we open the door."],
@@ -595,7 +605,7 @@
       es: ["hospitalidad", "Mar\xEDa, que el desconocido se sienta bienvenido desde la puerta."],
       pt: ["hospitalidade", "Maria, que o desconhecido se sinta bem-vindo desde a porta."]
     }),
-    shrine("sydney", "Sydney", {
+    shrine("sydney", "Sydney", "AU", {
       de: ["Beistand", "Maria, schick mir heute jemanden, dem ich eine Last abnehmen kann."],
       pl: ["wsparcie", "Maryjo, postaw dzi\u015B na mojej drodze kogo\u015B, komu mog\u0119 ul\u017Cy\u0107."],
       en: ["support", "Mary, lead me to someone whose burden I can ease today."],
@@ -603,7 +613,7 @@
       es: ["acompa\xF1ar", "Mar\xEDa, gu\xEDame hacia alguien cuya carga pueda aliviar hoy."],
       pt: ["apoiar", "Maria, guia-me at\xE9 algu\xE9m cujo fardo eu possa aliviar hoje."]
     }),
-    shrine("zaragoza", "Zaragoza", {
+    shrine("zaragoza", "Zaragoza", "ES", {
       de: ["Halt", "Maria, sei mir eine feste S\xE4ule, wenn meine Pl\xE4ne ins Wanken geraten."],
       pl: ["oparcie", "Maryjo, b\u0105d\u017A mi oparciem, gdy chwiej\u0105 si\u0119 moje plany."],
       en: ["strength", "Mary, be my pillar when my plans begin to crumble."],
@@ -611,7 +621,7 @@
       es: ["firmeza", "Virgen del Pilar, sost\xE9nme cuando mis planes se tambaleen."],
       pt: ["firmeza", "Maria, sustenta-me quando os meus planos vacilarem."]
     }),
-    shrine("akita", "Akita", {
+    shrine("akita", "Akita", "JP", {
       de: ["F\xFCrbitte", "Maria, ich bete heute f\xFCr einen Menschen, mit dem ich mich schwertue."],
       pl: ["wstawiennictwo", "Maryjo, modl\u0119 si\u0119 dzi\u015B za osob\u0119, z kt\xF3r\u0105 trudno mi si\u0119 porozumie\u0107."],
       en: ["intercession", "Mary, today I pray for someone I find hard to love."],
@@ -619,7 +629,7 @@
       es: ["interceder", "Mar\xEDa, hoy rezo por alguien a quien me cuesta amar."],
       pt: ["interceder", "Maria, hoje rezo por algu\xE9m que tenho dificuldade em amar."]
     }),
-    shrine("sheshan", "Sheshan", {
+    shrine("sheshan", "Sheshan", "CN", {
       de: ["Einheit", "Maria, verbinde uns im Gebet mit den Christen in China."],
       pl: ["jedno\u015B\u0107", "Maryjo, z\u0142\u0105cz nas w modlitwie z chrze\u015Bcijanami w Chinach."],
       en: ["unity", "Mary, unite us in prayer with Christians in China."],
@@ -627,7 +637,7 @@
       es: ["unidad", "Mar\xEDa, \xFAnenos en oraci\xF3n a los cristianos de China."],
       pt: ["unidade", "Maria, une-nos em ora\xE7\xE3o aos crist\xE3os da China."]
     }),
-    shrine("pompeii", "Pompei", {
+    shrine("pompeii", "Pompei", "IT", {
       de: ["Rosenkranzgebet", "Maria, nimm jede Bitte an, die ich Perle f\xFCr Perle vor dich bringe."],
       pl: ["r\xF3\u017Caniec", "Maryjo, przyjmij ka\u017Cd\u0105 pro\u015Bb\u0119, kt\xF3r\u0105 przynosz\u0119 Ci paciorek po paciorku."],
       en: ["the Rosary", "Mary, receive each intention I bring you, bead by bead."],
@@ -635,7 +645,7 @@
       es: ["el rosario", "Mar\xEDa, acoge cada intenci\xF3n que te conf\xEDo, cuenta a cuenta."],
       pt: ["o ter\xE7o", "Maria, acolhe cada inten\xE7\xE3o que te confio, conta por conta."]
     }),
-    shrine("syracuse", "Siracusa", {
+    shrine("syracuse", "Siracusa", "IT", {
       de: ["Tr\xE4nen", "Maria, bei dir muss ich meine Tr\xE4nen nicht zur\xFCckhalten."],
       pl: ["\u0142zy", "Maryjo, przy Tobie nie musz\u0119 powstrzymywa\u0107 \u0142ez."],
       en: ["tears", "Mary, with you I need not hold back my tears."],
@@ -643,7 +653,7 @@
       es: ["l\xE1grimas", "Mar\xEDa, a tu lado puedo dejar que broten mis l\xE1grimas."],
       pt: ["l\xE1grimas", "Maria, junto de ti posso deixar correr as l\xE1grimas."]
     }),
-    shrine("altoet", "Alt\xF6tting", {
+    shrine("altoet", "Alt\xF6tting", "DE", {
       de: ["Heimkehr", "Maria, f\xFChre die Menschen sicher heim, auf die wir heute warten."],
       pl: ["powr\xF3t", "Maryjo, przyprowad\u017A bezpiecznie do domu tych, na kt\xF3rych dzi\u015B czekamy."],
       en: ["coming home", "Mary, bring home safely the people we are waiting for today."],
@@ -651,7 +661,7 @@
       es: ["volver", "Mar\xEDa, trae a salvo a casa a quienes esperamos hoy."],
       pt: ["voltar", "Maria, traz de volta em seguran\xE7a aqueles que esperamos hoje."]
     }),
-    shrine("beauraing", "Beauraing", {
+    shrine("beauraing", "Beauraing", "BE", {
       de: ["Herzensg\xFCte", "Maria mit dem goldenen Herzen, mach mein Herz gro\xDFz\xFCgig."],
       pl: ["dobro\u0107", "Maryjo o z\u0142otym sercu, uczy\u0144 moje serce hojnym."],
       en: ["kindness", "Mary of the golden heart, make my heart generous."],
@@ -659,7 +669,7 @@
       es: ["bondad", "Mar\xEDa de coraz\xF3n de oro, haz generoso mi coraz\xF3n."],
       pt: ["bondade", "Maria de cora\xE7\xE3o de ouro, torna generoso o meu cora\xE7\xE3o."]
     }),
-    shrine("pontmain", "Pontmain", {
+    shrine("pontmain", "Pontmain", "FR", {
       de: ["Ausdauer", "Maria, hilf mir weiterzubeten, auch wenn ich noch keine Antwort sehe."],
       pl: ["wytrwa\u0142o\u015B\u0107", "Maryjo, pom\xF3\u017C mi trwa\u0107 w modlitwie, gdy nie widz\u0119 jeszcze odpowiedzi."],
       en: ["perseverance", "Mary, help me keep praying while I wait for an answer."],
@@ -667,7 +677,7 @@
       es: ["perseverar", "Mar\xEDa, ay\xFAdame a seguir rezando mientras espero una respuesta."],
       pt: ["perseverar", "Maria, ajuda-me a continuar a rezar enquanto espero uma resposta."]
     }),
-    shrine("paris", "Rue du Bac \xB7 Paris", {
+    shrine("paris", "Rue du Bac \xB7 Paris", "FR", {
       de: ["Gnade", "Maria, mit offenen H\xE4nden bitte ich um die Gnade f\xFCr diesen Tag."],
       pl: ["\u0142ask\u0119", "Maryjo, z otwartymi d\u0142o\u0144mi prosz\u0119 o \u0142ask\u0119 na ten dzie\u0144."],
       en: ["grace", "Mary, with open hands I ask for the grace I need today."],
@@ -675,7 +685,7 @@
       es: ["gracia", "Mar\xEDa, con las manos abiertas pido la gracia que necesito hoy."],
       pt: ["gra\xE7a", "Maria, de m\xE3os abertas, pe\xE7o a gra\xE7a de que preciso hoje."]
     }),
-    shrine("lepuy", "Le Puy-en-Velay", {
+    shrine("lepuy", "Le Puy-en-Velay", "FR", {
       de: ["Pilgerschaft", "Maria, segne den ersten Schritt aller, die heute als Pilger aufbrechen."],
       pl: ["pielgrzymk\u0119", "Maryjo, pob\u0142ogos\u0142aw pierwszy krok tych, kt\xF3rzy dzi\u015B ruszaj\u0105 na pielgrzymk\u0119."],
       en: ["pilgrimage", "Mary, bless the first step of every pilgrim setting out today."],
@@ -683,7 +693,7 @@
       es: ["peregrinar", "Mar\xEDa, bendice el primer paso de quienes hoy salen de peregrinaci\xF3n."],
       pt: ["peregrinar", "Maria, aben\xE7oa o primeiro passo de quem hoje parte em peregrina\xE7\xE3o."]
     }),
-    shrine("rocamadour", "Rocamadour", {
+    shrine("rocamadour", "Rocamadour", "FR", {
       de: ["Mut", "Maria, gib mir Kraft f\xFCr die n\xE4chste Stufe, wenn der Weg steil wird."],
       pl: ["odwag\u0119", "Maryjo, daj mi si\u0142\u0119 na kolejny stopie\u0144, gdy droga staje si\u0119 stroma."],
       en: ["courage", "Mary, give me strength for one more step when the path grows steep."],
@@ -691,7 +701,7 @@
       es: ["valor", "Mar\xEDa, dame fuerzas para subir un pelda\xF1o m\xE1s cuando el camino se empine."],
       pt: ["coragem", "Maria, d\xE1-me for\xE7a para subir mais um degrau quando o caminho for \xEDngreme."]
     }),
-    shrine("siluva", "\u0160iluva", {
+    shrine("siluva", "\u0160iluva", "LT", {
       de: ["Glauben", "Maria, wecke neu in mir das Vertrauen, mit dem ich als Kind gebetet habe."],
       pl: ["wiar\u0119", "Maryjo, obud\u017A we mnie dzieci\u0119c\u0105 ufno\u015B\u0107 w modlitwie."],
       en: ["faith", "Mary, renew the trust with which I prayed as a child."],
@@ -699,7 +709,7 @@
       es: ["creer", "Mar\xEDa, renueva en m\xED la confianza de mis oraciones de infancia."],
       pt: ["crer", "Maria, renova em mim a confian\xE7a das minhas ora\xE7\xF5es de crian\xE7a."]
     }),
-    shrine("mariabist", "Marija Bistrica", {
+    shrine("mariabist", "Marija Bistrica", "HR", {
       de: ["Gemeinschaft", "Maria, bring uns als Familie wieder zum gemeinsamen Gebet zusammen."],
       pl: ["wsp\xF3lnot\u0119", "Maryjo, zgromad\u017A nasz\u0105 rodzin\u0119 na wsp\xF3lnej modlitwie."],
       en: ["fellowship", "Mary, bring our family together again in prayer."],
@@ -707,7 +717,7 @@
       es: ["comunidad", "Mar\xEDa, re\xFAne de nuevo a nuestra familia para rezar."],
       pt: ["comunh\xE3o", "Maria, re\xFAne de novo a nossa fam\xEDlia em ora\xE7\xE3o."]
     }),
-    shrine("zarvany", "Zarvanytsia", {
+    shrine("zarvany", "Zarvanytsia", "UA", {
       de: ["Frieden", "Maria, beh\xFCte die Kinder der Ukraine und schenke ihnen eine ruhige Nacht."],
       pl: ["pok\xF3j", "Maryjo, strze\u017C dzieci Ukrainy i daj im spokojn\u0105 noc."],
       en: ["peace", "Mary, protect the children of Ukraine and grant them a quiet night."],
@@ -715,7 +725,7 @@
       es: ["paz", "Mar\xEDa, protege a los ni\xF1os de Ucrania y dales una noche tranquila."],
       pt: ["paz", "Maria, protege as crian\xE7as da Ucr\xE2nia e d\xE1-lhes uma noite tranquila."]
     }),
-    shrine("levoca", "Levo\u010Da", {
+    shrine("levoca", "Levo\u010Da", "SK", {
       de: ["Weggef\xE4hrten", "Maria, zeige mir, wer auf dem Weg zur\xFCckbleibt und mich braucht."],
       pl: ["towarzyszy", "Maryjo, poka\u017C mi, kto zostaje w tyle i potrzebuje mojej pomocy."],
       en: ["companions", "Mary, show me who is falling behind and needs a companion."],
@@ -723,7 +733,7 @@
       es: ["caminar juntos", "Mar\xEDa, mu\xE9strame qui\xE9n se queda atr\xE1s y necesita compa\xF1\xEDa."],
       pt: ["caminhar juntos", "Maria, mostra-me quem fica para tr\xE1s e precisa de companhia."]
     }),
-    shrine("kalwaria", "Kalwaria Zebrzydowska", {
+    shrine("kalwaria", "Kalwaria Zebrzydowska", "PL", {
       de: ["Beistand", "Maria, lehre mich, bei einem leidenden Menschen auszuharren."],
       pl: ["blisko\u015B\u0107", "Maryjo, naucz mnie trwa\u0107 przy cz\u0142owieku, kt\xF3ry cierpi."],
       en: ["presence", "Mary, teach me to stay beside someone who is suffering."],
@@ -731,7 +741,7 @@
       es: ["acompa\xF1ar", "Mar\xEDa, ens\xE9\xF1ame a permanecer junto a quien sufre."],
       pt: ["acompanhar", "Maria, ensina-me a permanecer ao lado de quem sofre."]
     }),
-    shrine("nazareth", "Nazareth", {
+    shrine("nazareth", "Nazareth", "IL", {
       de: ["ein Ja", "Maria, hilf mir, Gottes Ruf auch im ganz gew\xF6hnlichen Alltag zu h\xF6ren."],
       pl: ["zgod\u0119", "Maryjo, pom\xF3\u017C mi us\u0142ysze\u0107 g\u0142os Boga w zwyk\u0142ych sprawach dnia."],
       en: ["saying yes", "Mary, help me hear God\u2019s call in the ordinary tasks of today."],
@@ -739,7 +749,7 @@
       es: ["decir s\xED", "Mar\xEDa, ay\xFAdame a o\xEDr la llamada de Dios en las tareas de cada d\xEDa."],
       pt: ["dizer sim", "Maria, ajuda-me a ouvir o chamado de Deus nas tarefas de cada dia."]
     }),
-    shrine("carmel", "Haifa", {
+    shrine("carmel", "Haifa", "IL", {
       de: ["Sammlung", "Maria, sammle meine zerstreuten Gedanken zum Gebet."],
       pl: ["skupienie", "Maryjo, zbierz moje rozproszone my\u015Bli do modlitwy."],
       en: ["quiet", "Mary, gather my scattered thoughts into prayer."],
@@ -747,7 +757,7 @@
       es: ["recogimiento", "Mar\xEDa, recoge mis pensamientos dispersos para la oraci\xF3n."],
       pt: ["recolhimento", "Maria, re\xFAne os meus pensamentos dispersos para a ora\xE7\xE3o."]
     }),
-    shrine("zeitoun", "Zeitoun", {
+    shrine("zeitoun", "Zeitoun", "EG", {
       de: ["Licht", "Maria, zeig mir in dieser Nacht ein Zeichen der Hoffnung."],
       pl: ["\u015Bwiat\u0142o", "Maryjo, uka\u017C mi tej nocy znak nadziei."],
       en: ["light", "Mary, show me a sign of hope in the night."],
@@ -755,7 +765,7 @@
       es: ["luz", "Mar\xEDa, mu\xE9strame en la noche una se\xF1al de esperanza."],
       pt: ["luz", "Maria, mostra-me nesta noite um sinal de esperan\xE7a."]
     }),
-    shrine("yama", "Yamoussoukro", {
+    shrine("yama", "Yamoussoukro", "CI", {
       de: ["Frieden", "Maria, segne die Menschen, die zwischen verfeindeten Nachbarn vermitteln."],
       pl: ["pok\xF3j", "Maryjo, b\u0142ogos\u0142aw tym, kt\xF3rzy godz\u0105 zwa\u015Bnionych s\u0105siad\xF3w."],
       en: ["peace", "Mary, bless those who bring feuding neighbours together."],
@@ -763,7 +773,7 @@
       es: ["paz", "Mar\xEDa, bendice a quienes ayudan a reconciliar a vecinos enfrentados."],
       pt: ["paz", "Maria, aben\xE7oa quem ajuda a reconciliar vizinhos em conflito."]
     }),
-    shrine("kiwamir", "Kiwamirembe", {
+    shrine("kiwamir", "Kiwamirembe", "UG", {
       de: ["Verst\xE4ndigung", "Maria, bewahre mich vor dem Wort, das den Streit neu entfacht."],
       pl: ["porozumienie", "Maryjo, powstrzymaj mnie przed s\u0142owem, kt\xF3re na nowo rozpali sp\xF3r."],
       en: ["understanding", "Mary, keep me from saying the word that would rekindle a quarrel."],
@@ -771,7 +781,7 @@
       es: ["entendernos", "Mar\xEDa, ay\xFAdame a callar la palabra que reavivar\xEDa la pelea."],
       pt: ["o di\xE1logo", "Maria, ajuda-me a calar a palavra que reacenderia a discuss\xE3o."]
     }),
-    shrine("meryemana", "Meryem Ana Evi", {
+    shrine("meryemana", "Meryem Ana Evi", "TR", {
       de: ["Ruhe", "Maria, lass mich bei dir wie in einem stillen Haus ausruhen."],
       pl: ["odpoczynek", "Maryjo, pozw\xF3l mi odpocz\u0105\u0107 przy Tobie jak w zaciszu domu."],
       en: ["rest", "Mary, let me rest with you as in a quiet home."],
@@ -779,7 +789,7 @@
       es: ["descanso", "Mar\xEDa, d\xE9jame descansar contigo como en un hogar tranquilo."],
       pt: ["descanso", "Maria, deixa-me descansar junto de ti como numa casa tranquila."]
     }),
-    shrine("chiquin", "Chiquinquir\xE1", {
+    shrine("chiquin", "Chiquinquir\xE1", "CO", {
       de: ["Erneuerung", "Maria, gib den verblassten Farben meines Glaubens neuen Glanz."],
       pl: ["odnow\u0119", "Maryjo, przywr\xF3\u0107 blask wyblak\u0142ym barwom mojej wiary."],
       en: ["renewal", "Mary, restore the faded colours of my faith."],
@@ -787,7 +797,7 @@
       es: ["renovaci\xF3n", "Mar\xEDa, devuelve el brillo a los colores apagados de mi fe."],
       pt: ["renova\xE7\xE3o", "Maria, devolve o brilho \xE0s cores desbotadas da minha f\xE9."]
     }),
-    shrine("lajas", "Las Lajas", {
+    shrine("lajas", "Las Lajas", "CO", {
       de: ["Br\xFCcken", "Maria, hilf mir, die Kluft zwischen uns mit einem ersten Wort zu \xFCberbr\xFCcken."],
       pl: ["mosty", "Maryjo, pom\xF3\u017C mi pierwszym s\u0142owem przerzuci\u0107 most nad tym, co nas dzieli."],
       en: ["bridges", "Mary, help me bridge the distance between us with a first word."],
@@ -795,7 +805,7 @@
       es: ["tender puentes", "Mar\xEDa, ay\xFAdame a salvar con una palabra la distancia que nos separa."],
       pt: ["criar pontes", "Maria, ajuda-me a vencer com uma palavra a dist\xE2ncia entre n\xF3s."]
     }),
-    shrine("copacabana", "Copacabana", {
+    shrine("copacabana", "Copacabana", "BO", {
       de: ["Geleit", "Maria, begleite alle, die heute auf dem Wasser unterwegs sind."],
       pl: ["bezpieczn\u0105 drog\u0119", "Maryjo, miej w opiece wszystkich, kt\xF3rzy dzi\u015B p\u0142yn\u0105 po wodzie."],
       en: ["safe passage", "Mary, watch over everyone travelling by water today."],
@@ -803,7 +813,7 @@
       es: ["viajar", "Mar\xEDa, cuida de quienes hoy navegan."],
       pt: ["viajar", "Maria, protege todos os que hoje navegam."]
     }),
-    shrine("cartago", "Cartago", {
+    shrine("cartago", "Cartago", "CR", {
       de: ["Demut", "Maria, lass mich das Kleine achten, an dem ich sonst vorbeigehe."],
       pl: ["pokor\u0119", "Maryjo, naucz mnie ceni\u0107 to, co ma\u0142e i tak \u0142atwe do przeoczenia."],
       en: ["humility", "Mary, help me cherish the little things I walk past each day."],
@@ -811,7 +821,7 @@
       es: ["humildad", "Mar\xEDa, ens\xE9\xF1ame a apreciar lo peque\xF1o que suelo pasar por alto."],
       pt: ["humildade", "Maria, ensina-me a valorizar as pequenas coisas que costumo ignorar."]
     }),
-    shrine("quebec", "Cap-de-la-Madeleine", {
+    shrine("quebec", "Cap-de-la-Madeleine", "CA", {
       de: ["Treue", "Maria, hilf mir, auch morgen wieder zum Rosenkranz zu greifen."],
       pl: ["wierno\u015B\u0107", "Maryjo, pom\xF3\u017C mi jutro zn\xF3w si\u0119gn\u0105\u0107 po r\xF3\u017Caniec."],
       en: ["faithfulness", "Mary, help me pick up my rosary again tomorrow."],
@@ -819,7 +829,7 @@
       es: ["fidelidad", "Mar\xEDa, ay\xFAdame a volver a tomar el rosario ma\xF1ana."],
       pt: ["fidelidade", "Maria, ajuda-me a pegar no ter\xE7o de novo amanh\xE3."]
     }),
-    shrine("champion", "Champion \xB7 Wisconsin", {
+    shrine("champion", "Champion \xB7 Wisconsin", "US", {
       de: ["Weitergeben", "Maria, gib mir einfache Worte, wenn ein Kind nach Gott fragt."],
       pl: ["dzielenie si\u0119", "Maryjo, daj mi proste s\u0142owa, gdy dziecko pyta o Boga."],
       en: ["sharing", "Mary, give me simple words when a child asks about God."],
@@ -1962,7 +1972,7 @@
       label.textContent = "Smart Rosary";
       if (motif.place) {
         const place = element("span", "sr-place");
-        place.textContent = motif.place;
+        place.textContent = heroPlace(motif, language);
         label.append(place);
       }
       const title = document.createElement("h2");

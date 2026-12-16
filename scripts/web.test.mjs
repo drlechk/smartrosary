@@ -611,3 +611,27 @@ test('additional filters from the catalog match both versions of a saint',async(
     assert.deepEqual([...describe({id,label:id,category:'saints'},'en',groups).memberships],[1,2]);
   }
 });
+
+test('every Marian caption includes a localized country and other prayers keep their own labels',async()=>{
+  const {motifs,headings,heroPlace}=await featureExports('hero-prayers');
+  for(const item of motifs) {
+    for(const lang of Object.keys(headings)) {
+      const label=heroPlace(item,lang);
+      if(item.category!=='mary') {
+        assert.equal(label,'');
+        continue;
+      }
+      assert.match(item.country,/^[A-Z]{2}$/);
+      assert.ok(label.startsWith(item.place+' · '));
+      assert.notEqual(label.split(' · ').at(-1),item.country);
+    }
+  }
+  const caption=(id,lang)=>heroPlace(motifs.find(item=>item.id===id),lang);
+  assert.equal(caption('fatima','de'),'Fátima · Portugal');
+  assert.equal(caption('czestochowa','pl'),'Częstochowa · Polska');
+  assert.equal(caption('pmkdus','pl'),'PMK Düsseldorf · Niemcy');
+  assert.equal(caption('guadalupe','es'),'Guadalupe · México');
+  assert.equal(caption('akita','fr'),'Akita · Japon');
+  assert.equal(caption('lourdes','pt'),'Lourdes · França');
+  assert.match(caption('medjugorje','en'),/^Međugorje · Bosnia (and|&) Herzegovina$/);
+});

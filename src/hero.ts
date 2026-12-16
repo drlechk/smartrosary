@@ -1,4 +1,4 @@
-import { heroTitle, motifs, type Language, type Motif } from './hero-prayers';
+import { heroPlace, heroTitle, motifs, type Language, type Motif } from './hero-prayers';
 import { translated } from './theme';
 
 const introMs = 3000;
@@ -99,7 +99,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
     label.textContent = 'Smart Rosary';
     if (motif.place) {
       const place = element('span', 'sr-place');
-      place.textContent = motif.place;
+      place.textContent = heroPlace(motif, language);
       label.append(place);
     }
     const title = document.createElement('h2');
