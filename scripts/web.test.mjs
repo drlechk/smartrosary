@@ -394,41 +394,53 @@ async function featureExports(entry) {
 }
 
 test('hero covers every local image with one distinct prayer per subject in each language',async()=>{
-  const { motifs, headings } = await featureExports('hero-prayers');
+  const { motifs, headings, heroTitle } = await featureExports('hero-prayers');
   const page = readFileSync('dist/index.html','utf8');
   const languages = [...page.matchAll(/<option value="([a-z]{2})"/g)].map(m=>m[1]).sort();
   assert.deepEqual(Object.keys(headings).sort(), languages);
-  const assets = [...motifs].flatMap(({id})=>[id+'.webp',id+'-graphic.webp']);
+  const assets = [...motifs].map(({id})=>id+'.webp');
+  assert.ok(assets.every(name=>!name.endsWith('-graphic.webp')));
   assert.deepEqual(assets.sort(),readdirSync('dist/design/hero').sort());
   for (const lang of languages) {
     const prayers = motifs.map(s=>s.text[lang][1]);
     assert.ok(prayers.every(line=>line.trim().length>0));
     assert.ok(motifs.every(s=>s.text[lang][0].trim() && headings[lang][s.category]));
+    for (const motif of motifs) {
+      const [opening,word] = heroTitle(motif,lang);
+      if (motif.category !== 'saints') {
+        assert.equal(word,motif.text[lang][0]);
+        continue;
+      }
+      const female = motif.gender === 'f';
+      const prefix = {de:'hl.',pl:'św.',en:'St.',fr:female?'Ste':'St',es:female?'Sta.':'S.',pt:female?'Sta.':'S.'}[lang];
+      assert.equal(word,prefix+'\u00a0'+motif.text[lang][0]);
+      if(lang==='de') assert.equal(opening,female?'Beten mit der':'Beten mit dem');
+      if(lang==='pl') assert.doesNotMatch(motif.text.pl[0],/^ze? /);
+    }
     assert.equal(new Set(prayers).size, motifs.length);
   }
   for(const name of assets) assert.equal(readFileSync('dist/design/hero/'+name).toString('ascii',8,12),'WEBP');
 });
 
-test('shuffled rounds cover every motif once, with matching groups and complementary styles',async()=>{
+test('shuffled rounds cover every painted motif once and alternate categories',async()=>{
   const { itinerary } = await featureExports('hero');
   const { motifs } = await featureExports('hero-prayers');
   let first = '';
   for(let trial=0; trial<20; trial++){
     const visits = itinerary(first);
     const seen = new Set();
-    assert.equal(visits.length,2*motifs.length);
+    assert.equal(visits.length,motifs.length);
     assert.notEqual(visits[0].group[0].id,first);
     first = visits[0].group[0].id;
-    for (const [i,{group,position,graphic}] of visits.entries()) {
+    for (const [i,{group,position}] of visits.entries()) {
       const {category,id} = group[position];
       assert.ok(group.every(entry=>entry.category===category));
       if(category==='saints') assert.ok(group.length>=3 && group.length<=4);
       if(position) assert.equal(group,visits[i-1].group);
       else if(i) assert.notEqual(category,visits[i-1].group[0].category);
-      seen.add(id+graphic);
+      seen.add(id);
     }
     assert.equal(seen.size,visits.length);
-    assert.equal(new Set(visits.slice(0,motifs.length).map(v=>v.group[v.position].id)).size,motifs.length);
   }
 });
 

@@ -1,9 +1,9 @@
-import { headings, motifs, type Language, type Motif } from './hero-prayers';
+import { heroTitle, motifs, type Language, type Motif } from './hero-prayers';
 import { translated } from './theme';
 
 const introMs = 3000;
 const prayerMs = 8000;
-type Visit = { group: Motif[], position: number, graphic: boolean };
+type Visit = { group: Motif[], position: number };
 
 function shuffle<T>(values: T[]): T[] {
   for (let i = values.length - 1; i > 0; i--) {
@@ -14,7 +14,6 @@ function shuffle<T>(values: T[]): T[] {
 }
 
 // Balance each set of visits so even the last saint has a full set of windows.
-// The second circuit shows the complementary artwork for every subject.
 export function itinerary(previous = '') {
   const saints = motifs.filter(entry => entry.category === 'saints');
   const count = Math.floor(saints.length / 3);
@@ -23,25 +22,14 @@ export function itinerary(previous = '') {
     saints,
     motifs.filter(entry => entry.category === 'jesus')
   ]);
-  const sets = pools.map(pool => {
-    shuffle(pool);
-    if (pool[0]!.id === previous) pool.push(pool.shift()!);
-    const size = pool.length / count;
-    return Array.from({length:count}, (_, i) => ({
-      group: pool.slice(Math.floor(i * size), Math.floor((i + 1) * size)),
-      graphic: Math.random() < .5
-    }));
-  });
+  // At a loop boundary switch subjects and frames as well.
+  if (pools[0]!.some(entry => entry.id === previous)) pools.push(pools.shift()!);
+  pools.forEach(shuffle);
   const visits: Visit[] = [];
-  for (let pass = 0; pass < 2; pass++) {
-    if (pass) sets.forEach(shuffle);
-    for (let i = 0; i < count; i++) {
-      for (const set of sets) {
-        const batch = set[i]!;
-        const group = pass ? shuffle([...batch.group]) : batch.group;
-        const graphic = pass ? !batch.graphic : batch.graphic;
-        group.forEach((_, position) => visits.push({group, position, graphic}));
-      }
+  for (let i = 0; i < count; i++) {
+    for (const pool of pools) {
+      const group = pool.slice(Math.floor(i * pool.length / count), Math.floor((i + 1) * pool.length / count));
+      group.forEach((_, position) => visits.push({group, position}));
     }
   }
   return visits;
@@ -54,7 +42,7 @@ function element(tag: string, className: string) {
 }
 
 async function prepare(visit: Visit, ring: SVGElement) {
-  const {group, graphic} = visit;
+  const {group} = visit;
   const category = group[0]!.category;
   const windows = category === 'saints';
   const panel = element('div', 'sr-inside sr-slide');
@@ -76,7 +64,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
   const images = group.map(({id}) => {
     const img = new Image();
     img.alt = '';
-    img.src = 'design/hero/' + id + (graphic ? '-graphic' : '') + '.webp';
+    img.src = 'design/hero/' + id + '.webp';
     if (windows) {
       const arch = element('div', 'sr-portrait');
       arch.append(img);
@@ -88,14 +76,14 @@ async function prepare(visit: Visit, ring: SVGElement) {
   let position = -1;
   function show(index: number, language: Language) {
     const motif = group[index]!;
-    const [word, line] = motif.text[language];
+    const [opening, word] = heroTitle(motif, language);
     place.textContent = motif.place ?? '';
     emphasis.textContent = word + '.';
-    title.replaceChildren(headings[language][category] + ' ', emphasis);
+    title.replaceChildren(opening + ' ', emphasis);
     title.classList.toggle('sr-long', word.length >= 13);
     title.classList.toggle('sr-longest', word.length >= 18);
     title.classList.toggle('sr-extra-long', word.length > 21);
-    prayer.textContent = line;
+    prayer.textContent = motif.text[language][1];
     if (position === index) return;
     images.forEach((img, i) => {
       if (windows) {
