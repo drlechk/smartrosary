@@ -22,10 +22,10 @@
   </script>
   <meta name="description" content="Poznaj cyfrowy różaniec z modlitwą głosową, intencjami i aplikacją mobilną. Bezpłatny projekt, instrukcja i oprogramowanie dla Waveshare AMOLED 1.8 V2.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css">
+  <link rel="stylesheet" href="design/landing.css?v=voices-1">
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
-  <script defer src="design/site.js?v=gallery-2"></script>
+  <script defer src="design/site.js?v=voices-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -147,6 +147,26 @@
           <li lang="pt"><img src="design/flags/pt.svg" width="24" height="18" loading="lazy" alt="">Português</li>
         </ul>
       </section>
+    </section>
+    <section class="sr-story sr-scene sr-voices" id="voices" aria-labelledby="voices-title">
+      <div>
+        <h2 id="voices-title" data-hardware="handsFree">Módl się z wolnymi rękami</h2>
+        <p data-hardware="voiceChoice">W modelach z dźwiękiem możesz zainstalować głos żeński lub męski w każdym z ośmiu języków. Język menu wybierasz niezależnie.</p>
+        <p data-hardware="autoplay">Ustaw głośność, włącz automatyczne odtwarzanie i złóż dłonie do modlitwy. Smart Rosary prowadzi modlitwę i przechodzi od paciorka do paciorka bez naciskania przycisku.</p>
+        <a data-i18n="voiceSetup" href="https://drlechk.github.io/smartrosary-howto/howto/guide.html?device=esp32-s3-touch-amoled-1-8-portrait#voice">Ustawienia głosu</a>
+      </div>
+      <div class="sr-samples" hidden>
+        <label><span data-hardware="voiceSample">Próbka głosu · Zdrowaś Maryjo</span><select id="sample-language"></select></label>
+        <div class="sr-speakers">
+          <button type="button" data-speaker="seraphina" aria-pressed="false">
+            <strong>Seraphina</strong><span data-hardware="femaleVoice">Głos żeński</span>
+          </button>
+          <button type="button" data-speaker="florian" aria-pressed="false">
+            <strong>Florian</strong><span data-hardware="maleVoice">Głos męski</span>
+          </button>
+        </div>
+        <p role="alert" hidden data-hardware="sampleError">Nie udało się odtworzyć próbki.</p>
+      </div>
     </section>
     <div class="sr-story sr-scene sr-moments">
       <article aria-labelledby="train-title">

@@ -1,4 +1,5 @@
 import { wallpaperPreview } from './wallpapers';
+import { voiceSamples } from './voice-samples';
 import { hardware } from './hardware';
 import { companion } from './companion';
 import './language-links';
@@ -138,6 +139,7 @@ addEventListener('DOMContentLoaded', () => {
     link.target = target.target;
     link.rel = target.rel;
   }
+  const updateVoices = voiceSamples();
   translated(lang => {
     hardware(lang);
     wallpaperPreview(lang);
@@ -145,7 +147,9 @@ addEventListener('DOMContentLoaded', () => {
     if (list) {
       const entries = Array.from(list.querySelectorAll<HTMLLIElement>('li[lang]'));
       const order = [...new Set([lang, 'pl', 'en', 'de', 'es', 'fr', 'it', 'la', 'pt'])];
-      list.append(...entries.sort((a,b) => order.indexOf(a.lang) - order.indexOf(b.lang)));
+      entries.sort((a,b) => order.indexOf(a.lang) - order.indexOf(b.lang));
+      list.append(...entries);
+      updateVoices?.(lang,entries);
     }
     document.querySelectorAll<HTMLElement>('[data-history]').forEach(node => {
       node.textContent = (historyLabels[lang] ?? historyLabels.en!)[Number(node.dataset.history)] ?? '';

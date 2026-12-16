@@ -147,13 +147,26 @@ test('device language names and local flags cover menu and prayer audio packs', 
   assert.ok(existsSync('dist/design/flags/LICENSE.txt'));
 });
 
+test('the hands-free section previews both voices and links to the audio-capable guide', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  const start = page.indexOf('id="voices"');
+  assert.ok(start > page.indexOf('id="languages-title"') && start < page.indexOf('id="train-title"'));
+  const section = page.slice(start,page.indexOf('</section>',start));
+  assert.match(section,/guide\.html\?device=esp32-s3-touch-amoled-1-8-portrait#voice/);
+  assert.match(section,/id="sample-language"/);
+  assert.deepEqual([...section.matchAll(/data-speaker="([a-z]+)"/g)].map(m=>m[1]),['seraphina','florian']);
+  for (const key of ['handsFree','voiceChoice','autoplay','voiceSample','femaleVoice','maleVoice','sampleError']) {
+    assert.ok(section.includes('data-hardware="'+key+'"'),key);
+  }
+});
+
 test('each website language supplies localized highlights, motto, mission and captions', async () => {
   const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
   const languageTitles = {
     de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
     es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
   };
-  const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','handsFree','voiceChoice','autoplay','voiceSample','femaleVoice','maleVoice','sampleError','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const images = {'.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
@@ -172,6 +185,10 @@ test('each website language supplies localized highlights, motto, mission and ca
       if (node.dataset.hardware === 'independence') assert.ok(node.textContent.includes('Waveshare'));
       if (node.dataset.hardware === 'battery') assert.ok(node.textContent.includes('1.8-EN'));
       if (node.dataset.hardware === 'ready') assert.ok(node.textContent.includes('V2'));
+      if (node.dataset.hardware === 'maleVoice' && ['es','pt'].includes(lang)) {
+        assert.equal(node.textContent,'Voz masculina');
+        continue;
+      }
       if (node.dataset.hardware === 'languagesTitle') {
         assert.equal(node.textContent,languageTitles[lang]);
         continue;
@@ -247,7 +264,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   assert.match(page, /<a href="#hardware-title" data-hardware="requirements">[^<]+<\/a>/);
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
-    'hand-title', 'hardware-title', 'product-heading', 'train-title', 'evening-title', 'exam-title',
+    'hand-title', 'hardware-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
     'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);

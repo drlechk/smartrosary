@@ -57,12 +57,62 @@
     render();
   }
 
+  // src/voice-samples.ts
+  function voiceSamples() {
+    const panel = document.querySelector(".sr-samples");
+    if (!panel) return;
+    const language = panel.querySelector("select");
+    const buttons = panel.querySelectorAll("[data-speaker]");
+    const error = panel.querySelector("[role=alert]");
+    let playing;
+    function stop() {
+      playing?.pause();
+      playing = void 0;
+      for (const button of buttons) button.setAttribute("aria-pressed", "false");
+      error.hidden = true;
+    }
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const wasPlaying = button.getAttribute("aria-pressed") === "true";
+        stop();
+        if (wasPlaying) return;
+        const speaker = button.dataset.speaker;
+        const clip = new Audio(`https://drlechk.github.io/smartrosary-audio/chatterbox/${language.value}-${speaker}/030.mp3`);
+        playing = clip;
+        button.setAttribute("aria-pressed", "true");
+        function finish(failed) {
+          if (clip !== playing) return;
+          stop();
+          error.hidden = !failed;
+        }
+        clip.onended = () => finish(false);
+        clip.onerror = () => finish(true);
+        clip.play().catch(() => finish(true));
+      });
+    }
+    language.addEventListener("change", stop);
+    window.addEventListener("pagehide", stop);
+    return (locale2, entries) => {
+      stop();
+      language.replaceChildren(...entries.map((entry) => new Option(entry.textContent, entry.lang)));
+      language.value = locale2;
+      panel.hidden = false;
+    };
+  }
+
   // src/hardware.ts
   var copy2 = {
     de: {
       requirements: "Was brauche ich daf\xFCr?",
       languagesTitle: "Mehrsprachig",
       languagesText: "Die Ger\xE4temen\xFCs und die gesprochenen Gebete gibt es in acht Sprachen.",
+      handsFree: "Mit freien H\xE4nden beten",
+      voiceChoice: "Auf Modellen mit Sprachausgabe kannst du f\xFCr jede der acht Sprachen eine weibliche oder eine m\xE4nnliche Stimme installieren. Die Men\xFCsprache w\xE4hlst du unabh\xE4ngig davon.",
+      autoplay: "Stell die Lautst\xE4rke ein, starte die automatische Wiedergabe und falte die H\xE4nde. Smart Rosary betet dir vor und geht von Perle zu Perle, ohne dass du eine Taste dr\xFCcken musst.",
+      voiceSample: "H\xF6rprobe \xB7 Ave Maria",
+      femaleVoice: "Weibliche Stimme",
+      maleVoice: "M\xE4nnliche Stimme",
+      sampleError: "Die H\xF6rprobe konnte nicht abgespielt werden.",
       trainTitle: "Zwischen zwei Haltestellen",
       trainText: "Im Zug bleibt das Handy in der Tasche. Schalte die Sprachausgabe aus und bete in Stille, Perle f\xFCr Perle.",
       trainAlt: "Smart Rosary auf einem blauen Notizbuch am Zugfenster. Drau\xDFen ziehen H\xFCgel vorbei. Barmherzigkeitskrone.",
@@ -104,6 +154,13 @@
       requirements: "What do I need?",
       languagesTitle: "Multilingual",
       languagesText: "Device menus and spoken prayers are available in eight languages.",
+      handsFree: "Pray hands-free",
+      voiceChoice: "On models with audio, you can install a female or male voice in any of the eight languages. Choose the menu language separately.",
+      autoplay: "Set the volume, start autoplay and fold your hands. Smart Rosary leads the prayer and moves from bead to bead without a button press.",
+      voiceSample: "Voice sample \xB7 Hail Mary",
+      femaleVoice: "Female voice",
+      maleVoice: "Male voice",
+      sampleError: "The sample could not be played.",
       trainTitle: "Between stops",
       trainText: "On the train, leave your phone in your pocket. Turn off spoken prayers and pray in silence, one bead at a time.",
       trainAlt: "Smart Rosary on a blue notebook by a train window overlooking rolling hills. Divine Mercy Chaplet.",
@@ -145,6 +202,13 @@
       requirements: "Czego potrzebuj\u0119?",
       languagesTitle: "Wiele j\u0119zyk\xF3w",
       languagesText: "Menu urz\u0105dzenia i nagrania modlitw s\u0105 dost\u0119pne w o\u015Bmiu j\u0119zykach.",
+      handsFree: "M\xF3dl si\u0119 z wolnymi r\u0119kami",
+      voiceChoice: "W modelach z d\u017Awi\u0119kiem mo\u017Cesz zainstalowa\u0107 g\u0142os \u017Ce\u0144ski lub m\u0119ski w ka\u017Cdym z o\u015Bmiu j\u0119zyk\xF3w. J\u0119zyk menu wybierasz niezale\u017Cnie.",
+      autoplay: "Ustaw g\u0142o\u015Bno\u015B\u0107, w\u0142\u0105cz automatyczne odtwarzanie i z\u0142\xF3\u017C d\u0142onie do modlitwy. Smart Rosary prowadzi modlitw\u0119 i przechodzi od paciorka do paciorka bez naciskania przycisku.",
+      voiceSample: "Pr\xF3bka g\u0142osu \xB7 Zdrowa\u015B Maryjo",
+      femaleVoice: "G\u0142os \u017Ce\u0144ski",
+      maleVoice: "G\u0142os m\u0119ski",
+      sampleError: "Nie uda\u0142o si\u0119 odtworzy\u0107 pr\xF3bki.",
       trainTitle: "Mi\u0119dzy stacjami",
       trainText: "W poci\u0105gu telefon mo\u017Ce zosta\u0107 w kieszeni. Wy\u0142\u0105cz g\u0142os i m\xF3dl si\u0119 w ciszy, paciorek po paciorku.",
       trainAlt: "Smart Rosary na niebieskim notesie przy oknie poci\u0105gu. Za oknem wida\u0107 wzg\xF3rza. Koronka do Mi\u0142osierdzia Bo\u017Cego.",
@@ -186,6 +250,13 @@
       requirements: "De quoi ai-je besoin\u202F?",
       languagesTitle: "Multilingue",
       languagesText: "Les menus de l\u2019appareil et les pri\xE8res audio sont disponibles en huit langues.",
+      handsFree: "Prier les mains libres",
+      voiceChoice: "Sur les mod\xE8les avec son, vous pouvez installer une voix f\xE9minine ou masculine dans chacune des huit langues. La langue des menus se r\xE8gle s\xE9par\xE9ment.",
+      autoplay: "R\xE9glez le volume, lancez la lecture automatique et joignez les mains. Smart Rosary guide la pri\xE8re et passe d\u2019un grain \xE0 l\u2019autre sans que vous ayez \xE0 appuyer sur un bouton.",
+      voiceSample: "Extrait \xB7 Je vous salue Marie",
+      femaleVoice: "Voix f\xE9minine",
+      maleVoice: "Voix masculine",
+      sampleError: "Impossible de lire cet extrait.",
       trainTitle: "Entre deux gares",
       trainText: "Dans le train, gardez votre t\xE9l\xE9phone dans votre poche. D\xE9sactivez la voix et priez en silence, grain apr\xE8s grain.",
       trainAlt: "Le Smart Rosary repose sur un carnet bleu pr\xE8s de la fen\xEAtre du train. Des collines d\xE9filent au loin. Chapelet de la Mis\xE9ricorde divine.",
@@ -227,6 +298,13 @@
       requirements: "\xBFQu\xE9 necesito?",
       languagesTitle: "Multiling\xFCe",
       languagesText: "Los men\xFAs del dispositivo y las oraciones en audio est\xE1n disponibles en ocho idiomas.",
+      handsFree: "Reza con las manos libres",
+      voiceChoice: "En los modelos con audio puedes instalar una voz femenina o masculina en cualquiera de los ocho idiomas. El idioma del men\xFA se elige por separado.",
+      autoplay: "Ajusta el volumen, activa la reproducci\xF3n autom\xE1tica y junta las manos para rezar. Smart Rosary gu\xEDa la oraci\xF3n y pasa de una cuenta a otra sin que tengas que pulsar ning\xFAn bot\xF3n.",
+      voiceSample: "Muestra de voz \xB7 Ave Mar\xEDa",
+      femaleVoice: "Voz femenina",
+      maleVoice: "Voz masculina",
+      sampleError: "No se ha podido reproducir la muestra.",
       trainTitle: "Entre dos estaciones",
       trainText: "En el tren, deja el m\xF3vil en el bolsillo. Desactiva la voz y reza en silencio, cuenta a cuenta.",
       trainAlt: "Smart Rosary sobre un cuaderno azul junto a la ventana del tren, con colinas al fondo. Coronilla de la Divina Misericordia.",
@@ -268,6 +346,13 @@
       requirements: "Do que preciso?",
       languagesTitle: "Multilingue",
       languagesText: "Os menus do dispositivo e as ora\xE7\xF5es em \xE1udio est\xE3o dispon\xEDveis em oito idiomas.",
+      handsFree: "Reze com as m\xE3os livres",
+      voiceChoice: "Nos modelos com \xE1udio, pode instalar uma voz feminina ou masculina em qualquer um dos oito idiomas. O idioma do menu \xE9 escolhido em separado.",
+      autoplay: "Ajuste o volume, inicie a reprodu\xE7\xE3o autom\xE1tica e junte as m\xE3os para rezar. O Smart Rosary guia a ora\xE7\xE3o e passa de conta em conta sem precisar de carregar num bot\xE3o.",
+      voiceSample: "Amostra de voz \xB7 Av\xE9 Maria",
+      femaleVoice: "Voz feminina",
+      maleVoice: "Voz masculina",
+      sampleError: "N\xE3o foi poss\xEDvel reproduzir a amostra.",
       trainTitle: "Entre duas esta\xE7\xF5es",
       trainText: "No comboio, deixe o telem\xF3vel no bolso. Desative a voz e reze em sil\xEAncio, conta a conta.",
       trainAlt: "Smart Rosary sobre um caderno azul junto \xE0 janela do comboio, com colinas ao fundo. Ter\xE7o da Divina Miseric\xF3rdia.",
@@ -659,6 +744,7 @@
       link.target = target.target;
       link.rel = target.rel;
     }
+    const updateVoices = voiceSamples();
     translated((lang) => {
       hardware(lang);
       wallpaperPreview(lang);
@@ -666,7 +752,9 @@
       if (list) {
         const entries = Array.from(list.querySelectorAll("li[lang]"));
         const order = [.../* @__PURE__ */ new Set([lang, "pl", "en", "de", "es", "fr", "it", "la", "pt"])];
-        list.append(...entries.sort((a, b) => order.indexOf(a.lang) - order.indexOf(b.lang)));
+        entries.sort((a, b) => order.indexOf(a.lang) - order.indexOf(b.lang));
+        list.append(...entries);
+        updateVoices?.(lang, entries);
       }
       document.querySelectorAll("[data-history]").forEach((node) => {
         node.textContent = (historyLabels[lang] ?? historyLabels.en)[Number(node.dataset.history)] ?? "";
