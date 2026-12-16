@@ -305,3 +305,13 @@ html[data-sr-theme="dark"] .sr-photo::after {
   .sr-map-groups ul {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px}
   .sr-map-groups li {display:flex; align-items:center}
 }
+
+html[data-sr-theme="dark"] .sr-waveshare::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  mask:url("waveshare-case.webp") center / 100% 100% no-repeat;
+  background:linear-gradient(to right,transparent 71%,#11151c12 81%,#181b21db 87.6%,#15191fff 89%),
+             radial-gradient(ellipse 20% 27% at 90% 4%,#171a20 22%,transparent 93%);
+}
+html[data-sr-theme="dark"] .sr-waveshare .sr-case {
+  mask:url("waveshare-case.webp") -1px 0 / 100% 100% no-repeat;
+}
