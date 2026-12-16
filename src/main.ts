@@ -139,6 +139,12 @@ addEventListener('DOMContentLoaded', () => {
   }
   translated(lang => {
     hardware(lang);
+    const list = document.querySelector('.sr-languages ul');
+    if (list) {
+      const entries = Array.from(list.querySelectorAll<HTMLLIElement>('li[lang]'));
+      const order = [...new Set([lang, 'pl', 'en', 'de', 'es', 'fr', 'it', 'la', 'pt'])];
+      list.append(...entries.sort((a,b) => order.indexOf(a.lang) - order.indexOf(b.lang)));
+    }
     document.querySelectorAll<HTMLElement>('[data-history]').forEach(node => {
       node.textContent = (historyLabels[lang] ?? historyLabels.en!)[Number(node.dataset.history)] ?? '';
     });
