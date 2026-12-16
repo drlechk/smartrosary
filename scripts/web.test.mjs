@@ -121,8 +121,9 @@ test('hardware and contribution links work without a browser gate', () => {
   assert.equal(html.split('          coffeeInvite: ').length - 1, 6);
   assert.doesNotMatch(html,/waveshare-amoled-18\.jpg/);
   for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-exam', 'waveshare-train', 'waveshare-evening']) {
-    assert.ok(html.includes('src="design/' + file + '.webp"'));
     const bytes = readFileSync('dist/design/' + file + '.webp');
+    const version = file === 'rosary-portrait' ? '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 10) : '';
+    assert.ok(html.includes('src="design/' + file + '.webp' + version + '"'), file);
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
     if (file === 'waveshare-case') {
       const kind = bytes.toString('ascii', 12, 16);

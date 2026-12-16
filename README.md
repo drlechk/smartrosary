@@ -37,7 +37,7 @@ The language list under the product highlights shows the eight device menu and p
 
 The [hands-free prayer section](https://drlechk.github.io/smartrosary/#voices) links to the voice setup chapter and plays the opening of the Hail Mary on request. The sample language defaults to the site language. Check both speakers for all eight languages when updating the audio catalogue. The player reads `chatterbox/<language>-<speaker>/030.mp3` from Smart Rosary Audio.
 
-The project motto and device caption follow the selected website language in `src/hardware.ts`. The transparent Waveshare mockup uses two separate local WebP files. Replace `design/rosary-portrait.webp` with a 368 × 448 portrait render when the firmware UI changes. The enclosing glass and perspective are handled by `design/landing.css`.
+The project motto and device caption follow the selected website language in `src/hardware.ts`. The transparent Waveshare mockup uses two separate local WebP files. When the firmware UI or the painted Fátima wallpaper changes, refresh `design/rosary-portrait.webp` from the 368 × 448 portrait simulator with no mystery selected, bead 12 and the clock at 12:00. Set the image’s `?v=` in `index.html` to the first ten hex digits of its SHA-256 digest. The enclosing glass and perspective are handled by `design/landing.css`.
 
 The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8), the CO5300/CST820 revision used by the portrait and landscape firmware. Check the linked installer profiles on updates. Smart Rosary does not sell hardware. Browser capability notices belong to the device tools.
 
