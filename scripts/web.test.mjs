@@ -292,7 +292,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title', 'share-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -325,7 +325,7 @@ test('the header links the companion app and three tools and the editor tile rem
 test('visible project directory precedes the legal footer and offers localized deep links', () => {
   const page = readFileSync('dist/index.html','utf8');
   const start = page.indexOf('<nav class="sr-sitemap"');
-  const end = page.indexOf('<footer class="sr-foot">');
+  const end = page.indexOf('</nav>', start);
   assert.ok(start > page.indexOf('</main>') && end > start);
   const map = page.slice(start,end);
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
@@ -386,4 +386,52 @@ test('each photo has a separate localized device screen for every page language'
     });
     assert.equal(new Set(screens).size,5);
   }
+});
+
+async function featureExports(entry) {
+  const bundle = await build({entryPoints:['src/'+entry+'.ts'],bundle:true,format:'iife',globalName:'feature',write:false});
+  return runInNewContext(bundle.outputFiles[0].text+'\nfeature', {URL, URLSearchParams});
+}
+
+test('sharing uses localized destinations, captions and the published artwork', async () => {
+  const { shareLinks } = await featureExports('share');
+  const { cards } = await featureExports('share-cards');
+  const page = readFileSync('dist/index.html','utf8');
+  const platforms = Array.from(page.matchAll(/data-social="(\w+)"/g),m=>m[1]);
+  const languages = Array.from(page.matchAll(/<option value="([a-z]{2})"/g),m=>m[1]);
+  assert.deepEqual(Object.keys(cards).sort(),languages.sort());
+  for (const lang of languages) {
+    const card = cards[lang];
+    const share = shareLinks(lang);
+    const target = 'https://drlechk.github.io/smartrosary/wa/'+lang+'/';
+    const html = readFileSync('dist/wa/'+lang+'/index.html','utf8');
+    assert.deepEqual(Object.keys(share).sort(), [...platforms].sort());
+    for (const href of Object.values(share)) assert.ok(decodeURIComponent(href).includes(target));
+    for (const property of ['og:image','twitter:image']) assert.ok(html.includes('="'+property+'" content="'+target+card.image+'"'));
+    assert.equal(new URL(share.whatsapp).searchParams.get('text'),card.message+'\n'+target);
+    assert.equal(new URL(share.facebook).searchParams.get('u'),target);
+    assert.equal(new URL(share.pinterest).searchParams.get('media'),'https://drlechk.github.io/smartrosary/design/share/pin-'+lang+'.jpg');
+    for (const format of ['pin','post','story']) {
+      const file = readFileSync('dist/design/share/'+format+'-'+lang+'.jpg');
+      assert.equal(file.readUInt16BE(),0xffd8);
+    }
+  }
+});
+
+test('browse-only gallery joins sizes without dropping single-format images and searches across languages',async()=>{
+  const { collectImages,describe }=await featureExports('gallery');
+  const base='https://drlechk.github.io/smartrosary-web-installer/';
+  const row=(id,size)=>({id,label:id,url:'wallpaper/gallery/'+size+'/'+id+'.png'});
+  const entries=collectImages({
+    '240':[row('jp2','240'),row('zywyrozaniec','240'),{id:'bad',label:'',url:'https://example.org/a.png'}],
+    '368x448':[row('jp2','368x448'),row('czestochowa-graphic','368x448')]
+  },base);
+  assert.equal(entries.length,3);
+  assert.equal(Object.keys(entries[0].sources).length,2);
+  assert.equal(describe(entries[0],'de').title,'Johannes Paul II.');
+  assert.match(describe(entries[0],'en').keywords,/jan pawel ii/);
+  assert.equal(describe(entries[1],'fr').style,2);
+  assert.match(describe(entries[1],'de').keywords,/czestochowa/);
+  assert.equal(describe(entries[2],'pl').title,'Żywy Różaniec');
+  assert.match(readFileSync('dist/index.html','utf8'),/id="browse-wallpapers"/);
 });

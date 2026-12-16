@@ -1,0 +1,274 @@
+import { translated } from './theme';
+import { names } from './gallery-names';
+
+const strings = {
+  de: {
+    open:'Alle Bilder ansehen', title:'Bildergalerie', search:'Name, Ort oder Motiv suchen', style:'Stil',
+    categories:['Alle','Maria','Jesus','Geheimnisse','Heilige','Gemeinde'], styles:['Alle Stile','Malerisch','Grafisch'],
+    close:'Schließen', next:'Nächstes Bild', previous:'Vorheriges Bild', format:'Bildformat', count:'Bilder',
+    empty:'Keine passenden Bilder gefunden.', reset:'Filter zurücksetzen', loading:'Bilder werden geladen …',
+    error:'Die Bilder konnten nicht geladen werden.', retry:'Erneut versuchen'
+  },
+  pl: {
+    open:'Zobacz wszystkie obrazy', title:'Galeria tapet', search:'Szukaj imienia, miejsca lub motywu', style:'Styl',
+    categories:['Wszystkie','Maryja','Jezus','Tajemnice','Święci','Wspólnota'], styles:['Wszystkie style','Malarskie','Graficzne'],
+    close:'Zamknij', next:'Następny obraz', previous:'Poprzedni obraz', format:'Format obrazu', count:'Obrazy',
+    empty:'Brak pasujących obrazów.', reset:'Wyczyść filtry', loading:'Ładowanie obrazów…',
+    error:'Nie udało się wczytać obrazów.', retry:'Spróbuj ponownie'
+  },
+  en: {
+    open:'View all images', title:'Wallpaper gallery', search:'Search by name, place or subject', style:'Style',
+    categories:['All','Mary','Jesus','Mysteries','Saints','Community'], styles:['All styles','Painted','Graphic'],
+    close:'Close', next:'Next image', previous:'Previous image', format:'Image format', count:'Images',
+    empty:'No matching images.', reset:'Clear filters', loading:'Loading images…',
+    error:'Could not load the images.', retry:'Try again'
+  },
+  fr: {
+    open:'Voir toutes les images', title:'Galerie de fonds d’écran', search:'Nom, lieu ou thème', style:'Style',
+    categories:['Tous','Marie','Jésus','Mystères','Saints','Communauté'], styles:['Tous les styles','Peinture','Graphique'],
+    close:'Fermer', next:'Image suivante', previous:'Image précédente', format:'Format de l’image', count:'Images',
+    empty:'Aucune image ne correspond.', reset:'Réinitialiser les filtres', loading:'Chargement des images…',
+    error:'Impossible de charger les images.', retry:'Réessayer'
+  },
+  es: {
+    open:'Ver todas las imágenes', title:'Galería de fondos', search:'Buscar por nombre, lugar o tema', style:'Estilo',
+    categories:['Todos','María','Jesús','Misterios','Santos','Comunidad'], styles:['Todos los estilos','Pictórico','Gráfico'],
+    close:'Cerrar', next:'Imagen siguiente', previous:'Imagen anterior', format:'Formato de imagen', count:'Imágenes',
+    empty:'No se han encontrado imágenes.', reset:'Quitar filtros', loading:'Cargando imágenes…',
+    error:'No se pudieron cargar las imágenes.', retry:'Reintentar'
+  },
+  pt: {
+    open:'Ver todas as imagens', title:'Galeria de fundos', search:'Pesquisar nome, lugar ou tema', style:'Estilo',
+    categories:['Todos','Maria','Jesus','Mistérios','Santos','Comunidade'], styles:['Todos os estilos','Pintura','Gráfico'],
+    close:'Fechar', next:'Imagem seguinte', previous:'Imagem anterior', format:'Formato da imagem', count:'Imagens',
+    empty:'Não foram encontradas imagens.', reset:'Limpar filtros', loading:'A carregar imagens…',
+    error:'Não foi possível carregar as imagens.', retry:'Tentar novamente'
+  }
+};
+type Language = keyof typeof strings;
+const places:Record<string,string> = {
+  fatima:'Fátima',guadalupe:'Guadalupe',czestochowa:'Częstochowa',medjugorje:'Međugorje',
+  neviges:'Neviges',gietrzwald:'Gietrzwałd',lasalette:'La Salette',lourdes:'Lourdes',pmkdus:'PMK Düsseldorf'
+};
+const sizes=['368x448','466','448x368','240'] as const;
+type Size=typeof sizes[number];
+type Row={id:string,label:string,url:string};
+type Entry = {id:string, label:string, sources:Partial<Record<Size,string>>};
+const installer='https://drlechk.github.io/smartrosary-web-installer/';
+const repository='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
+
+export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
+  const entries=new Map<string,Entry>();
+  for (const size of sizes) {
+    for(const row of data[size] ?? []) {
+      if (!/^[\w-]+$/.test(row.id) || typeof row.label!=='string') continue;
+      const address=new URL(row.url,base);
+      if(!address.href.startsWith(base) || !address.pathname.endsWith('.png')) continue;
+      const item:Entry=entries.get(row.id) ?? {id:row.id,label:row.label,sources:{}};
+      item.sources[size]=address.href;
+      entries.set(row.id,item);
+    }
+  }
+  return [...entries.values()];
+}
+
+async function loadGallery(){
+  for(const [root,file] of [[installer,'wallpaper/gallery/catalog.json'],[repository,'manifest.json']] as const){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),9000);
+    try {
+      const response=await fetch(root+file,{signal:controller.signal});
+      if(!response.ok) continue;
+      const entries=collectImages(await response.json(),root);
+      if(entries.length) return entries;
+    } catch { /* Try the other public catalog. */ }
+    finally {clearTimeout(timeout);}
+  }
+  return [];
+}
+
+function fold(input:string) {
+  return input.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').replaceAll('đ','d');
+}
+
+export function describe(entry:Entry,lang:Language) {
+  const id=entry.id.replace(/-graphic$/,'');
+  const style=id===entry.id?1:2;
+  const category=id==='pmkdus'||id==='zywyrozaniec'?5:places[id]?1:id==='jezus'?2:
+      ['joyful','luminous','sorrowful','glorious'].includes(id)?3:4;
+  const title=places[id] ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
+  const t=strings[lang];
+  const keywords=fold([title,id,entry.label,t.categories[category],t.styles[style],
+    ...Object.values(names).map(list=>list[id])].join(' '));
+  return {...entry,category,style,title,keywords};
+}
+type Picture=ReturnType<typeof describe>;
+
+function create<K extends keyof HTMLElementTagNameMap>(parent:HTMLElement,tag:K,cls='',text='') {
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function popup(cls:string,heading:string,closeLabel:string) {
+  const dialog=create(document.body,'dialog','sr-gallery '+cls);
+  const header=create(dialog,'div','sr-pop-head');
+  const title=create(header,'h2','',heading);
+  title.id=cls+'-title';
+  dialog.setAttribute('aria-labelledby',title.id);
+  const close=create(header,'button','','×');
+  close.setAttribute('aria-label',closeLabel);
+  close.onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  return {dialog,title};
+}
+
+function showImage(img:HTMLImageElement,entry:Picture,size:Size) {
+  img.alt=entry.title;
+  const src=entry.sources[size]!;
+  img.onerror=()=>{
+    img.onerror=null;
+    if(src.startsWith(installer)){
+      const path=entry.id.replace(/-graphic$/,'')+'.png';
+      img.src=repository+'img-'+size+'-png/'+(entry.style===2?'graphic/':'')+path;
+    }
+  };
+  img.src=src;
+}
+
+function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
+  const {dialog,title}=popup('sr-view','',t.close);
+  const stage=create(dialog,'div','sr-stage');
+  const previous=create(stage,'button','','‹');
+  const img=create(stage,'img');
+  const next=create(stage,'button','','›');
+  previous.setAttribute('aria-label',t.previous);
+  next.setAttribute('aria-label',t.next);
+  previous.disabled=next.disabled=pictures.length<2;
+  const bottom=create(dialog,'div','sr-view-bottom');
+  const caption=create(bottom,'span');
+  caption.setAttribute('aria-live','polite');
+  const format=create(bottom,'select');
+  format.setAttribute('aria-label',t.format);
+  let preferred:Size='368x448';
+  function move(delta:number) {
+    index=(index+delta+pictures.length)%pictures.length;
+    const picture=pictures[index]!;
+    const available=sizes.filter(s=>picture.sources[s]);
+    const size=available.includes(preferred)?preferred:available[0]!;
+    title.textContent=picture.title;
+    caption.textContent=t.styles[picture.style]+' · '+(index+1)+' / '+pictures.length;
+    format.replaceChildren(...available.map(s=>new Option(s.includes('x')?s.replace('x',' × '):'○ '+s,s)));
+    format.value=size;
+    format.disabled=available.length===1;
+    showImage(img,picture,size);
+    img.classList.toggle('sr-round',size==='240'||size==='466');
+  }
+  format.onchange=()=>{preferred=format.value as Size;move(0)};
+  previous.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  dialog.onkeydown=event=>{
+    if(event.target===format)return;
+    if(event.key==='ArrowRight')move(1);
+    if(event.key==='ArrowLeft')move(-1);
+  };
+  let start=0;
+  img.ontouchstart=e=>{start=e.touches[0]!.clientX};
+  img.ontouchend=e=>{
+    const distance=e.changedTouches[0]!.clientX-start;
+    if(Math.abs(distance)>50)move(distance>0?-1:1);
+  };
+  move(0);
+  dialog.showModal();
+}
+
+let catalog:Entry[]=[];
+function browse(lang:Language){
+  const t=strings[lang];
+  const {dialog}=popup('sr-browse',t.title,t.close);
+  const tools=create(dialog,'div','sr-filters');
+  const search=create(tools,'input');
+  search.type='search';
+  search.placeholder=t.search;
+  search.setAttribute('aria-label',t.search);
+  const styles=create(tools,'select');
+  styles.setAttribute('aria-label',t.style);
+  t.styles.forEach((s,i)=>styles.add(new Option(s,String(i))));
+  const tabs=create(dialog,'div','sr-categories');
+  let category=0;
+  const buttons=t.categories.map((label,i)=>{
+    const button=create(tabs,'button','',label);
+    button.onclick=()=>{category=i;filter()};
+    return button;
+  });
+  const count=create(tabs,'span');
+  count.setAttribute('role','status');
+  const grid=create(dialog,'div','sr-wall-grid');
+  const notice=create(dialog,'div','sr-notice');
+  const message=create(notice,'p');
+  message.setAttribute('role','status');
+  const action=create(notice,'button');
+  let items:Picture[]=[];
+  function filter(){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===category)));
+    if(!items.length)return;
+    const words=fold(search.value.trim()).split(/\s+/);
+    const style=Number(styles.value);
+    const results=items.filter(pic=>(!category||pic.category===category)&&(!style||pic.style===style)
+      &&words.every(word=>pic.keywords.includes(word)));
+    count.textContent=t.count+' · '+results.length;
+    grid.hidden=!results.length;
+    notice.hidden=!!results.length;
+    message.textContent=t.empty;
+    action.textContent=t.reset;
+    action.onclick=()=>{category=0;search.value='';styles.value='0';filter();search.focus()};
+    grid.replaceChildren();
+    results.forEach((pic,i)=>{
+      const card=create(grid,'button');
+      const img=create(card,'img');
+      img.loading='lazy';
+      img.decoding='async';
+      showImage(img,pic,pic.sources['240']?'240':sizes.find(s=>pic.sources[s])!);
+      img.alt='';
+      create(card,'strong','',pic.title);
+      create(card,'span','',t.styles[pic.style]);
+      card.onclick=()=>view(results,i,t);
+    });
+    grid.scrollTop=0;
+  }
+  async function load(){
+    action.hidden=true;
+    message.textContent=t.loading;
+    if(!catalog.length)catalog=await loadGallery();
+    if(!dialog.open)return;
+    action.hidden=false;
+    if(!catalog.length){
+      message.textContent=t.error;
+      action.textContent=t.retry;
+      action.onclick=load;
+      return;
+    }
+    const compare=new Intl.Collator(lang);
+    items=catalog.map(entry=>describe(entry,lang)).sort((a,b)=>
+      a.category-b.category || compare.compare(a.title,b.title) || a.style-b.style);
+    filter();
+  }
+  search.oninput=filter;
+  styles.onchange=filter;
+  grid.hidden=true;
+  filter();
+  dialog.showModal();
+  void load();
+}
+
+export function initGallery(){
+  const open=document.querySelector<HTMLButtonElement>('#browse-wallpapers');
+  if(!open)return;
+  translated(locale=>{
+    const lang=locale==='it'||locale==='la'?'en':locale;
+    open.querySelector('span')!.textContent=strings[lang].open;
+    open.onclick=()=>browse(lang);
+    open.hidden=false;
+  });
+}

@@ -102,3 +102,9 @@ Keep `google9a3c2cd464231675.html` unchanged next to `index.html` in both the re
 Use [the sitemap](https://drlechk.github.io/smartrosary/sitemap.xml) in Google Search Console for the project URL prefix. The project lives below the domain root. Crawler directives for the entire host belong at its root. Keep the canonical homepage independent of language and UI preferences.
 
 The centre phone uses the Flutter Live View with a simulated Waveshare 1.8 V2 portrait profile. Capture all six locales in both themes. Keep the vehicle illustration together with the safety notice and mount availability note.
+
+## Sharing and browsing
+
+The landing page footer at `#share` follows the page language. Its platform links use the static `wa/<language>/` entries so readers reach the localized homepage and preview crawlers can read the correct Open Graph metadata without executing JavaScript. Keep the image, caption and alt text in `src/share-cards.ts` in sync with those entries when replacing a preview. The Instagram post (1080 × 1350), story (1080 × 1920) and Pinterest pin (1000 × 1500) are in `design/share/`. Instagram uses the system file share sheet where supported. The image download and caption copy work independently.
+
+The gallery in `#wallpapers` fetches the published installer catalog on first opening and falls back to the wallpaper manifest. The same image ID across screen sizes appears once. Add localized names in `src/gallery-names.ts` when adding new subjects. Browsing, filtering and viewing full images are independent of device pairing and the dashboard link.

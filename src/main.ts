@@ -1,3 +1,5 @@
+import { initSharing } from './share';
+import { initGallery } from './gallery';
 import { wallpaperPreview } from './wallpapers';
 import { voiceSamples } from './voice-samples';
 import { hardware } from './hardware';
@@ -122,6 +124,7 @@ const historyLabels: Partial<Record<Locale, [string,string]>> = {
 
 addEventListener('DOMContentLoaded', () => {
   enableTheme(); companion();
+  initSharing(); initGallery();
   const nav = document.querySelector<HTMLElement>('.sr-nav');
   const tools = document.querySelector<HTMLElement>('.sr-tools');
   if (nav && tools) {
