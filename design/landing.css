@@ -234,6 +234,48 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
   display:block; width:100%; height:auto; border-radius:inherit;
   filter:saturate(.68) contrast(.94) brightness(1.025);
 }
+/* Native 368 × 448 simulator captures. Only the four images for the
+   active page language are requested. Preserve each photo's perspective. */
+html:lang(de) {
+  --sr-hand:url("displays/hand-de.webp");
+  --sr-train:url("displays/train-de.webp");
+  --sr-evening:url("displays/evening-de.webp");
+  --sr-car:url("displays/car-de.webp");
+}
+html:lang(en) {
+  --sr-hand:url("displays/hand-en.webp");
+  --sr-train:url("displays/train-en.webp");
+  --sr-evening:url("displays/evening-en.webp");
+  --sr-car:url("displays/car-en.webp");
+}
+html:lang(pl) {
+  --sr-hand:url("displays/hand-pl.webp");
+  --sr-train:url("displays/train-pl.webp");
+  --sr-evening:url("displays/evening-pl.webp");
+  --sr-car:url("displays/car-pl.webp");
+}
+html:lang(fr) {
+  --sr-hand:url("displays/hand-fr.webp");
+  --sr-train:url("displays/train-fr.webp");
+  --sr-evening:url("displays/evening-fr.webp");
+  --sr-car:url("displays/car-fr.webp");
+}
+html:lang(es) {
+  --sr-hand:url("displays/hand-es.webp");
+  --sr-train:url("displays/train-es.webp");
+  --sr-evening:url("displays/evening-es.webp");
+  --sr-car:url("displays/car-es.webp");
+}
+html:lang(pt) {
+  --sr-hand:url("displays/hand-pt.webp");
+  --sr-train:url("displays/train-pt.webp");
+  --sr-evening:url("displays/evening-pt.webp");
+  --sr-car:url("displays/car-pt.webp");
+}
+.sr-photo--hand {--sr-display:var(--sr-hand)}
+.sr-photo--train {--sr-display:var(--sr-train)}
+.sr-photo--evening {--sr-display:var(--sr-evening)}
+.sr-photo--car {--sr-display:var(--sr-car)}
 /* Display glass follows the position and perspective in each 1536 × 1024 photo. */
 .sr-photo::before {
   content:""; position:absolute; z-index:1; pointer-events:none; transform-origin:0 0;
@@ -244,7 +286,6 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
 .sr-photo--hand::before {left:27.23%; top:21.38%; width:13%; height:26.15%; transform:matrix(1,.008,0,1,0,0)}
 .sr-photo--train::before {left:40.04%; top:42.1%; width:15.65%; height:32%; border-radius:17% 17% 15% 15% / 13% 13% 11% 11%; transform:matrix(1,.05,0,1,0,0)}
 .sr-photo--evening::before {
-  --sr-display:url("rosary-evening.webp");
   /* Project the 368 × 448 screen onto the glass. Perspective scales with the photo. */
   left:52.994792%; top:35.15625%; width:23.958333%; height:43.75%;
   border-radius:17.5% / 14.38%;

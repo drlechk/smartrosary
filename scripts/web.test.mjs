@@ -324,3 +324,20 @@ test('cached landing markup still resolves real screenshots and accessible label
     refresh();
   }
 });
+
+test('each photo has a separate localized device screen for every page language', () => {
+  const css = readFileSync('dist/design/landing.css','utf8');
+  const html = readFileSync('dist/index.html','utf8');
+  const languages = [...html.matchAll(/<option value="([a-z]{2})"/g)].map(match=>match[1]);
+  assert.ok(languages.length >= 6);
+  for (const language of languages) {
+    const rules = css.split('html:lang(' + language + ') {')[1].split('}')[0];
+    const screens = ['hand','train','evening','car'].map(scene => {
+      const file = 'displays/' + scene + '-' + language + '.webp';
+      assert.ok(rules.includes('--sr-' + scene + ':url("' + file + '")'));
+      assert.ok(css.includes('--sr-display:var(--sr-' + scene + ')'));
+      return createHash('sha256').update(readFileSync('dist/design/'+file)).digest('hex');
+    });
+    assert.equal(new Set(screens).size,4);
+  }
+});
