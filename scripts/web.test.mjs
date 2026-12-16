@@ -248,7 +248,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'product-heading', 'train-title', 'evening-title',
-    'road-title', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -266,10 +266,12 @@ test('the three daily prayer scenes precede the parked-car example', () => {
   assert.ok(page.indexOf('id="mount-note"') > car);
 });
 
-test('the header keeps three destinations and the editor tile remains available', () => {
+test('the header links the companion app and three tools and the editor tile remains available', () => {
   const page = readFileSync('dist/index.html','utf8');
   const nav = page.match(/<nav class="sr-nav">([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<a\s/g) ?? []).length,3);
+  assert.equal((nav.match(/<a\s/g) ?? []).length,4);
+  assert.ok(nav.includes('href="app.html"'));
+  assert.ok(page.includes("QyjqcGFo9sU"));
   assert.deepEqual([...nav.matchAll(/data-destination="([^"]+)"/g)].map(m=>m[1]),
     ['dashboard','installer','howto']);
   assert.match(page,/id="history-editor" href="https:\/\/drlechk\.github\.io\/smartrosary-dashboard\/#historyEditorTitle"/);

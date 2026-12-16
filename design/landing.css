@@ -356,3 +356,30 @@ html[data-sr-theme="dark"] .sr-waveshare::after {
 html[data-sr-theme="dark"] .sr-waveshare .sr-case {
   mask:url("waveshare-case.webp") -1px 0 / 100% 100% no-repeat;
 }
+
+.sr-wallpapers {display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(28px,6vw,78px)}
+.sr-wallpapers p {max-width:60ch;margin:16px 0;line-height:1.65;color:var(--sr-muted)}
+.sr-wallpapers figure {margin:0;text-align:center}
+.sr-wallpapers figure img {display:block;width:min(100%,324px);height:auto;margin:auto;border-radius:12% / 10%;box-shadow:0 12px 32px #051b3a26}
+.sr-wallpapers figcaption,.sr-wallpapers small {display:block;color:var(--sr-muted);font-size:14px;line-height:1.5}
+.sr-wallpapers figcaption {margin-top:16px}
+.sr-wallpapers button {font:600 14px/1.35 Manrope,sans-serif;cursor:pointer;background:transparent;color:inherit;min-width:0;padding:4px;border:0}
+.sr-variants {display:inline-flex;gap:4px;padding:4px;background:var(--sr-soft);border-radius:24px}
+.sr-variants button {border-radius:20px;padding:9px 16px}
+.sr-variants [aria-pressed=true] {color:var(--sr-on);background:var(--sr-blue)}
+.sr-motifs {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0 12px;max-width:640px}
+.sr-motifs button {align-self:start;border-radius:12px;overflow-wrap:anywhere;font-size:13px}
+.sr-motifs img {width:100%;height:auto;display:block;border-radius:12% / 10%;margin-bottom:10px}
+.sr-motifs [aria-pressed=true] img {outline:3px solid var(--sr-blue);outline-offset:3px}
+.sr-motifs [aria-pressed=true] {color:var(--sr-blue)}
+@media(max-width:1050px){.sr-motifs {grid-template-columns:repeat(3,1fr);max-width:340px}}
+@media(max-width:760px){
+  .sr-wallpapers {display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .sr-wallpapers>div {display:contents}
+  .sr-wallpapers p,.sr-motifs {margin:0}
+  .sr-wallpapers figure {order:1}
+  .sr-wallpapers figure img {width:180px}
+  .sr-variants {align-self:center;order:2}
+  .sr-motifs {order:3;align-self:center;width:100%}
+  .sr-wallpapers a,.sr-wallpapers small {order:4;align-self:center;text-align:center}
+}

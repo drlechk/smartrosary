@@ -1,3 +1,4 @@
+import { wallpaperPreview } from './wallpapers';
 import { hardware } from './hardware';
 import { companion } from './companion';
 import './language-links';
@@ -139,6 +140,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   translated(lang => {
     hardware(lang);
+    wallpaperPreview(lang);
     const list = document.querySelector('.sr-languages ul');
     if (list) {
       const entries = Array.from(list.querySelectorAll<HTMLLIElement>('li[lang]'));

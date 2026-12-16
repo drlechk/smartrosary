@@ -1,8 +1,64 @@
 // Generated from src/main.ts. Run npm run compile after editing.
 "use strict";
 (() => {
-  // src/hardware.ts
+  // src/wallpapers.ts
   var copy = {
+    de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
+    pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
+    en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
+    fr: ["Une image pour votre pri\xE8re", "En p\xE8lerinage \xE0 Lourdes ou \xE0 F\xE1tima ? Choisissez le sanctuaire comme fond d\u2019\xE9cran. Si vous demandez \xE0 un saint d\u2019interc\xE9der pour vous, son image peut accompagner votre pri\xE8re.", "Peinture", "Graphique", "Jean-Paul II", "Choisir dans le tableau de bord", "Connectez votre chapelet et ouvrez la galerie de fonds. Votre image sera d\xE9j\xE0 s\xE9lectionn\xE9e."],
+    es: ["Una imagen para tu oraci\xF3n", "\xBFPeregrinas a Lourdes o F\xE1tima? Elige el santuario como fondo. Si pides la intercesi\xF3n de un santo, su imagen puede acompa\xF1arte al rezar.", "Pict\xF3rico", "Gr\xE1fico", "Juan Pablo II", "Elegir en el panel", "Conecta tu rosario y abre la galer\xEDa de fondos. Tu imagen ya estar\xE1 seleccionada."],
+    pt: ["Uma imagem para a tua ora\xE7\xE3o", "Vais em peregrina\xE7\xE3o a Lourdes ou F\xE1tima? Escolhe o santu\xE1rio como fundo. Se pedires a intercess\xE3o de um santo, a sua imagem pode acompanhar a tua ora\xE7\xE3o.", "Pintura", "Gr\xE1fico", "Jo\xE3o Paulo II", "Escolher no painel", "Liga o teu ros\xE1rio e abre a galeria de fundos. A tua imagem j\xE1 estar\xE1 selecionada."]
+  };
+  function wallpaperPreview(lang) {
+    const section = document.getElementById("wallpapers");
+    if (!section) return;
+    const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en;
+    section.querySelector("h2").textContent = title;
+    section.querySelector("p").textContent = body;
+    section.querySelector("small").textContent = help;
+    const preview = section.querySelector("figure img");
+    const link = section.querySelector("a");
+    const items = section.querySelectorAll("[data-motif]");
+    const styles = section.querySelectorAll("[data-style]");
+    const names = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: "Carlo Acutis", jp2: pope, faustina: "Faustina Kowalska" };
+    function render() {
+      const current = section.dataset.selected || "lourdes";
+      const mode = section.dataset.variant || "painted";
+      const suffix = mode === "graphic" ? "-graphic" : "";
+      const asset = (id) => "design/wallpapers/" + id + suffix + ".webp";
+      for (const button of styles) {
+        button.setAttribute("aria-pressed", String(button.dataset.style === mode));
+        button.textContent = button.dataset.style === "graphic" ? graphic : painted;
+      }
+      for (const button of items) {
+        const id = button.dataset.motif;
+        button.setAttribute("aria-pressed", String(id === current));
+        button.querySelector("img").src = asset(id);
+        button.querySelector("span").textContent = names[id];
+      }
+      preview.src = asset(current);
+      preview.alt = names[current];
+      section.querySelector("figcaption").textContent = names[current] + " \xB7 " + (suffix ? graphic : painted);
+      link.textContent = action;
+      const url = new URL(link.href);
+      url.searchParams.set("lang", lang);
+      url.searchParams.set("wallpaper", current + suffix);
+      link.href = url.href;
+    }
+    for (const button of items) button.onclick = () => {
+      section.dataset.selected = button.dataset.motif;
+      render();
+    };
+    for (const button of styles) button.onclick = () => {
+      section.dataset.variant = button.dataset.style;
+      render();
+    };
+    render();
+  }
+
+  // src/hardware.ts
+  var copy2 = {
     de: {
       requirements: "Was brauche ich daf\xFCr?",
       languagesTitle: "Mehrsprachig",
@@ -29,6 +85,7 @@
       title: "Du besorgst die Hardware. Wir liefern die Software.",
       project: "Smart Rosary ist kostenlos und in wenigen Schritten installiert. Das Projekt ist nicht kommerziell. Wir verkaufen keine Hardware.",
       independence: "Wir sind in keiner Weise mit Waveshare verbunden. F\xFCr Smart Rosary nutzen wir dieses universell einsetzbare Entwicklungsboard, weil du es selbst programmieren kannst.",
+      assembly: "Akku einbauen \xB7 Waveshare-Video",
       battery: "W\xE4hle bei Waveshare unbedingt die Variante mit Geh\xE4use (1.8-EN) und Akku.",
       ready: "Pr\xFCfe auf der R\xFCckseite, ob du Version V2 hast. Schlie\xDFe das Ger\xE4t per USB an und w\xE4hle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.",
       custom: "Die meisten anderen Modelle verwenden eigens entwickelte Hardware und brauchen ein 3D-gedrucktes Geh\xE4use. Die Druckdateien stellen wir nach und nach bereit.",
@@ -66,6 +123,7 @@
       title: "You bring the hardware. We provide the software.",
       project: "Smart Rosary is free and takes just a few steps to install. This is a non-commercial project. We do not sell hardware.",
       independence: "We have no affiliation with Waveshare. We chose this general-purpose development board for Smart Rosary because you can program it yourself.",
+      assembly: "Install the battery \xB7 Waveshare video",
       battery: "When ordering from Waveshare, be sure to choose the version with a case (1.8-EN) and battery.",
       ready: "Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.",
       custom: "Most other models use custom hardware and need a 3D-printed enclosure. We will publish the print files as they become available.",
@@ -103,6 +161,7 @@
       title: "Ty wybierasz sprz\u0119t. My dostarczamy oprogramowanie.",
       project: "Smart Rosary jest bezp\u0142atny, a instalacja zajmuje tylko kilka krok\xF3w. Projekt jest niekomercyjny. Nie sprzedajemy sprz\u0119tu.",
       independence: "Nie jeste\u015Bmy w \u017Caden spos\xF3b powi\u0105zani z firm\u0105 Waveshare. Do projektu Smart Rosary wybrali\u015Bmy t\u0119 uniwersaln\u0105 p\u0142ytk\u0119 rozwojow\u0105, poniewa\u017C mo\u017Cesz j\u0105 samodzielnie zaprogramowa\u0107.",
+      assembly: "Monta\u017C akumulatora \xB7 Film Waveshare",
       battery: "W sklepie Waveshare koniecznie wybierz wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem.",
       ready: "Sprawd\u017A oznaczenie V2 z ty\u0142u urz\u0105dzenia, pod\u0142\u0105cz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.",
       custom: "Wi\u0119kszo\u015B\u0107 pozosta\u0142ych modeli wykorzystuje autorsk\u0105 elektronik\u0119 i wymaga obudowy wydrukowanej w 3D. Pliki do druku b\u0119dziemy udost\u0119pnia\u0107 stopniowo.",
@@ -140,6 +199,7 @@
       title: "Vous choisissez le mat\xE9riel. Nous fournissons le logiciel.",
       project: "Smart Rosary est gratuit et s\u2019installe en quelques \xE9tapes. Ce projet est non commercial. Nous ne vendons pas de mat\xE9riel.",
       independence: "Nous n\u2019avons aucun lien avec Waveshare. Nous avons choisi cette carte de d\xE9veloppement polyvalente pour Smart Rosary parce que vous pouvez la programmer vous-m\xEAme.",
+      assembly: "Installer la batterie \xB7 Vid\xE9o Waveshare",
       battery: "Chez Waveshare, choisissez bien la version avec bo\xEEtier (1.8-EN) et batterie.",
       ready: "V\xE9rifiez la mention V2 au dos, branchez l\u2019appareil en USB et s\xE9lectionnez le mod\xE8le 1,8 pouce en mode portrait ou paysage dans l\u2019installateur web.",
       custom: "La plupart des autres mod\xE8les utilisent une \xE9lectronique sur mesure et n\xE9cessitent un bo\xEEtier imprim\xE9 en 3D. Nous publierons les fichiers d\u2019impression au fur et \xE0 mesure.",
@@ -177,6 +237,7 @@
       title: "T\xFA consigues el dispositivo. Nosotros ponemos el software.",
       project: "Smart Rosary es gratuito y se instala en pocos pasos. Es un proyecto sin fines comerciales. No vendemos dispositivos.",
       independence: "No tenemos ning\xFAn v\xEDnculo con Waveshare. Elegimos esta placa de desarrollo de uso general para Smart Rosary porque puedes programarla por tu cuenta.",
+      assembly: "Instalar la bater\xEDa \xB7 V\xEDdeo de Waveshare",
       battery: "Al comprar en Waveshare, aseg\xFArate de elegir la versi\xF3n con carcasa (1.8-EN) y bater\xEDa.",
       ready: "Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientaci\xF3n vertical u horizontal en el instalador web.",
       custom: "La mayor\xEDa de los dem\xE1s modelos usan electr\xF3nica a medida y necesitan una carcasa impresa en 3D. Publicaremos los archivos de impresi\xF3n poco a poco.",
@@ -214,6 +275,7 @@
       title: "Escolha o equipamento. N\xF3s fornecemos o software.",
       project: "O Smart Rosary \xE9 gratuito e instala-se em poucos passos. O projeto n\xE3o tem fins comerciais. N\xE3o vendemos equipamentos.",
       independence: "N\xE3o temos qualquer liga\xE7\xE3o \xE0 Waveshare. Escolhemos esta placa de desenvolvimento de uso geral para o Smart Rosary porque pode program\xE1-la por sua conta.",
+      assembly: "Instalar a bateria \xB7 V\xEDdeo da Waveshare",
       battery: "Ao encomendar na Waveshare, certifique-se de que escolhe a vers\xE3o com caixa (1.8-EN) e bateria.",
       ready: "Confirme a indica\xE7\xE3o V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.",
       custom: "A maioria dos outros modelos usa eletr\xF3nica feita \xE0 medida e requer uma caixa impressa em 3D. Vamos publicar os ficheiros de impress\xE3o gradualmente.",
@@ -227,7 +289,7 @@
     }
   };
   function hardware(locale2) {
-    const labels = copy[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    const labels = copy2[locale2 === "it" || locale2 === "la" ? "en" : locale2];
     document.title = labels.pageTitle;
     const socialTitle = document.querySelector('meta[property="og:title"]');
     if (socialTitle) socialTitle.content = labels.pageTitle;
@@ -579,6 +641,7 @@
     }
     translated((lang) => {
       hardware(lang);
+      wallpaperPreview(lang);
       const list = document.querySelector(".sr-languages ul");
       if (list) {
         const entries = Array.from(list.querySelectorAll("li[lang]"));
