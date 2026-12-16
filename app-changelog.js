@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.40";
-window.SmartRosaryAppBuild = "41";
+window.SmartRosaryAppVersion = "v1.0.41";
+window.SmartRosaryAppBuild = "42";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.40.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.41.apk",
   "size": "66.9 MiB",
   "buildDate": "2026-12-16",
-  "sha256": "8714f6204e0f3a40d04f8426403e9f0b264def3e3c2cee565f7713eecdf25504"
+  "sha256": "be9876df6e2ad5b20950c7e0d9eba08d92a4e184d2c5fa7561e8cb5ec8c3b675"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.41",
+  "date": "2026-12-16",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "Each category shows the number of wallpapers matching the chosen styles in parentheses.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Hinter jeder Kategorie steht in Klammern, wie viele Bilder zum gewählten Stil passen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Przy każdej kategorii w nawiasie widać liczbę tapet pasujących do wybranych stylów."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Chaque catégorie indique entre parenthèses le nombre de fonds correspondant aux styles choisis."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Cada categoría muestra entre paréntesis cuántos fondos coinciden con los estilos seleccionados."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Cada categoria mostra entre parênteses quantos fundos correspondem aos estilos escolhidos."
+        }
+      }
+    },
+    {
+      "type": "Added",
+      "text": "The catalog adds 24 images of Jesus in both styles, including the Sacred Heart and the Precious Blood.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Der Katalog enthält 24 neue Jesus-Motive in beiden Stilen, darunter das Heiligste Herz Jesu und das Kostbare Blut Jesu."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Katalog zawiera 24 nowe wizerunki Jezusa w obu stylach, w tym Najświętsze Serce Jezusa i Najdroższą Krew Jezusa."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Le catalogue propose 24 nouveaux motifs de Jésus dans les deux styles, dont le Sacré-Cœur et le Précieux Sang."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "El catálogo añade 24 imágenes de Jesús en ambos estilos, entre ellas el Sagrado Corazón y la Preciosísima Sangre."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "O catálogo inclui 24 novas imagens de Jesus nos dois estilos, entre elas o Sagrado Coração e o Preciosíssimo Sangue."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.40",
   "date": "2026-12-16",

@@ -326,10 +326,10 @@
           </h2>
           <span class="status" data-i18n="available">Dostępne</span>
           <p class="meta" data-i18n="androidText">Pobierz aktualny plik APK i zainstaluj go na telefonie z Androidem.</p>
-          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.40.apk" download data-i18n="downloadApk">Pobierz APK</a>
+          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.41.apk" download data-i18n="downloadApk">Pobierz APK</a>
           <p class="meta">
             <span data-i18n="versionLabel">Wersja</span>:
-            <strong id="appVersion">v1.0.40</strong>
+            <strong id="appVersion">v1.0.41</strong>
             ·
             <span data-i18n="sizeLabel">Rozmiar</span>:
             <span id="apkSize">66.9 MiB</span>
@@ -340,7 +340,7 @@
           </p>
           <p class="meta">
             <span data-i18n="shaLabel">SHA-256</span>:
-            <code id="apkSha">8714f6204e0f3a40d04f8426403e9f0b264def3e3c2cee565f7713eecdf25504</code>
+            <code id="apkSha">be9876df6e2ad5b20950c7e0d9eba08d92a4e184d2c5fa7561e8cb5ec8c3b675</code>
           </p>
         </article>
 
@@ -387,7 +387,7 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script src="app-changelog.js?v=1.0.40"></script>
+  <script src="app-changelog.js?v=1.0.41"></script>
   <script>
     (function () {
       const DEFAULT = 'pl';
@@ -630,7 +630,7 @@
         const download = $('#apkDownload');
         if (download && apk.versioned) download.href = apk.versioned;
         const version = $('#appVersion');
-        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.40';
+        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.41';
         const size = $('#apkSize');
         if (size && apk.size) size.textContent = apk.size;
         const buildDate = $('#apkBuildDate');

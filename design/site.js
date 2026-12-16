@@ -671,6 +671,7 @@
         const address = new URL(row.url, base2);
         if (!address.href.startsWith(base2) || !address.pathname.endsWith(".png")) continue;
         const item = entries.get(row.id) ?? { id: row.id, label: row.label, category: row.category, name: row.name, names: row.names, sources: {} };
+        item.category ??= row.category;
         item.sources[size] = address.href;
         entries.set(row.id, item);
       }
@@ -678,11 +679,11 @@
     return [...entries.values()];
   }
   async function loadGallery() {
-    for (const [root, file] of [[installer, "wallpaper/gallery/catalog.json"], [repository, "manifest.json"]]) {
+    for (const [root, file] of [[repository, "manifest.json"], [installer, "wallpaper/gallery/catalog.json"]]) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 9e3);
       try {
-        const response = await fetch(root + file, { signal: controller.signal });
+        const response = await fetch(root + file, { signal: controller.signal, cache: "no-cache" });
         if (!response.ok) continue;
         const entries = collectImages(await response.json(), root);
         if (entries.length) return entries;
@@ -699,7 +700,7 @@
   function describe(entry, lang) {
     const id = entry.id.replace(/-graphic$/, "");
     const style = id === entry.id ? 1 : 2;
-    const category = id === "pmkdus" ? 5 : entry.category === "mary" || places[id] ? 1 : entry.category === "jesus" || id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : 4;
+    const category = entry.category === "mary" ? 1 : entry.category === "jesus" ? 2 : entry.category === "mysteries" ? 3 : entry.category === "saints" ? 4 : entry.category === "community" ? 5 : id === "pmkdus" ? 5 : places[id] ? 1 : id === "jezus" ? 2 : ["joyful", "luminous", "sorrowful", "glorious"].includes(id) ? 3 : names.en?.[id] ? 4 : 0;
     const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
     const t = strings[lang];
     const keywords = fold([
@@ -840,7 +841,7 @@
       const matches = items.filter((pic) => (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
       buttons.forEach((button, i) => {
         const n = i ? matches.filter((pic) => pic.category === i).length : matches.length;
-        button.querySelector("b").textContent = String(n);
+        button.querySelector("b").textContent = "(" + n + ")";
         button.setAttribute("aria-description", t.count + " \xB7 " + n);
       });
       const results = category ? matches.filter((pic) => pic.category === category) : matches;
@@ -907,7 +908,7 @@
       void getCatalog().then((entries) => {
         if (!entries.length) return;
         const pictures = entries.map((e) => describe(e, lang));
-        total.textContent = String(pictures.length);
+        total.textContent = "(" + pictures.length + ")";
         summary.replaceChildren();
         strings[lang].categories.forEach((label, i) => {
           if (!i) return;
@@ -916,7 +917,7 @@
           const link = create(summary, "button", "", label);
           link.type = "button";
           link.setAttribute("aria-haspopup", "dialog");
-          create(link, "b", "sr-count", String(n));
+          create(link, "b", "sr-count", "(" + n + ")");
           link.onclick = () => browse(lang, i);
         });
       });

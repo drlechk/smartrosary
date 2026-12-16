@@ -439,6 +439,13 @@ test('browse-only gallery joins sizes without dropping single-format images and 
   assert.equal(describe(entries[0],'de').title,'Hl. Johannes Paul II.');
   assert.match(describe(entries[0],'en').keywords,/jan pawel ii/);
   assert.equal(describe(entries[2],'fr').category,1);
+  for(const suffix of ['', '-graphic']) {
+    const [place]=collectImages({'240':[row('sheshan'+suffix,'240')],
+      '466':[{...row('sheshan'+suffix,'466'),category:'mary'}]},base);
+    assert.equal(describe(place,'de').category,1);
+    assert.equal(describe(row('unknown'+suffix,'466'),'de').category,0);
+    assert.equal(describe(row('jp2'+suffix,'466'),'de').category,4);
+  }
   assert.equal(describe({...entries[2],id:'frassati',category:'saints',names:{de:'Hl. Pier Giorgio Frassati'}},'de').title,'Hl. Pier Giorgio Frassati');
   assert.equal(describe(entries[1],'fr').style,2);
   assert.match(describe(entries[1],'de').keywords,/czestochowa/);
