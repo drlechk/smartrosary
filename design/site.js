@@ -1622,6 +1622,111 @@
     schedule();
   }
 
+  // src/wallpaper-rotation.ts
+  var controls = {
+    de: ["Bildwechsel pausieren", "Bildwechsel fortsetzen"],
+    en: ["Pause wallpaper rotation", "Resume wallpaper rotation"],
+    pl: ["Wstrzymaj zmian\u0119 tapet", "Wzn\xF3w zmian\u0119 tapet"],
+    fr: ["Suspendre le d\xE9filement", "Reprendre le d\xE9filement"],
+    es: ["Pausar la rotaci\xF3n de fondos", "Reanudar la rotaci\xF3n de fondos"],
+    pt: ["Pausar a rota\xE7\xE3o de fundos", "Retomar a rota\xE7\xE3o de fundos"]
+  };
+  function rotateWallpapers(section, lang, prepare2, reveal) {
+    const grid = section.querySelector(".sr-motifs");
+    const cards2 = [...grid.querySelectorAll("[data-motif]")];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "sr-rotation";
+    section.querySelector(".sr-variants").append(toggle);
+    const labels2 = controls[lang] ?? controls.en;
+    let timer;
+    let generation = 0;
+    let visible = false;
+    let hovering = false;
+    const animations = /* @__PURE__ */ new Set();
+    function cancel() {
+      generation++;
+      clearTimeout(timer);
+      animations.forEach((a) => a.cancel());
+      animations.clear();
+    }
+    function schedule() {
+      cancel();
+      const paused = section.dataset.paused === "true";
+      toggle.hidden = reduced.matches;
+      toggle.dataset.paused = String(paused);
+      toggle.title = labels2[paused ? 1 : 0];
+      toggle.setAttribute("aria-label", toggle.title);
+      if (paused || reduced.matches || !visible || document.hidden || hovering || grid.matches(":focus-within")) return;
+      const token = generation;
+      timer = window.setTimeout(async () => {
+        if (document.querySelector("dialog[open]")) return schedule();
+        const next = await prepare2().catch(() => []);
+        if (token !== generation) return;
+        if (next.length !== cards2.length || document.querySelector("dialog[open]")) return schedule();
+        await Promise.all(cards2.map(async (card, i) => {
+          const turn = async (from, to, delay, easing) => {
+            const transform = (angle) => "perspective(650px) rotateY(" + angle + "deg)";
+            const animation = card.animate(
+              [{ transform: transform(from) }, { transform: transform(to) }],
+              { duration: 340, delay, easing }
+            );
+            animations.add(animation);
+            await animation.finished.catch(() => {
+            });
+            animations.delete(animation);
+          };
+          await turn(0, 90, i * 75, "ease-in");
+          if (token !== generation) return;
+          reveal(i, next[i]);
+          await turn(-90, 0, 0, "ease-out");
+        }));
+        if (token === generation) schedule();
+      }, 12e3);
+    }
+    toggle.onclick = () => {
+      const resume = section.dataset.paused === "true";
+      section.dataset.paused = String(!resume);
+      if (resume) delete section.dataset.selected;
+      schedule();
+    };
+    grid.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") {
+        hovering = true;
+        schedule();
+      }
+    }, options);
+    grid.addEventListener("pointerleave", () => {
+      hovering = false;
+      schedule();
+    }, options);
+    grid.addEventListener("focusin", cancel, options);
+    grid.addEventListener("focusout", () => queueMicrotask(() => {
+      if (!events.signal.aborted) schedule();
+    }), options);
+    document.addEventListener("visibilitychange", schedule, options);
+    reduced.addEventListener("change", schedule, options);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry || events.signal.aborted) return;
+      visible = entry.intersectionRatio >= 0.35;
+      schedule();
+    }, { threshold: 0.35 });
+    observer.observe(grid);
+    schedule();
+    return {
+      schedule,
+      dispose() {
+        events.abort();
+        observer.disconnect();
+        cancel();
+        toggle.remove();
+      }
+    };
+  }
+
   // src/gallery-names.ts
   var names = {
     "de": {
@@ -1843,9 +1948,12 @@
     return Array.from({ length: Math.min(count, chosen.length) }, () => draw(chosen));
   }
   var selection;
+  var rotation;
   function wallpaperPreview(lang, pictures = []) {
     const section = document.getElementById("wallpapers");
     if (!section) return;
+    rotation?.dispose();
+    rotation = void 0;
     const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en;
     section.querySelector("h2").textContent = title;
     section.querySelector("p").textContent = body;
@@ -1861,24 +1969,25 @@
       if (sample.length === items.length && !section.dataset.selected) selection = sample;
     }
     if (selection) items.forEach((button, i) => button.dataset.motif = selection[i]);
+    function display(img, id) {
+      const suffix = section.dataset.variant === "graphic" ? "-graphic" : "";
+      const pic = catalog.get(id + suffix) ?? catalog.get(id);
+      const key = pic?.id ?? id + suffix;
+      const title2 = pic?.title ?? names2[id];
+      const src = pic?.sources["368x448"] ?? "design/wallpapers/" + key + ".webp";
+      if (img.getAttribute("src") !== src) {
+        img.onerror = pic ? () => {
+          img.onerror = null;
+          img.src = src.startsWith("https://raw.githubusercontent.com/") ? "https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/" + key + ".png" : "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/" + (key.endsWith("-graphic") ? "graphic/" : "") + id + ".png";
+        } : null;
+        img.src = src;
+      }
+      return { title: title2, key };
+    }
     function render() {
       const current = section.dataset.selected || items[0].dataset.motif;
       const mode = section.dataset.variant || "painted";
       const suffix = mode === "graphic" ? "-graphic" : "";
-      function display(img, id) {
-        const pic = catalog.get(id + suffix) ?? catalog.get(id);
-        const key = pic?.id ?? id + suffix;
-        const title2 = pic?.title ?? names2[id];
-        const src = pic?.sources["368x448"] ?? "design/wallpapers/" + key + ".webp";
-        if (img.getAttribute("src") !== src) {
-          img.onerror = pic ? () => {
-            img.onerror = null;
-            img.src = src.startsWith("https://raw.githubusercontent.com/") ? "https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/" + key + ".png" : "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/" + (key.endsWith("-graphic") ? "graphic/" : "") + id + ".png";
-          } : null;
-          img.src = src;
-        }
-        return { title: title2, key };
-      }
       for (const button of styles) {
         button.setAttribute("aria-pressed", String(button.dataset.style === mode));
         button.textContent = button.dataset.style === "graphic" ? graphic : painted;
@@ -1891,7 +2000,9 @@
       const selected = display(preview, current);
       preview.alt = selected.title;
       const hasStyles = !catalog.size || catalog.has(current + "-graphic");
-      section.querySelector("figcaption").textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
+      const caption = section.querySelector("figcaption");
+      caption.setAttribute("aria-live", section.dataset.selected ? "polite" : "off");
+      caption.textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
       link.textContent = action;
       const url = new URL(link.href);
       url.searchParams.set("lang", lang);
@@ -1900,13 +2011,31 @@
     }
     for (const button of items) button.onclick = () => {
       section.dataset.selected = button.dataset.motif;
+      section.dataset.paused = "true";
+      rotation?.schedule();
       render();
     };
     for (const button of styles) button.onclick = () => {
       section.dataset.variant = button.dataset.style;
+      rotation?.schedule();
       render();
     };
     render();
+    if (!selection || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+    rotation = rotateWallpapers(section, lang, async () => {
+      const current = new Set(selection);
+      const next = sampleMotifs(pictures.filter((p) => !current.has(p.id)), items.length);
+      await Promise.all(next.map((id) => {
+        const img = new Image();
+        display(img, id);
+        return img.decode();
+      }));
+      return next;
+    }, (index, id) => {
+      selection[index] = id;
+      items[index].dataset.motif = id;
+      render();
+    });
   }
 
   // src/gallery.ts

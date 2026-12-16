@@ -1,3 +1,4 @@
+import { rotateWallpapers } from './wallpaper-rotation';
 import { names as catalogNames } from './gallery-names';
 const copy: Record<string, readonly [string,string,string,string,string,string,string]> = {
   de: ['Ein Bild für dein Gebet','Auf dem Weg nach Lourdes oder Fátima? Wähle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um Fürsprache bittest, kann dich sein Bild beim Beten begleiten.','Malerisch','Grafisch','Johannes Paul II.','Im Dashboard auswählen','Verbinde deinen Rosenkranz und öffne die Bildergalerie. Dort ist dein Motiv schon ausgewählt.'],
@@ -28,9 +29,12 @@ export function sampleMotifs(pictures: Preview[], count: number) {
 }
 
 let selection: string[] | undefined;
+let rotation: ReturnType<typeof rotateWallpapers> | undefined;
 export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
   const section = document.getElementById('wallpapers');
   if (!section) return;
+  rotation?.dispose();
+  rotation = undefined;
   const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en!;
   section.querySelector('h2')!.textContent=title;
   section.querySelector('p')!.textContent=body;
@@ -47,27 +51,28 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
     if (sample.length === items.length && !section.dataset.selected) selection = sample;
   }
   if (selection) items.forEach((button, i) => button.dataset.motif = selection![i]!);
+  function display(img:HTMLImageElement, id:string) {
+    // The parish banner is shared by both views. Never link to a nonexistent variant.
+    const suffix=section!.dataset.variant==='graphic'?'-graphic':'';
+    const pic = catalog.get(id+suffix) ?? catalog.get(id);
+    const key = pic?.id ?? id+suffix;
+    const title = pic?.title ?? names[id]!;
+    const src = pic?.sources['368x448'] ?? 'design/wallpapers/'+key+'.webp';
+    if (img.getAttribute('src') !== src) {
+      img.onerror = pic ? () => {
+        img.onerror = null;
+        img.src = src.startsWith('https://raw.githubusercontent.com/')
+          ? 'https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/'+key+'.png'
+          : 'https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/'+(key.endsWith('-graphic')?'graphic/':'')+id+'.png';
+      } : null;
+      img.src = src;
+    }
+    return {title,key};
+  }
   function render() {
     const current=section!.dataset.selected || items[0]!.dataset.motif!;
     const mode=section!.dataset.variant || 'painted';
     const suffix=mode==='graphic'?'-graphic':'';
-    function display(img:HTMLImageElement, id:string) {
-      // The parish banner is shared by both views. Never link to a nonexistent variant.
-      const pic = catalog.get(id+suffix) ?? catalog.get(id);
-      const key = pic?.id ?? id+suffix;
-      const title = pic?.title ?? names[id]!;
-      const src = pic?.sources['368x448'] ?? 'design/wallpapers/'+key+'.webp';
-      if (img.getAttribute('src') !== src) {
-        img.onerror = pic ? () => {
-          img.onerror = null;
-          img.src = src.startsWith('https://raw.githubusercontent.com/')
-            ? 'https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/'+key+'.png'
-            : 'https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/'+(key.endsWith('-graphic')?'graphic/':'')+id+'.png';
-        } : null;
-        img.src = src;
-      }
-      return {title,key};
-    }
     for (const button of styles) {
       button.setAttribute('aria-pressed',String(button.dataset.style===mode));
       button.textContent=button.dataset.style==='graphic'?graphic:painted;
@@ -80,14 +85,40 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
     const selected = display(preview,current);
     preview.alt=selected.title;
     const hasStyles = !catalog.size || catalog.has(current+'-graphic');
-    section!.querySelector('figcaption')!.textContent=selected.title+(hasStyles?' · '+(suffix?graphic:painted):'');
+    const caption = section!.querySelector('figcaption')!;
+    caption.setAttribute('aria-live', section!.dataset.selected ? 'polite' : 'off');
+    caption.textContent=selected.title+(hasStyles?' · '+(suffix?graphic:painted):'');
     link.textContent=action;
     const url=new URL(link.href);
     url.searchParams.set('lang',lang);
     url.searchParams.set('wallpaper',selected.key);
     link.href=url.href;
   }
-  for(const button of items) button.onclick=()=>{section.dataset.selected=button.dataset.motif;render()};
-  for(const button of styles) button.onclick=()=>{section.dataset.variant=button.dataset.style;render()};
+  for (const button of items) button.onclick = () => {
+    section.dataset.selected = button.dataset.motif;
+    section.dataset.paused = 'true';
+    rotation?.schedule();
+    render();
+  };
+  for (const button of styles) button.onclick = () => {
+    section.dataset.variant = button.dataset.style;
+    rotation?.schedule();
+    render();
+  };
   render();
+  if (!selection || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  rotation = rotateWallpapers(section, lang, async () => {
+    const current = new Set(selection);
+    const next = sampleMotifs(pictures.filter(p => !current.has(p.id)), items.length);
+    await Promise.all(next.map(id => {
+      const img = new Image();
+      display(img, id);
+      return img.decode();
+    }));
+    return next;
+  }, (index,id) => {
+    selection![index] = id;
+    items[index]!.dataset.motif = id;
+    render();
+  });
 }

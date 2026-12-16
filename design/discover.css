@@ -111,3 +111,12 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 @media (hover:hover) and (pointer:fine) {
   .sr-gallery button:enabled:not([aria-pressed=true]):hover,.sr-wallpapers .sr-counts button:hover {border-color:var(--sr-blue);color:var(--sr-blue)}
 }
+
+/* Reserve caption space so the category pills stay put while the cards turn. */
+.sr-motifs button span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;height:3lh;text-wrap:balance}
+.sr-wallpapers .sr-variants .sr-rotation {display:grid;place-items:center;min-width:36px;padding:0 10px;color:var(--sr-blue)}
+.sr-wallpapers .sr-rotation[hidden] {display:none}
+.sr-rotation::before {content:"";box-sizing:border-box;width:10px;height:13px;border-inline:3px solid currentColor}
+.sr-rotation[data-paused=true]::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:none;margin-left:2px}
+.sr-rotation:hover {background:var(--sr-page)}
+@media(max-width:380px){.sr-wallpapers .sr-variants [data-style]{padding-inline:10px}}
