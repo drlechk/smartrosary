@@ -73,16 +73,16 @@
 
   // src/disclosure.ts
   var copy = {
-    de: ["KI", "Mit KI erstellte Illustration", "Fehlt deine Sprache? Schreib mir eine kurze E-Mail.", "E-Mail-Adresse anzeigen"],
-    en: ["AI", "AI-generated illustration", "Is your language missing? Send me a quick email.", "Show email address"],
-    fr: ["IA", "Illustration g\xE9n\xE9r\xE9e par IA", "Votre langue manque \xE0 la liste\xA0? Envoyez-moi un petit mot par e-mail.", "Afficher l\u2019adresse e-mail"],
-    es: ["IA", "Ilustraci\xF3n generada con IA", "\xBFFalta tu idioma? Escr\xEDbeme un breve correo.", "Mostrar direcci\xF3n de correo"],
-    pt: ["IA", "Ilustra\xE7\xE3o gerada por IA", "Falta a tua l\xEDngua? Envia-me um breve e-mail.", "Mostrar endere\xE7o de e-mail"],
-    pl: ["AI", "Ilustracja wygenerowana przez AI", "Brakuje Twojego j\u0119zyka? Napisz do mnie kr\xF3tki e-mail.", "Poka\u017C adres e-mail"]
+    de: ["KI", "Mit KI erstellte Illustration", "Fehlt deine Sprache?", "E-Mail-Adresse anzeigen", "Schlag uns deine Sprache auf GitHub vor."],
+    en: ["AI", "AI-generated illustration", "Is your language missing?", "Show email address", "Suggest your language on GitHub."],
+    fr: ["IA", "Illustration g\xE9n\xE9r\xE9e par IA", "Votre langue manque \xE0 la liste\xA0?", "Afficher l\u2019adresse e-mail", "Proposez votre langue sur GitHub."],
+    es: ["IA", "Ilustraci\xF3n generada con IA", "\xBFFalta tu idioma?", "Mostrar direcci\xF3n de correo", "Prop\xF3n tu idioma en GitHub."],
+    pt: ["IA", "Ilustra\xE7\xE3o gerada por IA", "Falta a tua l\xEDngua?", "Mostrar endere\xE7o de e-mail", "Sugere a tua l\xEDngua no GitHub."],
+    pl: ["AI", "Ilustracja wygenerowana przez AI", "Brakuje Twojego j\u0119zyka?", "Poka\u017C adres e-mail", "Zaproponuj sw\xF3j j\u0119zyk na GitHubie."]
   };
   function initDisclosures() {
     translated((lang) => {
-      const [badge, description, prompt, show] = copy[lang] ?? copy.en;
+      const [badge, description, prompt, show, propose] = copy[lang] ?? copy.en;
       for (const mark of document.querySelectorAll(".sr-ai")) {
         mark.textContent = badge;
         mark.title = description;
@@ -90,6 +90,8 @@
       }
       const invitation = document.querySelector(".sr-language-request span");
       if (invitation) invitation.textContent = prompt;
+      const proposal = document.querySelector(".sr-language-request a");
+      if (proposal) proposal.textContent = propose;
       for (const button of document.querySelectorAll("button[data-show-email]")) {
         button.textContent = show;
       }
@@ -3817,4 +3819,13 @@
       }
     });
   });
+  addEventListener("DOMContentLoaded", () => translated((lang) => {
+    const link = document.querySelector("[data-story-about]");
+    if (!link) return;
+    const home = document.querySelector("[data-story-home]");
+    const names2 = { "de": "\xDCber uns", "en": "About us", "es": "Sobre nosotros", "fr": "\xC0 propos", "pl": "O nas", "pt": "Sobre n\xF3s" };
+    link.textContent = names2[lang] ?? names2.en;
+    link.href = "about-" + lang + ".html";
+    if (home) home.href = lang + ".html";
+  }));
 })();

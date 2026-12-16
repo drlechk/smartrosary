@@ -178,3 +178,14 @@ addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+// Footer links are supplied only in the official build.
+addEventListener('DOMContentLoaded', () => translated(lang => {
+  const link=document.querySelector<HTMLAnchorElement>('[data-story-about]');
+  if (!link) return;
+  const home=document.querySelector<HTMLAnchorElement>('[data-story-home]');
+  const names:Record<string,string>={"de": "Über uns", "en": "About us", "es": "Sobre nosotros", "fr": "À propos", "pl": "O nas", "pt": "Sobre nós"};
+  link.textContent=names[lang] ?? names.en!;
+  link.href='about-'+lang+'.html';
+  if(home)home.href=lang+'.html';
+}));

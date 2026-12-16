@@ -15,7 +15,11 @@ test('personal pages, assets and links are only included on the official site', 
     const file = 'about-'+lang+'.html';
     assert.equal(existsSync('dist/'+file),official,file);
     const home = readFileSync('dist/'+lang+'.html','utf8');
-    assert.equal(home.split('href="'+file+'"').length-1,official?2:0);
+    assert.equal(home.split('href="'+file+'"').length-1,official?3:0);
+    for(const prefix of ['app-', 'privacy-']) {
+      const page = readFileSync('dist/'+prefix+lang+'.html','utf8');
+      assert.equal(page.includes('data-story-about href="'+file+'"'),official);
+    }
   }
 });
 
@@ -735,7 +739,10 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.equal(request.href.split('?')[0],'https://github.com/drlechk/smartrosary-wallpaper/issues/new');
         assert.ok(request.textContent.includes('GitHub'));
         for (const block of ['.sr-hardware','.sr-wallpapers','.sr-hero']) assert.ok(doc.querySelector(block+' .sr-ai'));
-        assert.ok(doc.querySelector('.sr-languages button[data-show-email]').textContent);
+        const issue = doc.querySelector('.sr-language-request a');
+        assert.equal(issue.getAttribute('href'),'https://github.com/drlechk/smartrosary-language/issues/new');
+        assert.match(issue.textContent,/GitHub/);
+        assert.equal(doc.querySelector('.sr-languages button[data-show-email]'),null);
       }
       assert.equal(doc.querySelector('meta[name=referrer]').content,'no-referrer');
       if (prefix === 'privacy-') {
@@ -769,7 +776,7 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.ok(ai.querySelector('img[alt]').alt);
         assert.ok(ai.querySelector('figcaption small').textContent.trim());
         assert.ok(ai.querySelector('cite').textContent.includes('Magnifica humanitas'));
-        assert.equal(doc.querySelectorAll('.prayer-pages > div').length,6);
+        assert.equal(doc.querySelectorAll('.prayer-pages > div').length,5);
         assert.equal(doc.querySelectorAll('.prayer-pages > div[aria-hidden=false]').length,1);
         assert.equal(doc.querySelectorAll('.prayer-controls button[aria-label]').length,3);
         assert.ok(doc.querySelector('footer a[href="privacy-'+lang+'.html"]'));

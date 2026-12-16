@@ -22,5 +22,5 @@ button[data-show-email] {
   color:var(--sr-blue,var(--blue)); padding:5px 0; cursor:pointer;
   font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:.2em;
 }
-.sr-story .sr-language-request .sr-email {display:inline;overflow-wrap:anywhere}
-.sr-story .sr-language-request .sr-email::after {content:none}
+.sr-story .sr-language-request .sr-language-issue {display:inline;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.16em}
+.sr-story .sr-language-request .sr-language-issue::after {content:none}

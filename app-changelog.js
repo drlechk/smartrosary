@@ -1,14 +1,46 @@
-window.SmartRosaryAppVersion = "v1.0.42";
-window.SmartRosaryAppBuild = "43";
+window.SmartRosaryAppVersion = "v1.0.43";
+window.SmartRosaryAppBuild = "44";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.42.apk",
-  "size": "66.9 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.43.apk",
+  "size": "67.2 MiB",
   "buildDate": "2026-12-16",
-  "sha256": "205498a8d2118f764a0f37a33b3ec98507eed9956d5467d9cc06814ad85a97ee"
+  "sha256": "f37aee486698b8c4f3f5f229042aea34cc5fb2e28260505793e3252682865c6b"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.43",
+  "date": "2026-12-16",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "See installed wallpapers and free slots at a glance. Tap a thumbnail to open file actions or download a preview from your rosary over Bluetooth. Deletion requires confirmation.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Sieh auf einen Blick, welche Bilder installiert und wie viele Plätze frei sind. Tippe auf eine Vorschau für Dateiaktionen oder lade ein Bild per Bluetooth vom Rosenkranz. Das Löschen musst du bestätigen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Zobacz zainstalowane tapety i wolne miejsca. Dotknij miniatury, aby wybrać działanie lub pobrać podgląd z różańca przez Bluetooth. Usunięcie wymaga potwierdzenia."
+        },
+        "fr": {
+          "type": "Ajout",
+          "text": "Retrouvez les fonds installés et les places libres. Touchez une vignette pour gérer le fichier ou charger un aperçu du chapelet via Bluetooth. La suppression exige une confirmation."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Consulta los fondos instalados y los espacios libres. Toca una miniatura para gestionar el archivo o descargar una vista previa del rosario por Bluetooth. El borrado requiere confirmación."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Consulta os fundos instalados e os espaços livres. Toca numa miniatura para gerir o ficheiro ou transferir uma pré-visualização do rosário por Bluetooth. É preciso confirmar a eliminação."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.42",
   "date": "2026-12-16",

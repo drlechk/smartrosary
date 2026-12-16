@@ -122,14 +122,23 @@ function withStoryLinks(html) {
     indent+item+'\n'+indent+(item.startsWith('<li>') ? '<li>'+link+'</li>' : link));
 }
 
+// The personal page and its footer links stay out of fork builds.
+function storyFooter(html,page,lang) {
+  if (!storyRoot) return html;
+  const code=lang || 'pl';
+  const label=JSON.parse(read(storyRoot+'/'+code+'.json')).about;
+  const home=page==='index'?'':'<a data-story-home href="'+code+'.html">Smart Rosary</a>';
+  return html.replace('</footer>',home+'<a data-story-about href="about-'+code+'.html">'+escape(label)+'</a></footer>');
+}
+
 const entries = [];
 for (const page of ['index','app','privacy']) {
   const file = page+'.html';
   const html = storyRoot && page === 'index' ? withStoryLinks(read(file)) : read(file);
   for (const lang of languages) {
     const rendered = await translated(html,page,lang);
-    if (lang==='pl') save(file,search(html,page,null,rendered));
-    save(localized(page,lang),search(rendered.html,page,lang,rendered));
+    if (lang==='pl') save(file,search(storyFooter(html,page,null),page,null,rendered));
+    save(localized(page,lang),search(storyFooter(rendered.html,page,lang),page,lang,rendered));
   }
   for (const lang of [null,...languages]) {
     const images = page === 'index' ? ['smartrosary-hand-pl.jpg','waveshare-hand.webp','waveshare-train.webp','waveshare-evening.webp'] :
