@@ -1,14 +1,46 @@
-window.SmartRosaryAppVersion = "v1.0.43";
-window.SmartRosaryAppBuild = "44";
+window.SmartRosaryAppVersion = "v1.0.44";
+window.SmartRosaryAppBuild = "45";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.43.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.44.apk",
   "size": "67.2 MiB",
-  "buildDate": "2026-12-16",
-  "sha256": "f37aee486698b8c4f3f5f229042aea34cc5fb2e28260505793e3252682865c6b"
+  "buildDate": "2026-12-17",
+  "sha256": "25c89b158228e6e403ce3abb899c5cc1c7b8079d0367cd6f9180016fb6510a0c"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.44",
+  "date": "2026-12-17",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "See when the rosary speaker is muted in the connection bar and device settings. The BOOT button leaves your voice and bell preferences intact.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "In der Verbindungsleiste und in den Geräteeinstellungen siehst du, wenn der Lautsprecher stumm ist. Deine Einstellungen für Stimme und Glockenton bleiben beim Druck auf BOOT erhalten."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Wyciszenie głośnika widać na pasku połączenia i w ustawieniach urządzenia. Naciśnięcie BOOT nie zmienia ustawień głosu ani dzwonka."
+        },
+        "fr": {
+          "type": "Ajout",
+          "text": "La barre de connexion et les réglages indiquent si le haut-parleur du chapelet est en sourdine. La touche BOOT conserve les réglages de la voix et de la cloche."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "La barra de conexión y los ajustes indican si el altavoz está silenciado. El botón BOOT conserva los ajustes de voz y campana."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "A barra de ligação e as definições indicam se o altifalante está silenciado. O botão BOOT mantém as definições de voz e de campainha."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.43",
   "date": "2026-12-16",
