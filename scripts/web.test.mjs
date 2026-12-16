@@ -393,6 +393,33 @@ async function featureExports(entry) {
   return runInNewContext(bundle.outputFiles[0].text+'\nfeature', {URL, URLSearchParams});
 }
 
+test('hero alternates shrines and saints with local artwork and a distinct prayer in every page language',async()=>{
+  const { journeys, headings } = await featureExports('hero-prayers');
+  const { portraits } = await featureExports('hero');
+  const page = readFileSync('dist/index.html','utf8');
+  const languages = [...page.matchAll(/<option value="([a-z]{2})"/g)].map(m=>m[1]).sort();
+  assert.deepEqual(Object.keys(headings).sort(), languages);
+  const slides = journeys.flat();
+  assert.equal(new Set(slides.map(s=>s.id)).size, slides.length);
+  for (const lang of languages) {
+    const prayers = slides.map(s=>s.text[lang][1]);
+    assert.ok(prayers.every(line=>line.trim().length>0));
+    assert.equal(new Set(prayers).size, slides.length);
+  }
+  for (const [index,slide] of slides.entries()) {
+    assert.equal(Boolean(slide.place),index%6<3);
+    const art = portraits(index);
+    assert.equal(art.length,slide.place?1:3);
+    assert.equal(art[slide.place?0:1].id,slide.id);
+    if (!slide.place) {
+      const group = journeys[Math.floor(index/6)];
+      assert.deepEqual([...art].map(s=>s.id).sort(),[...group].slice(3).map(s=>s.id).sort());
+    }
+    const file = readFileSync('dist/design/hero/'+slide.id+'.webp');
+    assert.equal(file.toString('ascii',8,12),'WEBP');
+  }
+});
+
 test('sharing uses localized destinations, captions and the published artwork', async () => {
   const { shareLinks } = await featureExports('share');
   const { cards } = await featureExports('share-cards');

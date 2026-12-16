@@ -20,6 +20,8 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 
 The project license applies only to original material for which the contributors can grant rights. Third-party components, embedded art, fonts, model outputs and separately licensed files retain their original terms. This inventory does not grant rights to them.
 
+The banner uses WebP versions of the 466 px illustrations from [Smart Rosary Wallpapers](https://github.com/drlechk/smartrosary-wallpaper) in `design/hero/`. Its short prayers are original texts, not attributed quotations.
+
 ## Web toolchain
 
 Manrope is served locally under the [SIL Open Font License](design/Manrope-LICENSE.txt). TypeScript checks the new browser entry points. esbuild compiles them. [package.json](package.json) lists direct packages and [package-lock.json](package-lock.json) pins the dependency graph.
