@@ -479,3 +479,14 @@ test('browse-only gallery joins sizes without dropping single-format images and 
   assert.equal(describe(entries[2],'pl').title,'Akita');
   assert.match(readFileSync('dist/index.html','utf8'),/id="browse-wallpapers"/);
 });
+
+test('wallpaper preview draws six distinct subjects across categories, ignoring variant duplicates',async()=>{
+  const {sampleMotifs}=await featureExports('wallpapers');
+  const pictures=[1,2,3,4,5,1,2,3,4].flatMap((category,i)=>
+    ['','-graphic'].map(suffix=>({category,id:'id'+i+suffix,sources:{'368x448':'img.png'}})));
+  const ids=sampleMotifs([...pictures,{id:'missing',category:6,sources:{}}],6);
+  assert.equal(new Set(ids).size,6);
+  assert.ok(ids.every(id=>!id.endsWith('-graphic')));
+  assert.equal(new Set(ids.map(id=>pictures.find(pic=>pic.id===id).category)).size,5);
+  assert.equal(sampleMotifs(pictures.slice(0,4),6).length,2);
+});

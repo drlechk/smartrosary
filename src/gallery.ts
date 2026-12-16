@@ -1,3 +1,4 @@
+import { wallpaperPreview } from './wallpapers';
 import { translated } from './theme';
 import { names } from './gallery-names';
 
@@ -286,14 +287,18 @@ export function initGallery(){
   const summary=create(open.parentElement!,'div','sr-counts');
   open.before(summary);
   const total=create(open,'b','sr-count');
+  let initialized = false;
   translated(locale=>{
     const lang=locale==='it'||locale==='la'?'en':locale;
+    if (!initialized) wallpaperPreview(lang);
     open.querySelector('span')!.textContent=strings[lang].open;
     open.onclick=()=>browse(lang);
     open.hidden=false;
     void getCatalog().then(entries=>{
       if(!entries.length)return;
       const pictures=entries.map(e=>describe(e,lang));
+      initialized = true;
+      wallpaperPreview(lang, pictures);
       total.textContent='('+pictures.length+')';
       summary.replaceChildren();
       strings[lang].categories.forEach((label,i)=>{

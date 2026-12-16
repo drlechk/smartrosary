@@ -1,7 +1,6 @@
 import { initSharing } from './share';
 import { initHero } from './hero';
 import { initGallery } from './gallery';
-import { wallpaperPreview } from './wallpapers';
 import { voiceSamples } from './voice-samples';
 import { hardware } from './hardware';
 import { companion } from './companion';
@@ -146,7 +145,6 @@ addEventListener('DOMContentLoaded', () => {
   const updateVoices = voiceSamples();
   translated(lang => {
     hardware(lang);
-    wallpaperPreview(lang);
     const list = document.querySelector('.sr-languages ul');
     if (list) {
       const entries = Array.from(list.querySelectorAll<HTMLLIElement>('li[lang]'));

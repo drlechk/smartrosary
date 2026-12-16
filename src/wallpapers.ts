@@ -8,7 +8,27 @@ const copy: Record<string, readonly [string,string,string,string,string,string,s
   pt: ['Uma imagem para a tua oração','Vais em peregrinação a Lourdes ou Fátima? Escolhe o santuário como fundo. Se pedires a intercessão de um santo, a sua imagem pode acompanhar a tua oração.','Pintura','Gráfico','João Paulo II','Escolher no painel','Liga o teu rosário e abre a galeria de fundos. A tua imagem já estará selecionada.']
 };
 
-export function wallpaperPreview(lang:string) {
+type Preview = {id:string, title:string, category:number, sources:{'368x448'?:string}};
+
+export function sampleMotifs(pictures: Preview[], count: number) {
+  // Select distinct subjects, independently of how many styles a subject has.
+  const groups = new Map<number, string[]>();
+  for (const {id, category, sources} of pictures) {
+    if (!category || !sources['368x448'] || id.endsWith('-graphic')) continue;
+    if (!groups.has(category)) groups.set(category, []);
+    groups.get(category)!.push(id);
+  }
+  function draw(pool: string[]) {
+    return pool.splice(Math.floor(Math.random() * pool.length), 1)[0]!;
+  }
+  const chosen = Array.from(groups.values(), draw);
+  const rest = [...groups.values()].flat();
+  while (chosen.length < count && rest.length) chosen.push(draw(rest));
+  return Array.from({length:Math.min(count, chosen.length)}, () => draw(chosen));
+}
+
+let selection: string[] | undefined;
+export function wallpaperPreview(lang:string, pictures: Preview[] = []) {
   const section = document.getElementById('wallpapers');
   if (!section) return;
   const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en!;
@@ -20,11 +40,34 @@ export function wallpaperPreview(lang:string) {
   const items=section.querySelectorAll<HTMLButtonElement>('[data-motif]');
   const styles=section.querySelectorAll<HTMLButtonElement>('[data-style]');
   const names:Record<string,string>={lourdes:'Lourdes',fatima:'Fátima',czestochowa:'Częstochowa',acutis:catalogNames[lang]?.acutis ?? 'St. Carlo Acutis',jp2:catalogNames[lang]?.jp2 ?? 'St. '+pope,faustina:catalogNames[lang]?.faustina ?? 'St. Faustina Kowalska'};
+  const catalog = new Map(pictures.map(p => [p.id, p]));
+  if (pictures.length && !selection) {
+    const sample = sampleMotifs(pictures, items.length);
+    // Keep an early user selection if the catalog took a while to arrive.
+    if (sample.length === items.length && !section.dataset.selected) selection = sample;
+  }
+  if (selection) items.forEach((button, i) => button.dataset.motif = selection![i]!);
   function render() {
-    const current=section!.dataset.selected || 'lourdes';
+    const current=section!.dataset.selected || items[0]!.dataset.motif!;
     const mode=section!.dataset.variant || 'painted';
     const suffix=mode==='graphic'?'-graphic':'';
-    const asset=(id:string)=>'design/wallpapers/'+id+suffix+'.webp';
+    function display(img:HTMLImageElement, id:string) {
+      // The parish banner is shared by both views. Never link to a nonexistent variant.
+      const pic = catalog.get(id+suffix) ?? catalog.get(id);
+      const key = pic?.id ?? id+suffix;
+      const title = pic?.title ?? names[id]!;
+      const src = pic?.sources['368x448'] ?? 'design/wallpapers/'+key+'.webp';
+      if (img.getAttribute('src') !== src) {
+        img.onerror = pic ? () => {
+          img.onerror = null;
+          img.src = src.startsWith('https://raw.githubusercontent.com/')
+            ? 'https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/'+key+'.png'
+            : 'https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/'+(key.endsWith('-graphic')?'graphic/':'')+id+'.png';
+        } : null;
+        img.src = src;
+      }
+      return {title,key};
+    }
     for (const button of styles) {
       button.setAttribute('aria-pressed',String(button.dataset.style===mode));
       button.textContent=button.dataset.style==='graphic'?graphic:painted;
@@ -32,16 +75,16 @@ export function wallpaperPreview(lang:string) {
     for (const button of items) {
       const id=button.dataset.motif!;
       button.setAttribute('aria-pressed',String(id===current));
-      button.querySelector('img')!.src=asset(id);
-      button.querySelector('span')!.textContent=names[id]!;
+      button.querySelector('span')!.textContent=display(button.querySelector('img')!,id).title;
     }
-    preview.src=asset(current);
-    preview.alt=names[current]!;
-    section!.querySelector('figcaption')!.textContent=names[current]!+' · '+(suffix?graphic:painted);
+    const selected = display(preview,current);
+    preview.alt=selected.title;
+    const hasStyles = !catalog.size || catalog.has(current+'-graphic');
+    section!.querySelector('figcaption')!.textContent=selected.title+(hasStyles?' · '+(suffix?graphic:painted):'');
     link.textContent=action;
     const url=new URL(link.href);
     url.searchParams.set('lang',lang);
-    url.searchParams.set('wallpaper',current+suffix);
+    url.searchParams.set('wallpaper',selected.key);
     link.href=url.href;
   }
   for(const button of items) button.onclick=()=>{section.dataset.selected=button.dataset.motif;render()};

@@ -964,6 +964,97 @@
     }
   };
 
+  // src/wallpapers.ts
+  var copy = {
+    de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
+    pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
+    en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
+    fr: ["Une image pour votre pri\xE8re", "En p\xE8lerinage \xE0 Lourdes ou \xE0 F\xE1tima ? Choisissez le sanctuaire comme fond d\u2019\xE9cran. Si vous demandez \xE0 un saint d\u2019interc\xE9der pour vous, son image peut accompagner votre pri\xE8re.", "Peinture", "Graphique", "Jean-Paul II", "Choisir dans le tableau de bord", "Connectez votre chapelet et ouvrez la galerie de fonds. Votre image sera d\xE9j\xE0 s\xE9lectionn\xE9e."],
+    es: ["Una imagen para tu oraci\xF3n", "\xBFPeregrinas a Lourdes o F\xE1tima? Elige el santuario como fondo. Si pides la intercesi\xF3n de un santo, su imagen puede acompa\xF1arte al rezar.", "Pict\xF3rico", "Gr\xE1fico", "Juan Pablo II", "Elegir en el panel", "Conecta tu rosario y abre la galer\xEDa de fondos. Tu imagen ya estar\xE1 seleccionada."],
+    pt: ["Uma imagem para a tua ora\xE7\xE3o", "Vais em peregrina\xE7\xE3o a Lourdes ou F\xE1tima? Escolhe o santu\xE1rio como fundo. Se pedires a intercess\xE3o de um santo, a sua imagem pode acompanhar a tua ora\xE7\xE3o.", "Pintura", "Gr\xE1fico", "Jo\xE3o Paulo II", "Escolher no painel", "Liga o teu ros\xE1rio e abre a galeria de fundos. A tua imagem j\xE1 estar\xE1 selecionada."]
+  };
+  function sampleMotifs(pictures, count) {
+    const groups = /* @__PURE__ */ new Map();
+    for (const { id, category, sources } of pictures) {
+      if (!category || !sources["368x448"] || id.endsWith("-graphic")) continue;
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(id);
+    }
+    function draw(pool) {
+      return pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    }
+    const chosen = Array.from(groups.values(), draw);
+    const rest = [...groups.values()].flat();
+    while (chosen.length < count && rest.length) chosen.push(draw(rest));
+    return Array.from({ length: Math.min(count, chosen.length) }, () => draw(chosen));
+  }
+  var selection;
+  function wallpaperPreview(lang, pictures = []) {
+    const section = document.getElementById("wallpapers");
+    if (!section) return;
+    const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en;
+    section.querySelector("h2").textContent = title;
+    section.querySelector("p").textContent = body;
+    section.querySelector("small").textContent = help;
+    const preview = section.querySelector("figure img");
+    const link = section.querySelector("a");
+    const items = section.querySelectorAll("[data-motif]");
+    const styles = section.querySelectorAll("[data-style]");
+    const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: names[lang]?.acutis ?? "St. Carlo Acutis", jp2: names[lang]?.jp2 ?? "St. " + pope, faustina: names[lang]?.faustina ?? "St. Faustina Kowalska" };
+    const catalog = new Map(pictures.map((p) => [p.id, p]));
+    if (pictures.length && !selection) {
+      const sample = sampleMotifs(pictures, items.length);
+      if (sample.length === items.length && !section.dataset.selected) selection = sample;
+    }
+    if (selection) items.forEach((button, i) => button.dataset.motif = selection[i]);
+    function render() {
+      const current = section.dataset.selected || items[0].dataset.motif;
+      const mode = section.dataset.variant || "painted";
+      const suffix = mode === "graphic" ? "-graphic" : "";
+      function display(img, id) {
+        const pic = catalog.get(id + suffix) ?? catalog.get(id);
+        const key = pic?.id ?? id + suffix;
+        const title2 = pic?.title ?? names2[id];
+        const src = pic?.sources["368x448"] ?? "design/wallpapers/" + key + ".webp";
+        if (img.getAttribute("src") !== src) {
+          img.onerror = pic ? () => {
+            img.onerror = null;
+            img.src = src.startsWith("https://raw.githubusercontent.com/") ? "https://drlechk.github.io/smartrosary-web-installer/wallpaper/gallery/368x448/" + key + ".png" : "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/img-368x448-png/" + (key.endsWith("-graphic") ? "graphic/" : "") + id + ".png";
+          } : null;
+          img.src = src;
+        }
+        return { title: title2, key };
+      }
+      for (const button of styles) {
+        button.setAttribute("aria-pressed", String(button.dataset.style === mode));
+        button.textContent = button.dataset.style === "graphic" ? graphic : painted;
+      }
+      for (const button of items) {
+        const id = button.dataset.motif;
+        button.setAttribute("aria-pressed", String(id === current));
+        button.querySelector("span").textContent = display(button.querySelector("img"), id).title;
+      }
+      const selected = display(preview, current);
+      preview.alt = selected.title;
+      const hasStyles = !catalog.size || catalog.has(current + "-graphic");
+      section.querySelector("figcaption").textContent = selected.title + (hasStyles ? " \xB7 " + (suffix ? graphic : painted) : "");
+      link.textContent = action;
+      const url = new URL(link.href);
+      url.searchParams.set("lang", lang);
+      url.searchParams.set("wallpaper", selected.key);
+      link.href = url.href;
+    }
+    for (const button of items) button.onclick = () => {
+      section.dataset.selected = button.dataset.motif;
+      render();
+    };
+    for (const button of styles) button.onclick = () => {
+      section.dataset.variant = button.dataset.style;
+      render();
+    };
+    render();
+  }
+
   // src/gallery.ts
   var strings = {
     de: {
@@ -1326,14 +1417,18 @@
     const summary = create(open.parentElement, "div", "sr-counts");
     open.before(summary);
     const total = create(open, "b", "sr-count");
+    let initialized = false;
     translated((locale2) => {
       const lang = locale2 === "it" || locale2 === "la" ? "en" : locale2;
+      if (!initialized) wallpaperPreview(lang);
       open.querySelector("span").textContent = strings[lang].open;
       open.onclick = () => browse(lang);
       open.hidden = false;
       void getCatalog().then((entries) => {
         if (!entries.length) return;
         const pictures = entries.map((e) => describe(e, lang));
+        initialized = true;
+        wallpaperPreview(lang, pictures);
         total.textContent = "(" + pictures.length + ")";
         summary.replaceChildren();
         strings[lang].categories.forEach((label, i) => {
@@ -1348,62 +1443,6 @@
         });
       });
     });
-  }
-
-  // src/wallpapers.ts
-  var copy = {
-    de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
-    pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
-    en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
-    fr: ["Une image pour votre pri\xE8re", "En p\xE8lerinage \xE0 Lourdes ou \xE0 F\xE1tima ? Choisissez le sanctuaire comme fond d\u2019\xE9cran. Si vous demandez \xE0 un saint d\u2019interc\xE9der pour vous, son image peut accompagner votre pri\xE8re.", "Peinture", "Graphique", "Jean-Paul II", "Choisir dans le tableau de bord", "Connectez votre chapelet et ouvrez la galerie de fonds. Votre image sera d\xE9j\xE0 s\xE9lectionn\xE9e."],
-    es: ["Una imagen para tu oraci\xF3n", "\xBFPeregrinas a Lourdes o F\xE1tima? Elige el santuario como fondo. Si pides la intercesi\xF3n de un santo, su imagen puede acompa\xF1arte al rezar.", "Pict\xF3rico", "Gr\xE1fico", "Juan Pablo II", "Elegir en el panel", "Conecta tu rosario y abre la galer\xEDa de fondos. Tu imagen ya estar\xE1 seleccionada."],
-    pt: ["Uma imagem para a tua ora\xE7\xE3o", "Vais em peregrina\xE7\xE3o a Lourdes ou F\xE1tima? Escolhe o santu\xE1rio como fundo. Se pedires a intercess\xE3o de um santo, a sua imagem pode acompanhar a tua ora\xE7\xE3o.", "Pintura", "Gr\xE1fico", "Jo\xE3o Paulo II", "Escolher no painel", "Liga o teu ros\xE1rio e abre a galeria de fundos. A tua imagem j\xE1 estar\xE1 selecionada."]
-  };
-  function wallpaperPreview(lang) {
-    const section = document.getElementById("wallpapers");
-    if (!section) return;
-    const [title, body, painted, graphic, pope, action, help] = copy[lang] ?? copy.en;
-    section.querySelector("h2").textContent = title;
-    section.querySelector("p").textContent = body;
-    section.querySelector("small").textContent = help;
-    const preview = section.querySelector("figure img");
-    const link = section.querySelector("a");
-    const items = section.querySelectorAll("[data-motif]");
-    const styles = section.querySelectorAll("[data-style]");
-    const names2 = { lourdes: "Lourdes", fatima: "F\xE1tima", czestochowa: "Cz\u0119stochowa", acutis: names[lang]?.acutis ?? "St. Carlo Acutis", jp2: names[lang]?.jp2 ?? "St. " + pope, faustina: names[lang]?.faustina ?? "St. Faustina Kowalska" };
-    function render() {
-      const current = section.dataset.selected || "lourdes";
-      const mode = section.dataset.variant || "painted";
-      const suffix = mode === "graphic" ? "-graphic" : "";
-      const asset = (id) => "design/wallpapers/" + id + suffix + ".webp";
-      for (const button of styles) {
-        button.setAttribute("aria-pressed", String(button.dataset.style === mode));
-        button.textContent = button.dataset.style === "graphic" ? graphic : painted;
-      }
-      for (const button of items) {
-        const id = button.dataset.motif;
-        button.setAttribute("aria-pressed", String(id === current));
-        button.querySelector("img").src = asset(id);
-        button.querySelector("span").textContent = names2[id];
-      }
-      preview.src = asset(current);
-      preview.alt = names2[current];
-      section.querySelector("figcaption").textContent = names2[current] + " \xB7 " + (suffix ? graphic : painted);
-      link.textContent = action;
-      const url = new URL(link.href);
-      url.searchParams.set("lang", lang);
-      url.searchParams.set("wallpaper", current + suffix);
-      link.href = url.href;
-    }
-    for (const button of items) button.onclick = () => {
-      section.dataset.selected = button.dataset.motif;
-      render();
-    };
-    for (const button of styles) button.onclick = () => {
-      section.dataset.variant = button.dataset.style;
-      render();
-    };
-    render();
   }
 
   // src/voice-samples.ts
@@ -2029,7 +2068,6 @@
     const updateVoices = voiceSamples();
     translated((lang) => {
       hardware(lang);
-      wallpaperPreview(lang);
       const list = document.querySelector(".sr-languages ul");
       if (list) {
         const entries = Array.from(list.querySelectorAll("li[lang]"));
