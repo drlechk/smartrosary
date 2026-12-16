@@ -4,42 +4,42 @@ import { names } from './gallery-names';
 
 const strings = {
   de: {
-    open:'Alle Bilder ansehen', title:'Bildergalerie', search:'Name, Ort oder Motiv suchen', style:'Stil',
+    open:'Alle Hintergründe ansehen', title:'Hintergrundgalerie', search:'Name, Ort oder Motiv suchen', style:'Stil',
     categories:['Alle','Maria','Jesus','Geheimnisse','Heilige','Gemeinde'], styles:['Alle Stile','Malerisch','Grafisch'],
     close:'Schließen', next:'Nächstes Bild', previous:'Vorheriges Bild', format:'Bildformat', count:'Bilder',
     empty:'Keine passenden Bilder gefunden.', reset:'Filter zurücksetzen', loading:'Bilder werden geladen …',
     error:'Die Bilder konnten nicht geladen werden.', retry:'Erneut versuchen'
   },
   pl: {
-    open:'Zobacz wszystkie obrazy', title:'Galeria tapet', search:'Szukaj imienia, miejsca lub motywu', style:'Styl',
+    open:'Zobacz wszystkie tapety', title:'Galeria tapet', search:'Szukaj imienia, miejsca lub motywu', style:'Styl',
     categories:['Wszystkie','Maryja','Jezus','Tajemnice','Święci','Wspólnota'], styles:['Wszystkie style','Malarskie','Graficzne'],
     close:'Zamknij', next:'Następny obraz', previous:'Poprzedni obraz', format:'Format obrazu', count:'Obrazy',
     empty:'Brak pasujących obrazów.', reset:'Wyczyść filtry', loading:'Ładowanie obrazów…',
     error:'Nie udało się wczytać obrazów.', retry:'Spróbuj ponownie'
   },
   en: {
-    open:'View all images', title:'Wallpaper gallery', search:'Search by name, place or subject', style:'Style',
+    open:'View all wallpapers', title:'Wallpaper gallery', search:'Search by name, place or subject', style:'Style',
     categories:['All','Mary','Jesus','Mysteries','Saints','Community'], styles:['All styles','Painted','Graphic'],
     close:'Close', next:'Next image', previous:'Previous image', format:'Image format', count:'Images',
     empty:'No matching images.', reset:'Clear filters', loading:'Loading images…',
     error:'Could not load the images.', retry:'Try again'
   },
   fr: {
-    open:'Voir toutes les images', title:'Galerie de fonds d’écran', search:'Nom, lieu ou thème', style:'Style',
+    open:'Voir tous les fonds d’écran', title:'Galerie de fonds d’écran', search:'Nom, lieu ou thème', style:'Style',
     categories:['Tous','Marie','Jésus','Mystères','Saints','Communauté'], styles:['Tous les styles','Peinture','Graphique'],
     close:'Fermer', next:'Image suivante', previous:'Image précédente', format:'Format de l’image', count:'Images',
     empty:'Aucune image ne correspond.', reset:'Réinitialiser les filtres', loading:'Chargement des images…',
     error:'Impossible de charger les images.', retry:'Réessayer'
   },
   es: {
-    open:'Ver todas las imágenes', title:'Galería de fondos', search:'Buscar por nombre, lugar o tema', style:'Estilo',
+    open:'Ver todos los fondos de pantalla', title:'Galería de fondos', search:'Buscar por nombre, lugar o tema', style:'Estilo',
     categories:['Todos','María','Jesús','Misterios','Santos','Comunidad'], styles:['Todos los estilos','Pictórico','Gráfico'],
     close:'Cerrar', next:'Imagen siguiente', previous:'Imagen anterior', format:'Formato de imagen', count:'Imágenes',
     empty:'No se han encontrado imágenes.', reset:'Quitar filtros', loading:'Cargando imágenes…',
     error:'No se pudieron cargar las imágenes.', retry:'Reintentar'
   },
   pt: {
-    open:'Ver todas as imagens', title:'Galeria de fundos', search:'Pesquisar nome, lugar ou tema', style:'Estilo',
+    open:'Ver todos os fundos de ecrã', title:'Galeria de fundos', search:'Pesquisar nome, lugar ou tema', style:'Estilo',
     categories:['Todos','Maria','Jesus','Mistérios','Santos','Comunidade'], styles:['Todos os estilos','Pintura','Gráfico'],
     close:'Fechar', next:'Imagem seguinte', previous:'Imagem anterior', format:'Formato da imagem', count:'Imagens',
     empty:'Não foram encontradas imagens.', reset:'Limpar filtros', loading:'A carregar imagens…',

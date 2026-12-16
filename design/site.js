@@ -1830,19 +1830,10 @@
     const category = group[0].category;
     const windows = category === "saints";
     const panel = element("div", "sr-inside sr-slide");
-    const copy3 = element("div", "sr-copy");
-    const label = element("div", "sr-over");
-    const place = element("span", "sr-place");
-    label.textContent = "Smart Rosary";
-    if (category === "mary") label.append(place);
-    const title = document.createElement("h2");
-    const emphasis = document.createElement("em");
-    const prayer = document.createElement("p");
-    copy3.append(label, title, prayer);
     const art = element("div", windows ? "sr-windows" : category === "mary" ? "sr-product sr-shrine" : "sr-christ");
     art.setAttribute("aria-hidden", "true");
     if (category === "mary") art.append(ring.cloneNode(true));
-    panel.append(copy3, art);
+    panel.append(art);
     const frame = element("div", "sr-portrait");
     if (!windows) art.append(frame);
     const images = group.map(({ id, blessed }) => {
@@ -1862,18 +1853,37 @@
     function show(index, language) {
       const motif = group[index];
       const [opening, word] = heroTitle(motif, language);
-      place.textContent = motif.place ?? "";
+      const copy3 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
+      const label = element("div", "sr-over");
+      label.textContent = "Smart Rosary";
+      if (motif.place) {
+        const place = element("span", "sr-place");
+        place.textContent = motif.place;
+        label.append(place);
+      }
+      const title = document.createElement("h2");
+      const emphasis = document.createElement("em");
+      const prayer = document.createElement("p");
       emphasis.textContent = word.endsWith(".") ? word : word + ".";
       title.replaceChildren(opening + " ", emphasis);
       title.classList.toggle("sr-long", word.length >= 13);
       title.classList.toggle("sr-longest", word.length >= 18);
       title.classList.toggle("sr-extra-long", word.length > 21);
       prayer.textContent = motif.text[language][1];
+      copy3.append(label, title, prayer);
+      if (position < 0) panel.prepend(copy3);
+      else panel.firstElementChild.replaceWith(copy3);
       if (position === index) return;
       images.forEach((img, i) => {
         if (windows) {
           const offset = (i - index + group.length) % group.length;
           img.parentElement.dataset.slot = offset === group.length - 1 ? "left" : ["center", "right", "back"][offset];
+        } else if (category === "mary") {
+          const offset = i - index;
+          img.style.transform = offset ? "translateX(calc(" + offset * 100 + "% - " + offset + " * var(--seam)))" : "translateX(0%)";
+          img.style.zIndex = i === index ? "2" : i === position ? "1" : "0";
+          img.classList.toggle("sr-from-right", i === index && position >= 0 && index > position);
+          img.classList.toggle("sr-from-left", i === index && position >= 0 && index < position);
         } else {
           img.style.transform = "translateX(" + (i - index) * 100 + "%)";
         }
@@ -1921,6 +1931,7 @@
     let timer;
     let inView = true;
     let generation = 0;
+    let fadingText;
     const labelControls = () => {
       const [group, back, pause, play, forward] = controlLabels[language];
       controls2.setAttribute("aria-label", group);
@@ -1961,6 +1972,8 @@
         return;
       }
       if (!visit || slide) {
+        fadingText?.cancel();
+        fadingText = void 0;
         index = requested;
         if (visit && slide) {
           slide.show(visit.position, language);
@@ -1974,7 +1987,16 @@
         }
         if (slide !== current) {
           const outgoing = current?.panel;
-          (outgoing ?? original).classList.add("sr-away");
+          const leaving = outgoing ?? original;
+          const caption = leaving.querySelector(".sr-copy");
+          const opacity = getComputedStyle(caption).opacity;
+          leaving.classList.add("sr-away");
+          if (!reduced.matches && opacity !== "0") {
+            fadingText = caption.animate([
+              { opacity, visibility: "visible" },
+              { opacity: 0, visibility: "hidden" }
+            ], { duration: 450, easing: "ease" });
+          }
           outgoing?.setAttribute("aria-hidden", "true");
           if (slide) {
             preload = void 0;
@@ -2430,8 +2452,8 @@
   // src/gallery.ts
   var strings = {
     de: {
-      open: "Alle Bilder ansehen",
-      title: "Bildergalerie",
+      open: "Alle Hintergr\xFCnde ansehen",
+      title: "Hintergrundgalerie",
       search: "Name, Ort oder Motiv suchen",
       style: "Stil",
       categories: ["Alle", "Maria", "Jesus", "Geheimnisse", "Heilige", "Gemeinde"],
@@ -2448,7 +2470,7 @@
       retry: "Erneut versuchen"
     },
     pl: {
-      open: "Zobacz wszystkie obrazy",
+      open: "Zobacz wszystkie tapety",
       title: "Galeria tapet",
       search: "Szukaj imienia, miejsca lub motywu",
       style: "Styl",
@@ -2466,7 +2488,7 @@
       retry: "Spr\xF3buj ponownie"
     },
     en: {
-      open: "View all images",
+      open: "View all wallpapers",
       title: "Wallpaper gallery",
       search: "Search by name, place or subject",
       style: "Style",
@@ -2484,7 +2506,7 @@
       retry: "Try again"
     },
     fr: {
-      open: "Voir toutes les images",
+      open: "Voir tous les fonds d\u2019\xE9cran",
       title: "Galerie de fonds d\u2019\xE9cran",
       search: "Nom, lieu ou th\xE8me",
       style: "Style",
@@ -2502,7 +2524,7 @@
       retry: "R\xE9essayer"
     },
     es: {
-      open: "Ver todas las im\xE1genes",
+      open: "Ver todos los fondos de pantalla",
       title: "Galer\xEDa de fondos",
       search: "Buscar por nombre, lugar o tema",
       style: "Estilo",
@@ -2520,7 +2542,7 @@
       retry: "Reintentar"
     },
     pt: {
-      open: "Ver todas as imagens",
+      open: "Ver todos os fundos de ecr\xE3",
       title: "Galeria de fundos",
       search: "Pesquisar nome, lugar ou tema",
       style: "Estilo",

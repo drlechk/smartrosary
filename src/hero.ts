@@ -68,19 +68,10 @@ async function prepare(visit: Visit, ring: SVGElement) {
   const category = group[0]!.category;
   const windows = category === 'saints';
   const panel = element('div', 'sr-inside sr-slide');
-  const copy = element('div', 'sr-copy');
-  const label = element('div', 'sr-over');
-  const place = element('span', 'sr-place');
-  label.textContent = 'Smart Rosary';
-  if (category === 'mary') label.append(place);
-  const title = document.createElement('h2');
-  const emphasis = document.createElement('em');
-  const prayer = document.createElement('p');
-  copy.append(label, title, prayer);
   const art = element('div', windows ? 'sr-windows' : category === 'mary' ? 'sr-product sr-shrine' : 'sr-christ');
   art.setAttribute('aria-hidden', 'true');
   if (category === 'mary') art.append(ring.cloneNode(true));
-  panel.append(copy, art);
+  panel.append(art);
   const frame = element('div', 'sr-portrait');
   if (!windows) art.append(frame);
   const images = group.map(({id, blessed}) => {
@@ -100,18 +91,41 @@ async function prepare(visit: Visit, ring: SVGElement) {
   function show(index: number, language: Language) {
     const motif = group[index]!;
     const [opening, word] = heroTitle(motif, language);
-    place.textContent = motif.place ?? '';
+    // Replace the whole text layer so WebKit repaints even the margins of
+    // a longer previous title. Only fade in when entering a new group.
+    const copy = element('div', position < 0 ? 'sr-copy sr-enter' : 'sr-copy');
+    const label = element('div', 'sr-over');
+    label.textContent = 'Smart Rosary';
+    if (motif.place) {
+      const place = element('span', 'sr-place');
+      place.textContent = motif.place;
+      label.append(place);
+    }
+    const title = document.createElement('h2');
+    const emphasis = document.createElement('em');
+    const prayer = document.createElement('p');
     emphasis.textContent = word.endsWith('.') ? word : word + '.';
     title.replaceChildren(opening + ' ', emphasis);
     title.classList.toggle('sr-long', word.length >= 13);
     title.classList.toggle('sr-longest', word.length >= 18);
     title.classList.toggle('sr-extra-long', word.length > 21);
     prayer.textContent = motif.text[language][1];
+    copy.append(label, title, prayer);
+    if (position < 0) panel.prepend(copy);
+    else panel.firstElementChild!.replaceWith(copy);
     if (position === index) return;
     images.forEach((img, i) => {
       if (windows) {
         const offset = (i - index + group.length) % group.length;
         img.parentElement!.dataset.slot = offset === group.length - 1 ? 'left' : ['center','right','back'][offset]!;
+      } else if (category === 'mary') {
+        // Keep the incoming picture above the outgoing one. The two
+        // overlap by one feather width, without scaling either painting.
+        const offset = i - index;
+        img.style.transform = offset ? 'translateX(calc(' + offset * 100 + '% - ' + offset + ' * var(--seam)))' : 'translateX(0%)';
+        img.style.zIndex = i === index ? '2' : i === position ? '1' : '0';
+        img.classList.toggle('sr-from-right', i === index && position >= 0 && index > position);
+        img.classList.toggle('sr-from-left', i === index && position >= 0 && index < position);
       } else {
         img.style.transform = 'translateX(' + (i - index) * 100 + '%)';
       }
@@ -160,6 +174,7 @@ export function initHero() {
   let timer: number | undefined;
   let inView = true;
   let generation = 0;
+  let fadingText: Animation | undefined;
 
   const labelControls = () => {
     const [group, back, pause, play, forward] = controlLabels[language];
@@ -204,6 +219,9 @@ export function initHero() {
       return;
     }
     if (!visit || slide) {
+      // Rapid navigation must not leave several old captions fading together.
+      fadingText?.cancel();
+      fadingText = undefined;
       index = requested;
       if (visit && slide) {
         slide.show(visit.position, language);
@@ -214,7 +232,15 @@ export function initHero() {
       }
       if (slide !== current) {
         const outgoing = current?.panel;
-        (outgoing ?? original).classList.add('sr-away');
+        const leaving = outgoing ?? original;
+        const caption = leaving.querySelector<HTMLElement>('.sr-copy')!;
+        const opacity = getComputedStyle(caption).opacity;
+        leaving.classList.add('sr-away');
+        if (!reduced.matches && opacity !== '0') {
+          fadingText = caption.animate([
+            {opacity, visibility:'visible'}, {opacity:0, visibility:'hidden'}
+          ], {duration:450, easing:'ease'});
+        }
         outgoing?.setAttribute('aria-hidden', 'true');
         if (slide) {
           // A mounted panel may still be fading out when Back is pressed.
