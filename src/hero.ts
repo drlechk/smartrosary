@@ -16,12 +16,13 @@ function shuffle<T>(values: T[]): T[] {
 // Balance each set of visits so even the last saint has a full set of windows.
 export function itinerary(previous = '') {
   const saints = motifs.filter(entry => entry.category === 'saints');
-  const count = Math.floor(saints.length / 3);
   const pools = shuffle([
     motifs.filter(entry => entry.category === 'mary'),
     saints,
     motifs.filter(entry => entry.category === 'jesus')
   ]);
+  // Each round needs at least one entry from every category.
+  const count = Math.min(Math.floor(saints.length / 3), ...pools.map(pool => pool.length));
   // On reload, begin with a different category when storage is available.
   if (pools[0]!.some(entry => entry.id === previous)) pools.push(pools.shift()!);
   pools.forEach(shuffle);

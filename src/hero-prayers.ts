@@ -10,9 +10,9 @@ export const headings = {
 
 export type Language = keyof typeof headings;
 type Prayers = Record<Language, [emphasis: string, prayer: string]>;
-export type Motif = { id: string, category: keyof typeof headings.en, place?: string, gender?: 'm' | 'f', text: Prayers };
+export type Motif = { id: string, category: keyof typeof headings.en, place?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
 const shrine = (id: string, place: string, text: Prayers): Motif => ({id, category:'mary', place, text});
-const saint = (id: string, gender: 'm' | 'f', text: Prayers): Motif => ({id, category:'saints', gender, text});
+const saint = (id: string, gender: 'm' | 'f', text: Prayers, blessed = false): Motif => ({id, category:'saints', gender, text, blessed});
 const christ = (id: string, text: Prayers): Motif => ({id, category:'jesus', text});
 
 export function heroTitle(motif: Motif, lang: Language) {
@@ -20,11 +20,15 @@ export function heroTitle(motif: Motif, lang: Language) {
   const name = motif.text[lang][0];
   if (motif.category !== 'saints') return [opening, name] as const;
   const female = motif.gender === 'f';
-  const prefix = {
+  const prefix = motif.blessed ? {
+    de: 'sel.', pl: 'bł.', en: 'Bl.', fr: female ? 'Bse' : 'Bx',
+    es: female ? 'Bta.' : 'Bto.', pt: 'B.'
+  }[lang] : {
     de: 'hl.', pl: 'św.', en: 'St.', fr: female ? 'Ste' : 'St',
     es: female ? 'Sta.' : 'S.', pt: female ? 'Sta.' : 'S.'
   }[lang];
   const article = lang === 'de' ? (female ? ' der' : ' dem') : '';
+  if (lang === 'pl' && motif.blessed) return ['Módl się z', prefix + '\u00a0' + name] as const;
   return [opening + article, prefix + '\u00a0' + name] as const;
 }
 
@@ -916,6 +920,294 @@ export const motifs = [
     fr: ['Pier Giorgio Frassati', 'Jésus, en montant au sommet, aide-moi à attendre ceux qui avancent moins vite.'],
     es: ['Pier Giorgio Frassati', 'Jesús, camino de la cumbre, ayúdame a esperar a quien va más despacio.'],
     pt: ['Pier Giorgio Frassati', 'Jesus, a caminho do cume, ajuda-me a esperar por quem anda mais devagar.']
+  }),
+  saint('chiara', 'f', {
+    de: ['Chiara Luce Badano', 'Jesus, lass meine Freude auch im Krankenzimmer Platz finden.'],
+    pl: ['Chiarą Luce Badano', 'Jezu, daj mi radość także w szpitalnej sali.'],
+    en: ['Chiara Luce Badano', 'Jesus, let joy find room even in my hospital bed.'],
+    fr: ['Chiara Luce Badano', 'Jésus, laisse la joie entrer jusque dans ma chambre d’hôpital.'],
+    es: ['Chiara Luce Badano', 'Jesús, que la alegría entre también en mi habitación del hospital.'],
+    pt: ['Chiara Luce Badano', 'Jesus, que a alegria entre também no meu quarto de hospital.']
+  }, true),
+  saint('gianna', 'f', {
+    de: ['Gianna Beretta Molla', 'Jesus, behüte die Mütter und die Kinder, die sie erwarten.'],
+    pl: ['Joanną Berettą Mollą', 'Jezu, strzeż matek i dzieci, których oczekują.'],
+    en: ['Gianna Beretta Molla', 'Jesus, watch over mothers and the children they carry.'],
+    fr: ['Gianna Beretta Molla', 'Jésus, veille sur les mères et les enfants qu’elles portent.'],
+    es: ['Gianna Beretta Molla', 'Jesús, cuida a las madres y a los hijos que esperan.'],
+    pt: ['Gianna Beretta Molla', 'Jesus, guarda as mães e os filhos que esperam.']
+  }),
+  saint('joselito', 'm', {
+    de: ['José Sánchez del Río', 'Jesus, gib jungen Menschen Mut, zu dir zu stehen.'],
+    pl: ['José Sánchezem del Río', 'Jezu, daj młodym odwagę przyznawać się do Ciebie.'],
+    en: ['José Sánchez del Río', 'Jesus, give young people courage to stand by you.'],
+    fr: ['José Sánchez del Río', 'Jésus, donne aux jeunes le courage de rester à tes côtés.'],
+    es: ['José Sánchez del Río', 'Jesús, da a los jóvenes valor para seguir a tu lado.'],
+    pt: ['José Sánchez del Río', 'Jesus, dá aos jovens coragem para ficarem ao teu lado.']
+  }),
+  saint('john23', 'm', {
+    de: ['Johannes XXIII.', 'Jesus, öffne meine Tür für ein Gespräch, das Frieden stiftet.'],
+    pl: ['Janem XXIII', 'Jezu, otwórz moje drzwi na rozmowę, która przynosi pokój.'],
+    en: ['John XXIII', 'Jesus, open my door to a conversation that brings peace.'],
+    fr: ['Jean XXIII', 'Jésus, ouvre ma porte à un dialogue qui apporte la paix.'],
+    es: ['Juan XXIII', 'Jesús, abre mi puerta a un diálogo que traiga paz.'],
+    pt: ['João XXIII', 'Jesus, abre a minha porta a uma conversa que traga paz.']
+  }),
+  saint('paul6', 'm', {
+    de: ['Paul VI.', 'Jesus, schenke mir Worte, die dein Evangelium verständlich machen.'],
+    pl: ['Pawłem VI', 'Jezu, daj mi słowa, które pomogą innym zrozumieć Ewangelię.'],
+    en: ['Paul VI', 'Jesus, give me words that help others understand your Gospel.'],
+    fr: ['Paul VI', 'Jésus, donne-moi les mots pour faire comprendre ton Évangile.'],
+    es: ['Pablo VI', 'Jesús, dame palabras que ayuden a comprender tu Evangelio.'],
+    pt: ['Paulo VI', 'Jesus, dá-me palavras que ajudem a compreender o teu Evangelho.']
+  }),
+  saint('romero', 'm', {
+    de: ['Óscar Romero', 'Jesus, lass mich für die sprechen, die niemand anhört.'],
+    pl: ['Óscarem Romerem', 'Jezu, pomóż mi przemówić w imieniu tych, których nikt nie słucha.'],
+    en: ['Óscar Romero', 'Jesus, help me speak for those no one hears.'],
+    fr: ['Óscar Romero', 'Jésus, aide-moi à parler pour ceux que personne n’écoute.'],
+    es: ['Óscar Romero', 'Jesús, ayúdame a hablar por quienes nadie escucha.'],
+    pt: ['Óscar Romero', 'Jesus, ajuda-me a falar por quem ninguém escuta.']
+  }),
+  saint('jacinta', 'f', {
+    de: ['Jacinta Marto', 'Maria, ich bete heute mit dir für die Menschen, die leiden.'],
+    pl: ['Hiacyntą Marto', 'Maryjo, modlę się dziś z Tobą za cierpiących.'],
+    en: ['Jacinta Marto', 'Mary, today I pray with you for all who suffer.'],
+    fr: ['Jacinta Marto', 'Marie, aujourd’hui je prie avec toi pour ceux qui souffrent.'],
+    es: ['Jacinta Marto', 'María, hoy rezo contigo por quienes sufren.'],
+    pt: ['Jacinta Marto', 'Maria, hoje rezo contigo por quem sofre.']
+  }),
+  saint('francisco', 'm', {
+    de: ['Francisco Marto', 'Jesus, ich bleibe einen Augenblick still bei dir.'],
+    pl: ['Franciszkiem Marto', 'Jezu, zostanę chwilę przy Tobie w ciszy.'],
+    en: ['Francisco Marto', 'Jesus, let me stay a moment in silence with you.'],
+    fr: ['Francisco Marto', 'Jésus, je reste un instant en silence auprès de toi.'],
+    es: ['Francisco Marto', 'Jesús, me quedo un momento en silencio contigo.'],
+    pt: ['Francisco Marto', 'Jesus, fico um momento em silêncio contigo.']
+  }),
+  saint('escriva', 'm', {
+    de: ['Josemaría Escrivá', 'Jesus, sei mir bei der unscheinbarsten Arbeit nahe.'],
+    pl: ['Josemaríą Escrivą', 'Jezu, bądź przy mnie w najzwyklejszej pracy.'],
+    en: ['Josemaría Escrivá', 'Jesus, be close to me in the most ordinary task.'],
+    fr: ['Josemaría Escrivá', 'Jésus, sois près de moi dans la tâche la plus ordinaire.'],
+    es: ['Josemaría Escrivá', 'Jesús, acompáñame en la tarea más sencilla.'],
+    pt: ['Josemaría Escrivá', 'Jesus, acompanha-me na tarefa mais simples.']
+  }),
+  saint('foucauld', 'm', {
+    de: ['Charles de Foucauld', 'Jesus, lass mich im Fremden einen Bruder sehen.'],
+    pl: ['Karolem de Foucauld', 'Jezu, naucz mnie dostrzegać brata w nieznajomym.'],
+    en: ['Charles de Foucauld', 'Jesus, teach me to see a brother in a stranger.'],
+    fr: ['Charles de Foucauld', 'Jésus, apprends-moi à voir un frère dans l’étranger.'],
+    es: ['Carlos de Foucauld', 'Jesús, enséñame a ver un hermano en el desconocido.'],
+    pt: ['Carlos de Foucauld', 'Jesus, ensina-me a ver um irmão no desconhecido.']
+  }),
+  saint('brandsma', 'm', {
+    de: ['Titus Brandsma', 'Jesus, schütze die Menschen, die unter Gefahr die Wahrheit schreiben.'],
+    pl: ['Tytusem Brandsmą', 'Jezu, chroń tych, którzy ryzykują życie, pisząc prawdę.'],
+    en: ['Titus Brandsma', 'Jesus, protect those who risk their lives to report the truth.'],
+    fr: ['Titus Brandsma', 'Jésus, protège ceux qui risquent leur vie pour écrire la vérité.'],
+    es: ['Tito Brandsma', 'Jesús, protege a quienes arriesgan la vida por escribir la verdad.'],
+    pt: ['Tito Brandsma', 'Jesus, protege quem arrisca a vida para escrever a verdade.']
+  }),
+  saint('mandic', 'm', {
+    de: ['Leopold Mandić', 'Jesus, nimm mir die Angst vor der Beichte.'],
+    pl: ['Leopoldem Mandiciem', 'Jezu, uwolnij mnie od lęku przed spowiedzią.'],
+    en: ['Leopold Mandić', 'Jesus, ease my fear of going to confession.'],
+    fr: ['Léopold Mandić', 'Jésus, apaise ma peur de me confesser.'],
+    es: ['Leopoldo Mandić', 'Jesús, quítame el miedo a confesarme.'],
+    pt: ['Leopoldo Mandić', 'Jesus, tira-me o medo de me confessar.']
+  }),
+  saint('bessette', 'm', {
+    de: ['André Bessette', 'Jesus, lass mich den Menschen vor meiner Tür freundlich empfangen.'],
+    pl: ['Andrzejem Bessette’em', 'Jezu, pomóż mi serdecznie przyjąć tego, kto puka do drzwi.'],
+    en: ['André Bessette', 'Jesus, help me welcome whoever knocks at my door.'],
+    fr: ['André Bessette', 'Jésus, aide-moi à bien accueillir celui qui frappe à ma porte.'],
+    es: ['André Bessette', 'Jesús, ayúdame a acoger a quien llama a mi puerta.'],
+    pt: ['André Bessette', 'Jesus, ajuda-me a acolher quem bate à minha porta.']
+  }),
+  saint('drexel', 'f', {
+    de: ['Katharine Drexel', 'Jesus, öffne jedem Kind die Tür zu einer guten Schule.'],
+    pl: ['Katarzyną Drexel', 'Jezu, otwórz każdemu dziecku drzwi dobrej szkoły.'],
+    en: ['Katharine Drexel', 'Jesus, open the door of a good school to every child.'],
+    fr: ['Katharine Drexel', 'Jésus, ouvre à chaque enfant la porte d’une bonne école.'],
+    es: ['Katharine Drexel', 'Jesús, abre a cada niño las puertas de una buena escuela.'],
+    pt: ['Katharine Drexel', 'Jesus, abre a cada criança as portas de uma boa escola.']
+  }),
+  saint('cope', 'f', {
+    de: ['Marianne Cope', 'Jesus, hilf mir, einen Kranken zu besuchen, der selten Besuch bekommt.'],
+    pl: ['Marianną Cope', 'Jezu, pomóż mi odwiedzić chorego, do którego rzadko ktoś przychodzi.'],
+    en: ['Marianne Cope', 'Jesus, lead me to someone who is ill and rarely has a visitor.'],
+    fr: ['Marianne Cope', 'Jésus, conduis-moi auprès d’un malade qui reçoit peu de visites.'],
+    es: ['Marianne Cope', 'Jesús, llévame a visitar a un enfermo al que pocos acompañan.'],
+    pt: ['Marianne Cope', 'Jesus, leva-me a visitar um doente que poucas visitas recebe.']
+  }),
+  saint('urszula', 'f', {
+    de: ['Urszula Ledóchowska', 'Jesus, gib mir Geduld mit denen, die mir anvertraut sind.'],
+    pl: ['Urszulą Ledóchowską', 'Jezu, daj mi cierpliwość do tych, których mi powierzono.'],
+    en: ['Urszula Ledóchowska', 'Jesus, give me patience with those in my care.'],
+    fr: ['Urszula Ledóchowska', 'Jésus, donne-moi la patience avec ceux qui me sont confiés.'],
+    es: ['Urszula Ledóchowska', 'Jesús, dame paciencia con quienes están a mi cuidado.'],
+    pt: ['Urszula Ledóchowska', 'Jesus, dá-me paciência com quem me foi confiado.']
+  }),
+  saint('pelczar', 'm', {
+    de: ['Józef Sebastian Pelczar', 'Jesus, forme mein Herz nach deinem Herzen.'],
+    pl: ['Józefem Sebastianem Pelczarem', 'Jezu, ukształtuj moje serce na wzór Twojego Serca.'],
+    en: ['Józef Sebastian Pelczar', 'Jesus, shape my heart after your own.'],
+    fr: ['Józef Sebastian Pelczar', 'Jésus, façonne mon cœur à l’image du tien.'],
+    es: ['Józef Sebastian Pelczar', 'Jesús, modela mi corazón a imagen del tuyo.'],
+    pt: ['Józef Sebastian Pelczar', 'Jesus, molda o meu coração à imagem do teu.']
+  }),
+  saint('gorazd', 'm', {
+    de: ['Zygmunt Gorazdowski', 'Jesus, zeig mir, mit wem ich heute mein Brot teilen kann.'],
+    pl: ['Zygmuntem Gorazdowskim', 'Jezu, pokaż mi, z kim mogę dziś podzielić się chlebem.'],
+    en: ['Zygmunt Gorazdowski', 'Jesus, show me who needs a share of my bread today.'],
+    fr: ['Zygmunt Gorazdowski', 'Jésus, montre-moi avec qui partager mon pain aujourd’hui.'],
+    es: ['Zygmunt Gorazdowski', 'Jesús, muéstrame con quién compartir hoy mi pan.'],
+    pt: ['Zygmunt Gorazdowski', 'Jesus, mostra-me com quem repartir hoje o meu pão.']
+  }),
+  saint('hurtado', 'm', {
+    de: ['Alberto Hurtado', 'Jesus, schenke jedem Menschen ein sicheres Dach für die Nacht.'],
+    pl: ['Albertem Hurtado', 'Jezu, daj każdemu bezpieczny dach nad głową na tę noc.'],
+    en: ['Alberto Hurtado', 'Jesus, give everyone a safe place to sleep tonight.'],
+    fr: ['Alberto Hurtado', 'Jésus, donne à chacun un lieu sûr pour dormir cette nuit.'],
+    es: ['Alberto Hurtado', 'Jesús, da a todos un lugar seguro donde dormir esta noche.'],
+    pt: ['Alberto Hurtado', 'Jesus, dá a todos um lugar seguro para dormir esta noite.']
+  }),
+  saint('andes', 'f', {
+    de: ['Teresa von den Anden', 'Jesus, lass mich deine Nähe in der Stille der Berge spüren.'],
+    pl: ['Teresą z Andów', 'Jezu, daj mi odczuć Twoją bliskość w ciszy gór.'],
+    en: ['Teresa of the Andes', 'Jesus, let me feel you near in the stillness of the mountains.'],
+    fr: ['Thérèse des Andes', 'Jésus, fais-moi sentir ta présence dans le silence des montagnes.'],
+    es: ['Teresa de los Andes', 'Jesús, déjame sentir tu cercanía en el silencio de las montañas.'],
+    pt: ['Teresa dos Andes', 'Jesus, deixa-me sentir a tua presença no silêncio das montanhas.']
+  }),
+  saint('dulce', 'f', {
+    de: ['Dulce der Armen', 'Jesus, zeig mir, was ich einem Menschen in Not heute geben kann.'],
+    pl: ['Dulce od Ubogich', 'Jezu, pokaż mi, co mogę dziś dać człowiekowi w potrzebie.'],
+    en: ['Dulce of the Poor', 'Jesus, show me what I can give someone in need today.'],
+    fr: ['Dulce des Pauvres', 'Jésus, montre-moi ce que je peux offrir aujourd’hui à une personne dans le besoin.'],
+    es: ['Dulce de los Pobres', 'Jesús, muéstrame qué puedo dar hoy a quien lo necesita.'],
+    pt: ['Dulce dos Pobres', 'Jesus, mostra-me o que posso dar hoje a quem precisa.']
+  }),
+  saint('alphonsa', 'f', {
+    de: ['Alphonsa von Indien', 'Jesus, bleib bei mir, wenn der Schmerz mich wach hält.'],
+    pl: ['Alfonsą z Indii', 'Jezu, zostań przy mnie, gdy ból nie daje mi zasnąć.'],
+    en: ['Alphonsa of India', 'Jesus, stay with me when pain keeps me awake.'],
+    fr: ['Alphonsa de l’Inde', 'Jésus, reste auprès de moi quand la douleur me tient éveillé.'],
+    es: ['Alfonsa de la India', 'Jesús, quédate conmigo cuando el dolor me impida dormir.'],
+    pt: ['Alfonsa da Índia', 'Jesus, fica comigo quando a dor me tira o sono.']
+  }),
+  saint('thresia', 'f', {
+    de: ['Mariam Thresia', 'Jesus, schenk den Familien nach einem Streit den ersten guten Satz.'],
+    pl: ['Mariam Thresią', 'Jezu, pomóż rodzinom znaleźć pierwsze dobre słowo po kłótni.'],
+    en: ['Mariam Thresia', 'Jesus, give families the first kind word after a quarrel.'],
+    fr: ['Mariam Thresia', 'Jésus, inspire aux familles le premier mot doux après une dispute.'],
+    es: ['Mariam Thresia', 'Jesús, da a las familias la primera palabra amable tras una discusión.'],
+    pt: ['Mariam Thresia', 'Jesus, dá às famílias a primeira palavra de carinho depois de uma discussão.']
+  }),
+  saint('euphrasia', 'f', {
+    de: ['Euphrasia Eluvathingal', 'Jesus, dir vertraue ich die Bitten an, die man mir anvertraut hat.'],
+    pl: ['Eufrazją Eluvathingal', 'Jezu, oddaję Ci sprawy tych, którzy prosili mnie o modlitwę.'],
+    en: ['Euphrasia Eluvathingal', 'Jesus, I bring you the needs of those who asked for my prayers.'],
+    fr: ['Euphrasia Eluvathingal', 'Jésus, je te confie les intentions de ceux qui m’ont demandé de prier.'],
+    es: ['Euphrasia Eluvathingal', 'Jesús, te confío las intenciones de quienes me pidieron oración.'],
+    pt: ['Euphrasia Eluvathingal', 'Jesus, confio-te as intenções de quem me pediu uma oração.']
+  }),
+  saint('toribio', 'm', {
+    de: ['Toribio Romo', 'Jesus, begleite alle, die fern der Heimat Arbeit suchen.'],
+    pl: ['Toribiem Romo', 'Jezu, bądź z tymi, którzy szukają pracy daleko od domu.'],
+    en: ['Toribio Romo', 'Jesus, travel with those seeking work far from home.'],
+    fr: ['Toribio Romo', 'Jésus, accompagne ceux qui cherchent du travail loin de chez eux.'],
+    es: ['Toribio Romo', 'Jesús, acompaña a quienes buscan trabajo lejos de casa.'],
+    pt: ['Toribio Romo', 'Jesus, acompanha quem procura trabalho longe de casa.']
+  }),
+  saint('magallanes', 'm', {
+    de: ['Cristóbal Magallanes', 'Jesus, gib denen Kraft, die ihren Glauben nur heimlich leben können.'],
+    pl: ['Cristóbalem Magallanesem', 'Jezu, umocnij tych, którzy mogą wyznawać wiarę tylko w ukryciu.'],
+    en: ['Cristóbal Magallanes', 'Jesus, strengthen those who can only practise their faith in secret.'],
+    fr: ['Cristóbal Magallanes', 'Jésus, fortifie ceux qui ne peuvent vivre leur foi qu’en secret.'],
+    es: ['Cristóbal Magallanes', 'Jesús, fortalece a quienes solo pueden vivir su fe en secreto.'],
+    pt: ['Cristóbal Magallanes', 'Jesus, fortalece quem só pode viver a fé em segredo.']
+  }),
+  saint('hernandez', 'm', {
+    de: ['José Gregorio Hernández', 'Jesus, gib den Ärzten Zeit, ihren Patienten zuzuhören.'],
+    pl: ['José Gregoriem Hernándezem', 'Jezu, daj lekarzom czas, by wysłuchać pacjentów.'],
+    en: ['José Gregorio Hernández', 'Jesus, give doctors time to listen to their patients.'],
+    fr: ['José Gregorio Hernández', 'Jésus, donne aux médecins le temps d’écouter leurs patients.'],
+    es: ['José Gregorio Hernández', 'Jesús, da a los médicos tiempo para escuchar a sus pacientes.'],
+    pt: ['José Gregorio Hernández', 'Jesus, dá aos médicos tempo para ouvirem os seus doentes.']
+  }),
+  saint('peterrot', 'm', {
+    de: ['Peter To Rot', 'Jesus, segne alle, die Kindern das Beten beibringen.'],
+    pl: ['Piotrem To Rotem', 'Jezu, błogosław tym, którzy uczą dzieci modlitwy.'],
+    en: ['Peter To Rot', 'Jesus, bless everyone who teaches children to pray.'],
+    fr: ['Pierre To Rot', 'Jésus, bénis ceux qui apprennent aux enfants à prier.'],
+    es: ['Pedro To Rot', 'Jesús, bendice a quienes enseñan a los niños a rezar.'],
+    pt: ['Pedro To Rot', 'Jesus, abençoa quem ensina as crianças a rezar.']
+  }),
+  saint('longo', 'm', {
+    de: ['Bartolo Longo', 'Maria, führe mich mit jeder Perle näher zu Jesus.'],
+    pl: ['Bartolem Longiem', 'Maryjo, z każdym paciorkiem prowadź mnie bliżej Jezusa.'],
+    en: ['Bartolo Longo', 'Mary, draw me closer to Jesus with every bead.'],
+    fr: ['Bartolo Longo', 'Marie, à chaque grain du chapelet, rapproche-moi de Jésus.'],
+    es: ['Bartolo Longo', 'María, con cada cuenta del rosario acércame más a Jesús.'],
+    pt: ['Bartolo Longo', 'Maria, aproxima-me de Jesus a cada conta do rosário.']
+  }),
+  saint('maloyan', 'm', {
+    de: ['Ignatius Maloyan', 'Jesus, bewahre die Gemeinden, die um ihre Zukunft bangen.'],
+    pl: ['Ignacym Maloyanem', 'Jezu, strzeż wspólnot, które boją się o swoją przyszłość.'],
+    en: ['Ignatius Maloyan', 'Jesus, protect communities that fear for their future.'],
+    fr: ['Ignace Maloyan', 'Jésus, protège les communautés qui craignent pour leur avenir.'],
+    es: ['Ignacio Maloyan', 'Jesús, protege a las comunidades que temen por su futuro.'],
+    pt: ['Inácio Maloyan', 'Jesus, protege as comunidades que temem pelo seu futuro.']
+  }),
+  saint('elisabeth', 'f', {
+    de: ['Elisabeth von der Dreifaltigkeit', 'Heilige Dreifaltigkeit, lass mein Herz ein Ort deiner Ruhe sein.'],
+    pl: ['Elżbietą od Trójcy Przenajświętszej', 'Trójco Święta, niech moje serce będzie miejscem Twego odpoczynku.'],
+    en: ['Elizabeth of the Trinity', 'Holy Trinity, let my heart be a place of rest for you.'],
+    fr: ['Élisabeth de la Trinité', 'Trinité sainte, fais de mon cœur un lieu de repos pour toi.'],
+    es: ['Isabel de la Trinidad', 'Trinidad Santa, que mi corazón sea tu lugar de descanso.'],
+    pt: ['Isabel da Trindade', 'Trindade Santa, faz do meu coração um lugar de repouso para ti.']
+  }),
+  saint('mackillop', 'f', {
+    de: ['Mary MacKillop', 'Jesus, stärke die Lehrer, die heute ein Kind ermutigen.'],
+    pl: ['Marią MacKillop', 'Jezu, dodaj sił nauczycielom, którzy dziś dodają otuchy dzieciom.'],
+    en: ['Mary MacKillop', 'Jesus, strengthen the teachers who encourage a child today.'],
+    fr: ['Mary MacKillop', 'Jésus, soutiens les enseignants qui encouragent un enfant aujourd’hui.'],
+    es: ['Mary MacKillop', 'Jesús, fortalece a los maestros que hoy animan a un niño.'],
+    pt: ['Mary MacKillop', 'Jesus, fortalece os professores que hoje encorajam uma criança.']
+  }),
+  saint('troncatti', 'f', {
+    de: ['Maria Troncatti', 'Jesus, beschütze alle, die weite Wege zu Kranken zurücklegen.'],
+    pl: ['Marią Troncatti', 'Jezu, strzeż tych, którzy pokonują długą drogę do chorych.'],
+    en: ['Maria Troncatti', 'Jesus, protect those who travel far to care for the sick.'],
+    fr: ['Maria Troncatti', 'Jésus, veille sur ceux qui font un long chemin pour soigner les malades.'],
+    es: ['Maria Troncatti', 'Jesús, protege a quienes recorren largas distancias para cuidar a los enfermos.'],
+    pt: ['Maria Troncatti', 'Jesus, protege quem percorre longos caminhos para cuidar dos doentes.']
+  }),
+  saint('orione', 'm', {
+    de: ['Luigi Orione', 'Jesus, schenke Kindern ohne Eltern ein liebevolles Zuhause.'],
+    pl: ['Alojzym Orione', 'Jezu, daj osieroconym dzieciom dom pełen miłości.'],
+    en: ['Luigi Orione', 'Jesus, give children without parents a loving home.'],
+    fr: ['Luigi Orione', 'Jésus, donne aux enfants sans parents un foyer plein d’amour.'],
+    es: ['Luis Orione', 'Jesús, da un hogar lleno de amor a los niños sin padres.'],
+    pt: ['Luigi Orione', 'Jesus, dá um lar cheio de amor às crianças sem pais.']
+  }),
+  saint('guanella', 'm', {
+    de: ['Luigi Guanella', 'Jesus, hilf mir, einen alten Menschen in Ruhe erzählen zu lassen.'],
+    pl: ['Alojzym Guanellą', 'Jezu, pomóż mi cierpliwie wysłuchać opowieści starszej osoby.'],
+    en: ['Luigi Guanella', 'Jesus, help me give an older person time to tell their story.'],
+    fr: ['Luigi Guanella', 'Jésus, aide-moi à laisser à une personne âgée le temps de se raconter.'],
+    es: ['Luis Guanella', 'Jesús, ayúdame a dar a una persona mayor tiempo para contar su historia.'],
+    pt: ['Luigi Guanella', 'Jesus, ajuda-me a dar a uma pessoa idosa tempo para contar a sua história.']
+  }),
+  saint('moscati', 'm', {
+    de: ['Giuseppe Moscati', 'Jesus, segne die Hände, die heute Wunden versorgen.'],
+    pl: ['Józefem Moscatim', 'Jezu, błogosław dłonie, które dziś opatrują rany.'],
+    en: ['Giuseppe Moscati', 'Jesus, bless the hands that dress wounds today.'],
+    fr: ['Giuseppe Moscati', 'Jésus, bénis les mains qui pansent les blessures aujourd’hui.'],
+    es: ['Giuseppe Moscati', 'Jesús, bendice las manos que hoy curan heridas.'],
+    pt: ['Giuseppe Moscati', 'Jesus, abençoa as mãos que hoje tratam feridas.']
   }),
   christ('jezus', {
     de: ['Barmherzigkeit', 'Jesus, durch dein Leiden erbarme dich unser und der ganzen Welt.'],

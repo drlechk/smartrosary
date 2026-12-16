@@ -398,6 +398,9 @@ test('hero covers every local image with one distinct prayer per subject in each
   const page = readFileSync('dist/index.html','utf8');
   const languages = [...page.matchAll(/<option value="([a-z]{2})"/g)].map(m=>m[1]).sort();
   assert.deepEqual(Object.keys(headings).sort(), languages);
+  const chiara = motifs.find(entry => entry.id === 'chiara');
+  assert.equal(heroTitle(chiara,'pl')[0], 'Módl się z');
+  assert.equal(heroTitle(chiara,'de').join(' '), 'Beten mit der sel.\u00a0Chiara Luce Badano');
   const assets = [...motifs].map(({id})=>id+'.webp');
   assert.ok(assets.every(name=>!name.endsWith('-graphic.webp')));
   assert.deepEqual(assets.sort(),readdirSync('dist/design/hero').sort());
@@ -412,7 +415,9 @@ test('hero covers every local image with one distinct prayer per subject in each
         continue;
       }
       const female = motif.gender === 'f';
-      const prefix = {de:'hl.',pl:'św.',en:'St.',fr:female?'Ste':'St',es:female?'Sta.':'S.',pt:female?'Sta.':'S.'}[lang];
+      const prefix = motif.id==='chiara'
+        ? {de:'sel.',pl:'bł.',en:'Bl.',fr:'Bse',es:'Bta.',pt:'B.'}[lang]
+        : {de:'hl.',pl:'św.',en:'St.',fr:female?'Ste':'St',es:female?'Sta.':'S.',pt:female?'Sta.':'S.'}[lang];
       assert.equal(word,prefix+'\u00a0'+motif.text[lang][0]);
       if(lang==='de') assert.equal(opening,female?'Beten mit der':'Beten mit dem');
       if(lang==='pl') assert.doesNotMatch(motif.text.pl[0],/^ze? /);
