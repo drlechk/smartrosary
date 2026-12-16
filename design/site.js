@@ -2178,6 +2178,40 @@
     schedule();
   }
 
+  // src/biography.ts
+  var labels2 = {
+    de: ["Mehr erfahren", "\xDCber diese Gruppe"],
+    en: ["Learn more", "About this group"],
+    pl: ["Dowiedz si\u0119 wi\u0119cej", "O tej grupie"],
+    fr: ["En savoir plus", "\xC0 propos de ce groupe"],
+    es: ["M\xE1s informaci\xF3n", "Sobre este grupo"],
+    pt: ["Saber mais", "Sobre este grupo"],
+    it: ["Scopri di pi\xF9", "Su questo gruppo"]
+  };
+  function officialArticle(url) {
+    if (typeof url !== "string" || !/^https:\/\/(?:www\.causesanti\.va\/it\/santi-e-beati\/[a-z0-9-]+|www\.vaticannews\.va\/(?:it|en|de|es|fr|pt|pl)\/[a-z0-9\/-]+|www\.vatican\.va\/news_services\/liturgy\/saints\/[a-z0-9_-]+)\.html$/.test(url)) return;
+    const source = url.startsWith("https://www.vaticannews.va/") ? "Vatican News" : url.startsWith("https://www.causesanti.va/") ? "causesanti.va" : "vatican.va";
+    const lang = source === "vatican.va" ? "es" : url.split("/")[3];
+    return { url, source, lang };
+  }
+  function showBiography(img, link, entry, lang) {
+    const article = officialArticle(entry?.infoUrl);
+    link.hidden = !article;
+    img.classList.toggle("sr-linked-picture", !!article);
+    img.onclick = null;
+    link.removeAttribute("href");
+    link.textContent = "";
+    if (!article) return;
+    const text = labels2[lang] ?? labels2.en;
+    link.href = article.url;
+    link.hreflang = article.lang;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = (entry?.infoGroup ? text[1] : text[0]) + " \xB7 " + article.source + " (" + article.lang.toUpperCase() + ") \u2197";
+    link.setAttribute("aria-label", img.alt + " \xB7 " + link.textContent);
+    img.onclick = () => link.click();
+  }
+
   // src/wallpaper-rotation.ts
   var controls = {
     de: ["Bildwechsel pausieren", "Bildwechsel fortsetzen"],
@@ -2197,7 +2231,7 @@
     toggle.type = "button";
     toggle.className = "sr-rotation";
     section.querySelector(".sr-variants").append(toggle);
-    const labels2 = controls[lang] ?? controls.en;
+    const labels3 = controls[lang] ?? controls.en;
     let timer;
     let generation = 0;
     let visible = false;
@@ -2214,7 +2248,7 @@
       const paused = section.dataset.paused === "true";
       toggle.hidden = reduced.matches;
       toggle.dataset.paused = String(paused);
-      toggle.title = labels2[paused ? 1 : 0];
+      toggle.title = labels3[paused ? 1 : 0];
       toggle.setAttribute("aria-label", toggle.title);
       if (paused || reduced.matches || !visible || document.hidden || hovering || grid.matches(":focus-within")) return;
       const token = generation;
@@ -2549,7 +2583,7 @@
         img.src = src;
       }
       const fallback = fallbackLabels[["fatima", "czestochowa", "lourdes"].includes(id) ? 1 : 4];
-      return { title: title2, key, category: pic ? pic.categoryTitles.join(" \xB7 ") : fallback };
+      return { title: title2, key, pic, category: pic ? pic.categoryTitles.join(" \xB7 ") : fallback };
     }
     function render() {
       const current = section.dataset.selected || items[0].dataset.motif;
@@ -2576,6 +2610,10 @@
         categories2.textContent = selected.category;
         caption.append(categories2);
       }
+      const article = document.createElement("a");
+      article.className = "sr-biography";
+      showBiography(preview, article, selected.pic, lang);
+      if (!article.hidden) caption.append(article);
       link.textContent = action;
       const url = new URL(link.href);
       url.searchParams.set("lang", lang);
@@ -2743,7 +2781,7 @@
         if (row.id === "zywyrozaniec" || !/^[\w-]+$/.test(row.id) || typeof row.label !== "string") continue;
         const address = new URL(row.url, base2);
         if (!address.href.startsWith(base2) || !address.pathname.endsWith(".png")) continue;
-        const item = entries.get(row.id) ?? { id: row.id, label: row.label, category: row.category, name: row.name, names: row.names, sources: {} };
+        const item = entries.get(row.id) ?? { id: row.id, label: row.label, infoUrl: row.infoUrl, infoGroup: row.infoGroup, category: row.category, name: row.name, names: row.names, sources: {} };
         item.category ??= row.category;
         item.sources[size] = address.href;
         entries.set(row.id, item);
@@ -2800,8 +2838,8 @@
     const category = memberships[0] ?? 0;
     const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
     const t = strings[lang];
-    const labels2 = groupLabels(lang, groups);
-    const categoryTitles = memberships.flatMap((i) => i && labels2[i] ? [labels2[i]] : []);
+    const labels3 = groupLabels(lang, groups);
+    const categoryTitles = memberships.flatMap((i) => i && labels3[i] ? [labels3[i]] : []);
     const keywords = fold([
       title,
       id,
@@ -2846,7 +2884,7 @@
     };
     img.src = src;
   }
-  function view(pictures, index, t) {
+  function view(pictures, index, t, lang) {
     const { dialog, title } = popup("sr-view", "", t.close);
     const stage = create(dialog, "div", "sr-stage");
     const previous = create(stage, "button", "", "\u2039");
@@ -2855,6 +2893,7 @@
     previous.setAttribute("aria-label", t.previous);
     next.setAttribute("aria-label", t.next);
     previous.disabled = next.disabled = pictures.length < 2;
+    const article = create(dialog, "a", "sr-biography");
     const bottom = create(dialog, "div", "sr-view-bottom");
     const caption = create(bottom, "span");
     caption.setAttribute("aria-live", "polite");
@@ -2872,6 +2911,7 @@
       format.value = size;
       format.disabled = available.length === 1;
       showImage(img, picture, size);
+      showBiography(img, article, picture, lang);
       img.classList.toggle("sr-round", size === "240" || size === "466");
     }
     format.onchange = () => {
@@ -2891,7 +2931,10 @@
     };
     img.ontouchend = (e) => {
       const distance = e.changedTouches[0].clientX - start;
-      if (Math.abs(distance) > 50) move(distance > 0 ? -1 : 1);
+      if (Math.abs(distance) > 50) {
+        if (e.cancelable) e.preventDefault();
+        move(distance > 0 ? -1 : 1);
+      }
     };
     move(0);
     dialog.showModal();
@@ -2978,7 +3021,7 @@
         img.alt = "";
         create(card, "strong", "", pic.title);
         create(card, "span", "", t.styles[pic.style]);
-        card.onclick = () => view(results, i, t);
+        card.onclick = () => view(results, i, t, lang);
       });
       grid.scrollTop = 0;
       if (dialog.scrollTop && results.length) {
@@ -3415,27 +3458,27 @@
     }
   };
   function hardware(locale2) {
-    const labels2 = copy3[locale2 === "it" || locale2 === "la" ? "en" : locale2];
-    document.title = labels2.pageTitle;
+    const labels3 = copy3[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    document.title = labels3.pageTitle;
     const socialTitle = document.querySelector('meta[property="og:title"]');
-    if (socialTitle) socialTitle.content = labels2.pageTitle;
+    if (socialTitle) socialTitle.content = labels3.pageTitle;
     for (const meta of document.querySelectorAll('meta[name=description],meta[property="og:description"]')) {
-      meta.content = labels2.description;
+      meta.content = labels3.description;
     }
     const screen = document.querySelector(".sr-display");
     const example = document.querySelector(".sr-road img");
     const hand = document.querySelector(".sr-hand img");
-    if (hand) hand.alt = labels2.handAlt;
+    if (hand) hand.alt = labels3.handAlt;
     const train = document.querySelector(".sr-train");
     const evening = document.querySelector(".sr-evening");
     const exam = document.querySelector(".sr-exam");
-    if (exam) exam.alt = labels2.examAlt;
-    if (train) train.alt = labels2.trainAlt;
-    if (evening) evening.alt = labels2.eveningAlt;
-    if (example) example.alt = labels2.example;
-    if (screen) screen.alt = labels2.display;
+    if (exam) exam.alt = labels3.examAlt;
+    if (train) train.alt = labels3.trainAlt;
+    if (evening) evening.alt = labels3.eveningAlt;
+    if (example) example.alt = labels3.example;
+    if (screen) screen.alt = labels3.display;
     for (const element2 of document.querySelectorAll("[data-hardware]")) {
-      element2.textContent = labels2[element2.dataset.hardware];
+      element2.textContent = labels3[element2.dataset.hardware];
     }
     const dialog = document.querySelector("#sr-purchase");
     const shop = document.querySelector('[data-hardware="details"]');
@@ -3445,7 +3488,7 @@
       const close = dialog.querySelector("button");
       const proceed = dialog.querySelector('[data-hardware="purchaseShop"]');
       const install = dialog.querySelector('[data-hardware="purchaseInstaller"]');
-      close.setAttribute("aria-label", labels2.purchaseClose);
+      close.setAttribute("aria-label", labels3.purchaseClose);
       close.onclick = proceed.onclick = install.onclick = () => dialog.close();
       shop.setAttribute("aria-haspopup", "dialog");
       shop.onclick = (event) => {
@@ -3494,14 +3537,14 @@
     });
     dialog.onclick = () => dialog.close();
     translated((lang) => {
-      const labels2 = captions[lang] ?? captions.en;
+      const labels3 = captions[lang] ?? captions.en;
       const heading = document.querySelector("#app-heading");
       const description = document.querySelector("#app-description");
-      if (heading) heading.textContent = labels2[0];
-      if (description) description.textContent = labels2[1];
+      if (heading) heading.textContent = labels3[0];
+      if (description) description.textContent = labels3[1];
       const home = { de: "Startseite", en: "Home", pl: "Ekran g\u0142\xF3wny", fr: "Accueil", es: "Inicio", pt: "In\xEDcio", it: "Home", la: "Home" };
-      const alts = { home: home[lang], device: labels2[2], history: labels2[3], statistics: labels2[4] };
-      dialog.querySelector("button").setAttribute("aria-label", labels2[5]);
+      const alts = { home: home[lang], device: labels3[2], history: labels3[3], statistics: labels3[4] };
+      dialog.querySelector("button").setAttribute("aria-label", labels3[5]);
       language = captions[lang] ? lang : "en";
       gallery.forEach(({ image, view: view2 }) => {
         image.alt = alts[view2];
@@ -3764,9 +3807,9 @@
           node.href = url.href;
         }
       });
-      const labels2 = welcome[lang] ?? welcome.en;
+      const labels3 = welcome[lang] ?? welcome.en;
       document.querySelectorAll("[data-welcome]").forEach((node) => {
-        node.textContent = labels2[Number(node.dataset.welcome)] ?? "";
+        node.textContent = labels3[Number(node.dataset.welcome)] ?? "";
       });
       for (const link of links) {
         const target = document.getElementById(link.dataset.destination ?? "");

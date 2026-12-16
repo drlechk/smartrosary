@@ -1,3 +1,4 @@
+import { showBiography, type Biography } from './biography';
 import { wallpaperPreview } from './wallpapers';
 import { translated } from './theme';
 import { names } from './gallery-names';
@@ -53,7 +54,7 @@ const places:Record<string,string> = {
 };
 const sizes=['368x448','466','448x368','240'] as const;
 type Size=typeof sizes[number];
-type Metadata={category?:string,name?:string,names?:Record<string,string>};
+type Metadata=Biography & {category?:string,name?:string,names?:Record<string,string>};
 type Row=Metadata & {id:string,label:string,url:string};
 type Entry = Metadata & {id:string, label:string, sources:Partial<Record<Size,string>>};
 const installer='https://drlechk.github.io/smartrosary-web-installer/';
@@ -66,7 +67,7 @@ export function collectImages(data:Partial<Record<Size,Row[]>>,base:string) {
       if (row.id==='zywyrozaniec' || !/^[\w-]+$/.test(row.id) || typeof row.label!=='string') continue;
       const address=new URL(row.url,base);
       if(!address.href.startsWith(base) || !address.pathname.endsWith('.png')) continue;
-      const item:Entry=entries.get(row.id) ?? {id:row.id,label:row.label,category:row.category,name:row.name,names:row.names,sources:{}};
+      const item:Entry=entries.get(row.id) ?? {id:row.id,label:row.label,infoUrl:row.infoUrl,infoGroup:row.infoGroup,category:row.category,name:row.name,names:row.names,sources:{}};
       item.category ??= row.category;
       item.sources[size]=address.href;
       entries.set(row.id,item);
@@ -172,7 +173,7 @@ function showImage(img:HTMLImageElement,entry:Picture,size:Size) {
   img.src=src;
 }
 
-function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
+function view(pictures:Picture[],index:number,t:typeof strings[Language],lang:Language) {
   const {dialog,title}=popup('sr-view','',t.close);
   const stage=create(dialog,'div','sr-stage');
   const previous=create(stage,'button','','‹');
@@ -181,6 +182,7 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
   previous.setAttribute('aria-label',t.previous);
   next.setAttribute('aria-label',t.next);
   previous.disabled=next.disabled=pictures.length<2;
+  const article=create(dialog,'a','sr-biography');
   const bottom=create(dialog,'div','sr-view-bottom');
   const caption=create(bottom,'span');
   caption.setAttribute('aria-live','polite');
@@ -198,6 +200,7 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
     format.value=size;
     format.disabled=available.length===1;
     showImage(img,picture,size);
+    showBiography(img,article,picture,lang);
     img.classList.toggle('sr-round',size==='240'||size==='466');
   }
   format.onchange=()=>{preferred=format.value as Size;move(0)};
@@ -212,7 +215,7 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language]) {
   img.ontouchstart=e=>{start=e.touches[0]!.clientX};
   img.ontouchend=e=>{
     const distance=e.changedTouches[0]!.clientX-start;
-    if(Math.abs(distance)>50)move(distance>0?-1:1);
+    if(Math.abs(distance)>50){if(e.cancelable)e.preventDefault();move(distance>0?-1:1);}
   };
   move(0);
   dialog.showModal();
@@ -291,7 +294,7 @@ function browse(lang:Language,initial=0){
       img.alt='';
       create(card,'strong','',pic.title);
       create(card,'span','',t.styles[pic.style]);
-      card.onclick=()=>view(results,i,t);
+      card.onclick=()=>view(results,i,t,lang);
     });
     grid.scrollTop=0;
     // On short screens the dialog itself scrolls below the sticky search bar.

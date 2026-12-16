@@ -142,3 +142,14 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-purchase-actions [data-hardware="purchaseShop"] {padding:0 16px;border-radius:13px;background:var(--sr-ink);color:var(--sr-page);text-decoration:none}
 .sr-purchase-actions a:hover {text-decoration:underline;text-underline-offset:4px}
 @media (max-width:540px) {.sr-purchase-actions {grid-template-columns:1fr}}
+
+.sr-linked-picture {cursor:pointer}
+.sr-view .sr-biography,.sr-wallpapers .sr-biography {
+  display:block;text-align:center;padding:6px 12px;min-height:0;font:600 14px/1.45 Manrope,sans-serif;
+  color:var(--sr-blue);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere
+}
+.sr-view .sr-biography[hidden] {display:none}
+.sr-wallpapers .sr-biography::after {content:none}
+.sr-view[open] {overflow-y:auto}
+.sr-stage {min-height:min-content}
+.sr-stage img {max-height:min(51dvh,520px)}

@@ -1,3 +1,4 @@
+import { showBiography, type Biography } from './biography';
 import { rotateWallpapers } from './wallpaper-rotation';
 import { names as catalogNames } from './gallery-names';
 const copy: Record<string, readonly [string,string,string,string,string,string,string]> = {
@@ -17,7 +18,7 @@ const requests: Record<string, readonly [string,string,string]> = {
   es: ['¿Echas en falta a alguna santa o algún santo?', 'Propón una imagen en GitHub.', 'Intentaremos añadirla a la galería.'],
   pt: ['Falta alguma santa ou algum santo?', 'Sugere uma imagem no GitHub.', 'Vamos tentar incluí-la na galeria.'],
 };
-type Preview = {categoryTitles:string[], id:string, title:string, category:number, sources:{'368x448'?:string}};
+type Preview = Biography & {categoryTitles:string[], id:string, title:string, category:number, sources:{'368x448'?:string}};
 
 export function sampleMotifs(pictures: Preview[], count: number) {
   // Select distinct subjects, independently of how many styles a subject has.
@@ -78,7 +79,7 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = [], fallback
       img.src = src;
     }
     const fallback = fallbackLabels[['fatima','czestochowa','lourdes'].includes(id) ? 1 : 4];
-    return {title,key,category:pic ? pic.categoryTitles.join(' · ') : fallback};
+    return {title,key,pic,category:pic ? pic.categoryTitles.join(' · ') : fallback};
   }
   function render() {
     const current=section!.dataset.selected || items[0]!.dataset.motif!;
@@ -105,6 +106,10 @@ export function wallpaperPreview(lang:string, pictures: Preview[] = [], fallback
       categories.textContent=selected.category;
       caption.append(categories);
     }
+    const article = document.createElement('a');
+    article.className='sr-biography';
+    showBiography(preview,article,selected.pic,lang);
+    if (!article.hidden) caption.append(article);
     link.textContent=action;
     const url=new URL(link.href);
     url.searchParams.set('lang',lang);
