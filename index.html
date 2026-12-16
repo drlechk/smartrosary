@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="design/landing.css?v=voices-1">
   <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/companion.css">
-  <link rel="stylesheet" href="design/discover.css?v=2">
+  <link rel="stylesheet" href="design/discover.css?v=3">
   <script defer src="design/site.js?v=discover-2"></script>
 </head>
 <body>
@@ -275,6 +275,51 @@
       <h2 id="motto-title" data-hardware="motto">Jedno „Zdrowaś Maryjo” więcej.</h2>
       <p data-hardware="mission">Jeśli dzięki Smart Rosary pomodlisz się choć raz więcej, osiągnęliśmy nasz cel.</p>
     </section>
+    <section id="share" class="sr-share" aria-labelledby="share-title" hidden>
+      <div>
+        <h2 id="share-title" data-share-label="heading"></h2>
+        <div class="sr-networks">
+          <a data-social="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img loading="lazy" src="design/share/whatsapp.svg" width="21" height="21" alt=""></a>
+          <a data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img loading="lazy" src="design/share/facebook.svg" width="21" height="21" alt=""></a>
+          <button type="button" id="sr-instagram" aria-haspopup="dialog" aria-label="Instagram" title="Instagram"><img loading="lazy" src="design/share/instagram.svg" width="21" height="21" alt=""></button>
+          <a data-social="pinterest" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest"><img loading="lazy" src="design/share/pinterest.svg" width="21" height="21" alt=""></a>
+          <a data-social="telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><img loading="lazy" src="design/share/telegram.svg" width="21" height="21" alt=""></a>
+          <a data-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><img loading="lazy" src="design/share/linkedin.svg" width="21" height="21" alt=""></a>
+          <a data-social="threads" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><img loading="lazy" src="design/share/threads.svg" width="21" height="21" alt=""></a>
+          <a data-social="bluesky" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky"><img loading="lazy" src="design/share/bluesky.svg" width="21" height="21" alt=""></a>
+          <a data-social="x" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img loading="lazy" src="design/share/x.svg" width="21" height="21" alt=""></a>
+          <a data-social="reddit" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit"><img loading="lazy" src="design/share/reddit.svg" width="21" height="21" alt=""></a>
+          <a data-social="email" data-icon-label="mail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6"/></svg></a>
+          <button type="button" id="sr-copy" data-icon-label="copy"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
+          <button type="button" id="sr-native" hidden data-icon-label="more"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V2m-5 5 5-5 5 5M4 11v9q0 2 2 2h12q2 0 2-2v-9"/></svg></button>
+          <a id="sr-card-save" download data-icon-label="save"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+        </div>
+        <span class="sr-share-status" role="status"></span>
+        <input id="sr-copy-value" type="text" readonly hidden>
+      </div>
+      <dialog id="sr-instagram-dialog" aria-labelledby="ig-title">
+        <div class="sr-pop-head">
+          <h3 id="ig-title">Instagram</h3>
+          <button type="button" data-dismiss>×</button>
+        </div>
+        <div class="sr-ig-body">
+          <img alt="">
+          <div>
+            <div class="sr-segments">
+              <button type="button" data-format="post" data-share-label="post"></button>
+              <button type="button" data-format="story" data-share-label="story"></button>
+            </div>
+            <p data-share-label="guide"></p>
+            <textarea readonly rows="4" dir="auto"></textarea>
+            <button type="button" id="ig-copy" data-share-label="caption"></button>
+            <span role="status"></span>
+            <button type="button" id="ig-share" data-share-label="send" hidden></button>
+            <a id="ig-save" data-share-label="save" download></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-share-label="open"></a>
+          </div>
+        </div>
+      </dialog>
+    </section>
     <section class="sr-story sr-contribute" aria-labelledby="contribute-title">
       <div>
         <h2 id="contribute-title" data-hardware="join">Rozwijaj z nami Smart Rosary</h2>
@@ -292,52 +337,6 @@
       </div>
     </section>
   </main>
-
-  <section id="share" class="sr-share" aria-labelledby="share-title" hidden>
-    <div>
-      <h2 id="share-title" data-share-label="heading"></h2>
-      <div class="sr-networks">
-        <a data-social="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img loading="lazy" src="design/share/whatsapp.svg" width="21" height="21" alt=""></a>
-        <a data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img loading="lazy" src="design/share/facebook.svg" width="21" height="21" alt=""></a>
-        <button type="button" id="sr-instagram" aria-haspopup="dialog" aria-label="Instagram" title="Instagram"><img loading="lazy" src="design/share/instagram.svg" width="21" height="21" alt=""></button>
-        <a data-social="pinterest" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest"><img loading="lazy" src="design/share/pinterest.svg" width="21" height="21" alt=""></a>
-        <a data-social="telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><img loading="lazy" src="design/share/telegram.svg" width="21" height="21" alt=""></a>
-        <a data-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><img loading="lazy" src="design/share/linkedin.svg" width="21" height="21" alt=""></a>
-        <a data-social="threads" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><img loading="lazy" src="design/share/threads.svg" width="21" height="21" alt=""></a>
-        <a data-social="bluesky" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky"><img loading="lazy" src="design/share/bluesky.svg" width="21" height="21" alt=""></a>
-        <a data-social="x" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img loading="lazy" src="design/share/x.svg" width="21" height="21" alt=""></a>
-        <a data-social="reddit" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit"><img loading="lazy" src="design/share/reddit.svg" width="21" height="21" alt=""></a>
-        <a data-social="email" data-icon-label="mail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6"/></svg></a>
-        <button type="button" id="sr-copy" data-icon-label="copy"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
-        <button type="button" id="sr-native" hidden data-icon-label="more"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V2m-5 5 5-5 5 5M4 11v9q0 2 2 2h12q2 0 2-2v-9"/></svg></button>
-        <a id="sr-card-save" download data-icon-label="save"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-      </div>
-      <span class="sr-share-status" role="status"></span>
-      <input id="sr-copy-value" type="text" readonly hidden>
-    </div>
-    <dialog id="sr-instagram-dialog" aria-labelledby="ig-title">
-      <div class="sr-pop-head">
-        <h3 id="ig-title">Instagram</h3>
-        <button type="button" data-dismiss>×</button>
-      </div>
-      <div class="sr-ig-body">
-        <img alt="">
-        <div>
-          <div class="sr-segments">
-            <button type="button" data-format="post" data-share-label="post"></button>
-            <button type="button" data-format="story" data-share-label="story"></button>
-          </div>
-          <p data-share-label="guide"></p>
-          <textarea readonly rows="4" dir="auto"></textarea>
-          <button type="button" id="ig-copy" data-share-label="caption"></button>
-          <span role="status"></span>
-          <button type="button" id="ig-share" data-share-label="send" hidden></button>
-          <a id="ig-save" data-share-label="save" download></a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-share-label="open"></a>
-        </div>
-      </div>
-    </dialog>
-  </section>
 
   <nav class="sr-sitemap" aria-labelledby="sitemap-title">
     <div class="sr-map-heading">

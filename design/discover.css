@@ -1,6 +1,6 @@
 /* Sharing and browsing use the same light/dark palette as the landing page. */
 .sr-share[hidden],.sr-share [hidden],.sr-gallery [hidden],#browse-wallpapers[hidden] {display:none}
-.sr-share {width:min(1180px,90%);margin:auto;border-top:1px solid var(--sr-line);padding:22px 0}
+.sr-share {scroll-margin-top:76px;width:min(1180px,90%);margin:auto;border-bottom:1px solid var(--sr-line);padding:22px 0}
 .sr-share>div {display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .sr-share h2 {margin:0;font:normal clamp(25px,2.2vw,30px)/1.15 Baskerville,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
 .sr-networks {display:flex;flex-wrap:wrap;gap:3px}

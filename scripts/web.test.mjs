@@ -292,7 +292,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'contribute-title', 'share-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -397,7 +397,7 @@ test('sharing uses localized destinations, captions and the published artwork', 
   const { shareLinks } = await featureExports('share');
   const { cards } = await featureExports('share-cards');
   const page = readFileSync('dist/index.html','utf8');
-  assert.match(page, /<section id="share"[\s\S]*?<\/section>\s*<nav class="sr-sitemap"/);
+  assert.match(page, /<section id="share"[\s\S]*?<\/section>\s*<section class="sr-story sr-contribute"/);
   const icons = page.split('<div class="sr-networks">')[1].split('</div>')[0];
   const controls = [...icons.matchAll(/<(?:a|button) ([^>]+)>(.*?)<\/(?:a|button)>/g)];
   assert.equal(controls.length,14);
