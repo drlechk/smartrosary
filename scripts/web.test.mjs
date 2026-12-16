@@ -427,6 +427,28 @@ test('hero covers every local image with one distinct prayer per subject in each
   for(const name of assets) assert.equal(readFileSync('dist/design/hero/'+name).toString('ascii',8,12),'WEBP');
 });
 
+test('Christ headings name Jesus once and use a personal title for the risen Christ',async()=>{
+  const {motifs,heroTitle,headings}=await featureExports('hero-prayers');
+  const images=motifs.filter(m=>m.category==='jesus');
+  const title=(id,lang)=>heroTitle(images.find(m=>m.id===id),lang).join(' ');
+  const risen={
+    de:'Jesus Christus, der Auferstandene', pl:'Jezus Chrystus Zmartwychwstały',
+    en:'Jesus Christ, the Risen Lord', fr:'Jésus-Christ ressuscité',
+    es:'Jesucristo resucitado', pt:'Jesus Cristo ressuscitado'
+  };
+  for(const [lang,expected] of Object.entries(risen)){
+    assert.equal(title('risen',lang),expected);
+    for (const image of images) {
+      const [opening,word]=heroTitle(image,lang);
+      assert.equal(opening.replace(/,$/,''),headings[lang].jesus);
+      assert.doesNotMatch(word,/^(?:Jezus|Jesus|Jésus|Christus|Chrystus|Christ|Cristo|Jesucristo)\b/i);
+    }
+  }
+  assert.equal(title('teacher','pl'),'Jezus Chrystus Nauczyciel');
+  assert.equal(title('shepherd','pl'),'Jezus Chrystus Dobry Pasterz');
+  assert.equal(title('king','pl'),'Jezus Chrystus Król');
+});
+
 test('hero controls have translated labels and navigate a reversible loop from either end',async()=>{
   const { stepIndex, controlLabels } = await featureExports('hero');
   const { headings, motifs } = await featureExports('hero-prayers');

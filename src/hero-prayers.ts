@@ -9,7 +9,7 @@ export const headings = {
 } as const;
 
 export type Language = keyof typeof headings;
-type Prayers = Record<Language, [emphasis: string, prayer: string]>;
+type Prayers = Record<Language, [emphasis: string, prayer: string, afterHeading?: ',']>;
 export type Motif = { id: string, category: keyof typeof headings.en, place?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
 const shrine = (id: string, place: string, text: Prayers): Motif => ({id, category:'mary', place, text});
 const saint = (id: string, gender: 'm' | 'f', text: Prayers, blessed = false): Motif => ({id, category:'saints', gender, text, blessed});
@@ -17,8 +17,8 @@ const christ = (id: string, text: Prayers): Motif => ({id, category:'jesus', tex
 
 export function heroTitle(motif: Motif, lang: Language) {
   const opening = headings[lang][motif.category];
-  const name = motif.text[lang][0];
-  if (motif.category !== 'saints') return [opening, name] as const;
+  const [name, , afterHeading = ''] = motif.text[lang];
+  if (motif.category !== 'saints') return [opening + afterHeading, name] as const;
   const female = motif.gender === 'f';
   const prefix = motif.blessed ? {
     de: 'sel.', pl: 'bł.', en: 'Bl.', fr: female ? 'Bse' : 'Bx',
@@ -1226,203 +1226,203 @@ export const motifs = [
     pt: ['Giuseppe Moscati', 'Jesus, abençoa as mãos que hoje tratam feridas.']
   }),
   christ('jezus', {
-    de: ['Barmherzigkeit', 'Jesus, durch dein Leiden erbarme dich unser und der ganzen Welt.'],
-    pl: ['Miłosierdzie', 'Jezu, przez swoją mękę okaż miłosierdzie nam i całemu światu.'],
-    en: ['Divine Mercy', 'Jesus, through your Passion, have mercy on us and on the whole world.'],
-    fr: ['Miséricorde', 'Jésus, par ta Passion, prends pitié de nous et du monde entier.'],
-    es: ['Misericordia', 'Jesús, por tu pasión, ten misericordia de nosotros y del mundo entero.'],
-    pt: ['Misericórdia', 'Jesus, pela tua paixão, tem misericórdia de nós e do mundo inteiro.']
+    de: ['der Barmherzige', 'Jesus, durch dein Leiden erbarme dich unser und der ganzen Welt.', ','],
+    pl: ['Miłosierny', 'Jezu, przez swoją mękę okaż miłosierdzie nam i całemu światu.'],
+    en: ['the Merciful One', 'Jesus, through your Passion, have mercy on us and on the whole world.', ','],
+    fr: ['le Miséricordieux', 'Jésus, par ta Passion, prends pitié de nous et du monde entier.', ','],
+    es: ['misericordioso', 'Jesús, por tu pasión, ten misericordia de nosotros y del mundo entero.'],
+    pt: ['misericordioso', 'Jesus, pela tua paixão, tem misericórdia de nós e do mundo inteiro.']
   }),
   christ('sacred', {
-    de: ['Heiliges Herz', 'Herz Jesu, entzünde in mir Liebe, wo ich gleichgültig geworden bin.'],
-    pl: ['Święte Serce', 'Serce Jezusa, rozpal we mnie miłość tam, gdzie pojawiła się obojętność.'],
-    en: ['Sacred Heart', 'Heart of Jesus, kindle love in me where I have grown indifferent.'],
-    fr: ['Sacré-Cœur', 'Cœur de Jésus, ranime en moi l’amour là où je suis devenu indifférent.'],
-    es: ['Sagrado Corazón', 'Corazón de Jesús, enciende tu amor donde ha crecido mi indiferencia.'],
-    pt: ['Sagrado Coração', 'Coração de Jesus, acende o amor onde cresceu a minha indiferença.']
+    de: ['mit dem heiligsten Herzen', 'Herz Jesu, entzünde in mir Liebe, wo ich gleichgültig geworden bin.'],
+    pl: ['o Najświętszym Sercu', 'Serce Jezusa, rozpal we mnie miłość tam, gdzie pojawiła się obojętność.'],
+    en: ['with His Sacred Heart', 'Heart of Jesus, kindle love in me where I have grown indifferent.'],
+    fr: ['au Sacré-Cœur', 'Cœur de Jésus, ranime en moi l’amour là où je suis devenu indifférent.'],
+    es: ['con su Sagrado Corazón', 'Corazón de Jesús, enciende tu amor donde ha crecido mi indiferencia.'],
+    pt: ['com o seu Sagrado Coração', 'Coração de Jesus, acende o amor onde cresceu a minha indiferença.']
   }),
   christ('blood', {
-    de: ['Kostbares Blut', 'Jesus, durch dein vergossenes Blut befreie uns von der Last der Schuld.'],
-    pl: ['Drogocenna Krew', 'Jezu, przez przelaną Krew uwolnij nas od ciężaru winy.'],
-    en: ['Precious Blood', 'Jesus, by the blood you shed, free us from the burden of guilt.'],
-    fr: ['Précieux Sang', 'Jésus, par ton sang versé, délivre-nous du poids de nos fautes.'],
-    es: ['Sangre preciosa', 'Jesús, por tu sangre derramada, líbranos del peso de la culpa.'],
-    pt: ['Sangue precioso', 'Jesus, pelo sangue que derramaste, livra-nos do peso da culpa.']
+    de: ['der sein Blut für uns gab', 'Jesus, durch dein vergossenes Blut befreie uns von der Last der Schuld.', ','],
+    pl: ['który przelał za nas Krew', 'Jezu, przez przelaną Krew uwolnij nas od ciężaru winy.', ','],
+    en: ['who shed His blood for us', 'Jesus, by the blood you shed, free us from the burden of guilt.', ','],
+    fr: ['qui a versé son sang', 'Jésus, par ton sang versé, délivre-nous du poids de nos fautes.', ','],
+    es: ['que derramó su sangre', 'Jesús, por tu sangre derramada, líbranos del peso de la culpa.', ','],
+    pt: ['que derramou o seu sangue', 'Jesus, pelo sangue que derramaste, livra-nos do peso da culpa.', ',']
   }),
   christ('holyname', {
-    de: ['Heiliger Name', 'Jesus, dein Name sei mein Gebet, wenn mir jedes andere Wort fehlt.'],
-    pl: ['Święte Imię', 'Jezu, niech Twoje imię będzie moją modlitwą, gdy zabraknie innych słów.'],
-    en: ['Holy Name', 'Jesus, let your name be my prayer when no other words come.'],
-    fr: ['Saint Nom', 'Jésus, que ton nom soit ma prière quand les mots me manquent.'],
-    es: ['Santo Nombre', 'Jesús, que tu nombre sea mi oración cuando me falten las palabras.'],
-    pt: ['Santo Nome', 'Jesus, que teu nome seja minha oração quando me faltarem palavras.']
+    de: ['dessen Name uns rettet', 'Jesus, dein Name sei mein Gebet, wenn mir jedes andere Wort fehlt.', ','],
+    pl: ['którego Imię nas zbawia', 'Jezu, niech Twoje imię będzie moją modlitwą, gdy zabraknie innych słów.', ','],
+    en: ['whose name saves us', 'Jesus, let your name be my prayer when no other words come.', ','],
+    fr: ['dont le nom nous sauve', 'Jésus, que ton nom soit ma prière quand les mots me manquent.', ','],
+    es: ['cuyo nombre nos salva', 'Jesús, que tu nombre sea mi oración cuando me falten las palabras.', ','],
+    pt: ['cujo nome nos salva', 'Jesus, que teu nome seja minha oração quando me faltarem palavras.', ',']
   }),
   christ('king', {
-    de: ['Christus König', 'Jesus, regiere in meinem Herzen und lehre mich zu dienen.'],
-    pl: ['Chrystus Król', 'Jezu, króluj w moim sercu i ucz mnie służyć.'],
-    en: ['Christ the King', 'Jesus, reign in my heart and teach me to serve.'],
-    fr: ['Christ Roi', 'Jésus, règne dans mon cœur et apprends-moi à servir.'],
-    es: ['Cristo Rey', 'Jesús, reina en mi corazón y enséñame a servir.'],
-    pt: ['Cristo Rei', 'Jesus, reina no meu coração e ensina-me a servir.']
+    de: ['unser König', 'Jesus, regiere in meinem Herzen und lehre mich zu dienen.', ','],
+    pl: ['Król', 'Jezu, króluj w moim sercu i ucz mnie służyć.'],
+    en: ['our King', 'Jesus, reign in my heart and teach me to serve.', ','],
+    fr: ['notre Roi', 'Jésus, règne dans mon cœur et apprends-moi à servir.', ','],
+    es: ['nuestro Rey', 'Jesús, reina en mi corazón y enséñame a servir.', ','],
+    pt: ['nosso Rei', 'Jesus, reina no meu coração e ensina-me a servir.', ',']
   }),
   christ('peace', {
-    de: ['Friedensfürst', 'Jesus, schenke den Menschen Frieden, die heute mit Angst einschlafen.'],
+    de: ['der Friedensfürst', 'Jesus, schenke den Menschen Frieden, die heute mit Angst einschlafen.', ','],
     pl: ['Książę Pokoju', 'Jezu, daj pokój tym, którzy dziś zasypiają w lęku.'],
-    en: ['Prince of Peace', 'Jesus, give peace to those who fall asleep afraid tonight.'],
-    fr: ['Prince de la paix', 'Jésus, donne la paix à ceux qui s’endorment dans la peur ce soir.'],
-    es: ['Príncipe de la Paz', 'Jesús, da paz a quienes esta noche se duermen con miedo.'],
-    pt: ['Príncipe da Paz', 'Jesus, dá paz aos que adormecem com medo esta noite.']
+    en: ['the Prince of Peace', 'Jesus, give peace to those who fall asleep afraid tonight.', ','],
+    fr: ['le Prince de la paix', 'Jésus, donne la paix à ceux qui s’endorment dans la peur ce soir.', ','],
+    es: ['el Príncipe de la Paz', 'Jesús, da paz a quienes esta noche se duermen con miedo.', ','],
+    pt: ['o Príncipe da Paz', 'Jesus, dá paz aos que adormecem com medo esta noite.', ',']
   }),
   christ('shepherd', {
-    de: ['Guter Hirte', 'Jesus, geh dem einen nach, den wir aus dem Blick verloren haben.'],
+    de: ['der gute Hirte', 'Jesus, geh dem einen nach, den wir aus dem Blick verloren haben.', ','],
     pl: ['Dobry Pasterz', 'Jezu, odszukaj tego, kogo straciliśmy z oczu.'],
-    en: ['Good Shepherd', 'Jesus, seek out the one we have lost sight of.'],
-    fr: ['Bon Pasteur', 'Jésus, pars à la recherche de celui que nous avons perdu de vue.'],
-    es: ['Buen Pastor', 'Jesús, busca a quien hemos perdido de vista.'],
-    pt: ['Bom Pastor', 'Jesus, procura aquele que perdemos de vista.']
+    en: ['the Good Shepherd', 'Jesus, seek out the one we have lost sight of.', ','],
+    fr: ['le Bon Pasteur', 'Jésus, pars à la recherche de celui que nous avons perdu de vue.', ','],
+    es: ['el Buen Pastor', 'Jesús, busca a quien hemos perdido de vista.', ','],
+    pt: ['o Bom Pastor', 'Jesus, procura aquele que perdemos de vista.', ',']
   }),
   christ('gethsemane', {
-    de: ['Am Ölberg', 'Jesus, lass mich bei dir wachen, wenn Angst und Einsamkeit schwer auf mir liegen.'],
-    pl: ['W Ogrójcu', 'Jezu, pozwól mi czuwać z Tobą, gdy ciąży mi lęk i samotność.'],
-    en: ['Gethsemane', 'Jesus, let me keep watch with you when fear and loneliness weigh on me.'],
-    fr: ['À Gethsémani', 'Jésus, laisse-moi veiller avec toi quand la peur et la solitude me pèsent.'],
-    es: ['En Getsemaní', 'Jesús, déjame velar contigo cuando me pesen el miedo y la soledad.'],
-    pt: ['No Getsêmani', 'Jesus, deixa-me vigiar contigo quando o medo e a solidão pesarem sobre mim.']
+    de: ['betet am Ölberg', 'Jesus, lass mich bei dir wachen, wenn Angst und Einsamkeit schwer auf mir liegen.'],
+    pl: ['modlący się w Ogrójcu', 'Jezu, pozwól mi czuwać z Tobą, gdy ciąży mi lęk i samotność.'],
+    en: ['praying in Gethsemane', 'Jesus, let me keep watch with you when fear and loneliness weigh on me.'],
+    fr: ['en prière à Gethsémani', 'Jésus, laisse-moi veiller avec toi quand la peur et la solitude me pèsent.'],
+    es: ['orando en Getsemaní', 'Jesús, déjame velar contigo cuando me pesen el miedo y la soledad.'],
+    pt: ['em oração no Getsémani', 'Jesus, deixa-me vigiar contigo quando o medo e a solidão pesarem sobre mim.']
   }),
   christ('eccehomo', {
-    de: ['Ecce Homo', 'Jesus, du hast Spott ertragen. Lass mich die Würde der Gedemütigten schützen.'],
-    pl: ['Ecce Homo', 'Jezu wyśmiany, naucz mnie bronić godności poniżanych.'],
-    en: ['Ecce Homo', 'Jesus, you endured mockery. Help me defend the dignity of those humiliated.'],
-    fr: ['Ecce Homo', 'Jésus humilié, apprends-moi à défendre la dignité de ceux que l’on méprise.'],
-    es: ['Ecce Homo', 'Jesús, sufriste burlas. Ayúdame a defender la dignidad de los humillados.'],
-    pt: ['Ecce Homo', 'Jesus, sofreste zombarias. Ajuda-me a defender a dignidade dos humilhados.']
+    de: ['mit Dornen gekrönt', 'Jesus, du hast Spott ertragen. Lass mich die Würde der Gedemütigten schützen.', ','],
+    pl: ['cierniem ukoronowany', 'Jezu wyśmiany, naucz mnie bronić godności poniżanych.'],
+    en: ['crowned with thorns', 'Jesus, you endured mockery. Help me defend the dignity of those humiliated.', ','],
+    fr: ['couronné d’épines', 'Jésus humilié, apprends-moi à défendre la dignité de ceux que l’on méprise.', ','],
+    es: ['coronado de espinas', 'Jesús, sufriste burlas. Ayúdame a defender la dignidad de los humillados.', ','],
+    pt: ['coroado de espinhos', 'Jesus, sofreste zombarias. Ajuda-me a defender a dignidade dos humilhados.', ',']
   }),
   christ('cross', {
-    de: ['Kreuzweg', 'Jesus, zeig mir, wessen Kreuz ich heute ein Stück mittragen kann.'],
-    pl: ['Droga krzyżowa', 'Jezu, pokaż mi, komu mogę dziś pomóc nieść krzyż.'],
-    en: ['Way of the Cross', 'Jesus, show me whose cross I can help carry today.'],
-    fr: ['Chemin de croix', 'Jésus, montre-moi qui je peux aider à porter sa croix aujourd’hui.'],
-    es: ['Vía crucis', 'Jesús, muéstrame a quién puedo ayudar hoy a llevar su cruz.'],
-    pt: ['Via-sacra', 'Jesus, mostra-me quem posso ajudar hoje a carregar a sua cruz.']
+    de: ['trägt das Kreuz', 'Jesus, zeig mir, wessen Kreuz ich heute ein Stück mittragen kann.'],
+    pl: ['niosący krzyż', 'Jezu, pokaż mi, komu mogę dziś pomóc nieść krzyż.'],
+    en: ['carrying His cross', 'Jesus, show me whose cross I can help carry today.'],
+    fr: ['portant sa croix', 'Jésus, montre-moi qui je peux aider à porter sa croix aujourd’hui.'],
+    es: ['cargando con la cruz', 'Jesús, muéstrame a quién puedo ayudar hoy a llevar su cruz.'],
+    pt: ['com a cruz às costas', 'Jesus, mostra-me quem posso ajudar hoje a carregar a sua cruz.']
   }),
   christ('risen', {
-    de: ['Auferstehung', 'Auferstandener Herr, lass mich auch am Grab eines geliebten Menschen hoffen.'],
-    pl: ['Zmartwychwstanie', 'Zmartwychwstały Panie, daj mi nadzieję także przy grobie bliskiej osoby.'],
-    en: ['Resurrection', 'Risen Lord, sustain my hope even at the grave of someone I love.'],
-    fr: ['Résurrection', 'Seigneur ressuscité, garde mon espérance devant la tombe d’un être aimé.'],
-    es: ['Resurrección', 'Señor resucitado, sostén mi esperanza ante la tumba de un ser querido.'],
-    pt: ['Ressurreição', 'Senhor ressuscitado, sustenta a minha esperança junto ao túmulo de quem amo.']
+    de: ['der Auferstandene', 'Auferstandener Herr, lass mich auch am Grab eines geliebten Menschen hoffen.', ','],
+    pl: ['Zmartwychwstały', 'Zmartwychwstały Panie, daj mi nadzieję także przy grobie bliskiej osoby.'],
+    en: ['the Risen Lord', 'Risen Lord, sustain my hope even at the grave of someone I love.', ','],
+    fr: ['ressuscité', 'Seigneur ressuscité, garde mon espérance devant la tombe d’un être aimé.'],
+    es: ['resucitado', 'Señor resucitado, sostén mi esperanza ante la tumba de un ser querido.'],
+    pt: ['ressuscitado', 'Senhor ressuscitado, sustenta a minha esperança junto ao túmulo de quem amo.']
   }),
   christ('ascension', {
-    de: ['Himmelfahrt', 'Jesus, richte meinen Blick zum Himmel und meine Schritte zum Nächsten.'],
-    pl: ['Wniebowstąpienie', 'Jezu, skieruj mój wzrok ku niebu, a moje kroki ku bliźniemu.'],
-    en: ['Ascension', 'Jesus, turn my eyes towards heaven and my steps towards my neighbour.'],
-    fr: ['Ascension', 'Jésus, tourne mes yeux vers le ciel et mes pas vers mon prochain.'],
-    es: ['Ascensión', 'Jesús, dirige mi mirada al cielo y mis pasos al prójimo.'],
-    pt: ['Ascensão', 'Jesus, dirige o meu olhar para o céu e os meus passos para o próximo.']
+    de: ['aufgefahren in den Himmel', 'Jesus, richte meinen Blick zum Himmel und meine Schritte zum Nächsten.', ','],
+    pl: ['wstępujący do nieba', 'Jezu, skieruj mój wzrok ku niebu, a moje kroki ku bliźniemu.'],
+    en: ['ascending into heaven', 'Jesus, turn my eyes towards heaven and my steps towards my neighbour.'],
+    fr: ['monté au ciel', 'Jésus, tourne mes yeux vers le ciel et mes pas vers mon prochain.'],
+    es: ['subiendo al cielo', 'Jesús, dirige mi mirada al cielo y mis pasos al prójimo.'],
+    pt: ['a subir ao Céu', 'Jesus, dirige o meu olhar para o céu e os meus passos para o próximo.']
   }),
   christ('bread', {
-    de: ['Brot des Lebens', 'Jesus, stille meinen Hunger nach dir und lass mich mein Brot teilen.'],
+    de: ['das Brot des Lebens', 'Jesus, stille meinen Hunger nach dir und lass mich mein Brot teilen.', ','],
     pl: ['Chleb życia', 'Jezu, nasyć mój głód Ciebie i naucz mnie dzielić się chlebem.'],
-    en: ['Bread of Life', 'Jesus, satisfy my hunger for you and teach me to share my bread.'],
-    fr: ['Pain de vie', 'Jésus, comble ma faim de toi et apprends-moi à partager mon pain.'],
-    es: ['Pan de vida', 'Jesús, sacia mi hambre de ti y enséñame a compartir el pan.'],
-    pt: ['Pão da vida', 'Jesus, sacia a minha fome de ti e ensina-me a partilhar o pão.']
+    en: ['the Bread of Life', 'Jesus, satisfy my hunger for you and teach me to share my bread.', ','],
+    fr: ['le Pain de vie', 'Jésus, comble ma faim de toi et apprends-moi à partager mon pain.', ','],
+    es: ['el Pan de vida', 'Jesús, sacia mi hambre de ti y enséñame a compartir el pan.', ','],
+    pt: ['o Pão da vida', 'Jesus, sacia a minha fome de ti e ensina-me a partilhar o pão.', ',']
   }),
   christ('light', {
-    de: ['Licht der Welt', 'Jesus, schenke mir genug Licht für den nächsten Schritt.'],
+    de: ['das Licht der Welt', 'Jesus, schenke mir genug Licht für den nächsten Schritt.', ','],
     pl: ['Światłość świata', 'Jezu, daj mi tyle światła, ile trzeba na następny krok.'],
-    en: ['Light of the World', 'Jesus, give me enough light for the next step.'],
-    fr: ['Lumière du monde', 'Jésus, donne-moi assez de lumière pour le prochain pas.'],
-    es: ['Luz del mundo', 'Jesús, dame luz suficiente para el siguiente paso.'],
-    pt: ['Luz do mundo', 'Jesus, dá-me luz suficiente para o próximo passo.']
+    en: ['the Light of the World', 'Jesus, give me enough light for the next step.', ','],
+    fr: ['la Lumière du monde', 'Jésus, donne-moi assez de lumière pour le prochain pas.', ','],
+    es: ['la Luz del mundo', 'Jesús, dame luz suficiente para el siguiente paso.', ','],
+    pt: ['a Luz do mundo', 'Jesus, dá-me luz suficiente para o próximo passo.', ',']
   }),
   christ('teacher', {
-    de: ['Unser Lehrer', 'Jesus, lass mich ein Wort aus deiner Lehre heute in die Tat umsetzen.'],
+    de: ['unser Lehrer', 'Jesus, lass mich ein Wort aus deiner Lehre heute in die Tat umsetzen.', ','],
     pl: ['Nauczyciel', 'Jezu, pomóż mi dziś wprowadzić w życie jedno z Twoich słów.'],
-    en: ['Our Teacher', 'Jesus, help me put one thing you taught into practice today.'],
-    fr: ['Notre maître', 'Jésus, aide-moi à mettre en pratique une de tes paroles aujourd’hui.'],
-    es: ['Nuestro maestro', 'Jesús, ayúdame a poner hoy en práctica una de tus enseñanzas.'],
-    pt: ['Nosso mestre', 'Jesus, ajuda-me a pôr em prática hoje um dos teus ensinamentos.']
+    en: ['our Teacher', 'Jesus, help me put one thing you taught into practice today.', ','],
+    fr: ['notre Maître', 'Jésus, aide-moi à mettre en pratique une de tes paroles aujourd’hui.', ','],
+    es: ['nuestro Maestro', 'Jesús, ayúdame a poner hoy en práctica una de tus enseñanzas.', ','],
+    pt: ['nosso Mestre', 'Jesus, ajuda-me a pôr em prática hoje um dos teus ensinamentos.', ',']
   }),
   christ('healer', {
-    de: ['Heiland', 'Jesus, berühre in mir die Wunde, von der ich nur schwer sprechen kann.'],
+    de: ['unser Heiland', 'Jesus, berühre in mir die Wunde, von der ich nur schwer sprechen kann.', ','],
     pl: ['Uzdrowiciel', 'Jezu, dotknij we mnie rany, o której tak trudno mi mówić.'],
-    en: ['Healer', 'Jesus, touch the wound I find hard to speak about.'],
-    fr: ['Guérisseur', 'Jésus, touche en moi la blessure dont j’ai du mal à parler.'],
-    es: ['Sanador', 'Jesús, toca en mí la herida de la que me cuesta hablar.'],
-    pt: ['Aquele que cura', 'Jesus, toca em mim a ferida de que me custa falar.']
+    en: ['our Healer', 'Jesus, touch the wound I find hard to speak about.', ','],
+    fr: ['qui nous guérit', 'Jésus, touche en moi la blessure dont j’ai du mal à parler.', ','],
+    es: ['que nos sana', 'Jesús, toca en mí la herida de la que me cuesta hablar.', ','],
+    pt: ['que nos cura', 'Jesus, toca em mim a ferida de que me custa falar.', ',']
   }),
   christ('nativity', {
-    de: ['In der Krippe', 'Jesus, als Kind hast du dich uns anvertraut. Lehre uns, die Kleinsten zu schützen.'],
-    pl: ['W żłóbku', 'Jezu, jako dziecko zaufałeś ludziom. Naucz nas chronić najmniejszych.'],
-    en: ['In the manger', 'Jesus, you came to us as a child. Teach us to protect the little ones.'],
-    fr: ['Dans la crèche', 'Jésus, tu es venu enfant parmi nous. Apprends-nous à protéger les petits.'],
-    es: ['En el pesebre', 'Jesús, viniste como niño. Enséñanos a cuidar de los más pequeños.'],
-    pt: ['Na manjedoura', 'Jesus, vieste como criança. Ensina-nos a proteger os pequeninos.']
+    de: ['geboren in Betlehem', 'Jesus, als Kind hast du dich uns anvertraut. Lehre uns, die Kleinsten zu schützen.', ','],
+    pl: ['narodzony w Betlejem', 'Jezu, jako dziecko zaufałeś ludziom. Naucz nas chronić najmniejszych.'],
+    en: ['born in Bethlehem', 'Jesus, you came to us as a child. Teach us to protect the little ones.', ','],
+    fr: ['né à Bethléem', 'Jésus, tu es venu enfant parmi nous. Apprends-nous à protéger les petits.', ','],
+    es: ['nacido en Belén', 'Jesús, viniste como niño. Enséñanos a cuidar de los más pequeños.', ','],
+    pt: ['nascido em Belém', 'Jesus, vieste como criança. Ensina-nos a proteger os pequeninos.', ',']
   }),
   christ('carpenter', {
-    de: ['In Nazaret', 'Jesus, segne das Werk meiner Hände und die Menschen, denen es dient.'],
-    pl: ['W Nazarecie', 'Jezu, pobłogosław pracę moich rąk i tych, którym ona służy.'],
-    en: ['In Nazareth', 'Jesus, bless the work of my hands and the people it serves.'],
-    fr: ['À Nazareth', 'Jésus, bénis le travail de mes mains et ceux à qui il profite.'],
-    es: ['En Nazaret', 'Jesús, bendice el trabajo de mis manos y a quienes sirve.'],
-    pt: ['Em Nazaré', 'Jesus, abençoa o trabalho das minhas mãos e aqueles a quem serve.']
+    de: ['der Zimmermann aus Nazaret', 'Jesus, segne das Werk meiner Hände und die Menschen, denen es dient.', ','],
+    pl: ['Cieśla z Nazaretu', 'Jezu, pobłogosław pracę moich rąk i tych, którym ona służy.'],
+    en: ['the Carpenter of Nazareth', 'Jesus, bless the work of my hands and the people it serves.', ','],
+    fr: ['le charpentier de Nazareth', 'Jésus, bénis le travail de mes mains et ceux à qui il profite.', ','],
+    es: ['el carpintero de Nazaret', 'Jesús, bendice el trabajo de mis manos y a quienes sirve.', ','],
+    pt: ['o carpinteiro de Nazaré', 'Jesus, abençoa o trabalho das minhas mãos e aqueles a quem serve.', ',']
   }),
   christ('baptism', {
-    de: ['Am Jordan', 'Jesus, erinnere mich an die Taufe und daran, dass ich Gottes geliebtes Kind bin.'],
-    pl: ['Nad Jordanem', 'Jezu, przypomnij mi mój chrzest i to, że jestem ukochanym dzieckiem Boga.'],
-    en: ['At the Jordan', 'Jesus, remind me of my baptism and that I am God’s beloved child.'],
-    fr: ['Au Jourdain', 'Jésus, rappelle-moi mon baptême et que je suis l’enfant bien-aimé de Dieu.'],
-    es: ['En el Jordán', 'Jesús, recuérdame mi bautismo y el amor que Dios me tiene como hijo suyo.'],
-    pt: ['No Jordão', 'Jesus, recorda-me o meu batismo e o amor de Deus por mim.']
+    de: ['im Jordan getauft', 'Jesus, erinnere mich an die Taufe und daran, dass ich Gottes geliebtes Kind bin.', ','],
+    pl: ['ochrzczony w Jordanie', 'Jezu, przypomnij mi mój chrzest i to, że jestem ukochanym dzieckiem Boga.'],
+    en: ['baptized in the Jordan', 'Jesus, remind me of my baptism and that I am God’s beloved child.', ','],
+    fr: ['baptisé dans le Jourdain', 'Jésus, rappelle-moi mon baptême et que je suis l’enfant bien-aimé de Dieu.', ','],
+    es: ['bautizado en el Jordán', 'Jesús, recuérdame mi bautismo y el amor que Dios me tiene como hijo suyo.', ','],
+    pt: ['batizado no Jordão', 'Jesus, recorda-me o meu batismo e o amor de Deus por mim.', ',']
   }),
   christ('priest', {
-    de: ['Ewiger Priester', 'Jesus, trage unser Gebet vor den Vater, auch das unausgesprochene.'],
+    de: ['der ewige Hohepriester', 'Jesus, trage unser Gebet vor den Vater, auch das unausgesprochene.', ','],
     pl: ['Wieczny Kapłan', 'Jezu, zanieś Ojcu naszą modlitwę, także tę niewypowiedzianą.'],
-    en: ['Eternal Priest', 'Jesus, bring our prayers before the Father, even those we cannot voice.'],
-    fr: ['Prêtre éternel', 'Jésus, porte au Père nos prières, même celles que nous ne savons pas dire.'],
-    es: ['Sacerdote eterno', 'Jesús, lleva al Padre nuestras oraciones, incluso las que no sabemos expresar.'],
-    pt: ['Sacerdote eterno', 'Jesus, leva ao Pai as nossas orações, mesmo as que não sabemos dizer.']
+    en: ['the Eternal High Priest', 'Jesus, bring our prayers before the Father, even those we cannot voice.', ','],
+    fr: ['le Grand Prêtre éternel', 'Jésus, porte au Père nos prières, même celles que nous ne savons pas dire.', ','],
+    es: ['el Sumo y Eterno Sacerdote', 'Jesús, lleva al Padre nuestras oraciones, incluso las que no sabemos expresar.', ','],
+    pt: ['o Sumo e Eterno Sacerdote', 'Jesus, leva ao Pai as nossas orações, mesmo as que não sabemos dizer.', ',']
   }),
   christ('eucharist', {
-    de: ['Eucharistie', 'Jesus, du schenkst dich uns am Altar. Mach uns zu einer Gemeinschaft.'],
-    pl: ['Eucharystia', 'Jezu, dajesz nam siebie przy ołtarzu. Uczyń nas jedną wspólnotą.'],
-    en: ['Eucharist', 'Jesus, you give yourself to us at the altar. Make us one community.'],
-    fr: ['Eucharistie', 'Jésus, tu te donnes à nous à l’autel. Fais de nous une seule communauté.'],
-    es: ['Eucaristía', 'Jesús, te entregas en el altar. Haz de nosotros una sola comunidad.'],
-    pt: ['Eucaristia', 'Jesus, tu te dás a nós no altar. Faz de nós uma só comunidade.']
+    de: ['in der Eucharistie', 'Jesus, du schenkst dich uns am Altar. Mach uns zu einer Gemeinschaft.'],
+    pl: ['obecny w Eucharystii', 'Jezu, dajesz nam siebie przy ołtarzu. Uczyń nas jedną wspólnotą.'],
+    en: ['in the Eucharist', 'Jesus, you give yourself to us at the altar. Make us one community.'],
+    fr: ['présent dans l’Eucharistie', 'Jésus, tu te donnes à nous à l’autel. Fais de nous une seule communauté.'],
+    es: ['presente en la Eucaristía', 'Jesús, te entregas en el altar. Haz de nosotros una sola comunidad.'],
+    pt: ['presente na Eucaristia', 'Jesus, tu te dás a nós no altar. Faz de nós uma só comunidade.']
   }),
   christ('vine', {
-    de: ['Wahrer Weinstock', 'Jesus, lass mich mit dir verbunden bleiben und Frucht bringen für andere.'],
-    pl: ['Winny krzew', 'Jezu, pomóż mi trwać w Tobie i wydawać owoce dla innych.'],
-    en: ['True Vine', 'Jesus, keep me joined to you so my life bears fruit for others.'],
-    fr: ['Vraie vigne', 'Jésus, que je demeure en toi et porte du fruit pour les autres.'],
-    es: ['Vid verdadera', 'Jesús, que permanezca unido a ti y dé fruto para los demás.'],
-    pt: ['Videira verdadeira', 'Jesus, que eu permaneça em ti e dê fruto para os outros.']
+    de: ['der wahre Weinstock', 'Jesus, lass mich mit dir verbunden bleiben und Frucht bringen für andere.', ','],
+    pl: ['Prawdziwy Krzew Winny', 'Jezu, pomóż mi trwać w Tobie i wydawać owoce dla innych.'],
+    en: ['the True Vine', 'Jesus, keep me joined to you so my life bears fruit for others.', ','],
+    fr: ['la vraie Vigne', 'Jésus, que je demeure en toi et porte du fruit pour les autres.', ','],
+    es: ['la Vid verdadera', 'Jesús, que permanezca unido a ti y dé fruto para los demás.', ','],
+    pt: ['a Videira verdadeira', 'Jesus, que eu permaneça em ti e dê fruto para os outros.', ',']
   }),
   christ('comfort', {
-    de: ['Trost in der Not', 'Jesus, setz dich zu mir in meiner Trauer, bis ich wieder aufatmen kann.'],
-    pl: ['Pociecha w bólu', 'Jezu, usiądź przy mnie w smutku, aż znów odetchnę z ulgą.'],
-    en: ['Consolation', 'Jesus, sit with me in my grief until I can breathe freely again.'],
-    fr: ['Consolation', 'Jésus, reste auprès de moi dans mon deuil jusqu’à ce que je retrouve mon souffle.'],
-    es: ['Consuelo', 'Jesús, quédate conmigo en mi dolor hasta que pueda volver a respirar en paz.'],
-    pt: ['Consolo', 'Jesus, fica comigo na tristeza até que eu possa respirar em paz.']
+    de: ['unser Tröster', 'Jesus, setz dich zu mir in meiner Trauer, bis ich wieder aufatmen kann.', ','],
+    pl: ['Pocieszyciel strapionych', 'Jezu, usiądź przy mnie w smutku, aż znów odetchnę z ulgą.'],
+    en: ['our Comforter', 'Jesus, sit with me in my grief until I can breathe freely again.', ','],
+    fr: ['qui console les affligés', 'Jésus, reste auprès de moi dans mon deuil jusqu’à ce que je retrouve mon souffle.', ','],
+    es: ['que consuela al afligido', 'Jesús, quédate conmigo en mi dolor hasta que pueda volver a respirar en paz.', ','],
+    pt: ['consolador dos aflitos', 'Jesus, fica comigo na tristeza até que eu possa respirar em paz.', ',']
   }),
   christ('well', {
-    de: ['Quelle des Lebens', 'Jesus, lass aus deiner Barmherzigkeit neues Leben in mir wachsen.'],
+    de: ['die Quelle des Lebens', 'Jesus, lass aus deiner Barmherzigkeit neues Leben in mir wachsen.', ','],
     pl: ['Źródło życia', 'Jezu, niech z Twojego miłosierdzia zrodzi się we mnie nowe życie.'],
-    en: ['Fountain of Life', 'Jesus, let your mercy be the spring of new life in me.'],
-    fr: ['Source de vie', 'Jésus, que ta miséricorde soit en moi source de vie nouvelle.'],
-    es: ['Fuente de vida', 'Jesús, que tu misericordia sea en mí fuente de vida nueva.'],
-    pt: ['Fonte da vida', 'Jesus, que a tua misericórdia seja em mim fonte de vida nova.']
+    en: ['the Fountain of Life', 'Jesus, let your mercy be the spring of new life in me.', ','],
+    fr: ['la Source de vie', 'Jésus, que ta miséricorde soit en moi source de vie nouvelle.', ','],
+    es: ['la Fuente de vida', 'Jesús, que tu misericordia sea en mí fuente de vida nueva.', ','],
+    pt: ['a Fonte da vida', 'Jesus, que a tua misericórdia seja em mim fonte de vida nova.', ',']
   }),
   christ('pantocrat', {
-    de: ['Weltenherrscher', 'Christus, in deine Hände lege ich die Welt und alles, was mir Sorgen macht.'],
+    de: ['der Herr der Welt', 'Christus, in deine Hände lege ich die Welt und alles, was mir Sorgen macht.', ','],
     pl: ['Pantokrator', 'Chryste, w Twoje ręce składam świat i wszystkie moje troski.'],
-    en: ['Lord of all', 'Christ, into your hands I place the world and all that troubles me.'],
-    fr: ['Maître du monde', 'Christ, je dépose entre tes mains le monde et tout ce qui m’inquiète.'],
-    es: ['Señor del mundo', 'Cristo, pongo en tus manos el mundo y todo lo que me inquieta.'],
-    pt: ['Senhor do mundo', 'Cristo, entrego nas tuas mãos o mundo e tudo o que me inquieta.']
+    en: ['Lord of all', 'Christ, into your hands I place the world and all that troubles me.', ','],
+    fr: ['le Maître de l’univers', 'Christ, je dépose entre tes mains le monde et tout ce qui m’inquiète.', ','],
+    es: ['el Señor del universo', 'Cristo, pongo en tus manos el mundo y todo lo que me inquieta.', ','],
+    pt: ['o Senhor do Universo', 'Cristo, entrego nas tuas mãos o mundo e tudo o que me inquieta.', ',']
   })
 ];
