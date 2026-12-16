@@ -71,7 +71,7 @@ export function initSharing() {
   const dialog = get<HTMLDialogElement>('#sr-instagram-dialog');
   const native = get<HTMLButtonElement>('#sr-native');
   const send = get<HTMLButtonElement>('#ig-share');
-  const status = get('.sr-share-utils [role=status]');
+  const status = get('.sr-share-status');
   const igStatus = get('dialog [role=status]');
   const value = get<HTMLInputElement>('#sr-copy-value');
   const caption = get<HTMLTextAreaElement>('textarea');
@@ -158,10 +158,11 @@ export function initSharing() {
     section.querySelectorAll<HTMLAnchorElement>('[data-social]').forEach(a => {
       a.href=urls[a.dataset.social as keyof typeof urls];
     });
-    const preview = get<HTMLImageElement>('.sr-share-preview');
-    preview.src='wa/'+lang+'/'+card.image;
-    preview.alt=card.alt;
-    get<HTMLAnchorElement>('#sr-card-save').href=preview.src;
+    section.querySelectorAll<HTMLElement>('[data-icon-label]').forEach(node => {
+      node.title=t[node.dataset.iconLabel as keyof typeof t];
+      node.setAttribute('aria-label',node.title);
+    });
+    get<HTMLAnchorElement>('#sr-card-save').href='wa/'+lang+'/'+card.image;
     get('[data-dismiss]').setAttribute('aria-label',t.close);
     value.setAttribute('aria-label',t.copy);
     caption.setAttribute('aria-label',t.caption);

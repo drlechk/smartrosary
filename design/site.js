@@ -240,7 +240,7 @@
     const dialog = get("#sr-instagram-dialog");
     const native = get("#sr-native");
     const send = get("#ig-share");
-    const status = get(".sr-share-utils [role=status]");
+    const status = get(".sr-share-status");
     const igStatus = get("dialog [role=status]");
     const value = get("#sr-copy-value");
     const caption = get("textarea");
@@ -325,10 +325,11 @@
       section.querySelectorAll("[data-social]").forEach((a) => {
         a.href = urls[a.dataset.social];
       });
-      const preview = get(".sr-share-preview");
-      preview.src = "wa/" + lang + "/" + card.image;
-      preview.alt = card.alt;
-      get("#sr-card-save").href = preview.src;
+      section.querySelectorAll("[data-icon-label]").forEach((node) => {
+        node.title = t[node.dataset.iconLabel];
+        node.setAttribute("aria-label", node.title);
+      });
+      get("#sr-card-save").href = "wa/" + lang + "/" + card.image;
       get("[data-dismiss]").setAttribute("aria-label", t.close);
       value.setAttribute("aria-label", t.copy);
       caption.setAttribute("aria-label", t.caption);

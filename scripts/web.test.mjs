@@ -397,6 +397,14 @@ test('sharing uses localized destinations, captions and the published artwork', 
   const { shareLinks } = await featureExports('share');
   const { cards } = await featureExports('share-cards');
   const page = readFileSync('dist/index.html','utf8');
+  assert.match(page, /<section id="share"[\s\S]*?<\/section>\s*<nav class="sr-sitemap"/);
+  const icons = page.split('<div class="sr-networks">')[1].split('</div>')[0];
+  const controls = [...icons.matchAll(/<(?:a|button) ([^>]+)>(.*?)<\/(?:a|button)>/g)];
+  assert.equal(controls.length,14);
+  for (const [,attributes,body] of controls) {
+    assert.match(attributes,/aria-label="[^"]+"|data-icon-label="[^"]+"/);
+    assert.equal(body.replace(/<[^>]+>/g,''),'');
+  }
   const platforms = Array.from(page.matchAll(/data-social="(\w+)"/g),m=>m[1]);
   const languages = Array.from(page.matchAll(/<option value="([a-z]{2})"/g),m=>m[1]);
   assert.deepEqual(Object.keys(cards).sort(),languages.sort());
