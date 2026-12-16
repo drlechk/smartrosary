@@ -1802,6 +1802,24 @@
     }
     return visits;
   }
+  function withWelcome(visits) {
+    const cut = /* @__PURE__ */ new Map();
+    for (let start = visits.length - 12; start >= 0; start--) {
+      if (visits[start].position !== 0) continue;
+      const ends = [];
+      for (let end = start + 12; end <= start + 18; end++) {
+        if (end === visits.length || cut.has(end)) ends.push(end);
+      }
+      if (ends.length) cut.set(start, ends[Math.floor(Math.random() * ends.length)]);
+    }
+    const order = [];
+    for (let start = 0; start < visits.length; ) {
+      const end = cut.get(start) ?? visits.length;
+      order.push(null, ...visits.slice(start, end));
+      start = end;
+    }
+    return order;
+  }
   function element(tag, className) {
     const node = document.createElement(tag);
     node.className = className;
@@ -1845,7 +1863,7 @@
       const motif = group[index];
       const [opening, word] = heroTitle(motif, language);
       place.textContent = motif.place ?? "";
-      emphasis.textContent = word + ".";
+      emphasis.textContent = word.endsWith(".") ? word : word + ".";
       title.replaceChildren(opening + " ", emphasis);
       title.classList.toggle("sr-long", word.length >= 13);
       title.classList.toggle("sr-longest", word.length >= 18);
@@ -1894,9 +1912,10 @@
       previous = sessionStorage.getItem("sr-first-motif") ?? "";
     } catch {
     }
-    const order = itinerary(previous);
-    let index = -1;
-    let requested = -1;
+    const order = withWelcome(itinerary(previous));
+    let index = 0;
+    let requested = 0;
+    let firstMotif = true;
     let current;
     let preload;
     let timer;
@@ -1926,7 +1945,8 @@
     const schedule = () => {
       clearTimeout(timer);
       if (paused || document.hidden || !inView) return;
-      void load(order[stepIndex(requested, 1, order.length)]);
+      const upcoming = order[stepIndex(requested, 1, order.length)];
+      if (upcoming) void load(upcoming);
       timer = window.setTimeout(() => move(1, false), current ? prayerMs : introMs);
     };
     const move = async (direction, manual) => {
@@ -1934,30 +1954,39 @@
       const token = ++generation;
       requested = stepIndex(requested, direction, order.length);
       const visit = order[requested];
-      const slide = await load(visit);
+      const slide = visit ? await load(visit) : void 0;
       if (token !== generation) return;
       if (!manual && (paused || document.hidden || !inView)) {
         requested = index;
         return;
       }
-      if (slide) {
+      if (!visit || slide) {
         index = requested;
-        slide.show(visit.position, language);
-        if (slide !== current) {
-          const outgoing = current?.panel;
-          (outgoing ?? original).classList.add("sr-away");
-          outgoing?.setAttribute("aria-hidden", "true");
-          if (!current) {
+        if (visit && slide) {
+          slide.show(visit.position, language);
+          if (firstMotif) {
+            firstMotif = false;
             try {
               sessionStorage.setItem("sr-first-motif", visit.group[visit.position].id);
             } catch {
             }
           }
-          hero.append(slide.panel);
+        }
+        if (slide !== current) {
+          const outgoing = current?.panel;
+          (outgoing ?? original).classList.add("sr-away");
+          outgoing?.setAttribute("aria-hidden", "true");
+          if (slide) {
+            preload = void 0;
+            hero.append(slide.panel);
+          } else {
+            original.classList.remove("sr-away");
+            original.classList.add("sr-return");
+          }
           current = slide;
           if (outgoing) window.setTimeout(() => outgoing.remove(), 1e3);
         }
-        if (manual) status.textContent = slide.panel.querySelector(".sr-copy").innerText;
+        if (manual) status.textContent = (slide?.panel ?? original).querySelector(".sr-copy").innerText;
       }
       schedule();
     };

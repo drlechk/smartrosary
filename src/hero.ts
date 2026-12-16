@@ -36,6 +36,27 @@ export function itinerary(previous = '') {
   return visits;
 }
 
+// A null stop reuses the original welcome panel. Work backwards so the
+// last stretch before the loop restarts also has room for 12–18 images.
+export function withWelcome(visits: Visit[]) {
+  const cut = new Map<number, number>();
+  for (let start = visits.length - 12; start >= 0; start--) {
+    if (visits[start]!.position !== 0) continue;
+    const ends: number[] = [];
+    for (let end = start + 12; end <= start + 18; end++) {
+      if (end === visits.length || cut.has(end)) ends.push(end);
+    }
+    if (ends.length) cut.set(start, ends[Math.floor(Math.random() * ends.length)]!);
+  }
+  const order: (Visit | null)[] = [];
+  for (let start = 0; start < visits.length;) {
+    const end = cut.get(start) ?? visits.length;
+    order.push(null, ...visits.slice(start, end));
+    start = end;
+  }
+  return order;
+}
+
 function element(tag: string, className: string) {
   const node = document.createElement(tag);
   node.className = className;
@@ -80,7 +101,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
     const motif = group[index]!;
     const [opening, word] = heroTitle(motif, language);
     place.textContent = motif.place ?? '';
-    emphasis.textContent = word + '.';
+    emphasis.textContent = word.endsWith('.') ? word : word + '.';
     title.replaceChildren(opening + ' ', emphasis);
     title.classList.toggle('sr-long', word.length >= 13);
     title.classList.toggle('sr-longest', word.length >= 18);
@@ -109,7 +130,6 @@ export const controlLabels = {
   pt: ['Apresentação','Imagem anterior','Pausar a apresentação','Reproduzir a apresentação','Próxima imagem']
 } as const satisfies Record<Language, readonly string[]>;
 
-// The welcome logo precedes the circular list and is not part of the shuffle.
 export function stepIndex(index: number, direction: -1 | 1, total: number) {
   if (index < 0) return direction === 1 ? 0 : total - 1;
   return (index + direction + total) % total;
@@ -131,9 +151,10 @@ export function initHero() {
   let previous = '';
   try { previous = sessionStorage.getItem('sr-first-motif') ?? ''; } catch { /* Optional. */ }
   // Keep the shuffle stable while the page is open so Back always retraces Forward.
-  const order = itinerary(previous);
-  let index = -1;
-  let requested = -1;
+  const order = withWelcome(itinerary(previous));
+  let index = 0;
+  let requested = 0;
+  let firstMotif = true;
   let current: Awaited<ReturnType<typeof prepare>> | undefined;
   let preload: {group: Motif[], ready: Promise<typeof current>} | undefined;
   let timer: number | undefined;
@@ -166,7 +187,8 @@ export function initHero() {
   const schedule = () => {
     clearTimeout(timer);
     if (paused || document.hidden || !inView) return;
-    void load(order[stepIndex(requested, 1, order.length)]!);
+    const upcoming = order[stepIndex(requested, 1, order.length)];
+    if (upcoming) void load(upcoming);
     timer = window.setTimeout(() => move(1, false), current ? prayerMs : introMs);
   };
 
@@ -174,28 +196,39 @@ export function initHero() {
     clearTimeout(timer);
     const token = ++generation;
     requested = stepIndex(requested, direction, order.length);
-    const visit = order[requested]!;
-    const slide = await load(visit);
+    const visit = order[requested];
+    const slide = visit ? await load(visit) : undefined;
     if (token !== generation) return;
     if (!manual && (paused || document.hidden || !inView)) {
       requested = index;
       return;
     }
-    if (slide) {
+    if (!visit || slide) {
       index = requested;
-      slide.show(visit.position, language);
+      if (visit && slide) {
+        slide.show(visit.position, language);
+        if (firstMotif) {
+          firstMotif = false;
+          try { sessionStorage.setItem('sr-first-motif', visit.group[visit.position]!.id); } catch { /* Optional. */ }
+        }
+      }
       if (slide !== current) {
         const outgoing = current?.panel;
         (outgoing ?? original).classList.add('sr-away');
         outgoing?.setAttribute('aria-hidden', 'true');
-        if (!current) {
-          try { sessionStorage.setItem('sr-first-motif', visit.group[visit.position]!.id); } catch { /* Optional. */ }
+        if (slide) {
+          // A mounted panel may still be fading out when Back is pressed.
+          // Never reuse it as a preload, since its removal is already scheduled.
+          preload = undefined;
+          hero.append(slide.panel);
+        } else {
+          original.classList.remove('sr-away');
+          original.classList.add('sr-return');
         }
-        hero.append(slide.panel);
         current = slide;
         if (outgoing) window.setTimeout(() => outgoing.remove(), 1000);
       }
-      if (manual) status.textContent = slide.panel.querySelector<HTMLElement>('.sr-copy')!.innerText;
+      if (manual) status.textContent = (slide?.panel ?? original).querySelector<HTMLElement>('.sr-copy')!.innerText;
     }
     schedule();
   };

@@ -81,12 +81,12 @@ a{text-decoration:none;color:inherit}
 .sr-windows [data-slot="right"] img{width:144%;right:-11%}
 @keyframes sr-fade-in{from{opacity:0}to{opacity:1}}
 @keyframes sr-fade-out{from{opacity:1}to{opacity:0}}
-.sr-slide:not(.sr-away)>*{animation:sr-fade-in 1s ease both}
-.sr-slide:not(.sr-away)>.sr-copy{animation-duration:.65s;animation-delay:.45s}
+:is(.sr-slide,.sr-return):not(.sr-away)>*{animation:sr-fade-in 1s ease both}
+:is(.sr-slide,.sr-return):not(.sr-away)>.sr-copy{animation-duration:.65s;animation-delay:.45s}
 .sr-hero .sr-away>*{animation:sr-fade-out .88s ease both}
 .sr-hero .sr-away>.sr-copy{animation-duration:.48s}
 @media(prefers-reduced-motion:reduce){
-  .sr-hero .sr-slide:not(.sr-away)>*,.sr-hero .sr-away>*{animation:none}
+  .sr-hero :is(.sr-slide,.sr-return):not(.sr-away)>*,.sr-hero .sr-away>*{animation:none}
   .sr-hero .sr-away{opacity:0}
   .sr-hero .sr-portrait,.sr-hero .sr-portrait img{transition:none}
 }

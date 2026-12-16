@@ -464,6 +464,26 @@ test('shuffled rounds cover every painted motif once and alternate categories',a
   }
 });
 
+test('welcome returns between complete groups without skipping portraits or shortening the final stretch',async()=>{
+  const {itinerary,withWelcome,stepIndex}=await featureExports('hero');
+  for(let trial=0;trial<40;trial++){
+    const visits=itinerary();
+    const order=withWelcome(visits);
+    assert.equal(order[0],null);
+    assert.deepEqual(order.filter(Boolean), visits);
+    let length=0;
+    for(let i=1;i<=order.length;i++){
+      const current=i%order.length;
+      if(order[current]){length++;continue;}
+      assert.ok(length>=12 && length<=18);
+      length=0;
+      const next=stepIndex(current,1,order.length);
+      assert.equal(order[next].position,0);
+      assert.equal(stepIndex(next,-1,order.length),current);
+    }
+  }
+});
+
 test('sharing uses localized destinations, captions and the published artwork', async () => {
   const { shareLinks } = await featureExports('share');
   const { cards } = await featureExports('share-cards');
