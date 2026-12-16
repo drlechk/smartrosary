@@ -42,7 +42,7 @@ const copy = {
     mission: 'Wenn du mit Smart Rosary auch nur ein einziges Gebet mehr sprichst, haben wir unser Ziel erreicht.',
     title: 'Du besorgst die Hardware. Wir liefern die Software.',
     project: 'Smart Rosary ist kostenlos und in wenigen Schritten installiert. Das Projekt ist nicht kommerziell. Wir verkaufen keine Hardware.',
-    independence: 'Wir sind in keiner Weise mit Waveshare verbunden. Für Smart Rosary nutzen wir dieses universell einsetzbare Entwicklungsboard, weil du es selbst programmieren kannst.',
+    independence: 'Wir verkaufen dieses Gerät nicht und sind mit Waveshare in keiner Weise verbunden. Wir nutzen es für Smart Rosary, weil es frei programmierbar ist. Waveshare sitzt in Shenzhen (China). Bei Direktbestellung im Waveshare-Shop kann der Versand aus China erfolgen.',
     assembly: 'Akku einbauen · Waveshare-Video',
     battery: 'Wähle bei Waveshare unbedingt die Variante mit Gehäuse (1.8-EN) und Akku.',
     ready: 'Prüfe auf der Rückseite, ob du Version V2 hast. Schließe das Gerät per USB an und wähle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.',
@@ -94,7 +94,7 @@ const copy = {
     mission: 'If Smart Rosary helps you say even one more prayer, we’ve reached our goal.',
     title: 'You bring the hardware. We provide the software.',
     project: 'Smart Rosary is free and takes just a few steps to install. This is a non-commercial project. We do not sell hardware.',
-    independence: 'We have no affiliation with Waveshare. We chose this general-purpose development board for Smart Rosary because you can program it yourself.',
+    independence: 'We do not sell this device and have no affiliation with Waveshare. We use it for Smart Rosary because you can program it yourself. Waveshare is based in Shenzhen, China. Orders placed directly with Waveshare may ship from China.',
     assembly: 'Install the battery · Waveshare video',
     battery: 'When ordering from Waveshare, be sure to choose the version with a case (1.8-EN) and battery.',
     ready: 'Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.',
@@ -146,7 +146,7 @@ const copy = {
     mission: 'Jeśli dzięki Smart Rosary pomodlisz się choć raz więcej, osiągnęliśmy nasz cel.',
     title: 'Ty wybierasz sprzęt. My dostarczamy oprogramowanie.',
     project: 'Smart Rosary jest bezpłatny, a instalacja zajmuje tylko kilka kroków. Projekt jest niekomercyjny. Nie sprzedajemy sprzętu.',
-    independence: 'Nie jesteśmy w żaden sposób powiązani z firmą Waveshare. Do projektu Smart Rosary wybraliśmy tę uniwersalną płytkę rozwojową, ponieważ możesz ją samodzielnie zaprogramować.',
+    independence: 'Nie sprzedajemy tego urządzenia i nie jesteśmy w żaden sposób powiązani z firmą Waveshare. Używamy go w projekcie Smart Rosary, ponieważ można je swobodnie programować. Waveshare ma siedzibę w Shenzhen w Chinach. Zamówienia ze sklepu producenta mogą być wysyłane z Chin.',
     assembly: 'Montaż akumulatora · Film Waveshare',
     battery: 'W sklepie Waveshare koniecznie wybierz wersję z obudową (1.8-EN) i akumulatorem.',
     ready: 'Sprawdź oznaczenie V2 z tyłu urządzenia, podłącz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.',
@@ -198,7 +198,7 @@ const copy = {
     mission: 'Si Smart Rosary vous aide à dire ne serait-ce qu’une prière de plus, nous avons atteint notre but.',
     title: 'Vous choisissez le matériel. Nous fournissons le logiciel.',
     project: 'Smart Rosary est gratuit et s’installe en quelques étapes. Ce projet est non commercial. Nous ne vendons pas de matériel.',
-    independence: 'Nous n’avons aucun lien avec Waveshare. Nous avons choisi cette carte de développement polyvalente pour Smart Rosary parce que vous pouvez la programmer vous-même.',
+    independence: 'Nous ne vendons pas cet appareil et n’avons aucun lien avec Waveshare. Nous l’utilisons pour Smart Rosary parce que vous pouvez le programmer librement. Waveshare a son siège à Shenzhen, en Chine. Les commandes passées directement chez Waveshare peuvent être expédiées depuis la Chine.',
     assembly: 'Installer la batterie · Vidéo Waveshare',
     battery: 'Chez Waveshare, choisissez bien la version avec boîtier (1.8-EN) et batterie.',
     ready: 'Vérifiez la mention V2 au dos, branchez l’appareil en USB et sélectionnez le modèle 1,8 pouce en mode portrait ou paysage dans l’installateur web.',
@@ -250,7 +250,7 @@ const copy = {
     mission: 'Si Smart Rosary te ayuda a rezar aunque sea una oración más, habremos cumplido nuestro propósito.',
     title: 'Tú consigues el dispositivo. Nosotros ponemos el software.',
     project: 'Smart Rosary es gratuito y se instala en pocos pasos. Es un proyecto sin fines comerciales. No vendemos dispositivos.',
-    independence: 'No tenemos ningún vínculo con Waveshare. Elegimos esta placa de desarrollo de uso general para Smart Rosary porque puedes programarla por tu cuenta.',
+    independence: 'No vendemos este dispositivo ni tenemos ningún vínculo con Waveshare. Lo usamos para Smart Rosary porque puedes programarlo libremente. Waveshare tiene su sede en Shenzhen, China. Los pedidos realizados directamente en su tienda pueden enviarse desde China.',
     assembly: 'Instalar la batería · Vídeo de Waveshare',
     battery: 'Al comprar en Waveshare, asegúrate de elegir la versión con carcasa (1.8-EN) y batería.',
     ready: 'Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientación vertical u horizontal en el instalador web.',
@@ -302,7 +302,7 @@ const copy = {
     mission: 'Se o Smart Rosary ajudar a rezar nem que seja mais uma oração, já alcançámos o nosso objetivo.',
     title: 'Escolha o equipamento. Nós fornecemos o software.',
     project: 'O Smart Rosary é gratuito e instala-se em poucos passos. O projeto não tem fins comerciais. Não vendemos equipamentos.',
-    independence: 'Não temos qualquer ligação à Waveshare. Escolhemos esta placa de desenvolvimento de uso geral para o Smart Rosary porque pode programá-la por sua conta.',
+    independence: 'Não vendemos este dispositivo e não temos qualquer ligação à Waveshare. Utilizamo-lo no projeto Smart Rosary porque pode programá-lo livremente. A Waveshare tem sede em Shenzhen, na China. As encomendas feitas diretamente na loja da Waveshare podem ser enviadas da China.',
     assembly: 'Instalar a bateria · Vídeo da Waveshare',
     battery: 'Ao encomendar na Waveshare, certifique-se de que escolhe a versão com caixa (1.8-EN) e bateria.',
     ready: 'Confirme a indicação V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.',
@@ -343,7 +343,6 @@ export function hardware(locale: Locale) {
   const shop = document.querySelector<HTMLAnchorElement>('[data-hardware="details"]');
   const installer = document.querySelector<HTMLAnchorElement>('[data-hardware="flash"]');
   if (dialog?.showModal && shop && installer) {
-    const battery = document.querySelector('#waveshare-battery')!;
     const video = document.querySelector<HTMLAnchorElement>('.sr-hardware [data-hardware="assembly"]')!;
     const close = dialog.querySelector('button')!;
     const proceed = dialog.querySelector<HTMLAnchorElement>('[data-hardware="purchaseShop"]')!;
@@ -353,10 +352,6 @@ export function hardware(locale: Locale) {
     shop.setAttribute('aria-haspopup', 'dialog');
     shop.onclick = event => {
       event.preventDefault();
-      // Reuse the current translation and the shop's exact option text.
-      dialog.querySelector('#purchase-battery')!.replaceChildren(
-        ...Array.from(battery.children, child => child.cloneNode(true))
-      );
       dialog.querySelector<HTMLAnchorElement>('[data-hardware="assembly"]')!.href = video.href;
       proceed.href = shop.href;
       install.href = installer.href;

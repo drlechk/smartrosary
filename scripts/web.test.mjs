@@ -128,7 +128,7 @@ test('the gallery ships every localised light and dark App view', () => {
   }
 });
 
-test('the Waveshare link points readers to the exact battery option in the shop', () => {
+test('only the Waveshare dialog shows the battery option, both views explain our independence', () => {
   const page = readFileSync('dist/index.html','utf8');
   assert.match(page, /<h3>Waveshare [^<]+<\/h3>\s*<p data-hardware="independence">[^<]+Waveshare[^<]+<\/p>/);
   const dialog = page.match(/<dialog id="sr-purchase"[\s\S]*?<\/dialog>/)[0];
@@ -137,10 +137,11 @@ test('the Waveshare link points readers to the exact battery option in the shop'
   for (const shop of ['details', 'purchaseShop']) {
     assert.match(page, new RegExp('data-hardware="'+shop+'"[^>]*>[^<]*</a>\\s*<a data-hardware="assembly"'));
   }
-  const note = page.match(/id="waveshare-battery"[\s\S]*?<\/span>/)[0];
-  assert.ok(note.includes('data-hardware="battery"'));
-  assert.ok(note.includes('lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b>'));
-  assert.match(page, /<a [^>]*aria-describedby="waveshare-battery"[^>]*href="https:\/\/www\.waveshare\.com\//);
+  assert.doesNotMatch(page.replace(dialog,''), /waveshare-battery|data-hardware="battery"|Lithium battery/);
+  assert.ok(dialog.includes('data-hardware="battery"'));
+  assert.ok(dialog.includes('lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b>'));
+  assert.ok(dialog.includes('data-hardware="independence"'));
+  assert.match(page, /data-hardware="details" href="https:\/\/www\.waveshare\.com\//);
 });
 
 test('hardware and contribution links work without a browser gate', () => {
@@ -215,7 +216,10 @@ test('each website language supplies localized highlights, motto, mission and ca
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
     for (const node of nodes) {
       assert.ok(node.textContent.trim());
-      if (node.dataset.hardware === 'independence') assert.ok(node.textContent.includes('Waveshare'));
+      if (node.dataset.hardware === 'independence') {
+        assert.match(node.textContent, /Waveshare.*Shenzhen.*Chin/);
+        assert.match(node.textContent, /verkaufen dieses Gerät nicht|do not sell|nie sprzedajemy|ne vendons pas|no vendemos|não vendemos/i);
+      }
       if (node.dataset.hardware === 'battery') assert.ok(node.textContent.includes('1.8-EN'));
       if (node.dataset.hardware === 'ready') assert.ok(node.textContent.includes('V2'));
       if (node.dataset.hardware === 'maleVoice' && ['es','pt'].includes(lang)) {

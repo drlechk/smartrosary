@@ -3078,7 +3078,7 @@
       mission: "Wenn du mit Smart Rosary auch nur ein einziges Gebet mehr sprichst, haben wir unser Ziel erreicht.",
       title: "Du besorgst die Hardware. Wir liefern die Software.",
       project: "Smart Rosary ist kostenlos und in wenigen Schritten installiert. Das Projekt ist nicht kommerziell. Wir verkaufen keine Hardware.",
-      independence: "Wir sind in keiner Weise mit Waveshare verbunden. F\xFCr Smart Rosary nutzen wir dieses universell einsetzbare Entwicklungsboard, weil du es selbst programmieren kannst.",
+      independence: "Wir verkaufen dieses Ger\xE4t nicht und sind mit Waveshare in keiner Weise verbunden. Wir nutzen es f\xFCr Smart Rosary, weil es frei programmierbar ist. Waveshare sitzt in Shenzhen (China). Bei Direktbestellung im Waveshare-Shop kann der Versand aus China erfolgen.",
       assembly: "Akku einbauen \xB7 Waveshare-Video",
       battery: "W\xE4hle bei Waveshare unbedingt die Variante mit Geh\xE4use (1.8-EN) und Akku.",
       ready: "Pr\xFCfe auf der R\xFCckseite, ob du Version V2 hast. Schlie\xDFe das Ger\xE4t per USB an und w\xE4hle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.",
@@ -3132,7 +3132,7 @@
       mission: "If Smart Rosary helps you say even one more prayer, we\u2019ve reached our goal.",
       title: "You bring the hardware. We provide the software.",
       project: "Smart Rosary is free and takes just a few steps to install. This is a non-commercial project. We do not sell hardware.",
-      independence: "We have no affiliation with Waveshare. We chose this general-purpose development board for Smart Rosary because you can program it yourself.",
+      independence: "We do not sell this device and have no affiliation with Waveshare. We use it for Smart Rosary because you can program it yourself. Waveshare is based in Shenzhen, China. Orders placed directly with Waveshare may ship from China.",
       assembly: "Install the battery \xB7 Waveshare video",
       battery: "When ordering from Waveshare, be sure to choose the version with a case (1.8-EN) and battery.",
       ready: "Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.",
@@ -3186,7 +3186,7 @@
       mission: "Je\u015Bli dzi\u0119ki Smart Rosary pomodlisz si\u0119 cho\u0107 raz wi\u0119cej, osi\u0105gn\u0119li\u015Bmy nasz cel.",
       title: "Ty wybierasz sprz\u0119t. My dostarczamy oprogramowanie.",
       project: "Smart Rosary jest bezp\u0142atny, a instalacja zajmuje tylko kilka krok\xF3w. Projekt jest niekomercyjny. Nie sprzedajemy sprz\u0119tu.",
-      independence: "Nie jeste\u015Bmy w \u017Caden spos\xF3b powi\u0105zani z firm\u0105 Waveshare. Do projektu Smart Rosary wybrali\u015Bmy t\u0119 uniwersaln\u0105 p\u0142ytk\u0119 rozwojow\u0105, poniewa\u017C mo\u017Cesz j\u0105 samodzielnie zaprogramowa\u0107.",
+      independence: "Nie sprzedajemy tego urz\u0105dzenia i nie jeste\u015Bmy w \u017Caden spos\xF3b powi\u0105zani z firm\u0105 Waveshare. U\u017Cywamy go w projekcie Smart Rosary, poniewa\u017C mo\u017Cna je swobodnie programowa\u0107. Waveshare ma siedzib\u0119 w Shenzhen w Chinach. Zam\xF3wienia ze sklepu producenta mog\u0105 by\u0107 wysy\u0142ane z Chin.",
       assembly: "Monta\u017C akumulatora \xB7 Film Waveshare",
       battery: "W sklepie Waveshare koniecznie wybierz wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem.",
       ready: "Sprawd\u017A oznaczenie V2 z ty\u0142u urz\u0105dzenia, pod\u0142\u0105cz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.",
@@ -3240,7 +3240,7 @@
       mission: "Si Smart Rosary vous aide \xE0 dire ne serait-ce qu\u2019une pri\xE8re de plus, nous avons atteint notre but.",
       title: "Vous choisissez le mat\xE9riel. Nous fournissons le logiciel.",
       project: "Smart Rosary est gratuit et s\u2019installe en quelques \xE9tapes. Ce projet est non commercial. Nous ne vendons pas de mat\xE9riel.",
-      independence: "Nous n\u2019avons aucun lien avec Waveshare. Nous avons choisi cette carte de d\xE9veloppement polyvalente pour Smart Rosary parce que vous pouvez la programmer vous-m\xEAme.",
+      independence: "Nous ne vendons pas cet appareil et n\u2019avons aucun lien avec Waveshare. Nous l\u2019utilisons pour Smart Rosary parce que vous pouvez le programmer librement. Waveshare a son si\xE8ge \xE0 Shenzhen, en Chine. Les commandes pass\xE9es directement chez Waveshare peuvent \xEAtre exp\xE9di\xE9es depuis la Chine.",
       assembly: "Installer la batterie \xB7 Vid\xE9o Waveshare",
       battery: "Chez Waveshare, choisissez bien la version avec bo\xEEtier (1.8-EN) et batterie.",
       ready: "V\xE9rifiez la mention V2 au dos, branchez l\u2019appareil en USB et s\xE9lectionnez le mod\xE8le 1,8 pouce en mode portrait ou paysage dans l\u2019installateur web.",
@@ -3294,7 +3294,7 @@
       mission: "Si Smart Rosary te ayuda a rezar aunque sea una oraci\xF3n m\xE1s, habremos cumplido nuestro prop\xF3sito.",
       title: "T\xFA consigues el dispositivo. Nosotros ponemos el software.",
       project: "Smart Rosary es gratuito y se instala en pocos pasos. Es un proyecto sin fines comerciales. No vendemos dispositivos.",
-      independence: "No tenemos ning\xFAn v\xEDnculo con Waveshare. Elegimos esta placa de desarrollo de uso general para Smart Rosary porque puedes programarla por tu cuenta.",
+      independence: "No vendemos este dispositivo ni tenemos ning\xFAn v\xEDnculo con Waveshare. Lo usamos para Smart Rosary porque puedes programarlo libremente. Waveshare tiene su sede en Shenzhen, China. Los pedidos realizados directamente en su tienda pueden enviarse desde China.",
       assembly: "Instalar la bater\xEDa \xB7 V\xEDdeo de Waveshare",
       battery: "Al comprar en Waveshare, aseg\xFArate de elegir la versi\xF3n con carcasa (1.8-EN) y bater\xEDa.",
       ready: "Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientaci\xF3n vertical u horizontal en el instalador web.",
@@ -3348,7 +3348,7 @@
       mission: "Se o Smart Rosary ajudar a rezar nem que seja mais uma ora\xE7\xE3o, j\xE1 alcan\xE7\xE1mos o nosso objetivo.",
       title: "Escolha o equipamento. N\xF3s fornecemos o software.",
       project: "O Smart Rosary \xE9 gratuito e instala-se em poucos passos. O projeto n\xE3o tem fins comerciais. N\xE3o vendemos equipamentos.",
-      independence: "N\xE3o temos qualquer liga\xE7\xE3o \xE0 Waveshare. Escolhemos esta placa de desenvolvimento de uso geral para o Smart Rosary porque pode program\xE1-la por sua conta.",
+      independence: "N\xE3o vendemos este dispositivo e n\xE3o temos qualquer liga\xE7\xE3o \xE0 Waveshare. Utilizamo-lo no projeto Smart Rosary porque pode program\xE1-lo livremente. A Waveshare tem sede em Shenzhen, na China. As encomendas feitas diretamente na loja da Waveshare podem ser enviadas da China.",
       assembly: "Instalar a bateria \xB7 V\xEDdeo da Waveshare",
       battery: "Ao encomendar na Waveshare, certifique-se de que escolhe a vers\xE3o com caixa (1.8-EN) e bateria.",
       ready: "Confirme a indica\xE7\xE3o V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.",
@@ -3389,7 +3389,6 @@
     const shop = document.querySelector('[data-hardware="details"]');
     const installer2 = document.querySelector('[data-hardware="flash"]');
     if (dialog?.showModal && shop && installer2) {
-      const battery = document.querySelector("#waveshare-battery");
       const video = document.querySelector('.sr-hardware [data-hardware="assembly"]');
       const close = dialog.querySelector("button");
       const proceed = dialog.querySelector('[data-hardware="purchaseShop"]');
@@ -3399,9 +3398,6 @@
       shop.setAttribute("aria-haspopup", "dialog");
       shop.onclick = (event) => {
         event.preventDefault();
-        dialog.querySelector("#purchase-battery").replaceChildren(
-          ...Array.from(battery.children, (child) => child.cloneNode(true))
-        );
         dialog.querySelector('[data-hardware="assembly"]').href = video.href;
         proceed.href = shop.href;
         install.href = installer2.href;

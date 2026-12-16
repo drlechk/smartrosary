@@ -140,20 +140,10 @@
         <h2 id="hardware-title" data-hardware="title">Tú consigues el dispositivo. Nosotros ponemos el software.</h2>
         <p data-hardware="project">Smart Rosary es gratuito y se instala en pocos pasos. Es un proyecto sin fines comerciales. No vendemos dispositivos.</p>
         <h3>Waveshare ESP32-S3-Touch-AMOLED-1.8 · V2</h3>
-        <p data-hardware="independence">No tenemos ningún vínculo con Waveshare. Elegimos esta placa de desarrollo de uso general para Smart Rosary porque puedes programarla por tu cuenta.</p>
-        <div class="sr-battery-note" id="waveshare-battery" role="note">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <rect x="1" y="6" width="18" height="12" rx="3"></rect>
-            <path d="M22 10v4M5 10v4m4-4v4m4-4v4"></path>
-          </svg>
-          <div>
-            <strong data-hardware="battery">Al comprar en Waveshare, asegúrate de elegir la versión con carcasa (1.8-EN) y batería.</strong>
-            <span lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b></span>
-          </div>
-        </div>
+        <p data-hardware="independence">No vendemos este dispositivo ni tenemos ningún vínculo con Waveshare. Lo usamos para Smart Rosary porque puedes programarlo libremente. Waveshare tiene su sede en Shenzhen, China. Los pedidos realizados directamente en su tienda pueden enviarse desde China.</p>
         <div class="sr-hardware-links">
           <div class="sr-shop-links">
-            <a data-hardware="details" aria-describedby="waveshare-battery" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer">Ver dispositivo en Waveshare</a>
+            <a data-hardware="details" href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-1.8.htm" target="_blank" rel="noopener noreferrer">Ver dispositivo en Waveshare</a>
             <a data-hardware="assembly" href="https://www.youtube.com/watch?v=QyjqcGFo9sU" target="_blank" rel="noopener noreferrer">Instalar la batería · Vídeo de Waveshare</a>
           </div>
           <a data-hardware="flash" href="https://drlechk.github.io/smartrosary-web-installer/?device=esp32-s3-touch-amoled-1-8-portrait#installation">Instalar firmware</a>
@@ -162,15 +152,25 @@
         <p data-hardware="custom">La mayoría de los demás modelos usan electrónica a medida y necesitan una carcasa impresa en 3D. Publicaremos los archivos de impresión poco a poco.</p>
       </div>
     </section>
-    <dialog id="sr-purchase" class="sr-gallery" aria-labelledby="purchase-title" aria-describedby="purchase-demo purchase-usb purchase-battery">
+    <dialog id="sr-purchase" class="sr-gallery" aria-labelledby="purchase-title" aria-describedby="purchase-independence purchase-demo purchase-usb purchase-battery">
       <div class="sr-pop-head">
         <img src="favicon.svg" alt="" width="50" height="50">
         <button type="button" aria-label="Zamknij" autofocus="">×</button>
       </div>
       <h2 id="purchase-title" data-hardware="purchaseTitle">Instala Smart Rosary antes de rezar</h2>
+      <p id="purchase-independence" data-hardware="independence">No vendemos este dispositivo ni tenemos ningún vínculo con Waveshare. Lo usamos para Smart Rosary porque puedes programarlo libremente. Waveshare tiene su sede en Shenzhen, China. Los pedidos realizados directamente en su tienda pueden enviarse desde China.</p>
       <p id="purchase-demo" data-hardware="purchaseDemo">Waveshare entrega el dispositivo con una demostración de sus funciones. Todavía no permite rezar el rosario.</p>
       <p id="purchase-usb" data-hardware="purchaseUsb">Cuando lo recibas, conéctalo al ordenador con un cable USB-C de datos. A continuación, instala el software de Smart Rosary con el instalador web.</p>
-      <div id="purchase-battery" class="sr-battery-note" role="note"></div>
+      <div id="purchase-battery" class="sr-battery-note" role="note">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <rect x="1" y="6" width="18" height="12" rx="3"></rect>
+          <path d="M22 10v4M5 10v4m4-4v4m4-4v4"></path>
+        </svg>
+        <div>
+          <strong data-hardware="battery">Al comprar en Waveshare, asegúrate de elegir la versión con carcasa (1.8-EN) y batería.</strong>
+          <span lang="en">3.7V MX1.25 Lithium battery <b>→ Included</b></span>
+        </div>
+      </div>
       <div class="sr-purchase-actions">
         <div class="sr-shop-links">
           <a data-hardware="purchaseShop" aria-describedby="purchase-battery" target="_blank" rel="noopener noreferrer">Ir a Waveshare</a>
