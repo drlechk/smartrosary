@@ -76,6 +76,12 @@ When publishing a new Android APK, update `downloads/`, `app-changelog.js`, and 
 
 Check `index.html`, `app.html`, and `privacy.html` in a browser after changes. Run the automated checks described under Web release.
 
+## Search and translations
+
+Run `npm run compile` after editing the three original HTML pages, translation sources or APK metadata. Commit the regenerated language pages and sitemap together. The original addresses still accept `?lang=` and act as the default destinations. Each translated page has a stable address, rendered text, a canonical link and reciprocal language links. The landing page uses the hand photo as its preferred preview. The app uses the localized statistics screen. Keep the WhatsApp redirects out of the sitemap.
+
+The [host sitemap](https://drlechk.github.io/sitemap.xml) covers the related projects as well. If the set of URLs or images changes, run `node build-sitemap.mjs` in the drlechk.github.io repository after deployment and publish the updated sitemap there.
+
 ## Web release
 
 Use Node.js 22 or newer and npm. The build includes the current versioned APK and its latest alias. Older downloads remain in the repository. Branch-based GitHub Pages also keeps the previous version for cached links. On release, add the next retired APK to the exclusions in `_config.yml`. Keep the versioned download, fallback HTML metadata and cache key in `app.html` in sync with `app-changelog.js`. Include translations for all six languages. The release tests verify both APK digests and the current changelog.

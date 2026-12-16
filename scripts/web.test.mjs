@@ -635,3 +635,44 @@ test('every Marian caption includes a localized country and other prayers keep t
   assert.equal(caption('lourdes','pt'),'Lourdes · França');
   assert.match(caption('medjugorje','en'),/^Međugorje · Bosnia (and|&) Herzegovina$/);
 });
+
+test('search pages are localized before JavaScript, point back to each other and use existing images', async () => {
+  const {JSDOM} = await import('jsdom');
+  const root = 'https://drlechk.github.io/smartrosary/';
+  const xml = readFileSync('dist/sitemap.xml','utf8');
+  const languages = ['de','en','es','fr','pl','pt'];
+  const locations = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
+  assert.equal(locations.length,21);
+  assert.equal(new Set(locations).size,21);
+  for (const [,uri] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
+    assert.ok(uri.startsWith(root+'design/') && existsSync('dist/'+uri.slice(root.length)),uri);
+  }
+  for (const prefix of ['', 'app-', 'privacy-']) {
+    const fallback = root+(prefix ? prefix.slice(0,-1)+'.html' : '');
+    const headings = new Set();
+    for (const lang of languages) {
+      const file = prefix+lang+'.html';
+      assert.ok(locations.includes(root+file));
+      const dom = new JSDOM(readFileSync('dist/'+file,'utf8'));
+      const doc = dom.window.document;
+      const meta = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);
+      assert.equal(meta.inLanguage,lang);
+      assert.equal(doc.documentElement.lang,lang);
+      assert.equal(doc.querySelector('#lang').value,lang);
+      assert.equal(meta.name,doc.title);
+      assert.equal(meta.url,root+file);
+      assert.equal(doc.querySelector('link[rel=canonical]').href,meta.url);
+      assert.equal(doc.querySelector('link[hreflang=x-default]').href,fallback);
+      for (const code of languages) assert.equal(doc.querySelector('link[hreflang='+code+']').href,root+prefix+code+'.html');
+      assert.ok(doc.querySelector('meta[name=robots]').content.includes('max-image-preview:large'));
+      headings.add(doc.querySelector('[data-product="0"],.lead,#privacy-content h1').textContent);
+      if (prefix !== 'privacy-') {
+        assert.equal(meta.primaryImageOfPage.url,doc.querySelector('meta[property="og:image"]').content);
+        assert.equal(meta.image,root+'design/'+(prefix ? 'companion/'+lang+'-light-statistics.webp' : 'smartrosary-hand-pl.jpg'));
+        assert.ok(xml.includes('<image:loc>'+meta.image+'</image:loc>'));
+      }
+      dom.window.close();
+    }
+    assert.equal(headings.size,6);
+  }
+});

@@ -3482,12 +3482,32 @@
       const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
       const local = root.dataset.site === "landing-page" && url.origin === location.origin;
       if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
-      url.searchParams.set(url.pathname.includes("/smartrosary-audio/") ? "ui" : "lang", lang);
+      const page = url.pathname.match(/^\/smartrosary\/(?:(app|privacy)(?:-[a-z]{2})?\.html|[a-z]{2}\.html)?$/);
+      if (published && page && root.dataset.locale) {
+        url.pathname = "/smartrosary/" + (page[1] ? page[1] + "-" : "") + lang + ".html";
+        url.searchParams.delete("lang");
+      } else {
+        url.searchParams.set(url.pathname.includes("/smartrosary-audio/") ? "ui" : "lang", lang);
+      }
       if (anchor.href !== url.href) anchor.href = url.href;
     }
     const current = new URL(location.href);
     const parameter = root.dataset.site === "audio" ? "ui" : "lang";
-    if (current.searchParams.has(parameter) && current.searchParams.get(parameter) !== lang) {
+    if (root.dataset.locale) {
+      const alt = document.querySelector('link[hreflang="' + lang + '"]');
+      if (alt) {
+        current.pathname = current.pathname.replace(/[^/]+$/, new URL(alt.href).pathname.split("/").pop());
+        current.searchParams.delete("lang");
+        if (current.href !== location.href) {
+          try {
+            history.replaceState(history.state, "", current);
+          } catch {
+          }
+        }
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.href = alt.href;
+      }
+    } else if (current.searchParams.has(parameter) && current.searchParams.get(parameter) !== lang) {
       current.searchParams.set(parameter, lang);
       try {
         history.replaceState(history.state, "", current);
@@ -3673,7 +3693,7 @@
     }
     const updateVoices = voiceSamples();
     translated((lang) => {
-      hardware(lang);
+      if (document.querySelector(".sr-hardware")) hardware(lang);
       const list = document.querySelector(".sr-languages ul");
       if (list) {
         const entries = Array.from(list.querySelectorAll("li[lang]"));

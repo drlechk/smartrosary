@@ -1,0 +1,124 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { JSDOM, VirtualConsole } from 'jsdom';
+
+const base = 'https://drlechk.github.io/smartrosary/';
+const languages = ['pl','en','de','fr','es','pt'];
+const locales = { pl:'pl_PL', en:'en_US', de:'de_DE', fr:'fr_FR', es:'es_ES', pt:'pt_PT' };
+const read = file => readFileSync(file, 'utf8');
+const site = read('design/site.js');
+const changelog = read('app-changelog.js');
+const check = process.argv.includes('--check');
+function save(file, content) {
+  if (!check) writeFileSync(file, content);
+  else if (read(file) !== content) throw Error('Run npm run compile to refresh ' + file);
+}
+
+const localized = (page, lang) => (page === 'index' ? '' : page+'-') + lang+'.html';
+const pageUrl = (page, lang) => base + (lang ? localized(page,lang) : page === 'index' ? '' : page+'.html');
+const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+
+// Only run the project's own scripts, offline. Copy translated content into a clean
+// template so the live page still initializes its gallery, header and menus once.
+async function translated(html,page,lang) {
+  const log = new VirtualConsole();
+  const errors = [];
+  log.on('jsdomError', e => errors.push(e));
+  const live = new JSDOM(html, {url:pageUrl(page,lang), runScripts:'outside-only',virtualConsole:log});
+  const w = live.window;
+  const doc = w.document;
+  doc.documentElement.dataset.locale = lang;
+  w.matchMedia = () => ({matches:false,addEventListener(){}});
+  try {
+    if (page === 'app') w.eval(changelog);
+    w.eval(doc.querySelector('body script:not([src])').textContent);
+    w.eval(site);
+    await new Promise(resolve => w.addEventListener('load',resolve,{once:true}));
+    if (errors.length) throw errors[0];
+    if (doc.documentElement.lang !== lang) throw Error('Missing translation: '+page+' '+lang);
+    const copy = new JSDOM(html);
+    const target = copy.window.document;
+    target.documentElement.lang = lang;
+    target.documentElement.dataset.locale = lang;
+    target.querySelector('#lang option[value="'+lang+'"]').setAttribute('selected','');
+    for (const selector of ['[data-i18n]','[data-product]','[data-history]','[data-welcome]','[data-hardware]',
+      '#language-label','#app-heading','#app-description','#wallpaper-heading','.sr-wallpapers > div > p',
+      '.sr-wallpapers > div > a','.sr-wallpapers > div > small','[data-style]','#browse-wallpapers span',
+      '#share-title','[data-share-label]','.sr-wordmark span','#privacy-content']) {
+      const sources = doc.querySelectorAll(selector);
+      target.querySelectorAll(selector).forEach((el,i) => { el.innerHTML = sources[i].innerHTML; });
+    }
+    for (const button of target.querySelectorAll('[data-hero]')) {
+      const source = doc.querySelector('[data-hero="'+button.dataset.hero+'"]');
+      if (source?.title) button.setAttribute('aria-label',source.title);
+    }
+    for (const selector of ['.sr-hand img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img']) {
+      const sources = doc.querySelectorAll(selector);
+      target.querySelectorAll(selector).forEach((el,i) => {
+        el.alt = sources[i].alt;
+        el.src = sources[i].getAttribute('src');
+      });
+    }
+    for (const a of target.querySelectorAll('a[href]')) {
+      const path = a.getAttribute('href').split('?')[0];
+      if (path === base || path === './') a.href = localized('index',lang);
+      if (path === 'app.html') a.href = localized('app',lang);
+      if (path === 'privacy.html') a.href = localized('privacy',lang);
+      if (a.href.includes('010_onoff.html?lang=')) a.href = a.href.replace('lang=pl','lang='+lang);
+    }
+    const result = {
+      html:copy.serialize().replace(/[ \t]+$/gm,''), title:doc.title, description:doc.querySelector('meta[name=description]').content,
+      alt:doc.querySelector('.sr-hand img, .sr-phones [data-view=statistics]')?.alt
+    };
+    copy.window.close();
+    return result;
+  } finally { w.close(); }
+}
+
+function search(html, page, locale, {title,description,alt}) {
+  const lang = locale || 'pl';
+  const url = pageUrl(page,locale);
+  const image = page === 'index' ? {url:base+'design/smartrosary-hand-pl.jpg',width:1200,height:800} :
+    page === 'app' ? {url:base+'design/companion/'+lang+'-light-statistics.webp',width:550,height:1143} : null;
+  const data = {
+    '@context':'https://schema.org','@type':'WebPage',url,name:title,description,
+    inLanguage:locale || languages,
+    isPartOf:{'@type':'WebSite','@id':base+'#website',url:base,name:'Smart Rosary',alternateName:'SmartRosary'},
+    ...(image && {primaryImageOfPage:{'@type':'ImageObject',...image,caption:alt},image:image.url})
+  };
+  const meta = (key,value) => '<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+escape(String(value))+'">';
+  const head = [
+    '<title>'+escape(title)+'</title>',
+    '<meta id="meta-description" name="description" content="'+escape(description)+'">',
+    '<link rel="canonical" href="'+url+'">',
+    ...[...languages,'x-default'].map(l => '<link rel="alternate" hreflang="'+l+'" href="'+pageUrl(page,l==='x-default'?null:l)+'">'),
+    meta('robots','index,follow,max-image-preview:large'),
+    meta('og:type','website'),meta('og:site_name','Smart Rosary'),meta('og:locale',locales[lang]),
+    meta('og:url',url),meta('og:title',title),meta('og:description',description),
+    ...(image ? [meta('og:image',image.url),meta('og:image:type',page==='index'?'image/jpeg':'image/webp'),
+      meta('og:image:width',image.width),meta('og:image:height',image.height),meta('og:image:alt',alt),
+      meta('twitter:card','summary_large_image'),meta('twitter:image',image.url),meta('twitter:image:alt',alt)] : []),
+    '<script type="application/ld+json">\n'+JSON.stringify(data,null,2).replaceAll('<','\\u003c')+'\n  </script>'
+  ];
+  return html.replace(/<!-- search:start -->[\s\S]*?<!-- search:end -->/,() =>
+    '<!-- search:start -->\n  '+head.join('\n  ')+'\n  <!-- search:end -->').trimEnd()+'\n';
+}
+
+const entries = [];
+for (const page of ['index','app','privacy']) {
+  const file = page+'.html';
+  const html = read(file);
+  for (const lang of languages) {
+    const rendered = await translated(html,page,lang);
+    if (lang==='pl') save(file,search(html,page,null,rendered));
+    save(localized(page,lang),search(rendered.html,page,lang,rendered));
+  }
+  for (const lang of [null,...languages]) {
+    const images = page === 'index' ? ['smartrosary-hand-pl.jpg','waveshare-hand.webp','waveshare-train.webp','waveshare-evening.webp'] :
+      page === 'app' ? ['statistics','home'].map(view => 'companion/'+(lang||'pl')+'-light-'+view+'.webp') : [];
+    entries.push('  <url><loc>'+pageUrl(page,lang)+'</loc>'+
+      images.map(path => '<image:image><image:loc>'+base+'design/'+path+'</image:loc></image:image>').join('')+'</url>');
+  }
+}
+save('sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+  ...entries,'</urlset>',''].join('\n'));

@@ -3,8 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- search:start -->
   <title>Polityka prywatności – SmartRosary</title>
   <meta id="meta-description" name="description" content="Polityka prywatności aplikacji SmartRosary Companion, panelu internetowego i urządzenia SmartRosary.">
+  <link rel="canonical" href="https://drlechk.github.io/smartrosary/privacy.html">
+  <link rel="alternate" hreflang="pl" href="https://drlechk.github.io/smartrosary/privacy-pl.html">
+  <link rel="alternate" hreflang="en" href="https://drlechk.github.io/smartrosary/privacy-en.html">
+  <link rel="alternate" hreflang="de" href="https://drlechk.github.io/smartrosary/privacy-de.html">
+  <link rel="alternate" hreflang="fr" href="https://drlechk.github.io/smartrosary/privacy-fr.html">
+  <link rel="alternate" hreflang="es" href="https://drlechk.github.io/smartrosary/privacy-es.html">
+  <link rel="alternate" hreflang="pt" href="https://drlechk.github.io/smartrosary/privacy-pt.html">
+  <link rel="alternate" hreflang="x-default" href="https://drlechk.github.io/smartrosary/privacy.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smart Rosary">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://drlechk.github.io/smartrosary/privacy.html">
+  <meta property="og:title" content="Polityka prywatności – SmartRosary">
+  <meta property="og:description" content="Polityka prywatności aplikacji SmartRosary Companion, panelu internetowego i urządzenia SmartRosary.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://drlechk.github.io/smartrosary/privacy.html",
+  "name": "Polityka prywatności – SmartRosary",
+  "description": "Polityka prywatności aplikacji SmartRosary Companion, panelu internetowego i urządzenia SmartRosary.",
+  "inLanguage": [
+    "pl",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "pt"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://drlechk.github.io/smartrosary/#website",
+    "url": "https://drlechk.github.io/smartrosary/",
+    "name": "Smart Rosary",
+    "alternateName": "SmartRosary"
+  }
+}
+  </script>
+  <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
     :root {
@@ -151,7 +192,7 @@
     }
   </style>
   <link rel="stylesheet" href="design/base.css">
-  <script defer src="design/site.js"></script>
+  <script defer src="design/site.js?v=search-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -381,7 +422,7 @@
       let saved = null;
       try { saved = supportedLanguage(localStorage.getItem('sr_privacy_lang')); } catch { /* Storage is optional. */ }
       const browserLanguage = supportedLanguage((navigator.language || '').slice(0, 2).toLowerCase());
-      render(requested || saved || browserLanguage || 'pl', false);
+      render(requested || document.documentElement.dataset.locale || saved || browserLanguage || 'pl', false);
 
       selector.addEventListener('change', function () {
         render(selector.value, true);

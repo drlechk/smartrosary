@@ -6,12 +6,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "compile": "tsc && node scripts/compile.mjs",
-    "build": "tsc && node scripts/compile.mjs --check && node scripts/build-web.mjs",
+    "compile": "tsc && node scripts/compile.mjs && node scripts/search.mjs",
+    "build": "tsc && node scripts/compile.mjs --check && node scripts/search.mjs --check && node scripts/build-web.mjs",
     "test": "node --test scripts/web.test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
+    "jsdom": "^26.1.0",
     "typescript": "5.9.3"
   }
 }

@@ -144,7 +144,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   const updateVoices = voiceSamples();
   translated(lang => {
-    hardware(lang);
+    if (document.querySelector('.sr-hardware')) hardware(lang);
     const list = document.querySelector('.sr-languages ul');
     if (list) {
       const entries = Array.from(list.querySelectorAll<HTMLLIElement>('li[lang]'));
