@@ -1946,7 +1946,10 @@
       motifs.filter((entry) => entry.category === "jesus")
     ]);
     const count = Math.max(1, Math.ceil(saints.length / 4));
-    if (pools[0].some((entry) => entry.id === previous)) pools.push(pools.shift());
+    const first = pools.findIndex((pool) => pool.length >= count);
+    if (first >= 0 && pools[first].some((entry) => entry.id === previous)) {
+      pools.push(...pools.splice(first, 1));
+    }
     pools.forEach(shuffle);
     const visits = [];
     for (let i = 0; i < count; i++) {

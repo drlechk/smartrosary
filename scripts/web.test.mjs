@@ -158,6 +158,26 @@ test('only the Waveshare dialog shows the battery option, both views explain our
   assert.match(page, /data-hardware="details" href="https:\/\/www\.waveshare\.com\//);
 });
 
+test('coffee links explain where the money goes in each language', async () => {
+  const {JSDOM} = await import('jsdom');
+  const recipients = {
+    pl:'Polskiej Misji Katolickiej w Düsseldorfie', en:'Polish Catholic Mission in Düsseldorf',
+    de:'Polnischen Katholischen Mission Düsseldorf', fr:'Mission catholique polonaise de Düsseldorf',
+    es:'Misión Católica Polaca de Düsseldorf', pt:'Missão Católica Polaca de Düsseldorf'
+  };
+  for (const [lang, parish] of Object.entries(recipients)) {
+    for (const prefix of official ? ['', 'about-'] : ['']) {
+      const file = prefix + lang + '.html';
+      const {window} = new JSDOM(readFileSync('dist/' + file, 'utf8'));
+      const section = window.document.querySelector(prefix ? '#danke' : '.sr-coffee');
+      const coffee = section.querySelector('a[href="https://buymeacoffee.com/drlechk"]');
+      assert.ok(coffee, file);
+      assert.ok(section.querySelector(prefix ? 'p:has(a)' : 'p').textContent.includes(parish), file);
+      window.close();
+    }
+  }
+});
+
 test('hardware and contribution links work without a browser gate', () => {
   const html = readFileSync('dist/index.html','utf8');
   assert.doesNotMatch(html,/Chrome|Bluefy|compat-notice|navigator\.userAgent/i);
@@ -414,9 +434,9 @@ test('each photo has a separate localized device screen for every page language'
   }
 });
 
-async function featureExports(entry) {
+async function featureExports(entry, globals = {}) {
   const bundle = await build({entryPoints:['src/'+entry+'.ts'],bundle:true,format:'iife',globalName:'feature',write:false});
-  return runInNewContext(bundle.outputFiles[0].text+'\nfeature', {URL, URLSearchParams});
+  return runInNewContext(bundle.outputFiles[0].text+'\nfeature', {URL, URLSearchParams, ...globals});
 }
 
 test('hero covers every local image with one distinct prayer per subject in each language',async()=>{
@@ -492,6 +512,19 @@ test('hero controls have translated labels and navigate a reversible loop from e
     assert.equal(forward,(i+1)%total);
     assert.equal(stepIndex(forward,-1,total),i);
   }
+});
+
+test('reload skips the previous opening category even when the first pool skips a turn', async () => {
+  // Put the shorter Christ pool first, followed by saints and then Mary.
+  let draws = [];
+  const math = Object.assign(Object.create(Math), {random: () => draws.shift() ?? 0.999});
+  const {itinerary} = await featureExports('hero', {Math:math});
+  const first = previous => {
+    draws = [0, 0.999];
+    return itinerary(previous)[0].group[0];
+  };
+  const initial = first('');
+  assert.notEqual(first(initial.id).category, initial.category);
 });
 
 test('shuffled rounds cover every painted motif once and alternate categories',async()=>{

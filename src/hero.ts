@@ -24,8 +24,12 @@ export function itinerary(previous = '') {
   // Keep saint portraits in groups of three or four. Shorter pools can
   // skip a turn, with the Marian and saint groups still alternating.
   const count = Math.max(1, Math.ceil(saints.length / 4));
-  // On reload, begin with a different category when storage is available.
-  if (pools[0]!.some(entry => entry.id === previous)) pools.push(pools.shift()!);
+  // A pool shorter than count has an empty first slice. Compare the
+  // previous opening with the first category that actually appears.
+  const first = pools.findIndex(pool => pool.length >= count);
+  if (first >= 0 && pools[first]!.some(entry => entry.id === previous)) {
+    pools.push(...pools.splice(first, 1));
+  }
   pools.forEach(shuffle);
   const visits: Visit[] = [];
   for (let i = 0; i < count; i++) {
