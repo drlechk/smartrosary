@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.38";
-window.SmartRosaryAppBuild = "39";
+window.SmartRosaryAppVersion = "v1.0.39";
+window.SmartRosaryAppBuild = "40";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.38.apk",
-  "size": "66.5 MiB",
-  "buildDate": "2026-12-15",
-  "sha256": "8fbcbcd997bac7f3bcea77804fc3fa174251dc6afc2c394de2215325dd43f9e7"
+  "versioned": "downloads/smartrosary-companion-v1.0.39.apk",
+  "size": "66.8 MiB",
+  "buildDate": "2026-12-16",
+  "sha256": "de94d071077f922e4c6ab37575034a618f1212ddb025b67a5c3304bb369d5790"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.39",
+  "date": "2026-12-16",
+  "changes": [
+    {
+      "type": "Added",
+      "text": "Filter wallpapers by category and style. Preview an image on your rosary model before sending it over Bluetooth.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Filtere die Bildergalerie nach Kategorie und Stil. Sieh dir das Bild auf deinem Rosenkranzmodell an, bevor du es per Bluetooth überträgst."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Filtruj tapety według kategorii i stylu. Zobacz, jak obraz wygląda na Twoim modelu różańca, zanim prześlesz go przez Bluetooth."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Filtrez les fonds par catégorie et par style. Visualisez une image sur votre modèle de chapelet avant de la transférer par Bluetooth."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Filtra los fondos por categoría y estilo. Mira cómo queda la imagen en tu modelo de rosario antes de enviarla por Bluetooth."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Filtre os fundos por categoria e estilo. Veja a imagem no seu modelo de terço antes de a enviar por Bluetooth."
+        }
+      }
+    },
+    {
+      "type": "Added",
+      "text": "With firmware v1.76 or later, choose a picture for each prayer or individual mystery in Settings. You can also keep one picture for all prayers.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Ab Firmware v1.76 kannst du in den Einstellungen für jedes Gebet oder einzelne Geheimnisse ein Bild auswählen. Du kannst auch ein Bild für alle Gebete beibehalten."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Od wersji oprogramowania v1.76 w ustawieniach możesz wybrać obraz dla każdej modlitwy lub pojedynczej tajemnicy. Możesz też zachować jeden obraz dla wszystkich modlitw."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Avec le micrologiciel v1.76 ou ultérieur, choisissez dans les réglages une image pour chaque prière ou mystère. Vous pouvez aussi garder la même image pour toutes vos prières."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Con el firmware v1.76 o posterior, elige en Ajustes una imagen para cada oración o misterio. También puedes mantener la misma imagen para todas las oraciones."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Com o firmware v1.76 ou posterior, escolha nas definições uma imagem para cada oração ou mistério. Também pode manter a mesma imagem para todas as orações."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.38",
   "date": "2026-12-15",
