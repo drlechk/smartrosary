@@ -1275,6 +1275,22 @@
       es: ["Chiara Luce Badano", "Jes\xFAs, que la alegr\xEDa entre tambi\xE9n en mi habitaci\xF3n del hospital."],
       pt: ["Chiara Luce Badano", "Jesus, que a alegria entre tamb\xE9m no meu quarto de hospital."]
     }, true),
+    saint("popiel", "m", {
+      de: ["Jerzy Popie\u0142uszko", "Jesus, hilf mir, das B\xF6se durch das Gute zu \xFCberwinden."],
+      pl: ["ks. Jerzym Popie\u0142uszk\u0105", "Jezu, pom\xF3\u017C mi z\u0142o dobrem zwyci\u0119\u017Ca\u0107."],
+      en: ["Jerzy Popie\u0142uszko", "Jesus, help me overcome evil with good."],
+      fr: ["Jerzy Popie\u0142uszko", "J\xE9sus, aide-moi \xE0 vaincre le mal par le bien."],
+      es: ["Jerzy Popie\u0142uszko", "Jes\xFAs, ay\xFAdame a vencer el mal con el bien."],
+      pt: ["Jerzy Popie\u0142uszko", "Jesus, ajuda-me a vencer o mal com o bem."]
+    }, true),
+    saint("sopocko", "m", {
+      de: ["Micha\u0142 Sopo\u0107ko", "Jesus, lass mich in der Beichte deiner Barmherzigkeit vertrauen."],
+      pl: ["ks. Micha\u0142em Sopo\u0107k\u0105", "Jezu, pom\xF3\u017C mi w spowiedzi zaufa\u0107 Twojemu mi\u0142osierdziu."],
+      en: ["Micha\u0142 Sopo\u0107ko", "Jesus, help me trust in your mercy in confession."],
+      fr: ["Micha\u0142 Sopo\u0107ko", "J\xE9sus, aide-moi \xE0 me confier \xE0 ta mis\xE9ricorde dans la confession."],
+      es: ["Micha\u0142 Sopo\u0107ko", "Jes\xFAs, ay\xFAdame a confiar en tu misericordia al confesarme."],
+      pt: ["Micha\u0142 Sopo\u0107ko", "Jesus, ajuda-me a confiar na tua miseric\xF3rdia na confiss\xE3o."]
+    }, true),
     saint("gianna", "f", {
       de: ["Gianna Beretta Molla", "Jesus, beh\xFCte die M\xFCtter und die Kinder, die sie erwarten."],
       pl: ["Joann\u0105 Berett\u0105 Moll\u0105", "Jezu, strze\u017C matek i dzieci, kt\xF3rych oczekuj\u0105."],

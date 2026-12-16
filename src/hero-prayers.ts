@@ -929,6 +929,22 @@ export const motifs = [
     es: ['Chiara Luce Badano', 'Jesús, que la alegría entre también en mi habitación del hospital.'],
     pt: ['Chiara Luce Badano', 'Jesus, que a alegria entre também no meu quarto de hospital.']
   }, true),
+  saint('popiel', 'm', {
+    de: ['Jerzy Popiełuszko', 'Jesus, hilf mir, das Böse durch das Gute zu überwinden.'],
+    pl: ['ks. Jerzym Popiełuszką', 'Jezu, pomóż mi zło dobrem zwyciężać.'],
+    en: ['Jerzy Popiełuszko', 'Jesus, help me overcome evil with good.'],
+    fr: ['Jerzy Popiełuszko', 'Jésus, aide-moi à vaincre le mal par le bien.'],
+    es: ['Jerzy Popiełuszko', 'Jesús, ayúdame a vencer el mal con el bien.'],
+    pt: ['Jerzy Popiełuszko', 'Jesus, ajuda-me a vencer o mal com o bem.']
+  }, true),
+  saint('sopocko', 'm', {
+    de: ['Michał Sopoćko', 'Jesus, lass mich in der Beichte deiner Barmherzigkeit vertrauen.'],
+    pl: ['ks. Michałem Sopoćką', 'Jezu, pomóż mi w spowiedzi zaufać Twojemu miłosierdziu.'],
+    en: ['Michał Sopoćko', 'Jesus, help me trust in your mercy in confession.'],
+    fr: ['Michał Sopoćko', 'Jésus, aide-moi à me confier à ta miséricorde dans la confession.'],
+    es: ['Michał Sopoćko', 'Jesús, ayúdame a confiar en tu misericordia al confesarme.'],
+    pt: ['Michał Sopoćko', 'Jesus, ajuda-me a confiar na tua misericórdia na confissão.']
+  }, true),
   saint('gianna', 'f', {
     de: ['Gianna Beretta Molla', 'Jesus, behüte die Mütter und die Kinder, die sie erwarten.'],
     pl: ['Joanną Berettą Mollą', 'Jezu, strzeż matek i dzieci, których oczekują.'],

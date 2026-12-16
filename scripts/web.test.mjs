@@ -415,8 +415,8 @@ test('hero covers every local image with one distinct prayer per subject in each
         continue;
       }
       const female = motif.gender === 'f';
-      const prefix = motif.id==='chiara'
-        ? {de:'sel.',pl:'bł.',en:'Bl.',fr:'Bse',es:'Bta.',pt:'B.'}[lang]
+      const prefix = ['chiara','popiel','sopocko'].includes(motif.id)
+        ? {de:'sel.',pl:'bł.',en:'Bl.',fr:female?'Bse':'Bx',es:female?'Bta.':'Bto.',pt:'B.'}[lang]
         : {de:'hl.',pl:'św.',en:'St.',fr:female?'Ste':'St',es:female?'Sta.':'S.',pt:female?'Sta.':'S.'}[lang];
       assert.equal(word,prefix+'\u00a0'+motif.text[lang][0]);
       if(lang==='de') assert.equal(opening,female?'Beten mit der':'Beten mit dem');
