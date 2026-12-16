@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
 const base = 'https://drlechk.github.io/smartrosary/';
@@ -7,9 +7,15 @@ const locales = { pl:'pl_PL', en:'en_US', de:'de_DE', fr:'fr_FR', es:'es_ES', pt
 const read = file => readFileSync(file, 'utf8');
 const site = read('design/site.js');
 const changelog = read('app-changelog.js');
+// The normal build and forks never fetch or embed the author's personal story.
+const storyRoot = process.argv[2] === '--story' && process.argv[3];
+if (storyRoot && process.env.GITHUB_REPOSITORY && process.env.GITHUB_REPOSITORY !== 'drlechk/smartrosary') {
+  throw Error('Personal stories are excluded from fork builds.');
+}
 const check = process.argv.includes('--check');
 function save(file, content) {
-  if (!check) writeFileSync(file, content);
+  if (storyRoot) writeFileSync('dist/'+file,content);
+  else if (!check) writeFileSync(file, content);
   else if (read(file) !== content) throw Error('Run npm run compile to refresh ' + file);
 }
 
@@ -105,10 +111,17 @@ function search(html, page, locale, {title,description,alt}) {
     '<!-- search:start -->\n  '+head.join('\n  ')+'\n  <!-- search:end -->').trimEnd()+'\n';
 }
 
+function withStoryLinks(html) {
+  const title = JSON.parse(read(storyRoot+'/pl.json')).about;
+  const link = '<a href="about.html" data-i18n="about">'+escape(title)+'</a>';
+  return html.replace(/^( +)(.*data-i18n="mobileApp".*)$/gm, (_,indent,item) =>
+    indent+item+'\n'+indent+(item.startsWith('<li>') ? '<li>'+link+'</li>' : link));
+}
+
 const entries = [];
 for (const page of ['index','app','privacy']) {
   const file = page+'.html';
-  const html = read(file);
+  const html = storyRoot && page === 'index' ? withStoryLinks(read(file)) : read(file);
   for (const lang of languages) {
     const rendered = await translated(html,page,lang);
     if (lang==='pl') save(file,search(html,page,null,rendered));
@@ -123,7 +136,7 @@ for (const page of ['index','app','privacy']) {
 }
 function about(locale) {
   const lang = locale || 'pl';
-  const copy = JSON.parse(read('scripts/about/'+lang+'.json'));
+  const copy = JSON.parse(read(storyRoot+'/'+lang+'.json'));
   const options = languages.map(code =>
     '<option value="'+code+'"'+(lang===code?' selected':'')+'>'+code.toUpperCase()+'</option>').join('');
   const screens = ['statistics','history'].map(view => {
@@ -133,7 +146,7 @@ function about(locale) {
     return '<figure>'+photo('light')+photo('dark')+'<figcaption>'+caption+'</figcaption></figure>';
   }).join('\n');
   const fields = {lang,options,screens,locale:locale?' data-locale="'+lang+'"':''};
-  const html = read('scripts/about/template.html').replace(/{{([\w.]+)}}/g, (_,key) => {
+  const html = read(storyRoot+'/template.html').replace(/{{([\w.]+)}}/g, (_,key) => {
     const text = key.startsWith('copy.') ? copy[key.slice(5)] : fields[key];
     if (text == null) throw Error('Missing about translation '+key+' in '+lang);
     return text;
@@ -143,10 +156,14 @@ function about(locale) {
   return search(html,'about',locale,{title,description,alt:copy.desk});
 }
 
-for (const lang of [null,...languages]) {
-  save(lang ? localized('about',lang) : 'about.html',about(lang));
-  entries.push('  <url><loc>'+pageUrl('about',lang)+'</loc>'+
-    ['werkbank.webp','flug.webp'].map(file => '<image:image><image:loc>'+base+'design/about/'+file+'</image:loc></image:image>').join('')+'</url>');
+if (storyRoot) {
+  cpSync(storyRoot+'/images','dist/design/about',{recursive:true});
+  cpSync(storyRoot+'/about.css','dist/design/about.css');
+  for (const lang of [null,...languages]) {
+    save(lang ? localized('about',lang) : 'about.html',about(lang));
+    entries.push('  <url><loc>'+pageUrl('about',lang)+'</loc>'+
+      ['werkbank.webp','flug.webp'].map(file => '<image:image><image:loc>'+base+'design/about/'+file+'</image:loc></image:image>').join('')+'</url>');
+  }
 }
 save('sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',

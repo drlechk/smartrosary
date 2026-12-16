@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, cp, mkdtemp, rename, rm } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile, cp, mkdtemp, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const pages = [...(await readFile('sitemap.xml','utf8')).matchAll(/<loc>https:\/\/drlechk\.github\.io\/smartrosary\/([a-z-]+\.html)?<\/loc>/g)]
@@ -12,12 +12,12 @@ try {
   for (const name of files) {
     await cp(name, join(out,name), { recursive:true, filter: path => !path.split('/').some(s => s.startsWith('.')) });
   }
-  // Historical APKs remain in Git. Publish the exact pair referenced by the app page.
-  const metadata = await readFile('app-changelog.js','utf8');
-  for (const key of ['latest','versioned']) {
-    const file = JSON.parse(metadata.split('window.SmartRosaryAppApk = ')[1].split(';')[0])[key];
-    if (!/^downloads\/smartrosary-companion-[\w.-]+\.apk$/.test(file)) throw new Error('Invalid download path');
-    await cp(file,join(out,file));
+  // Preserve the same set of APKs as branch hosting, including cached links.
+  const exclusions = new Set((await readFile('_config.yml','utf8')).split(/\r?\n/));
+  for (const name of await readdir('downloads')) {
+    if (!/^smartrosary-companion-(?:latest|v[0-9.]+)\.apk$/.test(name)) continue;
+    const file = 'downloads/'+name;
+    if (!exclusions.has('  - '+file)) await cp(file,join(out,file));
   }
   for (const name of pages) {
     const file = join(out,name);

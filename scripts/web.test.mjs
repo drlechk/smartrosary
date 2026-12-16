@@ -5,10 +5,24 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, normalize } from 'node:path';
 import { Script } from 'node:vm';
 
+const official = process.env.SMARTROSARY_OFFICIAL === '1';
+
+test('personal pages, assets and links are only included on the official site', () => {
+  for (const dir of ['design/about','design/about.css','about.html']) {
+    assert.equal(existsSync('dist/'+dir),official,dir);
+  }
+  for (const lang of ['pl','de','fr','es','pt','en']) {
+    const file = 'about-'+lang+'.html';
+    assert.equal(existsSync('dist/'+file),official,file);
+    const home = readFileSync('dist/'+lang+'.html','utf8');
+    assert.equal(home.split('href="'+file+'"').length-1,official?2:0);
+  }
+});
+
 test('release includes the theme, license, local dependencies and all entry points', () => {
   new Script(readFileSync('dist/design/site.js','utf8'));
   for (const name of ['LICENSE','README-LICENSES.md','design/base.css']) assert.ok(existsSync('dist/'+name),name);
-  for (const name of ["index.html", "app.html", "privacy.html", "about.html"]) {
+  for (const name of ["index.html", "app.html", "privacy.html", ...(official?['about.html']:[])]) {
     const file = join('dist',name);
     const html = readFileSync(file,'utf8');
     assert.match(html,/design\/site\.js/);
@@ -291,6 +305,7 @@ test('Pages includes the active downloads and limits the number of historical AP
   const published = readdirSync('downloads').filter(file =>
     file.endsWith('.apk') && !config.split('\n').includes('  - downloads/' + file));
   const apk = releaseData().SmartRosaryAppApk;
+  assert.deepEqual(readdirSync('dist/downloads').sort(),published.sort());
   assert.ok(published.length <= 3);
   assert.ok(published.includes(basename(apk.latest)));
   assert.ok(published.includes(basename(apk.versioned)));
@@ -323,8 +338,8 @@ test('the four daily prayer scenes precede the parked-car example', () => {
 test('the header links the story, companion app and three tools and the editor tile remains available', () => {
   const page = readFileSync('dist/index.html','utf8');
   const nav = page.match(/<nav class="sr-nav">([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<a\s/g) ?? []).length,5);
-  assert.ok(nav.includes('href="about.html"'));
+  assert.equal((nav.match(/<a\s/g) ?? []).length,official?5:4);
+  assert.equal(nav.includes('href="about.html"'),official);
   assert.ok(nav.includes('href="app.html"'));
   assert.ok(page.includes("QyjqcGFo9sU"));
   assert.deepEqual([...nav.matchAll(/data-destination="([^"]+)"/g)].map(m=>m[1]),
@@ -340,9 +355,9 @@ test('visible project directory precedes the legal footer and offers localized d
   assert.ok(start > page.indexOf('</main>') && end > start);
   const map = page.slice(start,end);
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(new Set(links).size,19);
+  assert.equal(new Set(links).size,official?19:18);
   assert.doesNotMatch(page, /smartrosary-intentions\//);
-  for(const path of ['app.html','about.html','companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+  for(const path of ['app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
     'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
@@ -647,19 +662,21 @@ test('search pages are localized before JavaScript, point back to each other and
   const xml = readFileSync('dist/sitemap.xml','utf8');
   const languages = ['de','en','es','fr','pl','pt'];
   const locations = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
-  assert.equal(locations.length,28);
-  assert.equal(new Set(locations).size,28);
-  assert.ok(locations.includes(root+'about.html'));
-  const story = new JSDOM(readFileSync('dist/about.html','utf8')).window.document;
-  assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
-  assert.equal(story.querySelectorAll('.rosary-glass img').length,4);
-  for (const id of ['gemeinde','anliegen','motiv','mitmachen','hinweise']) assert.ok(story.getElementById(id));
-  assert.equal(story.querySelectorAll('details').length,0);
-  story.defaultView.close();
+  assert.equal(locations.length,official?28:21);
+  assert.equal(new Set(locations).size,locations.length);
+  assert.equal(locations.includes(root+'about.html'),official);
+  if (official) {
+    const story = new JSDOM(readFileSync('dist/about.html','utf8')).window.document;
+    assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
+    assert.equal(story.querySelectorAll('.rosary-glass img').length,4);
+    for (const id of ['gemeinde','anliegen','motiv','mitmachen','hinweise']) assert.ok(story.getElementById(id));
+    assert.equal(story.querySelectorAll('details').length,0);
+    story.defaultView.close();
+  }
   for (const [,uri] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
     assert.ok(uri.startsWith(root+'design/') && existsSync('dist/'+uri.slice(root.length)),uri);
   }
-  for (const prefix of ['', 'app-', 'privacy-', 'about-']) {
+  for (const prefix of ['', 'app-', 'privacy-', ...(official?['about-']:[])]) {
     const fallback = root+(prefix ? prefix.slice(0,-1)+'.html' : '');
     const headings = new Set();
     for (const lang of languages) {
@@ -681,7 +698,10 @@ test('search pages are localized before JavaScript, point back to each other and
       if (prefix === 'about-') {
         assert.match(doc.querySelector('#intention a').href, /#intentionsEditorTitle$/);
         assert.equal(doc.querySelectorAll('#statistik img').length,4);
-        assert.match(doc.querySelector('main').textContent,/Lech Kolonko/);
+        assert.ok(doc.querySelector('.signature').textContent.trim());
+        assert.ok(doc.querySelector('#kontakt + p').textContent.length > 100);
+        assert.ok(doc.querySelector('#hinweise a[href^="mailto:"]'));
+        assert.doesNotMatch(doc.querySelector('#hinweise').textContent,/Vertrag|contract|contrat|umow/i);
         assert.doesNotMatch(doc.body.textContent,/technische[rn] Support|pomoc techniczn|technical support|{{/i);
         for (const img of doc.images) assert.ok(existsSync('dist/'+img.getAttribute('src')));
       }

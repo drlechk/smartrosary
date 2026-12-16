@@ -22,8 +22,43 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Fetch the project story only for the original site
+        if: github.repository == 'drlechk/smartrosary'
+        uses: actions/checkout@v4
+        with:
+          repository: drlechk/drlechk.github.io
+          ref: cd9b8dc9bc504d7273ccded7abeed2c48a2108f9
+          path: .story-source
+          sparse-checkout: smartrosary-story
+          persist-credentials: false
+      - name: Build and verify the official site
+        if: github.repository == 'drlechk/smartrosary'
+        run: |
+          node scripts/search.mjs --story .story-source/smartrosary-story
+          SMARTROSARY_OFFICIAL=1 npm test
       - uses: actions/upload-artifact@v4
         with:
           name: web
           path: dist/
           if-no-files-found: error
+
+      - name: Upload Pages artifact
+        if: github.repository == 'drlechk/smartrosary' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.repository == 'drlechk/smartrosary' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy official site
+        id: deployment
+        uses: actions/deploy-pages@v4
