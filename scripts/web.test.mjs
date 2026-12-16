@@ -238,7 +238,7 @@ test('each website language supplies localized highlights, motto, mission and ca
     de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
     es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
   };
-  const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','handsFree','voiceChoice','autoplay','voiceSample','femaleVoice','maleVoice','sampleError','motto','mission','credit','road','mount','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
+  const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','handsFree','voiceChoice','autoplay','voiceSample','femaleVoice','maleVoice','sampleError','motto','mission','credit','road','mount','peace','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
   const images = {'.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
@@ -254,6 +254,10 @@ test('each website language supplies localized highlights, motto, mission and ca
     assert.ok(screen.alt.includes('Fátima') || screen.alt.includes('Fatimskiej'));
     for (const node of nodes) {
       assert.ok(node.textContent.trim());
+      if (node.dataset.hardware === 'peace') {
+        assert.match(node.textContent,/Međugorje|Medziugoria/);
+        assert.match(node.textContent,/sieben Dreiergruppen|seven groups of three|siedem grup po trzy|sept groupes de trois|siete grupos de tres|sete grupos de três/);
+      }
       if (node.dataset.hardware === 'independence') {
         assert.match(node.textContent, /Waveshare.*Shenzhen.*Chin/);
         assert.match(node.textContent, /verkaufen dieses Gerät nicht|do not sell|nie sprzedajemy|ne vendons pas|no vendemos|não vendemos/i);
@@ -357,6 +361,7 @@ test('the four daily prayer scenes precede the parked-car example', () => {
     assert.ok(pos > 0 && pos < car);
   }
   assert.ok(page.indexOf('id="mount-note"') > car);
+  assert.match(page.slice(car,page.indexOf('</section>',car)),/data-hardware="peace"/);
 });
 
 test('the header links the story, companion app and three tools and the editor tile remains available', () => {
