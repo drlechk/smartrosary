@@ -6,6 +6,14 @@ Smart Rosary is a handheld, touchscreen rosary for following prayers bead by bea
 
 <a href="https://buymeacoffee.com/drlechk"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
+## What’s next
+
+Here are three ideas I’d like to explore for Smart Rosary.
+
+- **Reflections on the mysteries (*rozważania*).** An optional short meditation before each decade to help you focus on the mystery.
+- **More languages.** Bring the menus, mystery texts and spoken guidance to more people in their own language.
+- **Saints as narrators.** Expand the choice of voices for spoken guidance, including the voices of saints where suitable recordings and permission to use them are available.
+
 ## Repositories by feature
 
 | Feature | Repository | What it provides |
