@@ -696,6 +696,18 @@ test('search pages are localized before JavaScript, point back to each other and
       assert.ok(doc.querySelector('meta[name=robots]').content.includes('max-image-preview:large'));
       headings.add(doc.querySelector('[data-product="0"],.lead,#privacy-content h1,#intro h1').textContent);
       if (prefix === 'about-') {
+        assert.ok(doc.querySelector('#intro a[href="#ki"]'));
+        const ai = doc.querySelector('#ki');
+        assert.ok(ai.querySelector('blockquote').textContent.trim());
+        const source = new URL(ai.querySelector('figcaption > a').href);
+        assert.equal(source.protocol,'https:');
+        assert.equal(source.hostname, {
+          de: 'www.erzbistum-koeln.de', en: 'www.humandevelopment.va', pl: 'www.ekai.pl',
+          es: 'www.conferenciaepiscopal.es', fr: 'dioceseparis.fr', pt: 'www.cnbb.org.br'
+        }[lang]);
+        assert.ok(ai.querySelector('img[alt]').alt);
+        assert.ok(ai.querySelector('figcaption small').textContent.trim());
+        assert.ok(ai.querySelector('cite').textContent.includes('Magnifica humanitas'));
         assert.match(doc.querySelector('#intention a').href, /#intentionsEditorTitle$/);
         assert.equal(doc.querySelectorAll('#statistik .app-views img').length,4);
         const device = doc.querySelector('#statistik .rosary-glass img');
