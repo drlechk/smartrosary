@@ -1,5 +1,5 @@
 // Run from the landing page root with a local checkout of smartrosary-wallpaper.
-import { readFileSync, mkdirSync, accessSync } from 'node:fs';
+import { readFileSync, copyFileSync, mkdirSync, accessSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { build } from 'esbuild';
@@ -39,10 +39,10 @@ for (const {id,url,category} of catalog) {
     if (check) accessSync(file);
     else execFileSync('cwebp',['-quiet','-q','92','-m','5','-resize','800','800',source,'-o',file]);
   } else if (id === 'jezus') {
-    // The arch is wider than it is tall. Leave the halo below its curved top.
-    const source = join(repo,'img-448x368-png','jezus.png');
-    if (check) accessSync(file);
-    else execFileSync('cwebp',['-quiet','-q','92','-m','5','-crop','0','34','448','334',source,'-o',file]);
+    // The dedicated arch painting avoids the extended edges of the device crop.
+    const source = join(repo,'hero','jezus.webp');
+    if (check) assert.ok(readFileSync(file).equals(readFileSync(source)), 'Outdated snapshot: ' + file);
+    else copyFileSync(source,file);
   } else if (check) accessSync(file);
   else execFileSync('cwebp',['-quiet','-q','92','-m','5',input,'-o',file]);
 }

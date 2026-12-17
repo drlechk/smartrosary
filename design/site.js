@@ -2965,11 +2965,14 @@
     panel.append(art);
     const frame = element("div", "sr-portrait");
     if (!windows) art.append(frame);
-    const images = group.map(({ id, blessed, image }) => {
+    function localImage({ id, blessed }) {
+      const version = id === "jezus" ? "?v=art-4" : blessed ? "?v=portrait-2" : category === "mary" ? "?v=art-3" : "";
+      return "design/hero/" + id + ".webp" + version;
+    }
+    const images = group.map((item) => {
       const img = new Image();
       img.alt = "";
-      const version = blessed ? "?v=portrait-2" : category === "mary" || id === "jezus" ? "?v=art-3" : "";
-      img.src = image ?? "design/hero/" + id + ".webp" + version;
+      img.src = item.image ?? localImage(item);
       if (windows) {
         const arch = element("div", "sr-portrait");
         arch.append(img);
@@ -2979,7 +2982,7 @@
     });
     await Promise.all(images.map(async (img, i) => {
       const item = group[i];
-      const local2 = motifs.some((m) => m.id === item.id) ? "design/hero/" + item.id + ".webp" : void 0;
+      const local2 = motifs.some((m) => m.id === item.id) ? localImage(item) : void 0;
       const candidates = /* @__PURE__ */ new Set([img.src, local2, item.source]);
       for (const alternative of candidates) {
         if (!alternative) continue;

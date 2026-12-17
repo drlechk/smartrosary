@@ -1,14 +1,46 @@
-window.SmartRosaryAppVersion = "v1.0.44";
-window.SmartRosaryAppBuild = "45";
+window.SmartRosaryAppVersion = "v1.0.45";
+window.SmartRosaryAppBuild = "46";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.44.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.45.apk",
   "size": "67.2 MiB",
   "buildDate": "2026-12-17",
-  "sha256": "25c89b158228e6e403ce3abb899c5cc1c7b8079d0367cd6f9180016fb6510a0c"
+  "sha256": "d353edd5a62f8a499e8f17ee54f7a355deba26e54d4dbdc61c88e09c9925ad62"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.45",
+  "date": "2026-12-17",
+  "changes": [
+    {
+      "type": "Fixed",
+      "text": "Screen and wallpaper brightness now sync even with short Bluetooth replies. A dash indicates a missing reading.",
+      "translations": {
+        "de": {
+          "type": "Korrektur",
+          "text": "Die App liest Display- und Hintergrundhelligkeit auch bei kurzen Bluetooth-Antworten aus. Ein Strich kennzeichnet einen fehlenden Wert."
+        },
+        "pl": {
+          "type": "Poprawka",
+          "text": "Aplikacja odczytuje jasność ekranu i tapety także z krótkich odpowiedzi Bluetooth. Kreska oznacza brak odczytu."
+        },
+        "fr": {
+          "type": "Correction",
+          "text": "La luminosité de l’écran et du fond est synchronisée même avec les réponses Bluetooth courtes. Un tiret indique une valeur indisponible."
+        },
+        "es": {
+          "type": "Corrección",
+          "text": "El brillo de la pantalla y del fondo se sincroniza incluso con respuestas Bluetooth breves. Un guion indica que falta la lectura."
+        },
+        "pt": {
+          "type": "Correção",
+          "text": "O brilho do ecrã e do fundo é sincronizado mesmo com respostas Bluetooth curtas. Um traço indica que a leitura não está disponível."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.44",
   "date": "2026-12-17",
