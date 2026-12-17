@@ -744,13 +744,13 @@
       if (!groups.has(category)) groups.set(category, []);
       groups.get(category).push(id);
     }
-    function draw(pool) {
+    function draw2(pool) {
       return pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
     }
-    const chosen = Array.from(groups.values(), draw);
+    const chosen = Array.from(groups.values(), draw2);
     const rest = [...groups.values()].flat();
-    while (chosen.length < count && rest.length) chosen.push(draw(rest));
-    return Array.from({ length: Math.min(count, chosen.length) }, () => draw(chosen));
+    while (chosen.length < count && rest.length) chosen.push(draw2(rest));
+    return Array.from({ length: Math.min(count, chosen.length) }, () => draw2(chosen));
   }
   var selection;
   var rotation;
@@ -2944,38 +2944,43 @@
     }
     return values;
   }
+  function draw(pool, size) {
+    let deck = [];
+    return () => {
+      const group = [];
+      while (group.length < Math.min(size, pool.length)) {
+        if (!deck.length) deck = shuffle([...pool]);
+        const next = deck.findIndex((entry) => !group.includes(entry));
+        group.push(deck.splice(next, 1)[0]);
+      }
+      return group;
+    };
+  }
   function itinerary(previous = "", catalog = motifs) {
-    const saints = catalog.filter((entry) => entry.category === "saints");
+    const saints = shuffle(catalog.filter((entry) => entry.category === "saints"));
+    const mary = catalog.filter((entry) => entry.category === "mary");
     const mysteries = catalog.filter((entry) => entry.category === "mysteries");
+    const jesus = catalog.filter((entry) => entry.category === "jesus");
+    const rounds = Math.max(
+      1,
+      Math.ceil(saints.length / 4),
+      Math.ceil(mary.length / 3),
+      Math.ceil(mysteries.length / 3),
+      jesus.length
+    );
     const pools = shuffle([
-      ...mysteries.length ? [mysteries] : [],
-      catalog.filter((entry) => entry.category === "mary"),
-      saints,
-      catalog.filter((entry) => entry.category === "jesus")
-    ]);
-    const count = Math.max(1, Math.ceil(saints.length / 4));
-    const first = pools.findIndex((pool) => pool.length >= count);
-    if (first >= 0 && pools[first].some((entry) => entry.id === previous)) {
-      pools.push(...pools.splice(first, 1));
+      { pool: mysteries, pick: draw(mysteries, 3) },
+      { pool: mary, pick: draw(mary, 3) },
+      { pool: saints, pick: draw(saints, 3) },
+      { pool: jesus, pick: draw(jesus, 1) }
+    ].filter(({ pool }) => pool.length));
+    if (pools[0]?.pool.some((entry) => entry.id === previous)) {
+      pools.push(...pools.splice(0, 1));
     }
-    pools.forEach(shuffle);
     const visits = [];
-    let remaining = [...mysteries];
-    for (let i = 0; i < count; i++) {
-      for (const pool of pools) {
-        if (pool === mysteries) {
-          const group2 = remaining.splice(0, 3);
-          if (group2.length < Math.min(3, pool.length)) {
-            remaining = shuffle([...pool]);
-            while (group2.length < Math.min(3, pool.length)) {
-              const next = remaining.findIndex((entry) => !group2.includes(entry));
-              group2.push(remaining.splice(next, 1)[0]);
-            }
-          }
-          group2.forEach((_, position) => visits.push({ group: group2, position }));
-          continue;
-        }
-        const group = pool.slice(Math.floor(i * pool.length / count), Math.floor((i + 1) * pool.length / count));
+    for (let i = 0; i < rounds; i++) {
+      for (const { pool, pick } of pools) {
+        const group = pool === saints && saints.length >= rounds * 3 ? saints.slice(Math.floor(i * saints.length / rounds), Math.floor((i + 1) * saints.length / rounds)) : pick();
         group.forEach((_, position) => visits.push({ group, position }));
       }
     }

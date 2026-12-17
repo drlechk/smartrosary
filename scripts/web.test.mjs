@@ -532,7 +532,7 @@ test('hero controls have translated labels and navigate a reversible loop from e
   }
 });
 
-test('reload skips the previous opening category even when the first pool skips a turn', async () => {
+test('reload skips the previous opening category', async () => {
   // Put the shorter Christ pool first, followed by saints and then Mary.
   let draws = [];
   const math = Object.assign(Object.create(Math), {random: () => draws.shift() ?? 0.999});
@@ -545,25 +545,35 @@ test('reload skips the previous opening category even when the first pool skips 
   assert.notEqual(first(initial.id).category, initial.category);
 });
 
-test('shuffled rounds cover every painted motif once and alternate categories',async()=>{
+test('shuffled rounds cover the catalog with Marian trios and single Jesus images',async()=>{
   const { itinerary } = await featureExports('hero');
   const { motifs } = await featureExports('hero-prayers');
   let first = '';
   for(let trial=0; trial<20; trial++){
     const visits = itinerary(first);
     const seen = new Set();
-    assert.equal(visits.length,motifs.length);
+    const drawn = new Map();
     assert.notEqual(visits[0].group[0].id,first);
     first = visits[0].group[0].id;
     for (const [i,{group,position}] of visits.entries()) {
       const {category,id} = group[position];
       assert.ok(group.every(entry=>entry.category===category));
       if(category==='saints') assert.ok(group.length>=3 && group.length<=4);
+      if(category==='mary') assert.equal(group.length,3);
+      if(category==='jesus') assert.equal(group.length,1);
+      assert.equal(new Set(group).size,group.length);
+      const ids = drawn.get(category) ?? [];
+      ids.push(id);
+      drawn.set(category,ids);
       if(position) assert.equal(group,visits[i-1].group);
       else if(i) assert.notEqual(category,visits[i-1].group[0].category);
       seen.add(id);
     }
-    assert.equal(seen.size,visits.length);
+    assert.equal(seen.size,motifs.length);
+    for(const [category, ids] of drawn){
+      const size=motifs.filter(m=>m.category===category).length;
+      assert.equal(new Set(ids.slice(0,size)).size,size);
+    }
   }
 });
 
