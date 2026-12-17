@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: drlechk/drlechk.github.io
-          ref: fe8bc4e7ca8e9f8420dbb87dabd282104aaabc11
+          ref: e4fc30be8e348ca0a5ecc643e1e4e6e9654395b6
           path: .story-source
           sparse-checkout: smartrosary-story
           persist-credentials: false
