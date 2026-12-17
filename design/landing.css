@@ -17,6 +17,10 @@ a{text-decoration:none;color:inherit}
 .sr-over:before{content:'';width:40px;height:2px;background:var(--sr-gold)}
 .sr-copy h1{font:normal clamp(52px,6.1vw,90px)/1 Baskerville,Georgia,serif;letter-spacing:-.045em;margin:19px 0}
 .sr-copy em{color:var(--sr-blue);display:block}
+/* Keep the italic f's left bearing and descender inside WebKit's fade layer.
+   Offset the padding so the welcome heading retains its original line box. */
+.sr-hero .sr-inside:not(.sr-slide)>.sr-copy{will-change:opacity}
+.sr-hero h1 em{padding:.12em .45em .32em;margin:-.12em -.45em -.32em}
 .sr-copy p{font-size:18px;line-height:1.55;max-width:440px;color:var(--sr-muted);margin:0 0 30px}
 .sr-actions,.actions{gap:12px;flex-wrap:wrap}
 .btn{justify-content:center;gap:9px;font-size:15px;min-height:52px;padding:12px 19px;font-weight:750;border-radius:13px;border:1px solid var(--sr-line);background:var(--sr-card)}
