@@ -1292,6 +1292,7 @@
     es: { mysteries: "Meditaci\xF3n de los misterios del", mary: "Tiempo de", saints: "Reza con", jesus: "Jesucristo" },
     pt: { mysteries: "Medita\xE7\xE3o dos mist\xE9rios do", mary: "Tempo de", saints: "Reze com", jesus: "Jesus Cristo" }
   };
+  var mysterySets = ["joyful", "luminous", "sorrowful", "glorious"];
   var shrine = (id, place, country, text) => ({ id, category: "mary", place, country, text });
   var regions = /* @__PURE__ */ new Map();
   function heroPlace(motif, lang) {
@@ -2868,6 +2869,12 @@
       const opening = {};
       const gender = meta?.gender === "f" || meta?.gender === "m" ? meta.gender : void 0;
       for (const lang of languages) {
+        const reflection = category === "mysteries" ? meta?.reflections?.[lang] : void 0;
+        if (Array.isArray(reflection) && reflection.length === 3 && reflection.every((value) => typeof value === "string" && value.trim())) {
+          opening[lang] = reflection[0];
+          text[lang] = [reflection[1], reflection[2]];
+          continue;
+        }
         const parts = meta?.text?.[lang];
         if (Array.isArray(parts) && typeof parts[0] === "string" && parts[0].trim() && typeof parts[1] === "string" && parts[1].trim()) {
           text[lang] = parts[2] === "," ? [parts[0], parts[1], ","] : [parts[0], parts[1]];
@@ -2885,6 +2892,7 @@
       }
       const place = typeof meta?.place === "string" ? meta.place : fallback?.place;
       const country = typeof meta?.country === "string" && /^[A-Z]{2}$/.test(meta.country) ? meta.country : fallback?.country;
+      const mysterySet = category === "mysteries" ? mysterySets.find((set) => set === meta?.mysterySet) : void 0;
       result.push({
         id,
         category,
@@ -2894,6 +2902,8 @@
         text,
         place,
         country,
+        mysterySet,
+        names: entry.names,
         gender: meta ? gender : fallback?.gender,
         blessed: meta ? meta.blessed === true : fallback?.blessed
       });
@@ -2976,9 +2986,25 @@
     const category = group[0].category;
     const windows = category === "saints";
     const panel = element("div", "sr-inside sr-slide");
-    const art = element("div", windows ? "sr-windows" : category === "mary" ? "sr-product sr-shrine" : "sr-christ");
+    const round = category === "mary" || category === "mysteries";
+    const art = element("div", windows ? "sr-windows" : round ? "sr-product sr-shrine" : "sr-christ");
     art.setAttribute("aria-hidden", "true");
-    if (category === "mary") art.append(ring.cloneNode(true));
+    const markers = [];
+    if (round) {
+      const halo = ring.cloneNode(true);
+      art.append(halo);
+      if (category === "mysteries") {
+        const icons = halo.querySelectorAll(':scope > g[transform^="translate"]');
+        icons.forEach((icon, i) => {
+          const disc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          disc.setAttribute("r", "29");
+          disc.classList.add("sr-marker");
+          icon.prepend(disc);
+          icon.dataset.set = mysterySets[i];
+          markers.push(icon);
+        });
+      }
+    }
     panel.append(art);
     const frame = element("div", "sr-portrait");
     if (!windows) art.append(frame);
@@ -3017,10 +3043,18 @@
       const motif = group[index];
       panel.dataset.motif = motif.id;
       panel.dataset.category = category;
+      for (const marker of markers) {
+        marker.classList.toggle("sr-active", marker.dataset.set === motif.mysterySet);
+      }
       const [opening, word] = heroTitle(motif, language);
       const copy4 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
       const label = element("div", "sr-over");
       label.textContent = "Smart Rosary";
+      if (category === "mysteries" && motif.names?.[language]) {
+        const subject = element("span", "sr-visually-hidden");
+        subject.textContent = " \xB7 " + motif.names[language];
+        label.append(subject);
+      }
       if (motif.place) {
         const place = element("span", "sr-place");
         place.textContent = heroPlace(motif, language);
@@ -3043,7 +3077,7 @@
         if (windows) {
           const offset = (i - index + group.length) % group.length;
           img.parentElement.dataset.slot = offset && offset === group.length - 1 ? "left" : ["center", "right", "back"][offset];
-        } else if (category === "mary") {
+        } else if (round) {
           const offset = i - index;
           img.style.transform = offset ? "translateX(calc(" + offset * 100 + "% - " + offset + " * var(--seam)))" : "translateX(0%)";
           img.style.zIndex = i === index ? "2" : i === position ? "1" : "0";

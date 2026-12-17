@@ -1,6 +1,6 @@
 import { getCatalog } from './gallery';
 import { catalogMotifs } from './hero-catalog';
-import { heroPlace, heroTitle, motifs, type Language, type Motif } from './hero-prayers';
+import { heroPlace, heroTitle, mysterySets, motifs, type Language, type Motif } from './hero-prayers';
 import { translated } from './theme';
 
 const introMs = 3000;
@@ -92,9 +92,27 @@ async function prepare(visit: Visit, ring: SVGElement) {
   const category = group[0]!.category;
   const windows = category === 'saints';
   const panel = element('div', 'sr-inside sr-slide');
-  const art = element('div', windows ? 'sr-windows' : category === 'mary' ? 'sr-product sr-shrine' : 'sr-christ');
+  const round = category === 'mary' || category === 'mysteries';
+  const art = element('div', windows ? 'sr-windows' : round ? 'sr-product sr-shrine' : 'sr-christ');
   art.setAttribute('aria-hidden', 'true');
-  if (category === 'mary') art.append(ring.cloneNode(true));
+  // The original ring has four arcs, followed by the symbols clockwise
+  // from the star. Modify the cloned symbols only on mystery slides.
+  const markers: SVGElement[] = [];
+  if (round) {
+    const halo = ring.cloneNode(true) as SVGElement;
+    art.append(halo);
+    if (category === 'mysteries') {
+      const icons = halo.querySelectorAll<SVGElement>(':scope > g[transform^="translate"]');
+      icons.forEach((icon, i) => {
+        const disc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        disc.setAttribute('r', '29');
+        disc.classList.add('sr-marker');
+        icon.prepend(disc);
+        icon.dataset.set = mysterySets[i];
+        markers.push(icon);
+      });
+    }
+  }
   panel.append(art);
   const frame = element('div', 'sr-portrait');
   if (!windows) art.append(frame);
@@ -129,12 +147,20 @@ async function prepare(visit: Visit, ring: SVGElement) {
     const motif = group[index]!;
     panel.dataset.motif=motif.id;
     panel.dataset.category=category;
+    for (const marker of markers) {
+      marker.classList.toggle('sr-active', marker.dataset.set === motif.mysterySet);
+    }
     const [opening, word] = heroTitle(motif, language);
     // Replace the whole text layer so WebKit repaints even the margins of
     // a longer previous title. Only fade in when entering a new group.
     const copy = element('div', position < 0 ? 'sr-copy sr-enter' : 'sr-copy');
     const label = element('div', 'sr-over');
     label.textContent = 'Smart Rosary';
+    if (category === 'mysteries' && motif.names?.[language]) {
+      const subject = element('span', 'sr-visually-hidden');
+      subject.textContent = ' · ' + motif.names[language];
+      label.append(subject);
+    }
     if (motif.place) {
       const place = element('span', 'sr-place');
       place.textContent = heroPlace(motif, language);
@@ -157,7 +183,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
       if (windows) {
         const offset = (i - index + group.length) % group.length;
         img.parentElement!.dataset.slot = offset && offset === group.length - 1 ? 'left' : ['center','right','back'][offset]!;
-      } else if (category === 'mary') {
+      } else if (round) {
         // Keep the incoming picture above the outgoing one. The two
         // overlap by one feather width, without scaling either painting.
         const offset = i - index;

@@ -10,7 +10,8 @@ export const headings = {
 
 export type Language = keyof typeof headings;
 type Prayers = Record<Language, [emphasis: string, prayer: string, afterHeading?: ',']>;
-export type Motif = { image?:string, source?:string, opening?:Partial<Record<Language,string>>, id: string, category: keyof typeof headings.en, place?: string, country?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
+export const mysterySets = ['joyful','luminous','sorrowful','glorious'] as const;
+export type Motif = { mysterySet?:typeof mysterySets[number], names?:Record<string,string>, image?:string, source?:string, opening?:Partial<Record<Language,string>>, id: string, category: keyof typeof headings.en, place?: string, country?: string, blessed?: boolean, gender?: 'm' | 'f', text: Prayers };
 const shrine = (id: string, place: string, country: string, text: Prayers): Motif =>
   ({id, category:'mary', place, country, text});
 

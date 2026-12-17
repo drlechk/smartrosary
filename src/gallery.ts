@@ -56,6 +56,7 @@ const sizes=['368x448','466','448x368','240'] as const;
 type Size=typeof sizes[number];
 type HeroData = false | {
   image?:string, place?:string, country?:string, gender?:'m'|'f', blessed?:boolean,
+  mysterySet?:string, reflections?:Record<string,unknown>,
   memorial?:boolean, text?:Record<string,unknown>
 };
 type Metadata=Biography & {hero?:HeroData,category?:string,name?:string,names?:Record<string,string>};

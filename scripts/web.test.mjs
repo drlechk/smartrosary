@@ -856,6 +856,15 @@ test('manifest mysteries use distinct trios, localized titles and full-size imag
   assert.equal(items.length,20);
   assert.equal(heroTitle(items[0],'pl').join(' '),'Rozważanie tajemnic różańca świętego');
   assert.match(items[0].image,/hero\/part0\.webp/);
+  const [reflection]=catalogMotifs([{...entries[0],hero:{
+    mysterySet:'joyful',reflections:{pl:['Maryja rusza','w drogę','Maryjo, do kogo mogę dziś pójść?']}
+  }}]);
+  assert.equal(reflection.mysterySet,'joyful');
+  assert.equal(heroTitle(reflection,'pl').join(' '),'Maryja rusza w drogę');
+  assert.equal(reflection.text.pl[1],'Maryjo, do kogo mogę dziś pójść?');
+  const [invalid]=catalogMotifs([{...entries[0],hero:{mysterySet:'unknown',reflections:{pl:['','x']}}}]);
+  assert.equal(invalid.mysterySet,undefined);
+  assert.equal(invalid.text.pl[0],'Part 0');
   const saints=Array.from({length:32},(_,i)=>({category:'saints',id:'s'+i}));
   const visits=itinerary('',[...items,...saints]).filter(v=>v.group[0].category==='mysteries');
   assert.equal(new Set(visits.map(v=>v.group[v.position].id)).size,20);

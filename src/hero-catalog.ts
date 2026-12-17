@@ -1,4 +1,4 @@
-import { headings, motifs, type Language, type Motif } from './hero-prayers';
+import { headings, mysterySets, motifs, type Language, type Motif } from './hero-prayers';
 import { repository, type Entry } from './gallery';
 
 const local = new Map(motifs.map(m => [m.id, m]));
@@ -40,6 +40,13 @@ export function catalogMotifs(entries:Entry[]):Motif[] {
     const opening:Partial<Record<Language,string>>={};
     const gender=meta?.gender==='f'||meta?.gender==='m'?meta.gender:undefined;
     for(const lang of languages){
+      const reflection=category==='mysteries' ? meta?.reflections?.[lang] : undefined;
+      if (Array.isArray(reflection) && reflection.length===3 &&
+          reflection.every(value=>typeof value==='string' && value.trim())) {
+        opening[lang]=reflection[0];
+        text[lang]=[reflection[1],reflection[2]];
+        continue;
+      }
       const parts=meta?.text?.[lang];
       if(Array.isArray(parts) && typeof parts[0]==='string' && parts[0].trim() &&
           typeof parts[1]==='string' && parts[1].trim()){
@@ -59,7 +66,8 @@ export function catalogMotifs(entries:Entry[]):Motif[] {
     }
     const place=typeof meta?.place==='string'?meta.place:fallback?.place;
     const country=typeof meta?.country==='string' && /^[A-Z]{2}$/.test(meta.country)?meta.country:fallback?.country;
-    result.push({id,category,image,source,opening,text,place,country,
+    const mysterySet=category==='mysteries' ? mysterySets.find(set=>set===meta?.mysterySet) : undefined;
+    result.push({id,category,image,source,opening,text,place,country,mysterySet,names:entry.names,
       gender:meta?gender:fallback?.gender,blessed:meta?meta.blessed===true:fallback?.blessed});
   }
   return result;

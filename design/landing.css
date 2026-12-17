@@ -542,21 +542,18 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 .sr-saint-request a::after {content:none}
 .sr-saint-request a {display:inline;font-size:inherit;font-weight:600;color:var(--sr-blue);text-decoration:underline;text-underline-offset:3px}
 
-.sr-slide[data-category="mysteries"] h2 {
-  font-size:clamp(31px,4vw,58px); text-wrap:balance; overflow-wrap:anywhere;
+/* The mystery ring follows the device palette in PrayerColors.h. */
+.sr-hero .sr-shrine .halo {overflow:visible}
+.sr-shrine [data-set="joyful"] {--set-colour:#609fdb}
+.sr-shrine [data-set="luminous"] {--set-colour:#eac05b}
+.sr-shrine [data-set="sorrowful"] {--set-colour:#d8797d}
+.sr-shrine [data-set="glorious"] {--set-colour:#5aaf90}
+.sr-shrine .sr-marker {
+  opacity:0;fill:var(--set-colour);stroke:var(--sr-page);stroke-width:2;
 }
-.sr-slide[data-category="mysteries"] .sr-portrait {
-  aspect-ratio:1; border-radius:32% 32% 7% 7%;
-}
-.sr-slide[data-category="mysteries"] .sr-christ:before {border-radius:32% 32% 7% 7%}
-@media (min-width:821px) {
-  .sr-slide[data-category="mysteries"] .sr-christ {width:min(36%,395px);margin-right:5%}
-}
-@media (max-width:820px) {
-  .sr-slide[data-category="mysteries"] .sr-christ {width:min(60vw,241px)}
-  .sr-slide[data-category="mysteries"] .sr-copy h2 {
-    display:flex;flex-direction:column;justify-content:center;
-    font-size:clamp(22px,6.6vw,32px);line-height:1.04;
-    min-height:calc(2 * var(--hero-line));
-  }
+.sr-shrine .sr-active .sr-marker {opacity:1}
+.sr-shrine .sr-active > g {color:#081c36;transform:scale(1.02)}
+@media(prefers-reduced-motion:no-preference) {
+  .sr-shrine .sr-marker {transition:opacity .32s ease}
+  .sr-shrine [data-set] > g {transition:color .32s ease,transform .32s ease}
 }
