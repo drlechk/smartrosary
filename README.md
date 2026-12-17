@@ -108,7 +108,7 @@ The six personal stories and their artwork live in the separate website reposito
 
 ## Landing page banner
 
-The welcome emblem stays for three seconds. The following eight-second views alternate between groups of Marian sites, saints and images of Jesus. The order is shuffled on page load. Previous and Next step through that same sequence and preserve the pause setting. Playback stops off screen. With reduced motion enabled the banner starts paused and visitors can still browse or start playback.
+The welcome emblem stays for three seconds. The following eight-second views alternate between four groups of Marian sites, saints, images of Jesus and individual mysteries of the Holy Rosary. A mystery group shows three different paintings chosen at random from the online catalog. The order is shuffled on page load. Previous and Next step through that same sequence and preserve the pause setting. Playback stops off screen. With reduced motion enabled the banner starts paused and visitors can still browse or start playback.
 
 The header shares the gallery request for the [wallpaper manifest](https://github.com/drlechk/smartrosary-wallpaper/blob/main/README.md#landing-page-slideshow). Publish new art and optional localized prayers there. No landing page update is needed. The local prayers and images are a fixed offline set. Check the header on phones and desktops after publication.
 
