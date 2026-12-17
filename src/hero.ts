@@ -18,7 +18,9 @@ function shuffle<T>(values: T[]): T[] {
 // Balance each set of visits so even the last saint has a full set of windows.
 export function itinerary(previous = '', catalog:Motif[] = motifs) {
   const saints = catalog.filter(entry => entry.category === 'saints');
+  const mysteries = catalog.filter(entry => entry.category === 'mysteries');
   const pools = shuffle([
+    ...(mysteries.length ? [mysteries] : []),
     catalog.filter(entry => entry.category === 'mary'),
     saints,
     catalog.filter(entry => entry.category === 'jesus')
@@ -34,8 +36,23 @@ export function itinerary(previous = '', catalog:Motif[] = motifs) {
   }
   pools.forEach(shuffle);
   const visits: Visit[] = [];
+  let remaining = [...mysteries];
   for (let i = 0; i < count; i++) {
     for (const pool of pools) {
+      if (pool === mysteries) {
+        // Draw complete trios, including across a reshuffle. Never repeat a
+        // subject within one trio, even when the catalog size changes.
+        const group = remaining.splice(0, 3);
+        if (group.length < Math.min(3, pool.length)) {
+          remaining = shuffle([...pool]);
+          while (group.length < Math.min(3, pool.length)) {
+            const next = remaining.findIndex(entry => !group.includes(entry));
+            group.push(remaining.splice(next, 1)[0]!);
+          }
+        }
+        group.forEach((_, position) => visits.push({group, position}));
+        continue;
+      }
       const group = pool.slice(Math.floor(i * pool.length / count), Math.floor((i + 1) * pool.length / count));
       group.forEach((_, position) => visits.push({group, position}));
     }
@@ -111,6 +128,7 @@ async function prepare(visit: Visit, ring: SVGElement) {
   function show(index: number, language: Language) {
     const motif = group[index]!;
     panel.dataset.motif=motif.id;
+    panel.dataset.category=category;
     const [opening, word] = heroTitle(motif, language);
     // Replace the whole text layer so WebKit repaints even the margins of
     // a longer previous title. Only fade in when entering a new group.

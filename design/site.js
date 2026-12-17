@@ -1285,12 +1285,12 @@
 
   // src/hero-prayers.ts
   var headings = {
-    de: { mary: "Zeit f\xFCr", saints: "Beten mit", jesus: "Jesus Christus" },
-    pl: { mary: "Czas na", saints: "M\xF3dl si\u0119 ze", jesus: "Jezus Chrystus" },
-    en: { mary: "Time for", saints: "Pray with", jesus: "Jesus Christ" },
-    fr: { mary: "Un temps pour", saints: "Prier avec", jesus: "J\xE9sus-Christ" },
-    es: { mary: "Tiempo de", saints: "Reza con", jesus: "Jesucristo" },
-    pt: { mary: "Tempo de", saints: "Reze com", jesus: "Jesus Cristo" }
+    de: { mysteries: "Betrachtung der", mary: "Zeit f\xFCr", saints: "Beten mit", jesus: "Jesus Christus" },
+    pl: { mysteries: "Rozwa\u017Canie tajemnic", mary: "Czas na", saints: "M\xF3dl si\u0119 ze", jesus: "Jezus Chrystus" },
+    en: { mysteries: "Meditating on the mysteries of the", mary: "Time for", saints: "Pray with", jesus: "Jesus Christ" },
+    fr: { mysteries: "M\xE9ditation des myst\xE8res du", mary: "Un temps pour", saints: "Prier avec", jesus: "J\xE9sus-Christ" },
+    es: { mysteries: "Meditaci\xF3n de los misterios del", mary: "Tiempo de", saints: "Reza con", jesus: "Jesucristo" },
+    pt: { mysteries: "Medita\xE7\xE3o dos mist\xE9rios do", mary: "Tempo de", saints: "Reze com", jesus: "Jesus Cristo" }
   };
   var shrine = (id, place, country, text) => ({ id, category: "mary", place, country, text });
   var regions = /* @__PURE__ */ new Map();
@@ -2857,7 +2857,7 @@
     }
     const result = [];
     for (const [id, entry] of subjects) {
-      const category = id === "pmkdus" ? "mary" : entry.category === "mary" || entry.category === "jesus" ? entry.category : ["saints", "martyrs", "apostles"].includes(entry.category ?? "") ? "saints" : void 0;
+      const category = id === "pmkdus" ? "mary" : entry.category === "mysteries" && entry.hero ? "mysteries" : entry.category === "mary" || entry.category === "jesus" ? entry.category : ["saints", "martyrs", "apostles"].includes(entry.category ?? "") ? "saints" : void 0;
       if (!category || entry.hero === false) continue;
       const fallback = local.get(id);
       const meta = entry.hero;
@@ -2873,6 +2873,8 @@
           text[lang] = parts[2] === "," ? [parts[0], parts[1], ","] : [parts[0], parts[1]];
           if (meta?.memorial === true) opening[lang] = remembrance[lang];
           else if (category === "saints" && !gender) opening[lang] = generic[lang][0];
+        } else if (category === "mysteries") {
+          text[lang] = [entry.names?.[lang] || entry.name || entry.label, generic[lang][0]];
         } else if (!meta && fallback) {
           text[lang] = fallback.text[lang];
         } else {
@@ -2911,7 +2913,9 @@
   }
   function itinerary(previous = "", catalog = motifs) {
     const saints = catalog.filter((entry) => entry.category === "saints");
+    const mysteries = catalog.filter((entry) => entry.category === "mysteries");
     const pools = shuffle([
+      ...mysteries.length ? [mysteries] : [],
       catalog.filter((entry) => entry.category === "mary"),
       saints,
       catalog.filter((entry) => entry.category === "jesus")
@@ -2923,8 +2927,21 @@
     }
     pools.forEach(shuffle);
     const visits = [];
+    let remaining = [...mysteries];
     for (let i = 0; i < count; i++) {
       for (const pool of pools) {
+        if (pool === mysteries) {
+          const group2 = remaining.splice(0, 3);
+          if (group2.length < Math.min(3, pool.length)) {
+            remaining = shuffle([...pool]);
+            while (group2.length < Math.min(3, pool.length)) {
+              const next = remaining.findIndex((entry) => !group2.includes(entry));
+              group2.push(remaining.splice(next, 1)[0]);
+            }
+          }
+          group2.forEach((_, position) => visits.push({ group: group2, position }));
+          continue;
+        }
         const group = pool.slice(Math.floor(i * pool.length / count), Math.floor((i + 1) * pool.length / count));
         group.forEach((_, position) => visits.push({ group, position }));
       }
@@ -2999,6 +3016,7 @@
     function show(index, language) {
       const motif = group[index];
       panel.dataset.motif = motif.id;
+      panel.dataset.category = category;
       const [opening, word] = heroTitle(motif, language);
       const copy4 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
       const label = element("div", "sr-over");

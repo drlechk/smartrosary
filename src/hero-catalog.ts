@@ -26,6 +26,7 @@ export function catalogMotifs(entries:Entry[]):Motif[] {
   const result:Motif[]=[];
   for(const [id,entry] of subjects){
     const category=id==='pmkdus'?'mary':
+      entry.category==='mysteries' && entry.hero ? 'mysteries':
       entry.category==='mary'||entry.category==='jesus'?entry.category:
       ['saints','martyrs','apostles'].includes(entry.category??'')?'saints':undefined;
     if(!category || entry.hero===false) continue;
@@ -45,6 +46,8 @@ export function catalogMotifs(entries:Entry[]):Motif[] {
         text[lang]=parts[2]===','?[parts[0],parts[1],',']:[parts[0],parts[1]];
         if(meta?.memorial===true)opening[lang]=remembrance[lang];
         else if(category==='saints' && !gender)opening[lang]=generic[lang][0];
+      } else if(category==='mysteries') {
+        text[lang]=[entry.names?.[lang] || entry.name || entry.label, generic[lang][0]];
       } else if(!meta && fallback) {
         text[lang]=fallback.text[lang];
       } else {

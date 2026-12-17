@@ -843,3 +843,21 @@ test('the header consumes new subjects and multilingual prayers from the gallery
   assert.equal(apostle.image,repository+'img-466-png/future.png');
   assert.equal(heroPlace(place,'de'),'Ort · Deutschland');
 });
+
+test('manifest mysteries use distinct trios, localized titles and full-size images',async()=>{
+  const {catalogMotifs}=await featureExports('hero-catalog');
+  const {itinerary}=await featureExports('hero');
+  const {heroTitle}=await featureExports('hero-prayers');
+  const entries=Array.from({length:20},(_,i)=>({
+    id:'part'+i,label:'Part '+i,category:'mysteries',sources:{466:'small.png'},
+    hero:{image:'hero/part'+i+'.webp?v=123a',text:{pl:['różańca świętego','Tajemnica '+i]}}
+  }));
+  const items=catalogMotifs(entries);
+  assert.equal(items.length,20);
+  assert.equal(heroTitle(items[0],'pl').join(' '),'Rozważanie tajemnic różańca świętego');
+  assert.match(items[0].image,/hero\/part0\.webp/);
+  const saints=Array.from({length:32},(_,i)=>({category:'saints',id:'s'+i}));
+  const visits=itinerary('',[...items,...saints]).filter(v=>v.group[0].category==='mysteries');
+  assert.equal(new Set(visits.map(v=>v.group[v.position].id)).size,20);
+  for(const {group} of visits) assert.equal(new Set(group).size,3);
+});

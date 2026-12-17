@@ -1,11 +1,11 @@
 // Original prayers inspired by the wallpapers, the litanies and the Divine Mercy Chaplet.
 export const headings = {
-  de: { mary: 'Zeit für', saints: 'Beten mit', jesus: 'Jesus Christus' },
-  pl: { mary: 'Czas na', saints: 'Módl się ze', jesus: 'Jezus Chrystus' },
-  en: { mary: 'Time for', saints: 'Pray with', jesus: 'Jesus Christ' },
-  fr: { mary: 'Un temps pour', saints: 'Prier avec', jesus: 'Jésus-Christ' },
-  es: { mary: 'Tiempo de', saints: 'Reza con', jesus: 'Jesucristo' },
-  pt: { mary: 'Tempo de', saints: 'Reze com', jesus: 'Jesus Cristo' }
+  de: { mysteries: 'Betrachtung der', mary: 'Zeit für', saints: 'Beten mit', jesus: 'Jesus Christus' },
+  pl: { mysteries: 'Rozważanie tajemnic', mary: 'Czas na', saints: 'Módl się ze', jesus: 'Jezus Chrystus' },
+  en: { mysteries: 'Meditating on the mysteries of the', mary: 'Time for', saints: 'Pray with', jesus: 'Jesus Christ' },
+  fr: { mysteries: 'Méditation des mystères du', mary: 'Un temps pour', saints: 'Prier avec', jesus: 'Jésus-Christ' },
+  es: { mysteries: 'Meditación de los misterios del', mary: 'Tiempo de', saints: 'Reza con', jesus: 'Jesucristo' },
+  pt: { mysteries: 'Meditação dos mistérios do', mary: 'Tempo de', saints: 'Reze com', jesus: 'Jesus Cristo' }
 } as const;
 
 export type Language = keyof typeof headings;

@@ -541,3 +541,15 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 .sr-wallpapers .sr-saint-request {font-size:14px;line-height:1.55;border-top:1px solid var(--sr-line);padding-top:14px;order:5}
 .sr-saint-request a::after {content:none}
 .sr-saint-request a {display:inline;font-size:inherit;font-weight:600;color:var(--sr-blue);text-decoration:underline;text-underline-offset:3px}
+
+.sr-slide[data-category="mysteries"] h2 {
+  font-size:clamp(31px,4vw,58px); text-wrap:balance; overflow-wrap:anywhere;
+}
+.sr-slide[data-category="mysteries"] .sr-portrait {
+  aspect-ratio:1; border-radius:32% 32% 7% 7%;
+}
+.sr-slide[data-category="mysteries"] .sr-christ:before {border-radius:32% 32% 7% 7%}
+@media (max-width:760px) {
+  .sr-slide[data-category="mysteries"] .sr-christ {width:min(57vw,235px)}
+  .sr-slide[data-category="mysteries"] h2 {font-size:clamp(24px,6.6vw,32px);margin:10px 0}
+}
