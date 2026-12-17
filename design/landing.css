@@ -544,16 +544,20 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 
 /* The mystery ring follows the device palette in PrayerColors.h. */
 .sr-hero .sr-shrine .halo {overflow:visible}
-.sr-shrine [data-set="joyful"] {--set-colour:#609fdb}
-.sr-shrine [data-set="luminous"] {--set-colour:#eac05b}
-.sr-shrine [data-set="sorrowful"] {--set-colour:#d8797d}
-.sr-shrine [data-set="glorious"] {--set-colour:#5aaf90}
+.sr-shrine [data-set="joyful"] {--set-colour:#609fdb;--enamel:#194979}
+.sr-shrine [data-set="luminous"] {--set-colour:#eac05b;--enamel:#764514}
+.sr-shrine [data-set="sorrowful"] {--set-colour:#d8797d;--enamel:#802e43}
+.sr-shrine [data-set="glorious"] {--set-colour:#5aaf90;--enamel:#125849}
 .sr-shrine .sr-marker {
-  opacity:0;fill:var(--set-colour);stroke:var(--sr-page);stroke-width:2;
+  opacity:0;fill:var(--enamel);stroke:var(--set-colour);stroke-width:6;
 }
-.sr-shrine .sr-active .sr-marker {opacity:1}
-.sr-shrine .sr-active > g {color:#081c36;transform:scale(1.02)}
+.sr-shrine .sr-engraving {
+  opacity:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;
+}
+.sr-shrine .sr-active {color:#ffe09a}
+.sr-shrine .sr-active :is(.sr-marker,.sr-engraving) {opacity:1}
+.sr-shrine .sr-active > g {transform:scale(1.02);stroke-width:2.4}
+.sr-slide[data-category="mysteries"] .sr-place {letter-spacing:.1em}
 @media(prefers-reduced-motion:no-preference) {
-  .sr-shrine .sr-marker {transition:opacity .32s ease}
-  .sr-shrine [data-set] > g {transition:color .32s ease,transform .32s ease}
+  .sr-shrine [data-set] > g {transition:transform .32s ease}
 }

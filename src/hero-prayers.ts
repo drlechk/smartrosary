@@ -29,6 +29,33 @@ export function heroPlace(motif: Motif, lang: Language) {
 const saint = (id: string, gender: 'm' | 'f', text: Prayers, blessed = false): Motif => ({id, category:'saints', gender, text, blessed});
 const christ = (id: string, text: Prayers): Motif => ({id, category:'jesus', text});
 
+const mysteryCaptions = {
+  de: ['freudenreiches Geheimnis','lichtreiches Geheimnis','schmerzhaftes Geheimnis','glorreiches Geheimnis'],
+  pl: ['tajemnica radosna','tajemnica światła','tajemnica bolesna','tajemnica chwalebna'],
+  en: ['Joyful Mystery','Luminous Mystery','Sorrowful Mystery','Glorious Mystery'],
+  fr: ['mystère joyeux','mystère lumineux','mystère douloureux','mystère glorieux'],
+  es: ['misterio gozoso','misterio luminoso','misterio doloroso','misterio glorioso'],
+  pt: ['mistério gozoso','mistério luminoso','mistério doloroso','mistério glorioso']
+};
+const ordinals = {
+  de: ['1.','2.','3.','4.','5.'],
+  pl: ['I','II','III','IV','V'],
+  en: ['First','Second','Third','Fourth','Fifth'],
+  fr: ['Premier','Deuxième','Troisième','Quatrième','Cinquième'],
+  es: ['Primer','Segundo','Tercer','Cuarto','Quinto'],
+  pt: ['Primeiro','Segundo','Terceiro','Quarto','Quinto']
+};
+
+export function mysteryCaption(motif: Motif, lang: Language) {
+  if (!motif.mysterySet) return '';
+  const label = mysteryCaptions[lang][mysterySets.indexOf(motif.mysterySet)];
+  // The catalog's localized titles start with a Roman numeral. Do not infer
+  // a number from the filename if a future title does not provide one.
+  const numeral = /^(I{1,3}|IV|V)\.\s/.exec(motif.names?.[lang] ?? '')?.[1];
+  const prefix = numeral && ordinals[lang][ordinals.pl.indexOf(numeral)];
+  return [prefix,label].filter(Boolean).join(' ');
+}
+
 export function heroTitle(motif: Motif, lang: Language) {
   const opening = headings[lang][motif.category];
   const [name, , afterHeading = ''] = motif.text[lang];

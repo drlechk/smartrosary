@@ -1306,6 +1306,29 @@
   }
   var saint = (id, gender, text, blessed = false) => ({ id, category: "saints", gender, text, blessed });
   var christ = (id, text) => ({ id, category: "jesus", text });
+  var mysteryCaptions = {
+    de: ["freudenreiches Geheimnis", "lichtreiches Geheimnis", "schmerzhaftes Geheimnis", "glorreiches Geheimnis"],
+    pl: ["tajemnica radosna", "tajemnica \u015Bwiat\u0142a", "tajemnica bolesna", "tajemnica chwalebna"],
+    en: ["Joyful Mystery", "Luminous Mystery", "Sorrowful Mystery", "Glorious Mystery"],
+    fr: ["myst\xE8re joyeux", "myst\xE8re lumineux", "myst\xE8re douloureux", "myst\xE8re glorieux"],
+    es: ["misterio gozoso", "misterio luminoso", "misterio doloroso", "misterio glorioso"],
+    pt: ["mist\xE9rio gozoso", "mist\xE9rio luminoso", "mist\xE9rio doloroso", "mist\xE9rio glorioso"]
+  };
+  var ordinals = {
+    de: ["1.", "2.", "3.", "4.", "5."],
+    pl: ["I", "II", "III", "IV", "V"],
+    en: ["First", "Second", "Third", "Fourth", "Fifth"],
+    fr: ["Premier", "Deuxi\xE8me", "Troisi\xE8me", "Quatri\xE8me", "Cinqui\xE8me"],
+    es: ["Primer", "Segundo", "Tercer", "Cuarto", "Quinto"],
+    pt: ["Primeiro", "Segundo", "Terceiro", "Quarto", "Quinto"]
+  };
+  function mysteryCaption(motif, lang) {
+    if (!motif.mysterySet) return "";
+    const label = mysteryCaptions[lang][mysterySets.indexOf(motif.mysterySet)];
+    const numeral = /^(I{1,3}|IV|V)\.\s/.exec(motif.names?.[lang] ?? "")?.[1];
+    const prefix = numeral && ordinals[lang][ordinals.pl.indexOf(numeral)];
+    return [prefix, label].filter(Boolean).join(" ");
+  }
   function heroTitle(motif, lang) {
     const opening = headings[lang][motif.category];
     const [name, , afterHeading = ""] = motif.text[lang];
@@ -2997,10 +3020,21 @@
         const icons = halo.querySelectorAll(':scope > g[transform^="translate"]');
         icons.forEach((icon, i) => {
           const disc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          disc.setAttribute("r", "29");
+          const set = mysterySets[i];
+          if (!set) return;
+          disc.setAttribute("r", "30");
           disc.classList.add("sr-marker");
+          const detail = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          detail.setAttribute("d", {
+            joyful: "M-12 -12l-3 -3M12 -12l3 -3M-12 12l-3 3M12 12l3 3",
+            luminous: "M-12 -11h-4M12 -11h4M-11 -16l-3 -2M11 -16l3 -2M-6 4Q0 8 6 4",
+            sorrowful: "M-5 -12l-4 -4M5 -12l4 -4M-5 -2l-6 6M5 -2l6 6M-6 13h12",
+            glorious: "M0 -3l3 5 -3 5 -3 -5ZM-8 4h1M7 4h1"
+          }[set]);
+          detail.classList.add("sr-engraving");
           icon.prepend(disc);
-          icon.dataset.set = mysterySets[i];
+          icon.append(detail);
+          icon.dataset.set = set;
           markers.push(icon);
         });
       }
@@ -3055,9 +3089,10 @@
         subject.textContent = " \xB7 " + motif.names[language];
         label.append(subject);
       }
-      if (motif.place) {
+      const caption = mysteryCaption(motif, language) || heroPlace(motif, language);
+      if (caption) {
         const place = element("span", "sr-place");
-        place.textContent = heroPlace(motif, language);
+        place.textContent = caption;
         label.append(place);
       }
       const title = document.createElement("h2");

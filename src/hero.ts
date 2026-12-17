@@ -1,6 +1,6 @@
 import { getCatalog } from './gallery';
 import { catalogMotifs } from './hero-catalog';
-import { heroPlace, heroTitle, mysterySets, motifs, type Language, type Motif } from './hero-prayers';
+import { heroPlace, heroTitle, mysteryCaption, mysterySets, motifs, type Language, type Motif } from './hero-prayers';
 import { translated } from './theme';
 
 const introMs = 3000;
@@ -105,10 +105,22 @@ async function prepare(visit: Visit, ring: SVGElement) {
       const icons = halo.querySelectorAll<SVGElement>(':scope > g[transform^="translate"]');
       icons.forEach((icon, i) => {
         const disc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        disc.setAttribute('r', '29');
+        const set = mysterySets[i];
+        if (!set) return;
+        disc.setAttribute('r', '30');
         disc.classList.add('sr-marker');
+        const detail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        // Light rays, the host, the radiance of the cross and crown jewels.
+        detail.setAttribute('d', {
+          joyful: 'M-12 -12l-3 -3M12 -12l3 -3M-12 12l-3 3M12 12l3 3',
+          luminous: 'M-12 -11h-4M12 -11h4M-11 -16l-3 -2M11 -16l3 -2M-6 4Q0 8 6 4',
+          sorrowful: 'M-5 -12l-4 -4M5 -12l4 -4M-5 -2l-6 6M5 -2l6 6M-6 13h12',
+          glorious: 'M0 -3l3 5 -3 5 -3 -5ZM-8 4h1M7 4h1'
+        }[set]);
+        detail.classList.add('sr-engraving');
         icon.prepend(disc);
-        icon.dataset.set = mysterySets[i];
+        icon.append(detail);
+        icon.dataset.set = set;
         markers.push(icon);
       });
     }
@@ -161,9 +173,10 @@ async function prepare(visit: Visit, ring: SVGElement) {
       subject.textContent = ' · ' + motif.names[language];
       label.append(subject);
     }
-    if (motif.place) {
+    const caption = mysteryCaption(motif, language) || heroPlace(motif, language);
+    if (caption) {
       const place = element('span', 'sr-place');
-      place.textContent = heroPlace(motif, language);
+      place.textContent = caption;
       label.append(place);
     }
     const title = document.createElement('h2');

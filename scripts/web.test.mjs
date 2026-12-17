@@ -870,3 +870,13 @@ test('manifest mysteries use distinct trios, localized titles and full-size imag
   assert.equal(new Set(visits.map(v=>v.group[v.position].id)).size,20);
   for(const {group} of visits) assert.equal(new Set(group).size,3);
 });
+
+test('mystery caption uses the catalog order and the active language',async()=>{
+  const {mysteryCaption}=await featureExports('hero-prayers');
+  const item={mysterySet:'luminous',names:{pl:'III. Głoszenie',de:'III. Verkündigung',pt:'III. O anúncio'}};
+  assert.equal(mysteryCaption(item,'pl'),'III tajemnica światła');
+  assert.equal(mysteryCaption(item,'de'),'3. lichtreiches Geheimnis');
+  assert.equal(mysteryCaption(item,'pt'),'Terceiro mistério luminoso');
+  assert.equal(mysteryCaption(item,'en'),'Luminous Mystery');
+  assert.equal(mysteryCaption({},'en'),'');
+});
