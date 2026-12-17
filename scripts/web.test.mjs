@@ -820,6 +820,14 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.ok(doc.querySelector('#kontakt + p').textContent.length > 100);
         assert.ok(doc.querySelector('#hinweise button[data-show-email]'));
         assert.equal(doc.querySelectorAll('.photo .sr-ai').length,3);
+        const examples = doc.querySelectorAll('#anliegen .prayer-art');
+        assert.equal(examples.length, 2);
+        for (const [i, file] of ['dziecko','zywy'].entries()) {
+          const image = examples[i].querySelector('img');
+          assert.equal(image.getAttribute('src'), 'design/about/'+file+'.webp');
+          assert.ok(image.alt && examples[i].querySelector('.sr-ai'));
+        }
+        assert.ok(examples[0].querySelector('a[href="https://adoptujzycie.pl/"]'));
         assert.doesNotMatch(doc.querySelector('#hinweise').textContent,/Vertrag|contract|contrat|umow/i);
         assert.doesNotMatch(doc.body.textContent,/technische[rn] Support|pomoc techniczn|technical support|{{/i);
         for (const img of doc.images) assert.ok(existsSync('dist/'+img.getAttribute('src')));
