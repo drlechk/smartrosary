@@ -757,6 +757,13 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.equal(doc.querySelectorAll('.sr-phones .sr-ai, .app-views .sr-ai').length,0);
       }
       if (!prefix) {
+        const term = {de:'elektronischer rosenkranz',en:'electronic rosary',pl:'różaniec elektroniczny',
+          fr:'chapelet électronique',es:'rosario electrónico',pt:'terço eletrónico'}[lang];
+        assert.ok(doc.title.toLowerCase().includes(term),lang);
+        assert.ok(doc.querySelector('#product-heading').textContent.toLowerCase().includes(term),lang);
+        assert.equal(doc.querySelector('meta[property="og:title"]').content,doc.title);
+        assert.equal(doc.querySelector('meta[name=description]').content,meta.description);
+        assert.equal(doc.querySelector('meta[property="og:description"]').content,meta.description);
         assert.equal(doc.querySelectorAll('.sr-photo .sr-ai').length,5);
         assert.ok(doc.querySelector('[data-hardware=credit]').textContent.endsWith(doc.querySelector('.sr-hardware h3').textContent));
         const request=doc.querySelector('#wallpapers .sr-saint-request a');
