@@ -7,6 +7,17 @@ import { Script } from 'node:vm';
 
 const official = process.env.SMARTROSARY_OFFICIAL === '1';
 
+test('static pages live under pages and publish at the original URLs', () => {
+  assert.deepEqual(readdirSync('.').filter(file => file.endsWith('.html')), []);
+  assert.ok(!existsSync('dist/pages'));
+  for (const file of readdirSync('pages').filter(file => file.endsWith('.html'))) {
+    assert.ok(existsSync(join('dist', file)), file);
+  }
+  for (const file of ['favicon.svg', 'app-changelog.js']) {
+    assert.deepEqual(readFileSync(join('dist', file)), readFileSync(join('pages', file)));
+  }
+});
+
 test('personal pages, assets and links are only included on the official site', () => {
   for (const dir of ['design/about','design/about.css','about.html']) {
     assert.equal(existsSync('dist/'+dir),official,dir);
@@ -301,7 +312,7 @@ test('the public landing page and sitemap use one canonical project address', ()
 test('the published site preserves the Google Search Console verification file', () => {
   const name = 'google9a3c2cd464231675.html';
   const expected = 'google-site-verification: ' + name;
-  assert.equal(readFileSync(name, 'utf8'), expected);
+  assert.equal(readFileSync(join('pages', name), 'utf8'), expected);
   assert.equal(readFileSync(join('dist', name), 'utf8'), expected);
 });
 

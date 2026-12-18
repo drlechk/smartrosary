@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { readFile, writeFile } from 'node:fs/promises';
 
-// Keep the standalone page usable from file:// and from branch-based hosting.
+// The page generator and release build share this browser bundle.
 const result = await build({
   entryPoints: ['src/main.ts'], bundle: true, write: false, format: 'iife',
   target: 'es2022', legalComments: 'inline',

@@ -39,7 +39,7 @@ The header and mobile menu link to the dashboard, web installer and instructions
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
-Links pass the chosen language using `lang` (the audio catalogue uses `ui` for the interface). The homepage shows Live view, History and Statistics. The [Companion page](app.html) also shows Home and links to the [illustrated app guide](https://drlechk.github.io/smartrosary-howto/howto/companion.html?lang=en). Both galleries use Flutter captures with sample data in six languages and two themes. When updating them, check the selected week contains sample records and keep the filenames under `design/companion/` in sync with `src/companion.ts`.
+Links pass the chosen language using `lang` (the audio catalogue uses `ui` for the interface). The homepage shows Live view, History and Statistics. The [Companion page](pages/app.html) also shows Home and links to the [illustrated app guide](https://drlechk.github.io/smartrosary-howto/howto/companion.html?lang=en). Both galleries use Flutter captures with sample data in six languages and two themes. When updating them, check the selected week contains sample records and keep the filenames under `design/companion/` in sync with `src/companion.ts`.
 
 The language list under the product highlights shows the eight device menu and prayer audio languages available in the installer. Language names are written in their own language. Flags are decorative, with the Vatican flag representing Latin. The website language selector remains separate.
 
@@ -51,23 +51,25 @@ The hardware section refers to [Waveshare 1.8 V2](https://docs.waveshare.com/ESP
 
 ## What is in this repository
 
-- `index.html` - main SmartRosary website with a six-language directory above the legal footer. Keep public project links and both dashboard editor bookmarks in sync. The separate `sitemap.xml` lists only pages served from this site.
-- `app.html` - SmartRosary Companion APK download page with version metadata and changelog UI.
-- The default build omits the personal story, its images, navigation and sitemap entries. Historical commits may still contain previous versions.
-- `privacy.html` - multilingual privacy policy page.
-- `app-changelog.js` - APK metadata and changelog entries consumed by `app.html`.
-- `downloads/` - versioned Android APK files plus `smartrosary-companion-latest.apk`.
-- `favicon.svg` - site icon.
+- [pages/](pages/) contains the [home page](pages/index.html), [Companion downloads](pages/app.html), [privacy policy](pages/privacy.html), their six language variants and the [sitemap](pages/sitemap.xml). Keep the project links and both dashboard editor bookmarks in sync.
+- `pages/wa/` contains the WhatsApp share pages and their preview images. The favicon, Google verification file and APK changelog also live in `pages/`.
+- `design/` holds shared styles, images and the generated browser bundle. Edit its TypeScript sources in `src/`.
+- `downloads/` holds versioned Android APKs and `smartrosary-companion-latest.apk`.
+- `dist/` is the generated site. The build publishes the contents of `pages/` at the site root alongside shared assets. Public URLs do not include `pages/`.
+
+The default build omits the personal story, its images, navigation and sitemap entries. Historical commits may still contain previous versions.
 
 ## Local development
 
-Open the HTML files directly in a browser, or serve the directory locally:
+Build the site before previewing it so that relative links to shared images, styles and downloads resolve.
 
 ```sh
-python3 -m http.server 8000
+npm ci
+npm run build
+python3 -m http.server 8000 --directory dist
 ```
 
-Then open `http://localhost:8000/`.
+Open [the local site](http://localhost:8000/). After source changes run `npm run compile` and `npm run build` again.
 
 ## Release notes
 
@@ -79,21 +81,21 @@ The site links to hosted SmartRosary services such as:
 - History editor: `https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle`
 - How-to pages: `https://drlechk.github.io/smartrosary-howto/`
 
-When publishing a new Android APK, update `downloads/`, `app-changelog.js`, and the latest APK alias together.
+When publishing a new Android APK, update `downloads/`, `pages/app-changelog.js`, and the latest APK alias together.
 
 ## Validation
 
-Check `index.html`, `app.html`, and `privacy.html` in a browser after changes. Run the automated checks described under Web release.
+Check `dist/index.html`, `dist/app.html`, and `dist/privacy.html` in a browser after changes. Run the automated checks described under Web release.
 
 ## Search and translations
 
-Run `npm run compile` after editing the three original HTML pages, translation sources or APK metadata. Commit the regenerated language pages and sitemap together. The original addresses still accept `?lang=` and act as the default destinations. Each translated page has a stable address, rendered text, a canonical link and reciprocal language links. The landing page uses the hand photo as its preferred preview. The app uses the localized statistics screen. Keep the WhatsApp redirects out of the sitemap.
+Run `npm run compile` after editing the three original HTML pages in `pages/`, translation sources or APK metadata. Commit the regenerated language pages and sitemap together. The original addresses still accept `?lang=` and act as the default destinations. Each translated page has a stable address, rendered text, a canonical link and reciprocal language links. The landing page uses the hand photo as its preferred preview. The app uses the localized statistics screen. Keep the WhatsApp redirects out of the sitemap.
 
 The [host sitemap](https://drlechk.github.io/sitemap.xml) covers the related projects as well. If the set of URLs or images changes, run `node build-sitemap.mjs` in the drlechk.github.io repository after deployment and publish the updated sitemap there.
 
 ## Web release
 
-Use Node.js 22 or newer and npm. The build includes the current versioned APK and its latest alias. Older downloads remain in the repository. The Pages build also keeps the previous version for cached links. On release, add the next retired APK to the exclusions in `_config.yml`. Keep the versioned download, fallback HTML metadata and cache key in `app.html` in sync with `app-changelog.js`. Include translations for all six languages. The release tests verify both APK digests and the current changelog.
+Use Node.js 22 or newer and npm. The build includes the current versioned APK and its latest alias. Older downloads remain in the repository. The Pages build also keeps the previous version for cached links. On release, add the next retired APK to the exclusions in `_config.yml`. Keep the versioned download, fallback HTML metadata and cache key in `pages/app.html` in sync with `pages/app-changelog.js`. Include translations for all six languages. The release tests verify both APK digests and the current changelog.
 
 ```sh
 npm ci
@@ -102,7 +104,7 @@ npm test
 python3 -m http.server 8080 --directory dist
 ```
 
-Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry for direct source hosting. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. CI uploads the static web artifact. Only the official repository deploys the main branch to GitHub Pages through Actions.
+Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. CI uploads the static web artifact. Only the official repository deploys the main branch to GitHub Pages through Actions.
 
 The six personal stories and their artwork live in the separate website repository under `smartrosary-story/`. The official workflow imports a pinned revision after the standard tests. For changes, update that source first and then its commit in `.github/workflows/web.yml`. To preview locally with a separate copy of the story, run `node scripts/search.mjs --story ../drlechk.github.io/smartrosary-story` after the standard build, then `SMARTROSARY_OFFICIAL=1 npm test`. This writes only to `dist/`. Run `npm run build` again to return to the default site.
 
@@ -120,7 +122,7 @@ The Marian emblem represents the project across hardware variants. The vehicle s
 
 ## Search and previews
 
-Keep `google9a3c2cd464231675.html` unchanged next to `index.html` in both the repository and the release build so Google Search Console can recheck ownership of the project URL prefix.
+Keep `google9a3c2cd464231675.html` unchanged next to `index.html` in both `pages/` and `dist/` so Google Search Console can recheck ownership of the project URL prefix.
 
 Use [the sitemap](https://drlechk.github.io/smartrosary/sitemap.xml) in Google Search Console for the project URL prefix. The project lives below the domain root. Crawler directives for the entire host belong at its root. Keep the canonical homepage independent of language and UI preferences.
 

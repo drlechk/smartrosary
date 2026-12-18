@@ -1,16 +1,23 @@
 import { mkdir, readdir, readFile, writeFile, cp, mkdtemp, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const pages = [...(await readFile('sitemap.xml','utf8')).matchAll(/<loc>https:\/\/drlechk\.github\.io\/smartrosary\/([a-z-]+\.html)?<\/loc>/g)]
+const pages = [...(await readFile('pages/sitemap.xml','utf8')).matchAll(/<loc>https:\/\/drlechk\.github\.io\/smartrosary\/([a-z-]+\.html)?<\/loc>/g)]
   .map(match => match[1] || 'index.html');
 const temp = await mkdtemp('.web-build-');
 const out = join(temp,'site');
 try {
   await mkdir(out);
 
-  const files = ["sitemap.xml", "google9a3c2cd464231675.html", "package.json", "package-lock.json", "LICENSE", "README-LICENSES.md", "design", "wa", ...pages, "favicon.svg", "app-changelog.js"];
-  for (const name of files) {
-    await cp(name, join(out,name), { recursive:true, filter: path => !path.split('/').some(s => s.startsWith('.')) });
+  // Keep the published paths flat and only ship explicitly selected pages.
+  const pageFiles = ['sitemap.xml', 'google9a3c2cd464231675.html', 'wa', 'favicon.svg', 'app-changelog.js', ...pages];
+  const sharedFiles = ['package.json', 'package-lock.json', 'LICENSE', 'README-LICENSES.md', 'design'];
+  for (const [source, files] of [['pages', pageFiles], ['', sharedFiles]]) {
+    for (const name of files) {
+      await cp(join(source, name), join(out, name), {
+        recursive: true,
+        filter: path => !path.split('/').some(s => s.startsWith('.')),
+      });
+    }
   }
   // Preserve the same set of APKs as branch hosting, including cached links.
   const exclusions = new Set((await readFile('_config.yml','utf8')).split(/\r?\n/));

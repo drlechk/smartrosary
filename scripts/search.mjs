@@ -5,8 +5,9 @@ const base = 'https://drlechk.github.io/smartrosary/';
 const languages = ['pl','en','de','fr','es','pt'];
 const locales = { pl:'pl_PL', en:'en_US', de:'de_DE', fr:'fr_FR', es:'es_ES', pt:'pt_PT' };
 const read = file => readFileSync(file, 'utf8');
+const pageSource = file => 'pages/' + file;
 const site = read('design/site.js');
-const changelog = read('app-changelog.js');
+const changelog = read(pageSource('app-changelog.js'));
 // The normal build and forks never fetch or embed the author's personal story.
 const storyRoot = process.argv[2] === '--story' && process.argv[3];
 if (storyRoot && process.env.GITHUB_REPOSITORY && process.env.GITHUB_REPOSITORY !== 'drlechk/smartrosary') {
@@ -15,8 +16,8 @@ if (storyRoot && process.env.GITHUB_REPOSITORY && process.env.GITHUB_REPOSITORY 
 const check = process.argv.includes('--check');
 function save(file, content) {
   if (storyRoot) writeFileSync('dist/'+file,content);
-  else if (!check) writeFileSync(file, content);
-  else if (read(file) !== content) throw Error('Run npm run compile to refresh ' + file);
+  else if (!check) writeFileSync(pageSource(file), content);
+  else if (read(pageSource(file)) !== content) throw Error('Run npm run compile to refresh ' + pageSource(file));
 }
 
 const localized = (page, lang) => (page === 'index' ? '' : page+'-') + lang+'.html';
@@ -138,7 +139,8 @@ function storyFooter(html,page,lang) {
 const entries = [];
 for (const page of ['index','app','privacy']) {
   const file = page+'.html';
-  const html = storyRoot && page === 'index' ? withStoryLinks(read(file)) : read(file);
+  const source = read(pageSource(file));
+  const html = storyRoot && page === 'index' ? withStoryLinks(source) : source;
   for (const lang of languages) {
     const rendered = await translated(html,page,lang);
     if (lang==='pl') save(file,search(storyFooter(html,page,null),page,null,rendered));
