@@ -5,6 +5,7 @@ import { names } from './gallery-names';
 
 const strings = {
   de: {
+    category:'Kategorie', show:'Galerie öffnen',
     open:'Alle Hintergründe ansehen', title:'Hintergrundgalerie', search:'Name, Ort oder Motiv suchen', style:'Stil',
     categories:['Alle','Maria','Jesus','Geheimnisse','Heilige','Pfarrei'], styles:['Alle Stile','Malerisch','Grafisch'],
     close:'Schließen', next:'Nächstes Bild', previous:'Vorheriges Bild', format:'Bildformat', count:'Bilder',
@@ -12,6 +13,7 @@ const strings = {
     error:'Die Bilder konnten nicht geladen werden.', retry:'Erneut versuchen'
   },
   pl: {
+    category:'Kategoria', show:'Otwórz galerię',
     open:'Zobacz wszystkie tapety', title:'Galeria tapet', search:'Szukaj imienia, miejsca lub motywu', style:'Styl',
     categories:['Wszystkie','Maryja','Jezus','Tajemnice','Święci','Parafia'], styles:['Wszystkie style','Malarskie','Graficzne'],
     close:'Zamknij', next:'Następny obraz', previous:'Poprzedni obraz', format:'Format obrazu', count:'Obrazy',
@@ -19,6 +21,7 @@ const strings = {
     error:'Nie udało się wczytać obrazów.', retry:'Spróbuj ponownie'
   },
   en: {
+    category:'Category', show:'Open gallery',
     open:'View all wallpapers', title:'Wallpaper gallery', search:'Search by name, place or subject', style:'Style',
     categories:['All','Mary','Jesus','Mysteries','Saints','Parish'], styles:['All styles','Painted','Graphic'],
     close:'Close', next:'Next image', previous:'Previous image', format:'Image format', count:'Images',
@@ -26,6 +29,7 @@ const strings = {
     error:'Could not load the images.', retry:'Try again'
   },
   fr: {
+    category:'Catégorie', show:'Voir la galerie',
     open:'Voir tous les fonds d’écran', title:'Galerie de fonds d’écran', search:'Nom, lieu ou thème', style:'Style',
     categories:['Tous','Marie','Jésus','Mystères','Saints','Paroisse'], styles:['Tous les styles','Peinture','Graphique'],
     close:'Fermer', next:'Image suivante', previous:'Image précédente', format:'Format de l’image', count:'Images',
@@ -33,6 +37,7 @@ const strings = {
     error:'Impossible de charger les images.', retry:'Réessayer'
   },
   es: {
+    category:'Categoría', show:'Abrir galería',
     open:'Ver todos los fondos de pantalla', title:'Galería de fondos', search:'Buscar por nombre, lugar o tema', style:'Estilo',
     categories:['Todos','María','Jesús','Misterios','Santos','Parroquia'], styles:['Todos los estilos','Pictórico','Gráfico'],
     close:'Cerrar', next:'Imagen siguiente', previous:'Imagen anterior', format:'Formato de imagen', count:'Imágenes',
@@ -40,6 +45,7 @@ const strings = {
     error:'No se pudieron cargar las imágenes.', retry:'Reintentar'
   },
   pt: {
+    category:'Categoria', show:'Abrir galeria',
     open:'Ver todos os fundos de ecrã', title:'Galeria de fundos', search:'Pesquisar nome, lugar ou tema', style:'Estilo',
     categories:['Todos','Maria','Jesus','Mistérios','Santos','Paróquia'], styles:['Todos os estilos','Pintura','Gráfico'],
     close:'Fechar', next:'Imagem seguinte', previous:'Imagem anterior', format:'Formato da imagem', count:'Imagens',
@@ -224,6 +230,12 @@ export function getCatalog(){
     return items;
   });
 }
+function categoryPicker(parent:HTMLElement,lang:Language){
+  const picker=create(parent,'select','sr-category-picker');
+  picker.setAttribute('aria-label',strings[lang].category);
+  return picker;
+}
+
 function browse(lang:Language,initial=0){
   const t=strings[lang];
   const {dialog}=popup('sr-browse',t.title,t.close);
@@ -236,21 +248,27 @@ function browse(lang:Language,initial=0){
   };
   search.placeholder=t.search;
   search.setAttribute('aria-label',t.search);
+  const picker=categoryPicker(tools,lang);
+  picker.hidden=true;
   const styles=create(tools,'select');
   styles.setAttribute('aria-label',t.style);
   t.styles.forEach((s,i)=>styles.add(new Option(s,String(i))));
   const tabs=create(dialog,'div','sr-categories');
   let category=initial;
-  const buttons:HTMLButtonElement[]=[];
+  picker.onchange=()=>{category=Number(picker.value);filter()};
+  const buttons:{button:HTMLButtonElement,badge:HTMLElement,label:string}[]=[];
   function buildTabs(){
     buttons.length=0;
     tabs.replaceChildren();
+    picker.replaceChildren();
+    picker.hidden=false;
     groupLabels(lang).forEach((label,i)=>{
-    const button=create(tabs,'button','',label);
-    const badge=create(button,'b','sr-count');
-    badge.setAttribute('aria-hidden','true');
-    button.onclick=()=>{category=i;filter()};
-    buttons.push(button);
+      picker.add(new Option(label,String(i)));
+      const button=create(tabs,'button','',label);
+      const badge=create(button,'b','sr-count');
+      badge.setAttribute('aria-hidden','true');
+      button.onclick=()=>{category=i;filter()};
+      buttons.push({button,badge,label});
     });
     tabs.append(count);
   }
@@ -263,14 +281,17 @@ function browse(lang:Language,initial=0){
   const action=create(notice,'button');
   let items:Picture[]=[];
   function filter(){
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===category)));
     if(!items.length)return;
+    picker.value=String(category);
     const words=fold(search.value.trim()).split(/\s+/);
     const style=Number(styles.value);
     const matches=items.filter(pic=>(!style||pic.style===style)&&words.every(word=>pic.keywords.includes(word)));
-    buttons.forEach((button,i)=>{
+    buttons.forEach(({button,badge,label},i)=>{
+      button.setAttribute('aria-pressed',String(i===category));
       const n=i?matches.filter(pic=>pic.memberships.includes(i)).length:matches.length;
-      button.querySelector('b')!.textContent='('+n+')';
+      const qty='('+n+')';
+      badge.textContent=qty;
+      picker.options[i]!.textContent=label+' '+qty;
       button.setAttribute('aria-description',t.count+' · '+n);
     });
     const results=category?matches.filter(pic=>pic.memberships.includes(category)):matches;
@@ -345,10 +366,16 @@ export function initGallery(){
       wallpaperPreview(lang, pictures, groupLabels(lang, []));
       total.textContent='('+pictures.length+')';
       summary.replaceChildren();
+      const picker=categoryPicker(summary,lang);
+      const show=create(summary,'button','sr-open-category',strings[lang].show);
+      show.type='button';
+      show.setAttribute('aria-haspopup','dialog');
+      show.onclick=()=>browse(lang,Number(picker.value));
       groupLabels(lang).forEach((label,i)=>{
-        if(!i)return;
-        const n=pictures.filter(pic=>pic.memberships.includes(i)).length;
+        const n=i?pictures.filter(pic=>pic.memberships.includes(i)).length:pictures.length;
         if(!n)return;
+        picker.add(new Option(label+' ('+n+')',String(i)));
+        if(!i)return;
         const link=create(summary,'button','',label);
         link.type='button';
         link.setAttribute('aria-haspopup','dialog');

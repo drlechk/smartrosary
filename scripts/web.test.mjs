@@ -657,6 +657,48 @@ test('browse-only gallery joins sizes without dropping single-format images and 
   assert.match(readFileSync('dist/index.html','utf8'),/id="browse-wallpapers"/);
 });
 
+test('mobile wallpaper pickers track new categories, desktop buttons and filtered counts',async()=>{
+  const {JSDOM}=await import('jsdom');
+  const {window}=new JSDOM('<html lang="de"><body><button id="browse-wallpapers"><span></span></button></body></html>');
+  const {document,MutationObserver,Option,Event}=window;
+  window.HTMLDialogElement.prototype.showModal=function(){ this.open=true };
+  const manifest={'240':['fatima','fatima-graphic'].map(id=>({id,label:id,category:'mary',url:id+'.png'}))};
+  const groups={version:1,categories:[
+    {id:'mary',names:{en:'Mary',de:'Maria'}},
+    {id:'extra',names:{en:'Extra'},include:['fatima']}
+  ]};
+  const api=await featureExports('gallery',{
+    document,MutationObserver,Option,AbortSignal,
+    fetch:async url=>({ok:true,json:async()=>url.endsWith('categories.json')?groups:manifest})
+  });
+  const el=sel=>document.querySelector(sel);
+  try {
+    api.initGallery();
+    await api.getCatalog();
+    const picker=el('.sr-counts select');
+    assert.deepEqual(Array.from(picker.options,o=>o.textContent),['Alle (2)','Maria (2)','Extra (2)']);
+    picker.value='2';
+    el('.sr-open-category').click();
+    await api.getCatalog();
+    const category=el('.sr-filters .sr-category-picker');
+    assert.equal(category.value,'2');
+    const style=el('.sr-filters select:last-child');
+    style.value='1';
+    style.dispatchEvent(new Event('change'));
+    assert.equal(category.selectedOptions[0].textContent,'Extra (1)');
+    el('.sr-categories button').click();
+    assert.equal(category.value,'0');
+    category.value='1';
+    category.dispatchEvent(new Event('change'));
+    assert.equal(el('.sr-categories button[aria-pressed=true]').textContent,'Maria(1)');
+    el('.sr-wall-search input').value='missing';
+    el('.sr-wall-search input').dispatchEvent(new Event('input'));
+    assert.equal(category.selectedOptions[0].textContent,'Maria (0)');
+    el('.sr-notice button').click();
+    assert.equal(category.selectedOptions[0].textContent,'Alle (2)');
+  } finally { window.close() }
+});
+
 test('mystery wallpaper captions stand on their own in both styles',async()=>{
   const {describe}=await featureExports('gallery');
   const polish={joyful:'Tajemnice radosne',luminous:'Tajemnice światła',sorrowful:'Tajemnice bolesne',glorious:'Tajemnice chwalebne'};

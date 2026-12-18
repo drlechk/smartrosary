@@ -860,6 +860,8 @@
   // src/gallery.ts
   var strings = {
     de: {
+      category: "Kategorie",
+      show: "Galerie \xF6ffnen",
       open: "Alle Hintergr\xFCnde ansehen",
       title: "Hintergrundgalerie",
       search: "Name, Ort oder Motiv suchen",
@@ -878,6 +880,8 @@
       retry: "Erneut versuchen"
     },
     pl: {
+      category: "Kategoria",
+      show: "Otw\xF3rz galeri\u0119",
       open: "Zobacz wszystkie tapety",
       title: "Galeria tapet",
       search: "Szukaj imienia, miejsca lub motywu",
@@ -896,6 +900,8 @@
       retry: "Spr\xF3buj ponownie"
     },
     en: {
+      category: "Category",
+      show: "Open gallery",
       open: "View all wallpapers",
       title: "Wallpaper gallery",
       search: "Search by name, place or subject",
@@ -914,6 +920,8 @@
       retry: "Try again"
     },
     fr: {
+      category: "Cat\xE9gorie",
+      show: "Voir la galerie",
       open: "Voir tous les fonds d\u2019\xE9cran",
       title: "Galerie de fonds d\u2019\xE9cran",
       search: "Nom, lieu ou th\xE8me",
@@ -932,6 +940,8 @@
       retry: "R\xE9essayer"
     },
     es: {
+      category: "Categor\xEDa",
+      show: "Abrir galer\xEDa",
       open: "Ver todos los fondos de pantalla",
       title: "Galer\xEDa de fondos",
       search: "Buscar por nombre, lugar o tema",
@@ -950,6 +960,8 @@
       retry: "Reintentar"
     },
     pt: {
+      category: "Categoria",
+      show: "Abrir galeria",
       open: "Ver todos os fundos de ecr\xE3",
       title: "Galeria de fundos",
       search: "Pesquisar nome, lugar ou tema",
@@ -1142,6 +1154,11 @@
       return items;
     });
   }
+  function categoryPicker(parent, lang) {
+    const picker = create(parent, "select", "sr-category-picker");
+    picker.setAttribute("aria-label", strings[lang].category);
+    return picker;
+  }
   function browse(lang, initial = 0) {
     const t = strings[lang];
     const { dialog } = popup("sr-browse", t.title, t.close);
@@ -1154,16 +1171,25 @@
     };
     search.placeholder = t.search;
     search.setAttribute("aria-label", t.search);
+    const picker = categoryPicker(tools, lang);
+    picker.hidden = true;
     const styles = create(tools, "select");
     styles.setAttribute("aria-label", t.style);
     t.styles.forEach((s, i) => styles.add(new Option(s, String(i))));
     const tabs = create(dialog, "div", "sr-categories");
     let category = initial;
+    picker.onchange = () => {
+      category = Number(picker.value);
+      filter();
+    };
     const buttons = [];
     function buildTabs() {
       buttons.length = 0;
       tabs.replaceChildren();
+      picker.replaceChildren();
+      picker.hidden = false;
       groupLabels(lang).forEach((label, i) => {
+        picker.add(new Option(label, String(i)));
         const button = create(tabs, "button", "", label);
         const badge = create(button, "b", "sr-count");
         badge.setAttribute("aria-hidden", "true");
@@ -1171,7 +1197,7 @@
           category = i;
           filter();
         };
-        buttons.push(button);
+        buttons.push({ button, badge, label });
       });
       tabs.append(count);
     }
@@ -1184,14 +1210,17 @@
     const action = create(notice, "button");
     let items = [];
     function filter() {
-      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === category)));
       if (!items.length) return;
+      picker.value = String(category);
       const words = fold(search.value.trim()).split(/\s+/);
       const style = Number(styles.value);
       const matches = items.filter((pic) => (!style || pic.style === style) && words.every((word) => pic.keywords.includes(word)));
-      buttons.forEach((button, i) => {
+      buttons.forEach(({ button, badge, label }, i) => {
+        button.setAttribute("aria-pressed", String(i === category));
         const n = i ? matches.filter((pic) => pic.memberships.includes(i)).length : matches.length;
-        button.querySelector("b").textContent = "(" + n + ")";
+        const qty = "(" + n + ")";
+        badge.textContent = qty;
+        picker.options[i].textContent = label + " " + qty;
         button.setAttribute("aria-description", t.count + " \xB7 " + n);
       });
       const results = category ? matches.filter((pic) => pic.memberships.includes(category)) : matches;
@@ -1269,10 +1298,16 @@
         wallpaperPreview(lang, pictures, groupLabels(lang, []));
         total.textContent = "(" + pictures.length + ")";
         summary.replaceChildren();
+        const picker = categoryPicker(summary, lang);
+        const show = create(summary, "button", "sr-open-category", strings[lang].show);
+        show.type = "button";
+        show.setAttribute("aria-haspopup", "dialog");
+        show.onclick = () => browse(lang, Number(picker.value));
         groupLabels(lang).forEach((label, i) => {
-          if (!i) return;
-          const n = pictures.filter((pic) => pic.memberships.includes(i)).length;
+          const n = i ? pictures.filter((pic) => pic.memberships.includes(i)).length : pictures.length;
           if (!n) return;
+          picker.add(new Option(label + " (" + n + ")", String(i)));
+          if (!i) return;
           const link = create(summary, "button", "", label);
           link.type = "button";
           link.setAttribute("aria-haspopup", "dialog");

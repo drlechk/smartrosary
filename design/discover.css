@@ -41,7 +41,7 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-ig-body p {font-size:15px;line-height:1.5;margin:6px 0;color:var(--sr-muted)}
 .sr-segments {display:flex;gap:6px}
 .sr-segments button {flex:1}
-.sr-ig-body textarea,.sr-filters :is(input,select),.sr-view-bottom select,#sr-copy-value {
+.sr-ig-body textarea,.sr-counts select,.sr-filters :is(input,select),.sr-view-bottom select,#sr-copy-value {
   min-width:0;min-height:44px;border-radius:11px;background:var(--sr-card);border:1px solid var(--sr-line);
   padding:10px 14px;font:500 16px/1.4 Manrope,system-ui,sans-serif;color:var(--sr-ink)
 }
@@ -118,8 +118,23 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-wallpapers .sr-counts button {display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:18px;border:1px solid var(--sr-line);font-size:13px;color:var(--sr-ink);background:var(--sr-soft)}
 .sr-count {font-size:.85em;border-radius:16px;background:color-mix(in srgb,currentColor 10%,transparent);padding:2px 6px;font-weight:700;font-variant-numeric:tabular-nums}
 .sr-gallery .sr-categories button{gap:5px;padding-inline:10px}
+.sr-category-picker,.sr-wallpapers .sr-counts .sr-open-category {display:none}
+@media (max-width:760px), (max-width:1024px) and (pointer:coarse) {
+  .sr-category-picker:not([hidden]) {display:block}
+  .sr-counts:not(:empty) + #browse-wallpapers,.sr-wallpapers .sr-counts button:not(.sr-open-category),
+  .sr-gallery .sr-categories button {display:none}
+  .sr-counts select {flex:1 0 auto;max-width:100%;padding-inline:8px}
+  .sr-wallpapers .sr-counts .sr-open-category {
+    display:inline-flex;justify-content:center;min-height:44px;flex:auto;
+    color:var(--sr-on);background:var(--sr-blue);border-radius:11px;font-size:14px
+  }
+  .sr-browse .sr-filters {display:flex;flex-wrap:wrap;padding-bottom:8px}
+  .sr-filters select {width:auto;flex:1 0 auto;max-width:100%;padding-inline:6px}
+  .sr-wall-search {flex:1 1 240px;min-width:0}
+  .sr-gallery .sr-categories {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+}
 @media (hover:hover) and (pointer:fine) {
-  .sr-gallery button:enabled:not([aria-pressed=true]):hover,.sr-wallpapers .sr-counts button:hover {border-color:var(--sr-blue);color:var(--sr-blue)}
+  .sr-gallery button:enabled:not([aria-pressed=true]):hover,.sr-wallpapers .sr-counts button:not(.sr-open-category):hover {border-color:var(--sr-blue);color:var(--sr-blue)}
 }
 
 /* Reserve caption space so the category pills stay put while the cards turn. */
