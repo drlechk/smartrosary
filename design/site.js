@@ -3766,8 +3766,17 @@
   }
 
   // src/feature-tours.ts
-  var app = ["history", "device", "statistics", "photo", "wallpaper", "card", "wifi"];
-  var dashboard = ["overview", "upload", "intentions", "history", "avg"];
+  var app = ["device", "statistics", "photo", "wallpaper", "card", "wifi", "history"];
+  var dashboard = [
+    ["overview", "upload", "settings"],
+    ["history", "history-editor", "avg"],
+    ["intentions", "intention-editor", "prayers"]
+  ];
+  function trio(index, groupSize) {
+    const first = index - index % groupSize;
+    const at = (delta) => first + (index + delta + groupSize) % groupSize;
+    return [index, at(-1), at(1)];
+  }
   var copy4 = {
     de: {
       title: "Dein Rosenkranz im Browser",
@@ -3785,6 +3794,10 @@
         overview: "Pr\xFCfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.",
         upload: "Lade ein eigenes Foto \xFCber \u201EDatei w\xE4hlen\u201C hoch oder w\xE4hle ein Motiv aus der Bildergalerie.",
         intentions: "Plane, an welchen Tagen dich dein Rosenkranz an ein Anliegen erinnern soll.",
+        settings: "Passe die Helligkeit des Displays, die Lautst\xE4rke und die Hinweist\xF6ne an.",
+        "history-editor": "Filtere den Verlauf und korrigiere bei Bedarf Datum, Uhrzeit oder Geheimnis eines Eintrags.",
+        "intention-editor": "Formuliere ein eigenes Anliegen und pr\xFCfe in der Vorschau, wie der Text auf dem Rosenkranz aussieht.",
+        prayers: "Ordne einer Gebetsgruppe oder einem einzelnen Geheimnis ein eigenes Hintergrundbild zu.",
         avg: "Entdecke, welche Geheimnisse du am h\xE4ufigsten betest und wie lange ein Rosenkranz bei dir im Schnitt dauert."
       }
     },
@@ -3804,6 +3817,10 @@
         overview: "Check the battery and follow your prayer in Live view.",
         upload: "Choose a file to upload your own photo or pick a wallpaper from the gallery.",
         intentions: "Choose which days to pray for each intention.",
+        settings: "Adjust display brightness, volume and notification sounds.",
+        "history-editor": "Filter your history and correct the date, time or mystery of an entry.",
+        "intention-editor": "Write your own intention and preview how it will look on your rosary.",
+        prayers: "Assign a wallpaper to a group of mysteries or choose one for an individual mystery.",
         avg: "See which mysteries you pray most often and how long a rosary usually takes you."
       }
     },
@@ -3823,6 +3840,10 @@
         overview: "Sprawd\u017A stan baterii i \u015Bled\u017A przebieg modlitwy na \u017Cywo.",
         upload: "Wybierz plik z w\u0142asnym zdj\u0119ciem lub ustaw tapet\u0119 z galerii.",
         intentions: "Zaplanuj, w kt\xF3re dni chcesz si\u0119 modli\u0107 w danej intencji.",
+        settings: "Ustaw jasno\u015B\u0107 ekranu, g\u0142o\u015Bno\u015B\u0107 i d\u017Awi\u0119ki powiadomie\u0144.",
+        "history-editor": "Filtruj histori\u0119 i w razie potrzeby popraw dat\u0119, godzin\u0119 lub tajemnic\u0119 we wpisie.",
+        "intention-editor": "Napisz w\u0142asn\u0105 intencj\u0119 i sprawd\u017A w podgl\u0105dzie, jak tekst b\u0119dzie wygl\u0105da\u0142 na r\xF3\u017Ca\u0144cu.",
+        prayers: "Przypisz tapet\u0119 do cz\u0119\u015Bci r\xF3\u017Ca\u0144ca lub do pojedynczej tajemnicy.",
         avg: "Zobacz, kt\xF3re tajemnice rozwa\u017Casz najcz\u0119\u015Bciej i ile czasu \u015Brednio zajmuje Ci odm\xF3wienie r\xF3\u017Ca\u0144ca."
       }
     },
@@ -3842,6 +3863,10 @@
         overview: "V\xE9rifiez la batterie et suivez votre pri\xE8re en direct.",
         upload: "Choisissez un fichier pour envoyer votre propre photo ou s\xE9lectionnez une image de la galerie.",
         intentions: "Planifiez les jours o\xF9 vous souhaitez prier pour chaque intention.",
+        settings: "R\xE9glez la luminosit\xE9 de l\u2019\xE9cran, le volume et les sons de notification.",
+        "history-editor": "Filtrez l\u2019historique et rectifiez la date, l\u2019heure ou le myst\xE8re d\u2019une entr\xE9e.",
+        "intention-editor": "R\xE9digez une intention et v\xE9rifiez son apparence sur l\u2019\xE9cran du chapelet gr\xE2ce \xE0 l\u2019aper\xE7u.",
+        prayers: "Attribuez un fond d\u2019\xE9cran \xE0 un groupe de myst\xE8res ou \xE0 un seul myst\xE8re.",
         avg: "D\xE9couvrez les myst\xE8res que vous m\xE9ditez le plus souvent et la dur\xE9e moyenne de votre chapelet."
       }
     },
@@ -3861,6 +3886,10 @@
         overview: "Comprueba la bater\xEDa y sigue tu oraci\xF3n en directo.",
         upload: "Selecciona un archivo para subir tu propia foto o elige una imagen de la galer\xEDa.",
         intentions: "Elige qu\xE9 d\xEDas quieres rezar por cada intenci\xF3n.",
+        settings: "Ajusta el brillo de la pantalla, el volumen y los sonidos de aviso.",
+        "history-editor": "Filtra el historial y corrige la fecha, la hora o el misterio de una entrada.",
+        "intention-editor": "Escribe tu propia intenci\xF3n y comprueba en la vista previa c\xF3mo se ver\xE1 en el rosario.",
+        prayers: "Asigna un fondo a un grupo de misterios o elige uno para un misterio en particular.",
         avg: "Descubre qu\xE9 misterios rezas con m\xE1s frecuencia y cu\xE1nto tardas de media en rezar el rosario."
       }
     },
@@ -3880,6 +3909,10 @@
         overview: "Verifique a bateria e acompanhe a ora\xE7\xE3o em direto.",
         upload: "Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.",
         intentions: "Escolha em que dias quer rezar por cada inten\xE7\xE3o.",
+        settings: "Ajuste o brilho do ecr\xE3, o volume e os sons de aviso.",
+        "history-editor": "Filtre o hist\xF3rico e corrija a data, a hora ou o mist\xE9rio de um registo.",
+        "intention-editor": "Escreva a sua inten\xE7\xE3o e veja na pr\xE9-visualiza\xE7\xE3o como ficar\xE1 no ecr\xE3 do ter\xE7o.",
+        prayers: "Atribua um fundo a um grupo de mist\xE9rios ou escolha um para um mist\xE9rio espec\xEDfico.",
         avg: "Descubra que mist\xE9rios reza com mais frequ\xEAncia e quanto tempo demora, em m\xE9dia, a rezar o ter\xE7o."
       }
     }
@@ -3901,10 +3934,21 @@
       let schedule2 = function() {
         window.clearTimeout(timer);
         if (!visible || paused || document.hidden || dialog.open || root.querySelector(".sr-frames:focus-within")) return;
-        timer = window.setTimeout(() => step2(1), 8e3);
+        timer = window.setTimeout(() => step(1), 8e3);
+      }, load2 = function(i) {
+        const { view: view2, img } = cards2[i];
+        const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
+        const src = "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
+        if (img.getAttribute("src") !== src) img.src = src;
+        img.alt = copy4[lang].slides[view2];
+        return img;
+      }, preloadNext2 = function() {
+        if (!visible || paused || document.hidden) return;
+        for (const i of trio(wrap(index + 1), groupSize)) {
+          if (cards2[i].button.inert) load2(i).loading = "eager";
+        }
       }, render2 = function() {
         const t = copy4[lang];
-        const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
         const [prev, forward, pause, resume] = t.controls;
         if (!isApp) {
           document.querySelector("#dashboard-heading").textContent = t.title;
@@ -3919,44 +3963,86 @@
         caption.setAttribute("aria-live", paused ? "polite" : "off");
         caption.textContent = t.slides[views2[index]];
         counter.textContent = index + 1 + " / " + views2.length;
-        slots.forEach((img, i) => {
-          const name = views2[(index + offsets[i] + views2.length) % views2.length];
-          img.alt = t.slides[name];
-          const src = "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + name + ".webp";
-          if (img.getAttribute("src") !== src) img.src = src;
-          if (active === img && dialog.open) show(img);
+        const positions = trio(index, groupSize);
+        cards2.forEach(({ button }, i) => {
+          const slot = ["center", "left", "right"][positions.indexOf(i)] ?? "back";
+          if (slot !== "back") {
+            const img = load2(i);
+            if (active === img && dialog.open) show(img);
+          }
+          button.dataset.slot = slot;
+          button.inert = slot === "back";
+          button.setAttribute("aria-current", String(slot === "center"));
         });
+        preloadNext2();
         schedule2();
-      }, step2 = function(delta) {
-        index = (index + delta + views2.length) % views2.length;
+      }, refresh2 = function() {
+        ++generation;
+        requested = index;
         render2();
-        if (!reduced?.matches) root.querySelector(".sr-frames").animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 320 });
       };
-      var schedule = schedule2, render = render2, step = step2;
+      var schedule = schedule2, load = load2, preloadNext = preloadNext2, render = render2, refresh = refresh2;
       const isApp = root.id === "app-tour";
-      const views2 = isApp ? app : dashboard;
-      const offsets = isApp ? [0, -1, 1] : [0];
-      const slots = root.querySelectorAll(".sr-frames img");
+      const views2 = isApp ? app : dashboard.flat();
+      const groupSize = isApp ? app.length : dashboard[0].length;
+      const frames = root.querySelector(".sr-frames");
+      const initial = frames.querySelectorAll("button");
+      const first = trio(0, groupSize);
+      const cards2 = views2.map((view2, i) => {
+        const button = initial[first.indexOf(i)] ?? document.createElement("button");
+        if (!button.parentElement) {
+          button.type = "button";
+          button.dataset.slot = "back";
+          button.append(new Image());
+          frames.append(button);
+        }
+        const img = button.querySelector("img");
+        return { view: view2, button, img };
+      });
       const caption = root.querySelector(".sr-tour-caption");
       const counter = root.querySelector("output");
       const back = root.querySelector("[data-back]");
       const play = root.querySelector("[data-play]");
       const next = root.querySelector("[data-next]");
-      let index = isApp ? 1 : 0;
+      let index = 0;
+      let requested = 0;
+      let generation = 0;
       let lang = "en";
       let visible = false;
       let paused = !!reduced?.matches;
       let timer;
-      back.onclick = () => step2(-1);
-      next.onclick = () => step2(1);
+      const wrap = (i) => (i + views2.length) % views2.length;
+      async function step(delta) {
+        window.clearTimeout(timer);
+        const token = ++generation;
+        const target = requested = wrap(requested + delta);
+        const pending2 = trio(target, groupSize).map(load2).filter((img) => !img.complete && img.decode);
+        if (pending2.length) {
+          await Promise.all(pending2.map((img) => {
+            img.loading = "eager";
+            return img.decode().catch(() => void 0);
+          }));
+        }
+        if (token !== generation) return;
+        const changeGroup = Math.floor(index / groupSize) !== Math.floor(target / groupSize);
+        frames.classList.toggle("sr-group-change", changeGroup);
+        index = target;
+        render2();
+        if (!reduced?.matches) {
+          caption.getAnimations?.().forEach((animation) => animation.cancel());
+          caption.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: "ease" });
+        }
+      }
+      back.onclick = () => step(-1);
+      next.onclick = () => step(1);
       play.onclick = () => {
         paused = !paused;
-        render2();
+        refresh2();
       };
       root.onkeydown = (e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         e.preventDefault();
-        step2(e.key === "ArrowLeft" ? -1 : 1);
+        step(e.key === "ArrowLeft" ? -1 : 1);
       };
       let start;
       root.addEventListener("touchstart", (e) => {
@@ -3966,11 +4052,13 @@
         const end = e.changedTouches[0];
         if (!start || !end) return;
         const dx = end.clientX - start.clientX;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) step2(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) step(dx < 0 ? 1 : -1);
         start = void 0;
       }, { passive: true });
-      slots.forEach((img) => {
-        img.parentElement.onclick = () => {
+      cards2.forEach(({ img, button }) => {
+        button.onclick = () => {
+          ++generation;
+          requested = index;
           active = img;
           dialog.classList.toggle("sr-wide", !isApp);
           show(img);
@@ -3981,6 +4069,7 @@
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(([entry]) => {
           visible = !!entry?.isIntersecting;
+          preloadNext2();
           schedule2();
         }).observe(root);
       }
@@ -3988,14 +4077,14 @@
       root.addEventListener("focusout", () => queueMicrotask(schedule2));
       dialog.addEventListener("close", schedule2);
       document.addEventListener("visibilitychange", schedule2);
-      document.addEventListener("sr-theme", render2);
+      document.addEventListener("sr-theme", refresh2);
       reduced?.addEventListener?.("change", () => {
         paused = !!reduced.matches;
-        render2();
+        refresh2();
       });
       translated((value) => {
         lang = copy4[value] ? value : "en";
-        render2();
+        refresh2();
       });
     }
   }

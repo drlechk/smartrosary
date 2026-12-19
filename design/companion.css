@@ -1,15 +1,13 @@
 .sr-phones button, #app-preview button {
   padding:0; margin:0; display:block; border:0; background:none; cursor:zoom-in;
 }
-.sr-phones button {width:30%; border-radius:12% / 6%; transition:transform .18s ease}
-.sr-companion .sr-phones button:first-child {width:34%; order:1}
-.sr-companion .sr-phones button:last-child {order:2}
+.sr-phones button {border-radius:12% / 6%}
 .sr-phones img, #app-preview img {
   width:100%; height:auto; display:block; border:clamp(3px,.45vw,7px) solid #102039;
   outline:1px solid #8195ac; border-radius:12% / 6%; box-shadow:0 12px 26px #041e4029;
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .sr-companion .sr-phones button:hover {transform:translateY(-6px)}
+  .sr-frames button:hover img {translate:0 -4px}
 }
 #app-preview {padding:2px; margin:auto; width:min(91vw,42dvh,490px); background:none; border:none}
 #app-preview::backdrop {background:#04172dd9}
@@ -42,9 +40,38 @@ html[data-site] body .card :is(.app-gallery, #app-preview) button {
 .sr-tour-buttons output {font:500 14px/1 system-ui;font-variant-numeric:tabular-nums;color:var(--sr-muted)}
 .sr-tour-buttons button:hover {background:var(--sr-blue);color:var(--sr-on)}
 .sr-tour button:focus-visible {outline:3px solid var(--sr-blue);outline-offset:4px}
-.sr-frames {touch-action:pan-y pinch-zoom}
-.sr-dash-shot {display:block;width:100%;margin:auto;padding:0;background:none;border:0;cursor:zoom-in;aspect-ratio:1.08}
-.sr-dash-shot img {display:block;margin:auto;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #041e4019)}
+/* Each screenshot retains its natural shape. Only the button moves,
+   using the easing and depth changes of the header's saint portraits. */
+.sr-tour .sr-frames {
+  --front:39%; --offset:83%; --side:.78;
+  display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;isolation:isolate;touch-action:pan-y pinch-zoom;
+  aspect-ratio:1.16;width:100%;margin:auto;padding:0;
+}
+.sr-tour .sr-dashboards {--front:52%; --offset:59%; --side:.73;aspect-ratio:1.93}
+.sr-frames button {
+  grid-area:1/1;display:grid;place-items:center;min-width:0;width:var(--front);
+  margin:0;padding:0;background:none;border:0;cursor:zoom-in;
+  transform-origin:center 67%;
+}
+.sr-frames [data-slot="center"] {z-index:4}
+.sr-frames :is([data-slot="left"],[data-slot="right"]) {z-index:2;filter:saturate(.75) brightness(.88)}
+.sr-frames [data-slot="left"] {transform:translateX(calc(-1 * var(--offset))) scale(var(--side))}
+.sr-frames [data-slot="right"] {transform:translateX(var(--offset)) scale(var(--side))}
+.sr-frames [data-slot="back"] {
+  z-index:0;visibility:hidden;pointer-events:none;opacity:0;transform:scale(.55);
+}
+.sr-frames button:focus-visible {z-index:5}
+.sr-dashboards img {
+  display:block;width:100%;height:auto;border-radius:4%;outline:1px solid var(--sr-line);
+  box-shadow:0 10px 24px #041e4033;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sr-frames button {
+    transition:transform 1.18s cubic-bezier(.32,.02,.15,1),filter .9s,z-index 1s,opacity .8s,visibility .9s;
+  }
+  .sr-frames.sr-group-change button:not([data-slot="back"]) {transition:opacity .85s ease}
+  .sr-frames img {transition:translate .22s ease}
+}
 #app-preview.sr-wide {width:min(96vw,1160px);max-height:95dvh;overflow:auto}
 #app-preview.sr-wide img {border:none;outline:0;border-radius:0;box-shadow:none}
 .sr-browsers a {font-size:14px}

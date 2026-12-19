@@ -1,13 +1,24 @@
 import { translated, type Locale } from './theme';
 
-const app = ['history','device','statistics','photo','wallpaper','card','wifi'] as const;
-const dashboard = ['overview','upload','intentions','history','avg'] as const;
+const app = ['device','statistics','photo','wallpaper','card','wifi','history'] as const;
+// Keep related tools together as each of the three screenshots takes the lead.
+const dashboard = [
+  ['overview','upload','settings'],
+  ['history','history-editor','avg'],
+  ['intentions','intention-editor','prayers']
+] as const;
+function trio(index: number, groupSize: number) {
+  const first = index - index % groupSize;
+  const at = (delta: number) => first + (index + delta + groupSize) % groupSize;
+  return [index,at(-1),at(1)] as const;
+}
+
 type Copy = {
   title: string;
   body: string;
   open: string;
   controls: [string, string, string, string];
-  slides: Record<typeof app[number] | typeof dashboard[number],string>;
+  slides: Record<typeof app[number] | typeof dashboard[number][number],string>;
 };
 
 const copy: Partial<Record<Locale, Copy>> = {
@@ -27,6 +38,10 @@ const copy: Partial<Record<Locale, Copy>> = {
       overview: 'Prüfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.',
       upload: 'Lade ein eigenes Foto über „Datei wählen“ hoch oder wähle ein Motiv aus der Bildergalerie.',
       intentions: 'Plane, an welchen Tagen dich dein Rosenkranz an ein Anliegen erinnern soll.',
+      settings: 'Passe die Helligkeit des Displays, die Lautstärke und die Hinweistöne an.',
+      'history-editor': 'Filtere den Verlauf und korrigiere bei Bedarf Datum, Uhrzeit oder Geheimnis eines Eintrags.',
+      'intention-editor': 'Formuliere ein eigenes Anliegen und prüfe in der Vorschau, wie der Text auf dem Rosenkranz aussieht.',
+      prayers: 'Ordne einer Gebetsgruppe oder einem einzelnen Geheimnis ein eigenes Hintergrundbild zu.',
       avg: 'Entdecke, welche Geheimnisse du am häufigsten betest und wie lange ein Rosenkranz bei dir im Schnitt dauert.'
     }
   },
@@ -46,6 +61,10 @@ const copy: Partial<Record<Locale, Copy>> = {
       overview: 'Check the battery and follow your prayer in Live view.',
       upload: 'Choose a file to upload your own photo or pick a wallpaper from the gallery.',
       intentions: 'Choose which days to pray for each intention.',
+      settings: 'Adjust display brightness, volume and notification sounds.',
+      'history-editor': 'Filter your history and correct the date, time or mystery of an entry.',
+      'intention-editor': 'Write your own intention and preview how it will look on your rosary.',
+      prayers: 'Assign a wallpaper to a group of mysteries or choose one for an individual mystery.',
       avg: 'See which mysteries you pray most often and how long a rosary usually takes you.'
     }
   },
@@ -65,6 +84,10 @@ const copy: Partial<Record<Locale, Copy>> = {
       overview: 'Sprawdź stan baterii i śledź przebieg modlitwy na żywo.',
       upload: 'Wybierz plik z własnym zdjęciem lub ustaw tapetę z galerii.',
       intentions: 'Zaplanuj, w które dni chcesz się modlić w danej intencji.',
+      settings: 'Ustaw jasność ekranu, głośność i dźwięki powiadomień.',
+      'history-editor': 'Filtruj historię i w razie potrzeby popraw datę, godzinę lub tajemnicę we wpisie.',
+      'intention-editor': 'Napisz własną intencję i sprawdź w podglądzie, jak tekst będzie wyglądał na różańcu.',
+      prayers: 'Przypisz tapetę do części różańca lub do pojedynczej tajemnicy.',
       avg: 'Zobacz, które tajemnice rozważasz najczęściej i ile czasu średnio zajmuje Ci odmówienie różańca.'
     }
   },
@@ -84,6 +107,10 @@ const copy: Partial<Record<Locale, Copy>> = {
       overview: 'Vérifiez la batterie et suivez votre prière en direct.',
       upload: 'Choisissez un fichier pour envoyer votre propre photo ou sélectionnez une image de la galerie.',
       intentions: 'Planifiez les jours où vous souhaitez prier pour chaque intention.',
+      settings: 'Réglez la luminosité de l’écran, le volume et les sons de notification.',
+      'history-editor': 'Filtrez l’historique et rectifiez la date, l’heure ou le mystère d’une entrée.',
+      'intention-editor': 'Rédigez une intention et vérifiez son apparence sur l’écran du chapelet grâce à l’aperçu.',
+      prayers: 'Attribuez un fond d’écran à un groupe de mystères ou à un seul mystère.',
       avg: 'Découvrez les mystères que vous méditez le plus souvent et la durée moyenne de votre chapelet.'
     }
   },
@@ -103,6 +130,10 @@ const copy: Partial<Record<Locale, Copy>> = {
       overview: 'Comprueba la batería y sigue tu oración en directo.',
       upload: 'Selecciona un archivo para subir tu propia foto o elige una imagen de la galería.',
       intentions: 'Elige qué días quieres rezar por cada intención.',
+      settings: 'Ajusta el brillo de la pantalla, el volumen y los sonidos de aviso.',
+      'history-editor': 'Filtra el historial y corrige la fecha, la hora o el misterio de una entrada.',
+      'intention-editor': 'Escribe tu propia intención y comprueba en la vista previa cómo se verá en el rosario.',
+      prayers: 'Asigna un fondo a un grupo de misterios o elige uno para un misterio en particular.',
       avg: 'Descubre qué misterios rezas con más frecuencia y cuánto tardas de media en rezar el rosario.'
     }
   },
@@ -122,6 +153,10 @@ const copy: Partial<Record<Locale, Copy>> = {
       overview: 'Verifique a bateria e acompanhe a oração em direto.',
       upload: 'Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.',
       intentions: 'Escolha em que dias quer rezar por cada intenção.',
+      settings: 'Ajuste o brilho do ecrã, o volume e os sons de aviso.',
+      'history-editor': 'Filtre o histórico e corrija a data, a hora ou o mistério de um registo.',
+      'intention-editor': 'Escreva a sua intenção e veja na pré-visualização como ficará no ecrã do terço.',
+      prayers: 'Atribua um fundo a um grupo de mistérios ou escolha um para um mistério específico.',
       avg: 'Descubra que mistérios reza com mais frequência e quanto tempo demora, em média, a rezar o terço.'
     }
   }
@@ -140,15 +175,31 @@ export function featureTours(dialog: HTMLDialogElement) {
   dialog.onclose = () => {active = undefined;};
   for (const root of document.querySelectorAll<HTMLElement>('.sr-tour')) {
     const isApp = root.id === 'app-tour';
-    const views = isApp ? app : dashboard;
-    const offsets = isApp ? [0,-1,1] : [0];
-    const slots = root.querySelectorAll<HTMLImageElement>('.sr-frames img');
+    const views = isApp ? app : dashboard.flat();
+    const groupSize = isApp ? app.length : dashboard[0].length;
+    const frames = root.querySelector<HTMLElement>('.sr-frames')!;
+    const initial = frames.querySelectorAll<HTMLButtonElement>('button');
+    // Keep each screenshot on its own element, as in the header portraits.
+    const first = trio(0,groupSize);
+    const cards = views.map((view,i) => {
+      const button = initial[first.indexOf(i)] ?? document.createElement('button');
+      if (!button.parentElement) {
+        button.type = 'button';
+        button.dataset.slot = 'back';
+        button.append(new Image());
+        frames.append(button);
+      }
+      const img = button.querySelector('img')!;
+      return {view,button,img};
+    });
     const caption = root.querySelector<HTMLElement>('.sr-tour-caption')!;
     const counter = root.querySelector<HTMLElement>('output')!;
     const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
     const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
-    let index = isApp ? 1 : 0;
+    let index = 0;
+    let requested = 0;
+    let generation = 0;
     let lang: Locale = 'en';
     let visible = false;
     let paused = !!reduced?.matches;
@@ -158,9 +209,23 @@ export function featureTours(dialog: HTMLDialogElement) {
       if (!visible || paused || document.hidden || dialog.open || root.querySelector('.sr-frames:focus-within')) return;
       timer = window.setTimeout(() => step(1), 8000);
     }
+    const wrap = (i: number) => (i + views.length) % views.length;
+    function load(i: number) {
+      const {view,img} = cards[i]!;
+      const mode = document.documentElement.dataset.srTheme === 'dark' ? 'dark' : 'light';
+      const src = 'design/'+(isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+view+'.webp';
+      if (img.getAttribute('src') !== src) img.src = src;
+      img.alt = copy[lang]!.slides[view];
+      return img;
+    }
+    function preloadNext() {
+      if (!visible || paused || document.hidden) return;
+      for (const i of trio(wrap(index+1),groupSize)) {
+        if (cards[i]!.button.inert) load(i).loading = 'eager';
+      }
+    }
     function render() {
       const t = copy[lang]!;
-      const mode = document.documentElement.dataset.srTheme === 'dark' ? 'dark' : 'light';
       const [prev,forward,pause,resume] = t.controls;
       if (!isApp) {
         document.querySelector('#dashboard-heading')!.textContent = t.title;
@@ -175,23 +240,52 @@ export function featureTours(dialog: HTMLDialogElement) {
       caption.setAttribute('aria-live',paused ? 'polite' : 'off');
       caption.textContent = t.slides[views[index]!];
       counter.textContent = (index+1)+' / '+views.length;
-      slots.forEach((img,i) => {
-        const name = views[(index + offsets[i]! + views.length) % views.length]!;
-        img.alt = t.slides[name];
-        const src = 'design/'+(isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+name+'.webp';
-        if (img.getAttribute('src') !== src) img.src = src;
-        if (active === img && dialog.open) show(img);
+      const positions = trio(index,groupSize);
+      cards.forEach(({button},i) => {
+        const slot = ['center','left','right'][positions.indexOf(i)] ?? 'back';
+        if (slot !== 'back') {
+          const img = load(i);
+          if (active === img && dialog.open) show(img);
+        }
+        button.dataset.slot = slot;
+        button.inert = slot === 'back';
+        button.setAttribute('aria-current',String(slot === 'center'));
       });
+      preloadNext();
       schedule();
     }
-    function step(delta: number) {
-      index = (index + delta + views.length) % views.length;
+    async function step(delta: number) {
+      window.clearTimeout(timer);
+      const token = ++generation;
+      const target = requested = wrap(requested+delta);
+      // Decode the new trio before changing position. Ignore stale loads when
+      // the visitor taps repeatedly, changes language or opens the zoom view.
+      const pending = trio(target,groupSize).map(load).filter(img => !img.complete && img.decode);
+      if (pending.length) {
+        await Promise.all(pending.map(img => {
+          img.loading = 'eager';
+          return img.decode().catch(() => undefined);
+        }));
+      }
+      if (token !== generation) return;
+      // Switching groups brings in a complete new trio. Fade it in as a unit.
+      const changeGroup = Math.floor(index/groupSize) !== Math.floor(target/groupSize);
+      frames.classList.toggle('sr-group-change',changeGroup);
+      index = target;
       render();
-      if (!reduced?.matches) root.querySelector('.sr-frames')!.animate?.([{opacity:0.65},{opacity:1}], {duration:320});
+      if (!reduced?.matches) {
+        caption.getAnimations?.().forEach(animation => animation.cancel());
+        caption.animate?.([{opacity:0},{opacity:1}], {duration:480,easing:'ease'});
+      }
+    }
+    function refresh() {
+      ++generation;
+      requested = index;
+      render();
     }
     back.onclick = () => step(-1);
     next.onclick = () => step(1);
-    play.onclick = () => { paused = !paused; render(); };
+    play.onclick = () => { paused = !paused; refresh(); };
     root.onkeydown = e => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
@@ -206,8 +300,10 @@ export function featureTours(dialog: HTMLDialogElement) {
       if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5) step(dx<0 ? 1 : -1);
       start = undefined;
     },{passive:true});
-    slots.forEach(img => {
-      img.parentElement!.onclick = () => {
+    cards.forEach(({img,button}) => {
+      button.onclick = () => {
+        ++generation;
+        requested = index;
         active = img;
         dialog.classList.toggle('sr-wide', !isApp);
         show(img);
@@ -218,6 +314,7 @@ export function featureTours(dialog: HTMLDialogElement) {
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         visible = !!entry?.isIntersecting;
+        preloadNext();
         schedule();
       }).observe(root);
     }
@@ -225,8 +322,8 @@ export function featureTours(dialog: HTMLDialogElement) {
     root.addEventListener('focusout',() => queueMicrotask(schedule));
     dialog.addEventListener('close',schedule);
     document.addEventListener('visibilitychange',schedule);
-    document.addEventListener('sr-theme',render);
-    reduced?.addEventListener?.('change',() => {paused = !!reduced.matches;render();});
-    translated(value => {lang = copy[value] ? value : 'en';render();});
+    document.addEventListener('sr-theme',refresh);
+    reduced?.addEventListener?.('change',() => {paused = !!reduced.matches;refresh();});
+    translated(value => {lang = copy[value] ? value : 'en';refresh();});
   }
 }

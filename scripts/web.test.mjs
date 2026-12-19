@@ -1003,25 +1003,42 @@ test('both tours keep localized captions, working controls and light and dark sc
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));
-        for (const [id,size] of [['app-tour',7],['dashboard-tour',5]]) {
+        for (const [id,size] of [['app-tour',7],['dashboard-tour',9]]) {
           const tour = doc.getElementById(id);
-          const slide = tour.querySelector('img');
-          const start = slide.src;
+          const slot = name => tour.querySelector('[data-slot="'+name+'"] img');
+          const start = slot('center').src;
           const frames = new Set();
           const progress = tour.querySelector('output');
           for (let i=0; i<size; i++) {
+            const slide = slot('center');
+            const right = slot('right');
+            const shown = [...tour.querySelectorAll('.sr-frames button')].filter(button => !button.inert);
+            assert.equal(shown.length,3);
+            assert.equal(new Set(shown.map(button=>button.querySelector('img').src)).size,3);
             assert.equal(slide.alt,tour.querySelector('.sr-tour-caption').textContent);
             assert.ok(slide.alt.length>20);
             assert.match(slide.src,new RegExp('/'+lang+'-'+mode+'-'));
             assert.equal(readFileSync('dist/'+slide.src).toString('ascii',8,12),'WEBP');
             frames.add(slide.src);
             tour.querySelector('[data-next]').click();
+            if (id === 'dashboard-tour' && (i+1)%3 === 0) {
+              assert.notEqual(slot('center'),right);
+              assert.ok(shown.every(button=>button.inert));
+            } else {
+              assert.equal(slot('left'),slide);
+              assert.equal(slot('center'),right);
+            }
           }
           assert.equal(frames.size,size);
-          assert.equal(start,slide.src);
+          assert.equal(start,slot('center').src);
+          if (id === 'dashboard-tour') {
+            for (const name of ['history-editor','intention-editor','settings','prayers']) {
+              assert.ok([...frames].some(src=>src.endsWith('-'+name+'.webp')));
+            }
+          }
           assert.ok([...frames].some(src=>src.endsWith(id==='app-tour'?'-photo.webp':'-upload.webp')));
           tour.querySelector('[data-back]').click();
-          assert.notEqual(start,slide.src);
+          assert.notEqual(start,slot('center').src);
           tour.querySelector('[data-next]').click();
           assert.match(progress.textContent,new RegExp('/ '+size+'$'));
           tour.querySelector('[data-play]').click();

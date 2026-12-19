@@ -57,10 +57,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="design/landing.css?v=glass-8">
   <link rel="stylesheet" href="design/base.css?v=glass-8">
-  <link rel="stylesheet" href="design/companion.css?v=tours-1">
+  <link rel="stylesheet" href="design/companion.css?v=tours-2">
   <link rel="stylesheet" href="design/discover.css?v=gallery-11">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=tours-1"></script>
+  <script defer="" src="design/site.js?v=tours-2"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -322,16 +322,16 @@
       </div>
       <div class="sr-tour" id="app-tour">
         <div class="sr-phones sr-frames">
-          <button type="button"><img data-view="device" src="design/companion/en-light-device.webp" loading="lazy" width="550" height="1143" alt="See which bead you’re on in Live view."></button>
-          <button type="button"><img data-view="history" src="design/companion/en-light-history.webp" loading="lazy" width="550" height="1143" alt="Look back at the mysteries you prayed each day."></button>
-          <button type="button"><img data-view="statistics" src="design/companion/en-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Compare how much time you spent in prayer over the past few weeks."></button>
+          <button type="button" data-slot="center"><img data-view="device" src="design/companion/en-light-device.webp" loading="lazy" width="550" height="1143" alt="See which bead you’re on in Live view."></button>
+          <button type="button" data-slot="left"><img data-view="history" src="design/companion/en-light-history.webp" loading="lazy" width="550" height="1143" alt="Look back at the mysteries you prayed each day."></button>
+          <button type="button" data-slot="right"><img data-view="statistics" src="design/companion/en-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Compare how much time you spent in prayer over the past few weeks."></button>
         </div>
         <p class="sr-tour-caption">See which bead you’re on in Live view.</p>
         <div class="sr-tour-buttons">
           <button type="button" data-back="" title="Previous" aria-label="Previous">←</button>
           <button type="button" data-play="" title="Pause" aria-label="Pause">Ⅱ</button>
           <button type="button" data-next="" title="Next" aria-label="Next">→</button>
-          <output aria-hidden="true">2 / 7</output>
+          <output aria-hidden="true">1 / 7</output>
         </div>
       </div>
       <dialog id="app-preview">
@@ -350,15 +350,17 @@
         </div>
       </div>
       <div class="sr-tour" id="dashboard-tour">
-        <button type="button" class="sr-dash-shot sr-frames">
-          <img src="design/dashboard/en-light-overview.webp" alt="Check the battery and follow your prayer in Live view." loading="lazy" width="1160" height="1031">
-        </button>
+        <div class="sr-frames sr-dashboards">
+          <button type="button" data-slot="center"><img src="design/dashboard/en-light-overview.webp" alt="Check the battery and follow your prayer in Live view." loading="lazy" width="1160" height="1031"></button>
+          <button type="button" data-slot="left"><img src="design/dashboard/en-light-settings.webp" alt="Adjust display brightness, volume and notification sounds." loading="lazy" width="1160" height="796"></button>
+          <button type="button" data-slot="right"><img src="design/dashboard/en-light-upload.webp" alt="Choose a file to upload your own photo or pick a wallpaper from the gallery." loading="lazy" width="1160" height="990"></button>
+        </div>
         <p class="sr-tour-caption">Check the battery and follow your prayer in Live view.</p>
         <div class="sr-tour-buttons">
           <button type="button" data-back="" title="Previous" aria-label="Previous">←</button>
           <button type="button" data-play="" title="Pause" aria-label="Pause">Ⅱ</button>
           <button type="button" data-next="" title="Next" aria-label="Next">→</button>
-          <output aria-hidden="true">1 / 5</output>
+          <output aria-hidden="true">1 / 9</output>
         </div>
       </div>
     </section>

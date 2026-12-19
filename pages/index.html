@@ -66,10 +66,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="design/landing.css?v=glass-8">
   <link rel="stylesheet" href="design/base.css?v=glass-8">
-  <link rel="stylesheet" href="design/companion.css?v=tours-1">
+  <link rel="stylesheet" href="design/companion.css?v=tours-2">
   <link rel="stylesheet" href="design/discover.css?v=gallery-11">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer src="design/site.js?v=tours-1"></script>
+  <script defer src="design/site.js?v=tours-2"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -331,9 +331,9 @@
       </div>
       <div class="sr-tour" id="app-tour">
         <div class="sr-phones sr-frames">
-          <button type="button"><img data-view="device" src="design/companion/pl-light-device.webp" loading="lazy" width="550" height="1143" alt="Podgląd urządzenia"></button>
-          <button type="button"><img data-view="history" src="design/companion/pl-light-history.webp" loading="lazy" width="550" height="1143" alt="Historia modlitwy"></button>
-          <button type="button"><img data-view="statistics" src="design/companion/pl-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Statystyki"></button>
+          <button type="button" data-slot="center"><img data-view="device" src="design/companion/pl-light-device.webp" loading="lazy" width="550" height="1143" alt="Podgląd urządzenia"></button>
+          <button type="button" data-slot="left"><img data-view="history" src="design/companion/pl-light-history.webp" loading="lazy" width="550" height="1143" alt="Historia modlitwy"></button>
+          <button type="button" data-slot="right"><img data-view="statistics" src="design/companion/pl-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Statystyki"></button>
         </div>
         <p class="sr-tour-caption"></p>
         <div class="sr-tour-buttons">
@@ -359,9 +359,11 @@
         </div>
       </div>
       <div class="sr-tour" id="dashboard-tour">
-        <button type="button" class="sr-dash-shot sr-frames">
-          <img src="design/dashboard/pl-light-overview.webp" alt="Panel" loading="lazy" width="1160" height="1031">
-        </button>
+        <div class="sr-frames sr-dashboards">
+          <button type="button" data-slot="center"><img src="design/dashboard/pl-light-overview.webp" alt="Panel" loading="lazy" width="1160" height="1031"></button>
+          <button type="button" data-slot="left"><img src="design/dashboard/pl-light-settings.webp" alt="Ustawienia" loading="lazy" width="1160" height="796"></button>
+          <button type="button" data-slot="right"><img src="design/dashboard/pl-light-upload.webp" alt="Tapeta" loading="lazy" width="1160" height="990"></button>
+        </div>
         <p class="sr-tour-caption"></p>
         <div class="sr-tour-buttons">
           <button type="button" data-back>←</button>

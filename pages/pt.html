@@ -57,10 +57,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="design/landing.css?v=glass-8">
   <link rel="stylesheet" href="design/base.css?v=glass-8">
-  <link rel="stylesheet" href="design/companion.css?v=tours-1">
+  <link rel="stylesheet" href="design/companion.css?v=tours-2">
   <link rel="stylesheet" href="design/discover.css?v=gallery-11">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=tours-1"></script>
+  <script defer="" src="design/site.js?v=tours-2"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -322,16 +322,16 @@
       </div>
       <div class="sr-tour" id="app-tour">
         <div class="sr-phones sr-frames">
-          <button type="button"><img data-view="device" src="design/companion/pt-light-device.webp" loading="lazy" width="550" height="1143" alt="Acompanhe em direto em que conta do terço está."></button>
-          <button type="button"><img data-view="history" src="design/companion/pt-light-history.webp" loading="lazy" width="550" height="1143" alt="Consulte no histórico os mistérios que rezou em cada dia."></button>
-          <button type="button"><img data-view="statistics" src="design/companion/pt-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Compare o tempo que dedicou à oração nas últimas semanas."></button>
+          <button type="button" data-slot="center"><img data-view="device" src="design/companion/pt-light-device.webp" loading="lazy" width="550" height="1143" alt="Acompanhe em direto em que conta do terço está."></button>
+          <button type="button" data-slot="left"><img data-view="history" src="design/companion/pt-light-history.webp" loading="lazy" width="550" height="1143" alt="Consulte no histórico os mistérios que rezou em cada dia."></button>
+          <button type="button" data-slot="right"><img data-view="statistics" src="design/companion/pt-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Compare o tempo que dedicou à oração nas últimas semanas."></button>
         </div>
         <p class="sr-tour-caption">Acompanhe em direto em que conta do terço está.</p>
         <div class="sr-tour-buttons">
           <button type="button" data-back="" title="Anterior" aria-label="Anterior">←</button>
           <button type="button" data-play="" title="Pausa" aria-label="Pausa">Ⅱ</button>
           <button type="button" data-next="" title="Seguinte" aria-label="Seguinte">→</button>
-          <output aria-hidden="true">2 / 7</output>
+          <output aria-hidden="true">1 / 7</output>
         </div>
       </div>
       <dialog id="app-preview">
@@ -350,15 +350,17 @@
         </div>
       </div>
       <div class="sr-tour" id="dashboard-tour">
-        <button type="button" class="sr-dash-shot sr-frames">
-          <img src="design/dashboard/pt-light-overview.webp" alt="Verifique a bateria e acompanhe a oração em direto." loading="lazy" width="1160" height="1031">
-        </button>
+        <div class="sr-frames sr-dashboards">
+          <button type="button" data-slot="center"><img src="design/dashboard/pt-light-overview.webp" alt="Verifique a bateria e acompanhe a oração em direto." loading="lazy" width="1160" height="1031"></button>
+          <button type="button" data-slot="left"><img src="design/dashboard/pt-light-settings.webp" alt="Ajuste o brilho do ecrã, o volume e os sons de aviso." loading="lazy" width="1160" height="796"></button>
+          <button type="button" data-slot="right"><img src="design/dashboard/pt-light-upload.webp" alt="Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria." loading="lazy" width="1160" height="990"></button>
+        </div>
         <p class="sr-tour-caption">Verifique a bateria e acompanhe a oração em direto.</p>
         <div class="sr-tour-buttons">
           <button type="button" data-back="" title="Anterior" aria-label="Anterior">←</button>
           <button type="button" data-play="" title="Pausa" aria-label="Pausa">Ⅱ</button>
           <button type="button" data-next="" title="Seguinte" aria-label="Seguinte">→</button>
-          <output aria-hidden="true">1 / 5</output>
+          <output aria-hidden="true">1 / 9</output>
         </div>
       </div>
     </section>
