@@ -202,12 +202,13 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
     0 calc(1.8 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(7.7 * var(--rim)) #050607;
 }
 /* Each front-facing shot records its measured silhouette (including buttons)
-   in 1536 x 1024 source coordinates. Keep the two-hand reference unchanged.
-   Only the upright hand and exam scenes need a different presentation ratio. */
+   in 1536 x 1024 source coordinates. Keep the two hand positions symmetrical.
+   Calibrate output heights for a projected body aspect close to 0.81. */
 .sr-photo--hand {--body-w:241; --body-h:343; --scene-h:904}
 .sr-photo--exam {--body-w:171; --body-h:235; --scene-h:936}
-.sr-photo--pair {--body-w:199; --body-h:255; --scene-h:1024}
-.sr-photo--hand > img, .sr-photo--pair > img, .sr-photo--exam.sr-photo--exam > img {
+.sr-photo--car {--body-w:465; --body-h:663; --scene-h:880}
+.sr-photo--pair {--body-w:200; --body-h:263; --scene-h:960}
+.sr-photo--hand > img, .sr-photo--pair > img, .sr-photo--car > img, .sr-photo--exam > img {
   display:block; height:auto; aspect-ratio:1536 / var(--scene-h); object-fit:fill;
 }
 .sr-photo--exam::before {--face-x:630; --face-y:565; --face-w:155; --face-h:235}
@@ -217,4 +218,4 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
 .sr-photo--exam::before,.sr-photo--car::before {
   box-shadow:inset 0 0 calc(.86 * var(--rim)) #0006;
 }
-.sr-photo--car::before {border-radius:11.5% / 9%}
+.sr-photo--car::before {border-radius:15% / 11.6%}

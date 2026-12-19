@@ -451,24 +451,29 @@ html:lang(pt) {
   transform:matrix(1,.159,-.215,1,0,0);
 }
 .sr-photo--car::before {
-  --face-x:754; --face-y:519; --face-w:497; --face-h:632;
-  transform:matrix(1,.01,0,1,0,0);
+  --face-x:764; --face-y:514; --face-w:433; --face-h:653;
+  transform:matrix(1,-.005,0,1,0,0);
 }
-.sr-photo--pair::before,.sr-other-screen {--face-y:433; --face-w:177; --face-h:254}
-.sr-photo--pair::before {--face-x:570; --upright:-1}
-.sr-other-screen {--face-x:967}
+.sr-photo--pair::before,.sr-other-screen {--face-y:435; --face-w:176; --face-h:261}
+.sr-photo--pair::before {--face-x:562}
+.sr-other-screen {--face-x:975; --upright:-1}
 html[data-sr-theme="dark"] .sr-photo::before,
 html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
+/* Recess the connector inside the matte side wall at x=991, y=493. */
+.sr-photo--car {
+  --socket-shade:radial-gradient(ellipse 1.15% 8.7% at 64.52% 48.15%,
+    #030508ba 0 62%, #07090cce 74%, transparent 100%);
+}
 .sr-photo::after {
   z-index:2;
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(ellipse at var(--sr-focus), #97c3ef10 10%, #a7cdf228 66%, #e6f2ff55 112%);
+  background:var(--socket-shade,linear-gradient(transparent,transparent)), radial-gradient(ellipse at var(--sr-focus), #97c3ef10 10%, #a7cdf228 66%, #e6f2ff55 112%);
 }
 html[data-sr-theme="dark"] .sr-photo img {
   filter:saturate(.69) contrast(.96) brightness(.88);
 }
 html[data-sr-theme="dark"] .sr-photo::after {
-  background:radial-gradient(ellipse at var(--sr-focus), #173c601c 10%, #12345643 66%, #07162a7a 112%);
+  background:var(--socket-shade,linear-gradient(transparent,transparent)), radial-gradient(ellipse at var(--sr-focus), #173c601c 10%, #12345643 66%, #07162a7a 112%);
 }
 
 .sr-road figcaption {color:var(--sr-muted); font-size:14px; line-height:1.6; margin:16px 0 0; border-left:2px solid var(--sr-gold); padding-left:14px}
