@@ -27,6 +27,11 @@ test('personal pages, assets and links are only included on the official site', 
     assert.equal(existsSync('dist/'+file),official,file);
     const home = readFileSync('dist/'+lang+'.html','utf8');
     assert.equal(home.split('href="'+file+'"').length-1,official?4:0);
+    if (official) {
+      const story = readFileSync('dist/'+file,'utf8');
+      const exam = home.match(/src="(design\/waveshare-exam\.webp\?v=[a-f0-9]+)"/)[1];
+      assert.ok(story.includes('sr-photo--exam"><img src="'+exam+'"'),lang);
+    }
     for(const prefix of ['app-', 'privacy-']) {
       const page = readFileSync('dist/'+prefix+lang+'.html','utf8');
       assert.equal(page.includes('data-story-about href="'+file+'"'),official);
@@ -889,7 +894,7 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.ok(examples[0].querySelector('a[href="https://adoptujzycie.pl/"]'));
         assert.doesNotMatch(doc.querySelector('#hinweise').textContent,/Vertrag|contract|contrat|umow/i);
         assert.doesNotMatch(doc.body.textContent,/technische[rn] Support|pomoc techniczn|technical support|{{/i);
-        for (const img of doc.images) assert.ok(existsSync('dist/'+img.getAttribute('src')));
+        for (const img of doc.images) assert.ok(existsSync('dist/'+img.getAttribute('src').split('?')[0]));
       }
       if (prefix !== 'privacy-') {
         assert.equal(meta.primaryImageOfPage.url,doc.querySelector('meta[property="og:image"]').content);

@@ -180,3 +180,6 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
 @media(max-width:930px) {
   html[data-site] body > main:has(> .card:first-child) {padding-top:24px}
 }
+
+/* Shared display placement for the examination photo. */
+.sr-photo--exam::before {left:37.23%; top:46.52%; width:8.9%; height:17.1%; border-radius:17% / 13%}
