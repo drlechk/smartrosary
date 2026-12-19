@@ -181,5 +181,24 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
   html[data-site] body > main:has(> .card:first-child) {padding-top:24px}
 }
 
-/* Shared display placement for the examination photo. */
-.sr-photo--exam::before {left:37.23%; top:46.52%; width:8.9%; height:17.1%; border-radius:17% / 13%}
+/* Portrait reference measured at the middle of the case, excluding sidewall.
+   Face 990 × 1220, luminous area 768 × 953. The lower chin is wider.
+   Project the same front plane into every scene, including the mirrored grip. */
+.sr-photo,.sr-photo--exam {container-type:inline-size}
+.sr-photo::before,.sr-other-screen,.sr-photo--exam::before {
+  --rim:calc(var(--face-w) * 100cqw / 1536 / 100);
+  left:calc(var(--face-x) * 100% / 1536);
+  top:calc((var(--face-y) - var(--face-h) * .016 * var(--upright,1)) * 100% / 1024);
+  width:calc(var(--face-w) * 100% / 1536 * 768 / 990);
+  height:calc(var(--face-h) * 100% / 1024 * 953 / 1220);
+  translate:-50% -50%;
+  border-radius:14.5% / 11.7%;
+  /* Curved black glass with a narrow polished edge. The active area is inset. */
+  box-shadow:
+    inset 0 0 calc(.86 * var(--rim)) #0007,
+    0 calc(1.7 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(2.4 * var(--rim)) #07080b,
+    0 calc(1.8 * var(--rim) * var(--upright,1)) calc(1.8 * var(--rim)) calc(5.8 * var(--rim)) #141619,
+    calc(-.5 * var(--rim)) calc(1.2 * var(--rim) * var(--upright,1)) calc(.8 * var(--rim)) calc(6.6 * var(--rim)) #ffffff47,
+    0 calc(1.8 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(7.7 * var(--rim)) #050607;
+}
+.sr-photo--exam::before {--face-x:639; --face-y:563; --face-w:177; --face-h:226}

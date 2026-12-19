@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.47";
-window.SmartRosaryAppBuild = "48";
+window.SmartRosaryAppVersion = "v1.0.48";
+window.SmartRosaryAppBuild = "49";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.47.apk",
-  "size": "67.7 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.48.apk",
+  "size": "67.8 MiB",
   "buildDate": "2026-12-19",
-  "sha256": "5f3cdc1a73d591bc93e005dc9f9a02114d00aa70ba88f57acc03af9f571f806e"
+  "sha256": "50b682a7822ef9d0a860ee5630a50532234a98c729a3eda3e5c5d89a19f0b20d"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.48",
+  "date": "2026-12-19",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Select several images using the circles in the top right and review thumbnails before sending. Disable individual or all wallpapers and choose to keep assigned images active. Visibility controls require compatible firmware and are not available in public version 1.84.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Wähle mehrere Bilder über die Kreise oben rechts aus und prüfe die Vorschauen vor dem Senden. Du kannst einzelne oder alle Bilder deaktivieren und zugeordnete Bilder aktiv lassen. Dafür brauchst du eine kompatible Firmware. Die öffentliche Version 1.84 unterstützt die Aktivierung noch nicht."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Zaznacz kilka tapet kółkami w prawym górnym rogu i sprawdź miniatury przed wysłaniem. Możesz wyłączyć jedną lub wszystkie tapety i pozostawić aktywne te przypisane do modlitw. Ta funkcja wymaga zgodnego oprogramowania i nie jest dostępna w publicznej wersji 1.84."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Sélectionnez plusieurs images avec les cercles en haut à droite et vérifiez les aperçus avant l’envoi. Désactivez une image ou toutes et gardez actives celles associées à des prières. Cette fonction nécessite un micrologiciel compatible et reste indisponible dans la version publique 1.84."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Selecciona varias imágenes con los círculos de la esquina superior derecha y revisa las miniaturas antes de enviarlas. Desactiva una o todas y conserva las asignadas a oraciones. Esto requiere firmware compatible. La versión pública 1.84 aún no permite activarlas o desactivarlas."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Seleziona più immagini con i cerchi in alto a destra e controlla le anteprime prima di inviarle. Disattiva una o tutte le immagini mantenendo attive quelle assegnate alle preghiere. Questa funzione richiede un firmware compatibile e non è ancora disponibile nella versione pubblica 1.84."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Seleciona várias imagens nos círculos no canto superior direito e vê as miniaturas antes de enviar. Desativa uma ou todas e mantém ativas as atribuídas às orações. Esta função exige firmware compatível e ainda não está disponível na versão pública 1.84."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.47",
   "date": "2026-12-19",

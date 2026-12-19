@@ -433,24 +433,30 @@ html:lang(pt) {
 .sr-photo--car {--sr-display:var(--sr-car)}
 /* Display glass follows the position and perspective in each 1536 × 1024 photo. */
 .sr-photo::before,.sr-other-screen {
-  content:""; position:absolute; z-index:1; pointer-events:none; transform-origin:0 0;
+  content:""; position:absolute; z-index:1; pointer-events:none; transform-origin:50% 50%;
   background:linear-gradient(150deg,#ebf6ff26,transparent 58%,#0110271a),
     var(--sr-display,url("rosary-portrait.webp")) center / 100% 100% no-repeat;
   border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
 }
-/* Position each active display within the glass of the 1536 × 1024 photo. */
-.sr-photo--hand::before {left:26.71%; top:22.64%; width:12.95%; height:23.65%}
-.sr-photo--train::before {left:41.86%; top:49.52%; width:10.94%; height:19.73%; transform:matrix(1,.033,0,1,0,0)}
+/* Face centres and projected widths/heights. Shear follows the glass. */
+.sr-photo--hand::before {--face-x:506; --face-y:350; --face-w:254; --face-h:312}
+.sr-photo--train::before {
+  --face-x:681; --face-y:647; --face-w:201; --face-h:260;
+  transform:matrix(1,.024,0,1,0,0);
+}
 .sr-photo--evening::before {
-  left:53.1%; top:36.85%; width:23.958333%; height:43.75%;
+  --face-x:895; --face-y:494; --face-w:254; --face-h:258;
   background:radial-gradient(ellipse 66% 6% at 33% -1%,#fff5de40,transparent),
     linear-gradient(150deg,#ebf6ff26,transparent 58%,#0110271a), var(--sr-display) center / 100% 100% no-repeat;
-  transform:matrix(.54,.088,-.1,.46,0,0);
+  transform:matrix(1,.159,-.215,1,0,0);
 }
-.sr-photo--car::before {left:36.32%; top:26.36%; width:25.45%; height:48.15%; transform:matrix(1,.01,0,1,0,0)}
-.sr-photo--pair::before,.sr-other-screen {top:32.7%; width:10.1%; height:19.1%}
-.sr-photo--pair::before {left:32.16%}
-.sr-other-screen {left:57.82%}
+.sr-photo--car::before {
+  --face-x:754; --face-y:519; --face-w:497; --face-h:640;
+  transform:matrix(1,.01,0,1,0,0);
+}
+.sr-photo--pair::before,.sr-other-screen {--face-y:433; --face-w:194; --face-h:250}
+.sr-photo--pair::before {--face-x:573; --upright:-1}
+.sr-other-screen {--face-x:965}
 html[data-sr-theme="dark"] .sr-photo::before,
 html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
 .sr-photo::after {
