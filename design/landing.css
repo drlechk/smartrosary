@@ -439,7 +439,7 @@ html:lang(pt) {
   border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
 }
 /* Face centres and projected widths/heights. Shear follows the glass. */
-.sr-photo--hand::before {--face-x:506; --face-y:350; --face-w:254; --face-h:312}
+.sr-photo--hand::before {--face-x:501; --face-y:353; --face-w:222; --face-h:342}
 .sr-photo--train::before {
   --face-x:681; --face-y:647; --face-w:201; --face-h:260;
   transform:matrix(1,.024,0,1,0,0);
@@ -451,12 +451,12 @@ html:lang(pt) {
   transform:matrix(1,.159,-.215,1,0,0);
 }
 .sr-photo--car::before {
-  --face-x:754; --face-y:519; --face-w:497; --face-h:640;
+  --face-x:754; --face-y:519; --face-w:497; --face-h:632;
   transform:matrix(1,.01,0,1,0,0);
 }
-.sr-photo--pair::before,.sr-other-screen {--face-y:433; --face-w:194; --face-h:250}
-.sr-photo--pair::before {--face-x:573; --upright:-1}
-.sr-other-screen {--face-x:965}
+.sr-photo--pair::before,.sr-other-screen {--face-y:433; --face-w:177; --face-h:254}
+.sr-photo--pair::before {--face-x:570; --upright:-1}
+.sr-other-screen {--face-x:967}
 html[data-sr-theme="dark"] .sr-photo::before,
 html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
 .sr-photo::after {

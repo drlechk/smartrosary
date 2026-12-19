@@ -969,3 +969,16 @@ test('mystery caption uses the catalog order and the active language',async()=>{
   assert.equal(mysteryCaption(item,'en'),'Luminous Mystery');
   assert.equal(mysteryCaption({},'en'),'');
 });
+
+test('front-facing case proportions follow the measured reference and approved two-hand framing', () => {
+  const css = readFileSync('dist/design/base.css', 'utf8');
+  const scenes = [...css.matchAll(/\.sr-photo--(\w+) \{--body-w:(\d+); --body-h:(\d+); --scene-h:(\d+)\}/g)];
+  assert.deepEqual(scenes.map(m => m[1]), ['hand', 'exam', 'pair']);
+  for (const [,name,width,height,sceneHeight] of scenes) {
+    const aspect = width / (height * sceneHeight / 1024);
+    assert.ok(Math.abs(aspect - 990 / 1220) < .035, name + ' case aspect ' + aspect);
+    if (name === 'pair') assert.equal(+sceneHeight,1024);
+  }
+  assert.match(css,/aspect-ratio:1536 \/ var\(--scene-h\)/);
+  assert.match(css,/\.sr-photo--car::before \{\s+box-shadow:inset [^,;]+;/);
+});

@@ -201,4 +201,20 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
     calc(-.5 * var(--rim)) calc(1.2 * var(--rim) * var(--upright,1)) calc(.8 * var(--rim)) calc(6.6 * var(--rim)) #ffffff47,
     0 calc(1.8 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(7.7 * var(--rim)) #050607;
 }
-.sr-photo--exam::before {--face-x:639; --face-y:563; --face-w:177; --face-h:226}
+/* Each front-facing shot records its measured silhouette (including buttons)
+   in 1536 x 1024 source coordinates. Keep the two-hand reference unchanged.
+   Only the upright hand and exam scenes need a different presentation ratio. */
+.sr-photo--hand {--body-w:241; --body-h:343; --scene-h:904}
+.sr-photo--exam {--body-w:171; --body-h:235; --scene-h:936}
+.sr-photo--pair {--body-w:199; --body-h:255; --scene-h:1024}
+.sr-photo--hand > img, .sr-photo--pair > img, .sr-photo--exam.sr-photo--exam > img {
+  display:block; height:auto; aspect-ratio:1536 / var(--scene-h); object-fit:fill;
+}
+.sr-photo--exam::before {--face-x:630; --face-y:565; --face-w:155; --face-h:235}
+/* These four photographs already contain the curved cover glass. Keep its
+   own reflection rather than tracing a second perimeter inside the case. */
+.sr-photo--hand::before,.sr-photo--pair::before,.sr-other-screen,
+.sr-photo--exam::before,.sr-photo--car::before {
+  box-shadow:inset 0 0 calc(.86 * var(--rim)) #0006;
+}
+.sr-photo--car::before {border-radius:11.5% / 9%}
