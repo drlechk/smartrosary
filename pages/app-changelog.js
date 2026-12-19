@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.45";
-window.SmartRosaryAppBuild = "46";
+window.SmartRosaryAppVersion = "v1.0.46";
+window.SmartRosaryAppBuild = "47";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.45.apk",
-  "size": "67.2 MiB",
-  "buildDate": "2026-12-17",
-  "sha256": "d353edd5a62f8a499e8f17ee54f7a355deba26e54d4dbdc61c88e09c9925ad62"
+  "versioned": "downloads/smartrosary-companion-v1.0.46.apk",
+  "size": "67.5 MiB",
+  "buildDate": "2026-12-19",
+  "sha256": "1a527d873bfa04144389f1e858ab47e8eb1c29ccd52c0c1d2760d89833c37333"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.46",
+  "date": "2026-12-19",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Tap the rosary on Home for Live view. With compatible firmware, switch to Wi-Fi after connecting via Bluetooth. No PIN is needed. The app now shows firmware download progress.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Tippe auf der Startseite auf den Rosenkranz für die Live-Ansicht. Mit passender Firmware kannst du nach der Bluetooth-Verbindung ohne PIN auf WLAN wechseln. Beim Firmware-Download siehst du den Fortschritt."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Dotknij różańca na ekranie głównym, aby otworzyć podgląd na żywo. Ze zgodnym oprogramowaniem po połączeniu przez Bluetooth możesz włączyć Wi-Fi bez kodu PIN. Aplikacja pokazuje postęp pobierania oprogramowania."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Touchez le chapelet sur l’accueil pour ouvrir la vue en direct. Avec un micrologiciel compatible, passez au Wi-Fi sans code PIN après la connexion Bluetooth. Suivez la progression du téléchargement du micrologiciel."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "Toca el rosario en Inicio para abrir la vista en directo. Con firmware compatible, puedes activar la wifi sin PIN tras conectarte por Bluetooth. La aplicación muestra el progreso de descarga del firmware."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Tocca il rosario nella schermata iniziale per aprire la vista in diretta. Con un firmware compatibile, puoi passare al Wi-Fi senza PIN dopo la connessione Bluetooth. Ora vedi anche lo stato del download del firmware."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "Toca no rosário no ecrã inicial para abrir a vista em direto. Com firmware compatível, podes ativar o Wi-Fi sem PIN após a ligação Bluetooth. A aplicação mostra o progresso da transferência do firmware."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.45",
   "date": "2026-12-17",
