@@ -87,31 +87,31 @@ window.SmartRosaryAppChangelog = [
   "changes": [
     {
       "type": "New",
-      "text": "Tap the rosary on Home for Live view. With compatible firmware, switch to Wi-Fi after connecting via Bluetooth. No PIN is needed. The app now shows firmware download progress.",
+      "text": "Tap the rosary on Home for Live view. With compatible firmware, switch to Wi-Fi after connecting via Bluetooth. The app now shows firmware download progress.",
       "translations": {
         "de": {
           "type": "Neu",
-          "text": "Tippe auf der Startseite auf den Rosenkranz für die Live-Ansicht. Mit passender Firmware kannst du nach der Bluetooth-Verbindung ohne PIN auf WLAN wechseln. Beim Firmware-Download siehst du den Fortschritt."
+          "text": "Tippe auf der Startseite auf den Rosenkranz für die Live-Ansicht. Mit passender Firmware kannst du nach der Bluetooth-Verbindung auf WLAN wechseln. Beim Firmware-Download siehst du den Fortschritt."
         },
         "pl": {
           "type": "Nowość",
-          "text": "Dotknij różańca na ekranie głównym, aby otworzyć podgląd na żywo. Ze zgodnym oprogramowaniem po połączeniu przez Bluetooth możesz włączyć Wi-Fi bez kodu PIN. Aplikacja pokazuje postęp pobierania oprogramowania."
+          "text": "Dotknij różańca na ekranie głównym, aby otworzyć podgląd na żywo. Ze zgodnym oprogramowaniem po połączeniu przez Bluetooth możesz włączyć Wi-Fi. Aplikacja pokazuje postęp pobierania oprogramowania."
         },
         "fr": {
           "type": "Nouveauté",
-          "text": "Touchez le chapelet sur l’accueil pour ouvrir la vue en direct. Avec un micrologiciel compatible, passez au Wi-Fi sans code PIN après la connexion Bluetooth. Suivez la progression du téléchargement du micrologiciel."
+          "text": "Touchez le chapelet sur l’accueil pour ouvrir la vue en direct. Avec un micrologiciel compatible, passez au Wi-Fi après la connexion Bluetooth. Suivez la progression du téléchargement du micrologiciel."
         },
         "es": {
           "type": "Novedad",
-          "text": "Toca el rosario en Inicio para abrir la vista en directo. Con firmware compatible, puedes activar la wifi sin PIN tras conectarte por Bluetooth. La aplicación muestra el progreso de descarga del firmware."
+          "text": "Toca el rosario en Inicio para abrir la vista en directo. Con firmware compatible, puedes activar la wifi tras conectarte por Bluetooth. La aplicación muestra el progreso de descarga del firmware."
         },
         "it": {
           "type": "Novità",
-          "text": "Tocca il rosario nella schermata iniziale per aprire la vista in diretta. Con un firmware compatibile, puoi passare al Wi-Fi senza PIN dopo la connessione Bluetooth. Ora vedi anche lo stato del download del firmware."
+          "text": "Tocca il rosario nella schermata iniziale per aprire la vista in diretta. Con un firmware compatibile, puoi passare al Wi-Fi dopo la connessione Bluetooth. Ora vedi anche lo stato del download del firmware."
         },
         "pt": {
           "type": "Novidade",
-          "text": "Toca no rosário no ecrã inicial para abrir a vista em direto. Com firmware compatível, podes ativar o Wi-Fi sem PIN após a ligação Bluetooth. A aplicação mostra o progresso da transferência do firmware."
+          "text": "Toca no rosário no ecrã inicial para abrir a vista em direto. Com firmware compatível, podes ativar o Wi-Fi após a ligação Bluetooth. A aplicação mostra o progresso da transferência do firmware."
         }
       }
     }

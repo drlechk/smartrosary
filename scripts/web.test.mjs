@@ -209,7 +209,9 @@ test('coffee links explain where the money goes in each language', async () => {
 
 test('hardware and contribution links work without a browser gate', () => {
   const html = readFileSync('dist/index.html','utf8');
-  assert.doesNotMatch(html,/Chrome|Bluefy|compat-notice|navigator\.userAgent/i);
+  assert.doesNotMatch(html,/compat-notice|navigator\.userAgent/i);
+  const outsideTour = html.replace(/<section class="sr-story sr-companion sr-dashboard"[\s\S]*?<\/section>/, '');
+  assert.doesNotMatch(outsideTour,/Chrome|Bluefy/i);
   assert.match(html,/esp32-s3-touch-amoled-1\.8\.htm/);
   assert.match(html,/data-hardware="github" href="https:\/\/github.com\/drlechk\/smartrosary"/);
   assert.ok(html.includes('href="https://buymeacoffee.com/drlechk" target="_blank" rel="noopener noreferrer"'));
@@ -370,7 +372,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'app-heading', 'handed-title', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -981,4 +983,47 @@ test('front-facing case proportions follow the measured reference and approved t
   }
   assert.match(css,/aspect-ratio:1536 \/ var\(--scene-h\)/);
   assert.match(css,/\.sr-photo--car::before \{\s+box-shadow:inset [^,;]+;/);
+});
+
+test('both tours keep localized captions, working controls and light and dark screenshots', async () => {
+  const {JSDOM} = await import('jsdom');
+  const {build} = await import('esbuild');
+  const bundle = await build({entryPoints:['src/companion.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
+  for (const lang of ['de','en','fr','pl','es','pt']) {
+    const {window:w} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{runScripts:'outside-only'});
+    const doc = w.document;
+    try {
+      assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
+      assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
+      w.eval(bundle.outputFiles[0].text+'\nui.companion();');
+      for (const mode of ['light','dark']) {
+        doc.documentElement.dataset.srTheme=mode;
+        doc.dispatchEvent(new w.Event('sr-theme'));
+        for (const [id,size] of [['app-tour',7],['dashboard-tour',5]]) {
+          const tour = doc.getElementById(id);
+          const slide = tour.querySelector('img');
+          const start = slide.src;
+          const frames = new Set();
+          const progress = tour.querySelector('output');
+          for (let i=0; i<size; i++) {
+            assert.equal(slide.alt,tour.querySelector('.sr-tour-caption').textContent);
+            assert.ok(slide.alt.length>20);
+            assert.match(slide.src,new RegExp('/'+lang+'-'+mode+'-'));
+            assert.equal(readFileSync('dist/'+slide.src).toString('ascii',8,12),'WEBP');
+            frames.add(slide.src);
+            tour.querySelector('[data-next]').click();
+          }
+          assert.equal(frames.size,size);
+          assert.equal(start,slide.src);
+          assert.ok([...frames].some(src=>src.endsWith(id==='app-tour'?'-photo.webp':'-upload.webp')));
+          tour.querySelector('[data-back]').click();
+          assert.notEqual(start,slide.src);
+          tour.querySelector('[data-next]').click();
+          assert.match(progress.textContent,new RegExp('/ '+size+'$'));
+          tour.querySelector('[data-play]').click();
+          assert.ok(tour.querySelector('[data-play]').title);
+        }
+      }
+    } finally {w.close();}
+  }
 });

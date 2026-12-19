@@ -439,7 +439,7 @@ html:lang(pt) {
   border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
 }
 /* Face centres and projected widths/heights. Shear follows the glass. */
-.sr-photo--hand::before {--face-x:501; --face-y:353; --face-w:222; --face-h:342}
+.sr-photo--hand::before {--face-x:530; --face-y:396; --face-w:185; --face-h:282}
 .sr-photo--train::before {
   --face-x:681; --face-y:647; --face-w:201; --face-h:260;
   transform:matrix(1,.024,0,1,0,0);

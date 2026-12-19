@@ -55,12 +55,12 @@
   </script>
   <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=glass-6">
-  <link rel="stylesheet" href="design/base.css?v=glass-6">
-  <link rel="stylesheet" href="design/companion.css">
+  <link rel="stylesheet" href="design/landing.css?v=glass-7">
+  <link rel="stylesheet" href="design/base.css?v=glass-7">
+  <link rel="stylesheet" href="design/companion.css?v=tours-1">
   <link rel="stylesheet" href="design/discover.css?v=gallery-11">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=handed-1"></script>
+  <script defer="" src="design/site.js?v=tours-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -128,7 +128,7 @@
         <p data-hardware="handText">Mesmo com o saco das compras no pulso, pode continuar a rezar. Prima brevemente o botão lateral inferior com o polegar para passar à conta seguinte sem olhar para o ecrã.</p>
       </div>
       <span class="sr-photo sr-photo--hand">
-        <img fetchpriority="high" decoding="async" src="design/waveshare-hand.webp?v=64fa0a25c2" width="1536" height="1024" alt="Uma mão segura o Smart Rosary com o polegar sobre o botão lateral inferior. Um saco de compras está pendurado no pulso. O ecrã mostra Nossa Senhora de Fátima e o batismo de Jesus, o primeiro mistério luminoso.">
+        <img fetchpriority="high" decoding="async" src="design/waveshare-hand.webp?v=df5544b23b" width="1536" height="1024" alt="Uma mão segura o Smart Rosary com o polegar sobre o botão lateral inferior. Um saco de compras está pendurado no pulso. O ecrã mostra Nossa Senhora de Fátima e o batismo de Jesus, o primeiro mistério luminoso.">
         <span class="sr-ai" role="img" aria-label="Ilustração gerada por IA" title="Ilustração gerada por IA">IA</span>
       </span>
     </section>
@@ -320,14 +320,47 @@
         <a href="app-pt.html" data-i18n="companionApp">App móvel</a>
         <a href="https://drlechk.github.io/smartrosary-howto/howto/companion.html" data-i18n="appGuide">Guia da aplicação</a>
       </div>
-      <div class="sr-phones">
-        <button type="button"><img data-view="device" src="design/companion/pt-light-device.webp" loading="lazy" width="550" height="1143" alt="Waveshare AMOLED 1.8 V2 · Vista em direto na vertical"></button>
-        <button type="button"><img data-view="history" src="design/companion/pt-light-history.webp" loading="lazy" width="550" height="1143" alt="Histórico de oração"></button>
-        <button type="button"><img data-view="statistics" src="design/companion/pt-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Estatísticas"></button>
+      <div class="sr-tour" id="app-tour">
+        <div class="sr-phones sr-frames">
+          <button type="button"><img data-view="device" src="design/companion/pt-light-device.webp" loading="lazy" width="550" height="1143" alt="Acompanhe em direto em que conta do terço está."></button>
+          <button type="button"><img data-view="history" src="design/companion/pt-light-history.webp" loading="lazy" width="550" height="1143" alt="Consulte no histórico os mistérios que rezou em cada dia."></button>
+          <button type="button"><img data-view="statistics" src="design/companion/pt-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Compare o tempo que dedicou à oração nas últimas semanas."></button>
+        </div>
+        <p class="sr-tour-caption">Acompanhe em direto em que conta do terço está.</p>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back="" title="Anterior" aria-label="Anterior">←</button>
+          <button type="button" data-play="" title="Pausa" aria-label="Pausa">Ⅱ</button>
+          <button type="button" data-next="" title="Seguinte" aria-label="Seguinte">→</button>
+          <output aria-hidden="true">2 / 7</output>
+        </div>
       </div>
       <dialog id="app-preview">
         <button type="button"><img alt=""></button>
       </dialog>
+    </section>
+    <section class="sr-story sr-companion sr-dashboard" aria-labelledby="dashboard-heading">
+      <div>
+        <div class="sr-over">Smart Rosary Dashboard</div>
+        <h2 id="dashboard-heading">O seu terço no navegador</h2>
+        <p id="dashboard-copy">Ligue o terço por Bluetooth. No computador, pode usar o painel sem telemóvel. No telemóvel, basta o navegador, mesmo sem a aplicação Companion. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.</p>
+        <a id="dashboard-action" href="https://drlechk.github.io/smartrosary-dashboard/">Abrir o painel</a>
+        <div class="sr-browsers">
+          <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Chrome</a>
+          <a href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener noreferrer">Bluefy</a>
+        </div>
+      </div>
+      <div class="sr-tour" id="dashboard-tour">
+        <button type="button" class="sr-dash-shot sr-frames">
+          <img src="design/dashboard/pt-light-overview.webp" alt="Verifique a bateria e acompanhe a oração em direto." loading="lazy" width="1160" height="1031">
+        </button>
+        <p class="sr-tour-caption">Verifique a bateria e acompanhe a oração em direto.</p>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back="" title="Anterior" aria-label="Anterior">←</button>
+          <button type="button" data-play="" title="Pausa" aria-label="Pausa">Ⅱ</button>
+          <button type="button" data-next="" title="Seguinte" aria-label="Seguinte">→</button>
+          <output aria-hidden="true">1 / 5</output>
+        </div>
+      </div>
     </section>
     <section class="sr-story sr-scene sr-handed" id="handedness" aria-labelledby="handed-title">
       <span class="sr-photo sr-photo--pair">

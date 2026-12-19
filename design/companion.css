@@ -27,3 +27,28 @@ html[data-site] body .card :is(.app-gallery, #app-preview) button {
 .sr-companion a {margin-right:20px}
 .sr-intro a[data-i18n="appGuide"] {display:inline-block; margin-top:12px; font-weight:700}
 .sr-intro a[data-i18n="appGuide"]::after {content:" →"}
+
+.sr-tour {min-width:0;text-align:center}
+.sr-companion .sr-tour-caption {
+  font-size:clamp(15px,1.35vw,17px); line-height:1.55; min-height:4.65em;
+  max-width:52ch; margin:14px auto 8px; text-wrap:pretty;
+}
+.sr-tour-buttons {display:flex;align-items:center;justify-content:center;gap:10px}
+.sr-tour-buttons button {
+  width:44px;height:44px;padding:0;cursor:pointer;background:transparent;
+  border:1px solid var(--sr-line);border-radius:50%;font:600 20px/1 system-ui;color:var(--sr-blue);
+}
+.sr-tour-buttons [data-play] {font-size:15px}
+.sr-tour-buttons output {font:500 14px/1 system-ui;font-variant-numeric:tabular-nums;color:var(--sr-muted)}
+.sr-tour-buttons button:hover {background:var(--sr-blue);color:var(--sr-on)}
+.sr-tour button:focus-visible {outline:3px solid var(--sr-blue);outline-offset:4px}
+.sr-frames {touch-action:pan-y pinch-zoom}
+.sr-dash-shot {display:block;width:100%;margin:auto;padding:0;background:none;border:0;cursor:zoom-in;aspect-ratio:1.08}
+.sr-dash-shot img {display:block;margin:auto;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #041e4019)}
+#app-preview.sr-wide {width:min(96vw,1160px);max-height:95dvh;overflow:auto}
+#app-preview.sr-wide img {border:none;outline:0;border-radius:0;box-shadow:none}
+.sr-browsers a {font-size:14px}
+.sr-story .sr-browsers a::after {content:"↗"}
+@media(max-width:640px) {
+  .sr-companion .sr-tour-caption {min-height:6.2em}
+}

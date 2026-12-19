@@ -290,7 +290,7 @@
     let lang = "pl";
     let attachment;
     let request = 0;
-    async function copy4(field, output) {
+    async function copy5(field, output) {
       try {
         await navigator.clipboard.writeText(field.value);
         output.textContent = labels[lang].done;
@@ -327,8 +327,8 @@
       } catch {
       }
     }
-    get("#sr-copy").onclick = () => copy4(value, status);
-    get("#ig-copy").onclick = () => copy4(caption, igStatus);
+    get("#sr-copy").onclick = () => copy5(value, status);
+    get("#ig-copy").onclick = () => copy5(caption, igStatus);
     get("#sr-instagram").onclick = () => {
       igStatus.textContent = "";
       void prepare2("post");
@@ -3121,7 +3121,7 @@
         marker.classList.toggle("sr-active", marker.dataset.set === motif.mysterySet);
       }
       const [opening, word] = heroTitle(motif, language);
-      const copy4 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
+      const copy5 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
       const label = element("div", "sr-over");
       label.textContent = "Smart Rosary";
       if (category === "mysteries" && motif.names?.[language]) {
@@ -3144,9 +3144,9 @@
       title.classList.toggle("sr-longest", word.length >= 18);
       title.classList.toggle("sr-extra-long", word.length > 21);
       prayer.textContent = motif.text[language][1];
-      copy4.append(label, title, prayer);
-      if (position < 0) panel.prepend(copy4);
-      else panel.firstElementChild.replaceWith(copy4);
+      copy5.append(label, title, prayer);
+      if (position < 0) panel.prepend(copy5);
+      else panel.firstElementChild.replaceWith(copy5);
       if (position === index) return;
       images.forEach((img, i) => {
         if (windows) {
@@ -3765,6 +3765,241 @@
     }
   }
 
+  // src/feature-tours.ts
+  var app = ["history", "device", "statistics", "photo", "wallpaper", "card", "wifi"];
+  var dashboard = ["overview", "upload", "intentions", "history", "avg"];
+  var copy4 = {
+    de: {
+      title: "Dein Rosenkranz im Browser",
+      body: "Verbinde deinen Rosenkranz direkt \xFCber Bluetooth. Am Computer brauchst du daf\xFCr kein Smartphone. Auf dem Handy geht es auch ohne Companion-App. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.",
+      open: "Dashboard \xF6ffnen",
+      controls: ["Zur\xFCck", "Weiter", "Pause", "Abspielen"],
+      slides: {
+        history: "Sieh im Verlauf, welche Geheimnisse du an den einzelnen Tagen gebetet hast.",
+        device: "Verfolge in der Live-Ansicht, bei welcher Perle du gerade bist.",
+        statistics: "Vergleiche, wie viel Zeit du dir in den letzten Wochen zum Beten genommen hast.",
+        photo: "Nimm ein Bild mit der Kamera auf oder w\xE4hle eines aus deinen Fotos und lade es als Hintergrund auf den Rosenkranz.",
+        wallpaper: "Vorschau der n\xE4chsten Version \xB7 Durchsuche die Bildergalerie und wische durch deine Auswahl, bevor du die Bilder sendest.",
+        card: "Vorschau der n\xE4chsten Version \xB7 Auf Ger\xE4ten mit SD-Karte kannst du einzelne Bilder aktivieren und die \xFCbrigen im Archiv lassen.",
+        wifi: "Vorschau der n\xE4chsten Version \xB7 Tippe auf deinen Rosenkranz, um die Live-Ansicht zu \xF6ffnen. Auf kompatiblen Ger\xE4ten kannst du hier auch WLAN einschalten.",
+        overview: "Pr\xFCfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.",
+        upload: "Lade ein eigenes Foto \xFCber \u201EDatei w\xE4hlen\u201C hoch oder w\xE4hle ein Motiv aus der Bildergalerie.",
+        intentions: "Plane, an welchen Tagen dich dein Rosenkranz an ein Anliegen erinnern soll.",
+        avg: "Entdecke, welche Geheimnisse du am h\xE4ufigsten betest und wie lange ein Rosenkranz bei dir im Schnitt dauert."
+      }
+    },
+    en: {
+      title: "Your rosary in the browser",
+      body: "Connect directly over Bluetooth. You can use a computer without a phone or a mobile browser without the Companion app. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.",
+      open: "Open dashboard",
+      controls: ["Previous", "Next", "Pause", "Play"],
+      slides: {
+        history: "Look back at the mysteries you prayed each day.",
+        device: "See which bead you\u2019re on in Live view.",
+        statistics: "Compare how much time you spent in prayer over the past few weeks.",
+        photo: "Take a picture with your camera or choose one from your photos and upload it as your rosary wallpaper.",
+        wallpaper: "Next version preview \xB7 Search the gallery and swipe through your selection before sending the pictures.",
+        card: "Next version preview \xB7 On devices with an SD card, activate individual pictures and keep the others in the archive.",
+        wifi: "Next version preview \xB7 Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.",
+        overview: "Check the battery and follow your prayer in Live view.",
+        upload: "Choose a file to upload your own photo or pick a wallpaper from the gallery.",
+        intentions: "Choose which days to pray for each intention.",
+        avg: "See which mysteries you pray most often and how long a rosary usually takes you."
+      }
+    },
+    pl: {
+      title: "Tw\xF3j r\xF3\u017Caniec w przegl\u0105darce",
+      body: "Po\u0142\u0105cz si\u0119 z r\xF3\u017Ca\u0144cem przez Bluetooth. Na komputerze nie potrzebujesz telefonu, a na telefonie mo\u017Cesz korzysta\u0107 z przegl\u0105darki bez aplikacji Companion. Wybierz Chrome na komputerze lub Androidzie albo Bluefy na iPhonie i iPadzie.",
+      open: "Otw\xF3rz panel",
+      controls: ["Wstecz", "Dalej", "Pauza", "Odtw\xF3rz"],
+      slides: {
+        history: "Sprawd\u017A w historii, kt\xF3re tajemnice rozwa\u017Casz w poszczeg\xF3lne dni.",
+        device: "W podgl\u0105dzie na \u017Cywo zobaczysz, przy kt\xF3rym paciorku jeste\u015B.",
+        statistics: "Por\xF3wnaj, ile czasu po\u015Bwi\u0119casz na modlitw\u0119 w kolejnych tygodniach.",
+        photo: "Zr\xF3b zdj\u0119cie aparatem lub wybierz je z galerii telefonu i prze\u015Blij na r\xF3\u017Caniec jako tapet\u0119.",
+        wallpaper: "Zapowied\u017A nowej wersji \xB7 Wyszukaj motywy w galerii i przesuwaj palcem po wybranych obrazach, zanim je wy\u015Blesz.",
+        card: "Zapowied\u017A nowej wersji \xB7 Na urz\u0105dzeniu z kart\u0105 SD mo\u017Cesz w\u0142\u0105czy\u0107 wybrane obrazy, a reszt\u0119 pozostawi\u0107 w archiwum.",
+        wifi: "Zapowied\u017A nowej wersji \xB7 Dotknij r\xF3\u017Ca\u0144ca, aby otworzy\u0107 podgl\u0105d na \u017Cywo. Na zgodnych urz\u0105dzeniach mo\u017Cesz tu tak\u017Ce w\u0142\u0105czy\u0107 Wi-Fi.",
+        overview: "Sprawd\u017A stan baterii i \u015Bled\u017A przebieg modlitwy na \u017Cywo.",
+        upload: "Wybierz plik z w\u0142asnym zdj\u0119ciem lub ustaw tapet\u0119 z galerii.",
+        intentions: "Zaplanuj, w kt\xF3re dni chcesz si\u0119 modli\u0107 w danej intencji.",
+        avg: "Zobacz, kt\xF3re tajemnice rozwa\u017Casz najcz\u0119\u015Bciej i ile czasu \u015Brednio zajmuje Ci odm\xF3wienie r\xF3\u017Ca\u0144ca."
+      }
+    },
+    fr: {
+      title: "Votre chapelet dans le navigateur",
+      body: "Connectez votre chapelet par Bluetooth. Sur ordinateur, pas besoin de t\xE9l\xE9phone. Sur mobile, le navigateur suffit, m\xEAme sans l\u2019application Companion. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.",
+      open: "Ouvrir le tableau de bord",
+      controls: ["Pr\xE9c\xE9dent", "Suivant", "Pause", "Lecture"],
+      slides: {
+        history: "Retrouvez dans l\u2019historique les myst\xE8res m\xE9dit\xE9s chaque jour.",
+        device: "Suivez en direct le grain o\xF9 vous en \xEAtes.",
+        statistics: "Comparez le temps consacr\xE9 \xE0 la pri\xE8re au fil des semaines.",
+        photo: "Prenez une photo avec l\u2019appareil photo ou choisissez une image dans vos photos et envoyez-la au chapelet comme fond d\u2019\xE9cran.",
+        wallpaper: "Aper\xE7u de la prochaine version \xB7 Parcourez la galerie et faites d\xE9filer votre s\xE9lection avant l\u2019envoi.",
+        card: "Aper\xE7u de la prochaine version \xB7 Sur les appareils avec carte SD, activez les images de votre choix et gardez les autres dans les archives.",
+        wifi: "Aper\xE7u de la prochaine version \xB7 Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.",
+        overview: "V\xE9rifiez la batterie et suivez votre pri\xE8re en direct.",
+        upload: "Choisissez un fichier pour envoyer votre propre photo ou s\xE9lectionnez une image de la galerie.",
+        intentions: "Planifiez les jours o\xF9 vous souhaitez prier pour chaque intention.",
+        avg: "D\xE9couvrez les myst\xE8res que vous m\xE9ditez le plus souvent et la dur\xE9e moyenne de votre chapelet."
+      }
+    },
+    es: {
+      title: "Tu rosario en el navegador",
+      body: "Conecta el rosario por Bluetooth. En el ordenador no necesitas un m\xF3vil y en el m\xF3vil puedes usar el navegador sin la aplicaci\xF3n Companion. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.",
+      open: "Abrir el panel",
+      controls: ["Anterior", "Siguiente", "Pausa", "Reproducir"],
+      slides: {
+        history: "Consulta en el historial qu\xE9 misterios has rezado cada d\xEDa.",
+        device: "Sigue en directo la cuenta del rosario en la que est\xE1s.",
+        statistics: "Compara el tiempo que has dedicado a la oraci\xF3n en las \xFAltimas semanas.",
+        photo: "Haz una foto con la c\xE1mara o elige una de tus fotos y s\xFAbela al rosario como fondo de pantalla.",
+        wallpaper: "Avance de la pr\xF3xima versi\xF3n \xB7 Busca en la galer\xEDa y desliza el dedo para revisar las im\xE1genes seleccionadas antes de enviarlas.",
+        card: "Avance de la pr\xF3xima versi\xF3n \xB7 En dispositivos con tarjeta SD puedes activar algunas im\xE1genes y dejar las dem\xE1s en el archivo.",
+        wifi: "Avance de la pr\xF3xima versi\xF3n \xB7 Toca el rosario para abrir la vista en directo. En dispositivos compatibles tambi\xE9n puedes activar la wifi aqu\xED.",
+        overview: "Comprueba la bater\xEDa y sigue tu oraci\xF3n en directo.",
+        upload: "Selecciona un archivo para subir tu propia foto o elige una imagen de la galer\xEDa.",
+        intentions: "Elige qu\xE9 d\xEDas quieres rezar por cada intenci\xF3n.",
+        avg: "Descubre qu\xE9 misterios rezas con m\xE1s frecuencia y cu\xE1nto tardas de media en rezar el rosario."
+      }
+    },
+    pt: {
+      title: "O seu ter\xE7o no navegador",
+      body: "Ligue o ter\xE7o por Bluetooth. No computador, pode usar o painel sem telem\xF3vel. No telem\xF3vel, basta o navegador, mesmo sem a aplica\xE7\xE3o Companion. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.",
+      open: "Abrir o painel",
+      controls: ["Anterior", "Seguinte", "Pausa", "Reproduzir"],
+      slides: {
+        history: "Consulte no hist\xF3rico os mist\xE9rios que rezou em cada dia.",
+        device: "Acompanhe em direto em que conta do ter\xE7o est\xE1.",
+        statistics: "Compare o tempo que dedicou \xE0 ora\xE7\xE3o nas \xFAltimas semanas.",
+        photo: "Tire uma fotografia com a c\xE2mara ou escolha uma das suas fotografias e envie-a para o ter\xE7o como fundo de ecr\xE3.",
+        wallpaper: "Pr\xE9-visualiza\xE7\xE3o da pr\xF3xima vers\xE3o \xB7 Pesquise na galeria e deslize o dedo para rever as imagens selecionadas antes de as enviar.",
+        card: "Pr\xE9-visualiza\xE7\xE3o da pr\xF3xima vers\xE3o \xB7 Nos dispositivos com cart\xE3o SD, ative as imagens que quiser e guarde as outras no arquivo.",
+        wifi: "Pr\xE9-visualiza\xE7\xE3o da pr\xF3xima vers\xE3o \xB7 Toque no ter\xE7o para abrir a vista em direto. Nos dispositivos compat\xEDveis tamb\xE9m pode ativar o Wi-Fi aqui.",
+        overview: "Verifique a bateria e acompanhe a ora\xE7\xE3o em direto.",
+        upload: "Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.",
+        intentions: "Escolha em que dias quer rezar por cada inten\xE7\xE3o.",
+        avg: "Descubra que mist\xE9rios reza com mais frequ\xEAncia e quanto tempo demora, em m\xE9dia, a rezar o ter\xE7o."
+      }
+    }
+  };
+  function featureTours(dialog) {
+    const zoom = dialog.querySelector("img");
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let active;
+    function show(image) {
+      zoom.src = image.src;
+      zoom.alt = image.alt;
+      dialog.setAttribute("aria-label", image.alt);
+    }
+    dialog.onclick = () => dialog.close();
+    dialog.onclose = () => {
+      active = void 0;
+    };
+    for (const root of document.querySelectorAll(".sr-tour")) {
+      let schedule2 = function() {
+        window.clearTimeout(timer);
+        if (!visible || paused || document.hidden || dialog.open || root.querySelector(".sr-frames:focus-within")) return;
+        timer = window.setTimeout(() => step2(1), 8e3);
+      }, render2 = function() {
+        const t = copy4[lang];
+        const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
+        const [prev, forward, pause, resume] = t.controls;
+        if (!isApp) {
+          document.querySelector("#dashboard-heading").textContent = t.title;
+          document.querySelector("#dashboard-copy").textContent = t.body;
+          document.querySelector("#dashboard-action").textContent = t.open;
+        }
+        play.textContent = paused ? "\u25B6" : "\u2161";
+        for (const [button, label] of [[back, prev], [next, forward], [play, paused ? resume : pause]]) {
+          button.title = label;
+          button.setAttribute("aria-label", label);
+        }
+        caption.setAttribute("aria-live", paused ? "polite" : "off");
+        caption.textContent = t.slides[views2[index]];
+        counter.textContent = index + 1 + " / " + views2.length;
+        slots.forEach((img, i) => {
+          const name = views2[(index + offsets[i] + views2.length) % views2.length];
+          img.alt = t.slides[name];
+          const src = "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + name + ".webp";
+          if (img.getAttribute("src") !== src) img.src = src;
+          if (active === img && dialog.open) show(img);
+        });
+        schedule2();
+      }, step2 = function(delta) {
+        index = (index + delta + views2.length) % views2.length;
+        render2();
+        if (!reduced?.matches) root.querySelector(".sr-frames").animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 320 });
+      };
+      var schedule = schedule2, render = render2, step = step2;
+      const isApp = root.id === "app-tour";
+      const views2 = isApp ? app : dashboard;
+      const offsets = isApp ? [0, -1, 1] : [0];
+      const slots = root.querySelectorAll(".sr-frames img");
+      const caption = root.querySelector(".sr-tour-caption");
+      const counter = root.querySelector("output");
+      const back = root.querySelector("[data-back]");
+      const play = root.querySelector("[data-play]");
+      const next = root.querySelector("[data-next]");
+      let index = isApp ? 1 : 0;
+      let lang = "en";
+      let visible = false;
+      let paused = !!reduced?.matches;
+      let timer;
+      back.onclick = () => step2(-1);
+      next.onclick = () => step2(1);
+      play.onclick = () => {
+        paused = !paused;
+        render2();
+      };
+      root.onkeydown = (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        step2(e.key === "ArrowLeft" ? -1 : 1);
+      };
+      let start;
+      root.addEventListener("touchstart", (e) => {
+        start = e.touches.length === 1 ? e.touches[0] : void 0;
+      }, { passive: true });
+      root.addEventListener("touchend", (e) => {
+        const end = e.changedTouches[0];
+        if (!start || !end) return;
+        const dx = end.clientX - start.clientX;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) step2(dx < 0 ? 1 : -1);
+        start = void 0;
+      }, { passive: true });
+      slots.forEach((img) => {
+        img.parentElement.onclick = () => {
+          active = img;
+          dialog.classList.toggle("sr-wide", !isApp);
+          show(img);
+          dialog.showModal();
+          schedule2();
+        };
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = !!entry?.isIntersecting;
+          schedule2();
+        }).observe(root);
+      }
+      root.addEventListener("focusin", schedule2);
+      root.addEventListener("focusout", () => queueMicrotask(schedule2));
+      dialog.addEventListener("close", schedule2);
+      document.addEventListener("visibilitychange", schedule2);
+      document.addEventListener("sr-theme", render2);
+      reduced?.addEventListener?.("change", () => {
+        paused = !!reduced.matches;
+        render2();
+      });
+      translated((value) => {
+        lang = copy4[value] ? value : "en";
+        render2();
+      });
+    }
+  }
+
   // src/companion.ts
   var views = ["home", "device", "history", "statistics"];
   var captions = {
@@ -3778,6 +4013,16 @@
   function companion() {
     const dialog = document.querySelector("#app-preview");
     if (!dialog) return;
+    if (document.querySelector("#app-tour")) {
+      translated((lang) => {
+        const labels3 = captions[lang] ?? captions.en;
+        document.querySelector("#app-heading").textContent = labels3[0];
+        document.querySelector("#app-description").textContent = labels3[1];
+        dialog.querySelector("button").setAttribute("aria-label", labels3[5]);
+      });
+      featureTours(dialog);
+      return;
+    }
     const preview = dialog.querySelector("img");
     const images = document.querySelectorAll(".sr-phones img");
     const defaults = images.length === 3 ? views.slice(1) : views;

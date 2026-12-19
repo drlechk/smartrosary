@@ -1,3 +1,4 @@
+import { featureTours } from './feature-tours';
 import { translated, type Locale } from './theme';
 
 const views = ['home','device','history','statistics'] as const;
@@ -15,6 +16,16 @@ const captions: Partial<Record<Locale,Preview>> = {
 export function companion() {
   const dialog = document.querySelector<HTMLDialogElement>('#app-preview');
   if (!dialog) return;
+  if (document.querySelector('#app-tour')) {
+    translated(lang => {
+      const labels = captions[lang] ?? captions.en!;
+      document.querySelector('#app-heading')!.textContent = labels[0];
+      document.querySelector('#app-description')!.textContent = labels[1];
+      dialog.querySelector('button')!.setAttribute('aria-label',labels[5]);
+    });
+    featureTours(dialog);
+    return;
+  }
   const preview = dialog.querySelector('img')!;
   const images = document.querySelectorAll<HTMLImageElement>('.sr-phones img');
   // Earlier landing pages have three unlabelled images, starting with the device.

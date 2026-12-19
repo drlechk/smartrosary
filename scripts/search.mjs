@@ -48,13 +48,14 @@ async function translated(html,page,lang) {
     target.documentElement.dataset.locale = lang;
     target.querySelector('#lang option[value="'+lang+'"]').setAttribute('selected','');
     for (const selector of ['[data-i18n]','[data-product]','[data-history]','[data-welcome]','[data-hardware]',
+      '#dashboard-heading','#dashboard-copy','#dashboard-action','.sr-tour-caption',
       '#language-label','#app-heading','#app-description','#wallpaper-heading','.sr-wallpapers > div > p',
       '.sr-wallpapers > div > a','.sr-wallpapers > div > small','[data-style]','#browse-wallpapers span',
       '#share-title','[data-share-label]','.sr-wordmark span','#privacy-content']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.innerHTML = sources[i].innerHTML; });
     }
-    for (const selector of ['.sr-ai','.sr-language-request','button[data-show-email]']) {
+    for (const selector of ['.sr-tour-buttons','.sr-ai','.sr-language-request','button[data-show-email]']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.outerHTML = sources[i].outerHTML; });
     }
@@ -62,7 +63,7 @@ async function translated(html,page,lang) {
       const source = doc.querySelector('[data-hero="'+button.dataset.hero+'"]');
       if (source?.title) button.setAttribute('aria-label',source.title);
     }
-    for (const selector of ['.sr-hand img','.sr-handed img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img']) {
+    for (const selector of ['.sr-hand img','.sr-handed img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img','.sr-dash-shot img']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => {
         el.alt = sources[i].alt;

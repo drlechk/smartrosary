@@ -204,7 +204,7 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
 /* Each front-facing shot records its measured silhouette (including buttons)
    in 1536 x 1024 source coordinates. Keep the two hand positions symmetrical.
    Calibrate output heights for a projected body aspect close to 0.81. */
-.sr-photo--hand {--body-w:241; --body-h:343; --scene-h:904}
+.sr-photo--hand {--body-w:204; --body-h:282; --scene-h:916}
 .sr-photo--exam {--body-w:171; --body-h:235; --scene-h:936}
 .sr-photo--car {--body-w:465; --body-h:663; --scene-h:880}
 .sr-photo--pair {--body-w:200; --body-h:263; --scene-h:960}
