@@ -979,6 +979,10 @@ test('front-facing case proportions follow the measured reference and approved t
   for (const [,name,width,height,sceneHeight] of scenes) {
     const aspect = width / (height * sceneHeight / 1024);
     assert.ok(Math.abs(aspect - 990 / 1220) < .035, name + ' case aspect ' + aspect);
+    if (name === 'hand') {
+      // Preserve the original shopping scene's rendered aspect at the smaller scale.
+      assert.ok(Math.abs(aspect - 241 / (343 * 904 / 1024)) < .001);
+    }
     if (name === 'pair') assert.equal(+sceneHeight,960);
   }
   assert.match(css,/aspect-ratio:1536 \/ var\(--scene-h\)/);
