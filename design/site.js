@@ -3359,6 +3359,11 @@
   // src/hardware.ts
   var copy3 = {
     de: {
+      handedTitle: "F\xFCr Links- und Rechtsh\xE4nder",
+      handedIntro: "Nimm den Smart Rosary in die Hand, die dir lieber ist. Drehst du ihn um 180\xB0, wechseln die beiden Tasten die Seite. Bei aktivierter Automatik dreht sich die Anzeige mit und bleibt f\xFCr dich lesbar.",
+      handedFormat: "F\xFCr das rechteckige Waveshare-Modell w\xE4hlst du bei der Installation eine von zwei Firmware-Versionen. Im Hochformat liegen die Tasten links oder rechts, im Querformat oben oder unten.",
+      handedAlt: "Zwei H\xE4nde halten je einen Smart Rosary. Die beiden Seitentasten liegen einmal links und einmal rechts. Beide Anzeigen stehen aufrecht.",
+      handedLink: "Zur Anleitung f\xFCr die automatische Drehung",
       purchaseTitle: "Erst installieren, dann beten",
       purchaseDemo: "Waveshare liefert das Ger\xE4t mit einer Demo der Ger\xE4tefunktionen aus. Damit kannst du noch keinen Rosenkranz beten.",
       purchaseUsb: "Verbinde das Ger\xE4t nach der Lieferung \xFCber ein USB-C-Datenkabel mit dem Computer. Installiere dann die Smart Rosary-Software mit dem Web-Installer.",
@@ -3414,6 +3419,11 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      handedTitle: "For left and right hands",
+      handedIntro: "Hold Smart Rosary in whichever hand feels natural. Turn it 180\xB0 to bring both buttons to the other side. With automatic rotation on, the display stays upright.",
+      handedFormat: "The rectangular Waveshare model has two firmware versions. Choose portrait at installation to keep the buttons on the left or right, or landscape to have them at the top or bottom.",
+      handedAlt: "Two hands hold Smart Rosary devices with both buttons on the left on one device and on the right on the other. Both displays are upright.",
+      handedLink: "See how automatic rotation works",
       purchaseTitle: "Install Smart Rosary before you pray",
       purchaseDemo: "Waveshare ships the device with a demo of its hardware features. You can\u2019t use it as a rosary yet.",
       purchaseUsb: "When it arrives, connect it to your computer with a USB-C data cable. Then use the web installer to install the Smart Rosary software.",
@@ -3469,6 +3479,11 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      handedTitle: "Dla lewo- i prawor\u0119cznych",
+      handedIntro: "Trzymaj Smart Rosary w tej d\u0142oni, w kt\xF3rej jest Ci wygodniej. Obr\xF3\u0107 go o 180\xB0, a oba przyciski znajd\u0105 si\u0119 po drugiej stronie. Przy w\u0142\u0105czonym automatycznym obrocie obraz pozostanie czytelny.",
+      handedFormat: "Dla prostok\u0105tnego modelu Waveshare podczas instalacji wybierasz jedn\u0105 z dw\xF3ch wersji oprogramowania. W pionie przyciski mog\u0105 by\u0107 po lewej lub prawej stronie, a w poziomie u g\xF3ry lub na dole.",
+      handedAlt: "Dwie d\u0142onie trzymaj\u0105 r\xF3\u017Ca\u0144ce. Na jednym oba przyciski s\u0105 po lewej stronie, a na drugim po prawej. Oba ekrany s\u0105 ustawione do czytania.",
+      handedLink: "Zobacz, jak dzia\u0142a automatyczny obr\xF3t",
       purchaseTitle: "Najpierw zainstaluj Smart Rosary",
       purchaseDemo: "Urz\u0105dzenie z Waveshare ma fabrycznie wgrany program demonstracyjny. Pokazuje on tylko funkcje sprz\u0119tu i nie pozwala jeszcze odmawia\u0107 r\xF3\u017Ca\u0144ca.",
       purchaseUsb: "Po otrzymaniu urz\u0105dzenia pod\u0142\u0105cz je do komputera kablem USB-C do transmisji danych. Nast\u0119pnie zainstaluj oprogramowanie Smart Rosary za pomoc\u0105 instalatora internetowego.",
@@ -3524,6 +3539,11 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      handedTitle: "Pour gauchers et droitiers",
+      handedIntro: "Tenez Smart Rosary dans la main de votre choix. Faites-le pivoter de 180\xB0 pour placer les deux boutons de l\u2019autre c\xF4t\xE9. Si la rotation automatique est activ\xE9e, l\u2019\xE9cran reste \xE0 l\u2019endroit.",
+      handedFormat: "Pour le mod\xE8le rectangulaire Waveshare, choisissez l\u2019une des deux versions du micrologiciel \xE0 l\u2019installation. En mode portrait, les boutons se trouvent \xE0 gauche ou \xE0 droite. En mode paysage, ils sont en haut ou en bas.",
+      handedAlt: "Deux mains tiennent chacune un Smart Rosary. Les deux boutons sont \xE0 gauche sur l\u2019un et \xE0 droite sur l\u2019autre. Les \xE9crans sont \xE0 l\u2019endroit.",
+      handedLink: "D\xE9couvrir la rotation automatique",
       purchaseTitle: "Installez Smart Rosary avant de prier",
       purchaseDemo: "Waveshare livre l\u2019appareil avec une d\xE9monstration de ses fonctions. Elle ne permet pas de prier le chapelet.",
       purchaseUsb: "\xC0 la r\xE9ception, reliez l\u2019appareil \xE0 votre ordinateur avec un c\xE2ble USB-C de transfert de donn\xE9es. Installez ensuite le logiciel Smart Rosary avec l\u2019installateur en ligne.",
@@ -3579,6 +3599,11 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      handedTitle: "Para zurdos y diestros",
+      handedIntro: "Sujeta Smart Rosary con la mano que prefieras. G\xEDralo 180\xB0 para que los dos botones queden al otro lado. Si activas el giro autom\xE1tico, la pantalla se mantiene en la posici\xF3n de lectura.",
+      handedFormat: "Al instalar el firmware del modelo rectangular de Waveshare, elige una de las dos versiones. En vertical, los botones quedan a la izquierda o a la derecha. En horizontal, arriba o abajo.",
+      handedAlt: "Dos manos sujetan sendos Smart Rosary. Los dos botones quedan a la izquierda en uno y a la derecha en el otro. Las pantallas se ven derechas.",
+      handedLink: "Ver c\xF3mo funciona el giro autom\xE1tico",
       purchaseTitle: "Instala Smart Rosary antes de rezar",
       purchaseDemo: "Waveshare entrega el dispositivo con una demostraci\xF3n de sus funciones. Todav\xEDa no permite rezar el rosario.",
       purchaseUsb: "Cuando lo recibas, con\xE9ctalo al ordenador con un cable USB-C de datos. A continuaci\xF3n, instala el software de Smart Rosary con el instalador web.",
@@ -3634,6 +3659,11 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      handedTitle: "Para canhotos e destros",
+      handedIntro: "Segure o Smart Rosary na m\xE3o que preferir. Rode-o 180\xB0 para colocar os dois bot\xF5es do outro lado. Com a rota\xE7\xE3o autom\xE1tica ativa, a imagem mant\xE9m-se na posi\xE7\xE3o de leitura.",
+      handedFormat: "Na instala\xE7\xE3o do modelo retangular Waveshare, escolha uma de duas vers\xF5es do firmware. Na vertical, os bot\xF5es ficam \xE0 esquerda ou \xE0 direita. Na horizontal, ficam em cima ou em baixo.",
+      handedAlt: "Duas m\xE3os seguram os dispositivos com os dois bot\xF5es \xE0 esquerda num deles e \xE0 direita no outro. Ambos os ecr\xE3s est\xE3o na posi\xE7\xE3o de leitura.",
+      handedLink: "Ver como funciona a rota\xE7\xE3o autom\xE1tica",
       purchaseTitle: "Instale o Smart Rosary antes de rezar",
       purchaseDemo: "A Waveshare envia o dispositivo com uma demonstra\xE7\xE3o das suas fun\xE7\xF5es. Ainda n\xE3o \xE9 poss\xEDvel rezar o ter\xE7o com ele.",
       purchaseUsb: "Quando o receber, ligue-o ao computador com um cabo USB-C de dados. Depois, instale o software Smart Rosary com o instalador online.",
@@ -3697,6 +3727,8 @@
     for (const meta of document.querySelectorAll('meta[name=description],meta[property="og:description"]')) {
       meta.content = labels3.description;
     }
+    const pair = document.querySelector(".sr-handed img");
+    if (pair) pair.alt = labels3.handedAlt;
     const screen = document.querySelector(".sr-display");
     const example = document.querySelector(".sr-road img");
     const hand = document.querySelector(".sr-hand img");

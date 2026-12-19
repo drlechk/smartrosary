@@ -240,7 +240,7 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   display:inline-block; color:var(--sr-blue); font-weight:600;
   text-decoration:underline; text-underline-offset:.2em;
 }
-#hardware-title {scroll-margin-top:5.5rem}
+#hardware-title,#handedness {scroll-margin-top:5.5rem}
 .sr-intro-actions .sr-actions {flex:none}
 .sr-companion {display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:5%}
 .sr-companion h2 {margin-top:16px}
@@ -372,7 +372,7 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
 /* Keep the blue tint weakest over the device in each photo. */
 .sr-photo--hand {--sr-focus:35% 35%}
 .sr-photo--train {--sr-focus:49% 57%}
-.sr-photo--evening {--sr-focus:60% 51%; container-type:inline-size}
+.sr-photo--evening {--sr-focus:60% 51%}
 .sr-photo--car {--sr-focus:50% 49%}
 .sr-photo {
   display:block; position:relative; isolation:isolate; overflow:hidden;
@@ -426,31 +426,34 @@ html:lang(pt) {
   --sr-evening:url("displays/evening-pt.webp");
   --sr-car:url("displays/car-pt.webp");
 }
-.sr-photo--hand {--sr-display:var(--sr-hand)}
+.sr-photo--hand,.sr-photo--pair {--sr-display:var(--sr-hand)}
 .sr-photo--exam {--sr-display:var(--sr-exam); --sr-focus:42% 55%}
 .sr-photo--train {--sr-display:var(--sr-train)}
 .sr-photo--evening {--sr-display:var(--sr-evening)}
 .sr-photo--car {--sr-display:var(--sr-car)}
 /* Display glass follows the position and perspective in each 1536 × 1024 photo. */
-.sr-photo::before {
+.sr-photo::before,.sr-other-screen {
   content:""; position:absolute; z-index:1; pointer-events:none; transform-origin:0 0;
   background:linear-gradient(150deg,#ebf6ff26,transparent 58%,#0110271a),
     var(--sr-display,url("rosary-portrait.webp")) center / 100% 100% no-repeat;
   border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
 }
-.sr-photo--hand::before {left:27.23%; top:21.38%; width:13%; height:26.15%; transform:matrix(1,.008,0,1,0,0)}
-.sr-photo--exam::before {left:37.83%; top:45.9%; width:8.92%; height:18.55%; border-radius:20% / 15%}
-.sr-photo--train::before {left:40.04%; top:42.1%; width:15.65%; height:32%; border-radius:17% 17% 15% 15% / 13% 13% 11% 11%; transform:matrix(1,.05,0,1,0,0)}
+/* Position each active display within the glass of the 1536 × 1024 photo. */
+.sr-photo--hand::before {left:26.71%; top:22.64%; width:12.95%; height:23.65%}
+.sr-photo--exam::before {left:37.23%; top:46.52%; width:8.9%; height:17.1%}
+.sr-photo--train::before {left:41.86%; top:49.52%; width:10.94%; height:19.73%; transform:matrix(1,.033,0,1,0,0)}
 .sr-photo--evening::before {
-  /* Project the 368 × 448 screen onto the glass. Perspective scales with the photo. */
-  left:52.994792%; top:35.15625%; width:23.958333%; height:43.75%;
-  border-radius:17.5% / 14.38%;
+  left:53.1%; top:36.85%; width:23.958333%; height:43.75%;
   background:radial-gradient(ellipse 66% 6% at 33% -1%,#fff5de40,transparent),
     linear-gradient(150deg,#ebf6ff26,transparent 58%,#0110271a), var(--sr-display) center / 100% 100% no-repeat;
-  transform:perspective(100cqw) matrix3d(.6007774,.0979241,.1087408,0,-.1296711,.4495265,.1089908,0,0,0,1,0,0,0,0,1);
+  transform:matrix(.54,.088,-.1,.46,0,0);
 }
-.sr-photo--car::before {left:36.45%; top:25.19%; width:25.55%; height:50.9%; border-radius:16% / 12%}
-html[data-sr-theme="dark"] .sr-photo::before {filter:saturate(.78) brightness(.93)}
+.sr-photo--car::before {left:36.32%; top:26.36%; width:25.45%; height:48.15%; transform:matrix(1,.01,0,1,0,0)}
+.sr-photo--pair::before,.sr-other-screen {top:32.7%; width:10.1%; height:19.1%}
+.sr-photo--pair::before {left:32.16%}
+.sr-other-screen {left:57.82%}
+html[data-sr-theme="dark"] .sr-photo::before,
+html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
 .sr-photo::after {
   z-index:2;
   content:""; position:absolute; inset:0; pointer-events:none;

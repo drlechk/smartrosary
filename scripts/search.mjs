@@ -62,7 +62,7 @@ async function translated(html,page,lang) {
       const source = doc.querySelector('[data-hero="'+button.dataset.hero+'"]');
       if (source?.title) button.setAttribute('aria-label',source.title);
     }
-    for (const selector of ['.sr-hand img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img']) {
+    for (const selector of ['.sr-hand img','.sr-handed img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => {
         el.alt = sources[i].alt;

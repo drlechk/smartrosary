@@ -211,9 +211,9 @@ test('hardware and contribution links work without a browser gate', () => {
   assert.ok(html.includes('Buy me a coffee'));
   assert.equal(html.split('          coffeeInvite: ').length - 1, 6);
   assert.doesNotMatch(html,/waveshare-amoled-18\.jpg/);
-  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-exam', 'waveshare-train', 'waveshare-evening']) {
+  for (const file of ['waveshare-case', 'rosary-portrait', 'waveshare-car', 'waveshare-hand', 'waveshare-exam', 'waveshare-train', 'waveshare-evening', 'waveshare-hands']) {
     const bytes = readFileSync('dist/design/' + file + '.webp');
-    const version = file === 'rosary-portrait' ? '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 10) : '';
+    const version = file !== 'waveshare-case' ? '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 10) : '';
     assert.ok(html.includes('src="design/' + file + '.webp' + version + '"'), file);
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
     if (file === 'waveshare-case') {
@@ -365,7 +365,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'app-heading', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'app-heading', 'handed-title', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -375,9 +375,9 @@ test('new visitors can see the rosary and find the required hardware before the 
 
 test('the four daily prayer scenes precede the parked-car example', () => {
   const page = readFileSync('dist/index.html','utf8');
-  const car = page.indexOf('src="design/waveshare-car.webp"');
+  const car = page.indexOf('src="design/waveshare-car.webp?v=');
   for(const name of ['hand', 'train', 'evening', 'exam']) {
-    const pos = page.indexOf('src="design/waveshare-' + name + '.webp"');
+    const pos = page.indexOf('src="design/waveshare-' + name + '.webp?v=');
     assert.ok(pos > 0 && pos < car);
   }
   assert.ok(page.indexOf('id="mount-note"') > car);
@@ -817,7 +817,13 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.equal(doc.querySelector('meta[property="og:title"]').content,doc.title);
         assert.equal(doc.querySelector('meta[name=description]').content,meta.description);
         assert.equal(doc.querySelector('meta[property="og:description"]').content,meta.description);
-        assert.equal(doc.querySelectorAll('.sr-photo .sr-ai').length,5);
+        assert.equal(doc.querySelectorAll('.sr-photo .sr-ai').length,6);
+        const handed = doc.querySelector('.sr-companion + .sr-handed');
+        assert.match(handed.querySelector('[data-hardware=handedIntro]').textContent,/180°/);
+        const rotation = new URL(handed.querySelector('a').href);
+        assert.equal(rotation.hash, '#rotation');
+        assert.equal(rotation.searchParams.get('lang'),lang);
+        assert.ok(handed.querySelector('img').alt.length > 30);
         assert.ok(doc.querySelector('[data-hardware=credit]').textContent.endsWith(doc.querySelector('.sr-hardware h3').textContent));
         const request=doc.querySelector('#wallpapers .sr-saint-request a');
         assert.equal(request.href.split('?')[0],'https://github.com/drlechk/smartrosary-wallpaper/issues/new');
