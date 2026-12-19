@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.46";
-window.SmartRosaryAppBuild = "47";
+window.SmartRosaryAppVersion = "v1.0.47";
+window.SmartRosaryAppBuild = "48";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.46.apk",
-  "size": "67.5 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.47.apk",
+  "size": "67.7 MiB",
   "buildDate": "2026-12-19",
-  "sha256": "1a527d873bfa04144389f1e858ab47e8eb1c29ccd52c0c1d2760d89833c37333"
+  "sha256": "5f3cdc1a73d591bc93e005dc9f9a02114d00aa70ba88f57acc03af9f571f806e"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.47",
+  "date": "2026-12-19",
+  "changes": [
+    {
+      "type": "New",
+      "text": "See the active wallpaper and device status in Live view. With compatible firmware, choose internal storage or microSD and send several wallpapers at once over Wi-Fi. The app groups transfers to reduce waiting time.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "In der Live-Ansicht siehst du das aktuelle Hintergrundbild und den Gerätestatus. Mit passender Firmware wählst du internen Speicher oder microSD und sendest mehrere Bilder auf einmal über WLAN. Die App bündelt die Übertragungen, um Wartezeiten zu verkürzen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Podgląd na żywo pokazuje bieżącą tapetę i stan urządzenia. Ze zgodnym oprogramowaniem możesz wybrać pamięć wewnętrzną lub kartę microSD i przesłać kilka tapet naraz przez Wi-Fi. Aplikacja grupuje dane, aby skrócić czas oczekiwania."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "La vue en direct affiche le fond d’écran actif et l’état de l’appareil. Avec un micrologiciel compatible, choisissez la mémoire interne ou la carte microSD et envoyez plusieurs images à la fois par Wi-Fi. L’application regroupe les transferts pour réduire le temps d’attente."
+        },
+        "es": {
+          "type": "Novedad",
+          "text": "La vista en directo muestra el fondo activo y el estado del dispositivo. Con firmware compatible, elige la memoria interna o la tarjeta microSD y envía varias imágenes a la vez por Wi-Fi. La aplicación agrupa los datos para reducir la espera."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "La vista in tempo reale mostra lo sfondo attivo e lo stato del dispositivo. Con un firmware compatibile, scegli la memoria interna o la scheda microSD e invia più immagini insieme tramite Wi-Fi. L’app raggruppa i dati per ridurre i tempi di attesa."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "A vista em direto mostra o fundo atual e o estado do dispositivo. Com firmware compatível, escolha a memória interna ou o cartão microSD e envie várias imagens de uma só vez por Wi-Fi. A aplicação agrupa os dados para reduzir o tempo de espera."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.46",
   "date": "2026-12-19",
