@@ -459,28 +459,30 @@ html:lang(pt) {
 .sr-other-screen {--face-x:1004; --upright:-1; --sr-display:var(--sr-train)}
 html[data-sr-theme="dark"] .sr-photo::before,
 html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
-/* Only darken the recessed ports. Keep the two buttons and their highlights. */
 .sr-photo--hand {
-  --socket-shade:radial-gradient(ellipse .56% 3.42% at 31.83% 42.96%, #050608cc 0 65%, #07090bd9 77%, transparent 100%);
+  --socket-shade:radial-gradient(ellipse .67% 3.83% at 31.83% 42.96%, var(--socket-ink));
 }
 .sr-photo--pair {
-  --socket-shade:radial-gradient(ellipse .60% 3.6% at 41.64% 45.7%, #050608cc 0 65%, #07090bd9 77%, transparent 100%),
-    radial-gradient(ellipse .60% 3.6% at 58.26% 45.7%, #050608cc 0 65%, #07090bd9 77%, transparent 100%);
+  --socket-shade:radial-gradient(ellipse .66% 3.66% at 41.64% 45.7%, var(--socket-ink)),
+    radial-gradient(ellipse .66% 3.66% at 58.26% 45.7%, var(--socket-ink));
 }
 .sr-photo--car {
-  --socket-shade:radial-gradient(ellipse 1.15% 8.7% at 64.52% 48.15%,
-    #030508ba 0 62%, #07090cce 74%, transparent 100%);
+  --socket-shade:radial-gradient(ellipse 1.18% 8.6% at 64.52% 48.15%, var(--socket-ink));
+}
+.sr-photo--train {
+  --socket-edge:#303238d9;
+  --socket-shade:radial-gradient(ellipse .61% 3.39% at 51.72% 62.2%, var(--socket-ink));
 }
 .sr-photo::after {
   z-index:2;
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:var(--socket-shade,linear-gradient(transparent,transparent)), radial-gradient(ellipse at var(--sr-focus), #97c3ef10 10%, #a7cdf228 66%, #e6f2ff55 112%);
+  background:var(--socket-shade,linear-gradient(transparent,transparent)), radial-gradient(ellipse at var(--sr-focus,50% 50%), #97c3ef10 10%, #a7cdf228 66%, #e6f2ff55 112%);
 }
 html[data-sr-theme="dark"] .sr-photo img {
   filter:saturate(.69) contrast(.96) brightness(.88);
 }
 html[data-sr-theme="dark"] .sr-photo::after {
-  background:var(--socket-shade,linear-gradient(transparent,transparent)), radial-gradient(ellipse at var(--sr-focus), #173c601c 10%, #12345643 66%, #07162a7a 112%);
+  background:var(--socket-shade,linear-gradient(transparent,transparent)), radial-gradient(ellipse at var(--sr-focus,50% 50%), #173c601c 10%, #12345643 66%, #07162a7a 112%);
 }
 
 .sr-road figcaption {color:var(--sr-muted); font-size:14px; line-height:1.6; margin:16px 0 0; border-left:2px solid var(--sr-gold); padding-left:14px}

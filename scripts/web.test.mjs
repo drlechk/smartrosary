@@ -985,12 +985,30 @@ test('front-facing devices share one case ratio and account for the button side'
   }
   assert.ok(css.includes('--face-w:calc(var(--body-w) * .92)'));
   assert.ok(css.includes('--face-h:var(--body-h)'));
-  assert.equal((css + landing).match(/--socket-shade:/g).length,4);
   assert.match(landing,/\.sr-photo--hand::before \{[^}]+--upright:-1/);
   assert.match(css,/\.sr-photo--exam::before \{[^}]+--upright:-1/);
   assert.match(landing,/\.sr-other-screen \{--face-x:\d+; --upright:-1; --sr-display:var\(--sr-train\)/);
   assert.match(css,/aspect-ratio:1536 \/ var\(--scene-h\)/);
   assert.match(css,/\.sr-photo--car::before \{\s+box-shadow:inset [^,;]+;/);
+});
+
+test('each visible USB-C port gets the same recessed finish in both themes', () => {
+  const base = readFileSync('dist/design/base.css', 'utf8');
+  const landing = readFileSync('dist/design/landing.css', 'utf8');
+  const styles = base + landing;
+  assert.match(base, /\.sr-photo,\s*\.photo\.sr-photo--exam\s*\{[^}]*--socket-ink:/);
+  const ports = [...styles.matchAll(/\.sr-photo--(\w+)\s*\{[^{}]*--socket-shade:([^;]+);/g)];
+  const counts = Object.fromEntries(ports.map(([,scene,shade]) =>
+    [scene, (shade.match(/var\(--socket-ink\)/g) || []).length]));
+  assert.deepEqual(counts, {hand:1, exam:1, car:1, train:1, pair:2});
+  // A missing focus invalidates the entire background, including both ports.
+  const overlays = [...landing.matchAll(/\.sr-photo::after\s*\{[^}]*background:([^;]+);/g)];
+  assert.equal(overlays.length, 2);
+  for (const [,background] of overlays) {
+    assert.match(background, /var\(--socket-shade,/);
+    assert.match(background, /var\(--sr-focus,\s*50% 50%\)/);
+  }
+  assert.match(base, /\.photo\.sr-photo--exam::after\s*\{\s*background:var\(--socket-shade\)/);
 });
 
 test('both tours keep localized captions, working controls and light and dark screenshots', async () => {

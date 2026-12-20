@@ -222,9 +222,13 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
 }
 .sr-photo--car::before {border-radius:15% / 11.6%}
 
-/* Shade the narrow USB-C recess between the keys in source photo coordinates. */
+/* A softly lit bevel around the dark USB-C slot. Sizes and centres follow
+   each photo's perspective, including the mirrored grip and the shared exam photo. */
+.sr-photo, .photo.sr-photo--exam {
+  --socket-ink:#040609aa 0 42%, #060709d1 56%, #101216dc 66%, var(--socket-edge,#15171ad9) 80%, transparent 100%;
+}
 .sr-photo--exam {
-  --socket-shade:radial-gradient(ellipse .52% 2.85% at 35.35% 61.04%, #050608cc 0 65%, #07090bd9 77%, transparent 100%);
+  --socket-shade:radial-gradient(ellipse .58% 3.2% at 35.35% 61.04%, var(--socket-ink));
 }
 .photo.sr-photo--exam::after {
   background:var(--socket-shade),linear-gradient(125deg,#77a5d014,#0838710c);
