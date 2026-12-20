@@ -79,3 +79,22 @@ html[data-site] body .card :is(.app-gallery, #app-preview) button {
 @media(max-width:640px) {
   .sr-companion .sr-tour-caption {min-height:6.2em}
 }
+
+/* Rectangular 1.8-inch device, black glass and housing around a 368 × 448 OLED. */
+.sr-tour .sr-rosaries { --front:39%; --offset:85%; --side:.79; aspect-ratio:1.88 }
+.sr-frames.sr-rosaries button, #app-preview.sr-device-zoom button {
+  aspect-ratio:36/44; box-sizing:border-box; position:relative;
+  border-radius:22% / 18%; padding:0;
+  background:linear-gradient(132deg,#55595f,#1d2024 17%,#0b0c0e 62%,#383a3d);
+  box-shadow:inset 0 0 0 1px #ffffff38,0 12px 24px #05152f35;
+}
+.sr-rosaries button::before, #app-preview.sr-device-zoom button::before {
+  content:""; position:absolute; inset:3%; border-radius:20% / 16%;
+  background:linear-gradient(120deg,#414247,#050608 18%,#050608 79%,#242528);
+  box-shadow:inset 0 0 0 1px #0009;
+}
+.sr-frames.sr-rosaries img, #app-preview.sr-device-zoom img {
+  display:block;position:absolute;inset:0;margin:auto;width:78%;height:auto;
+  border-radius:15% / 12.32%;border:none;outline:none;translate:none;box-shadow:none;
+}
+#app-preview.sr-device-zoom {width:min(85vw,64dvh,520px);overflow:visible}

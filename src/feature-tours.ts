@@ -1,3 +1,4 @@
+import { rosaryScreens, rosaryCopy } from './rosary-tour';
 import { translated, type Locale } from './theme';
 
 const app = ['device','statistics','photo','wallpaper','card','wifi','history'] as const;
@@ -175,7 +176,8 @@ export function featureTours(dialog: HTMLDialogElement) {
   dialog.onclose = () => {active = undefined;};
   for (const root of document.querySelectorAll<HTMLElement>('.sr-tour')) {
     const isApp = root.id === 'app-tour';
-    const views = isApp ? app : dashboard.flat();
+    const isRosary = root.id === 'rosary-tour';
+    const views = isRosary ? rosaryScreens : isApp ? app : dashboard.flat();
     const groupSize = isApp ? app.length : dashboard[0].length;
     const frames = root.querySelector<HTMLElement>('.sr-frames')!;
     const initial = frames.querySelectorAll<HTMLButtonElement>('button');
@@ -210,12 +212,15 @@ export function featureTours(dialog: HTMLDialogElement) {
       timer = window.setTimeout(() => step(1), 8000);
     }
     const wrap = (i: number) => (i + views.length) % views.length;
+    const deviceCopy = () => rosaryCopy[lang as keyof typeof rosaryCopy] ?? rosaryCopy.en;
+    const label = (view:typeof views[number]) => ({...copy[lang]!.slides, ...deviceCopy().slides})[view];
     function load(i: number) {
       const {view,img} = cards[i]!;
       const mode = document.documentElement.dataset.srTheme === 'dark' ? 'dark' : 'light';
-      const src = 'design/'+(isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+view+'.webp';
+      const src = isRosary ? 'design/rosary/'+lang+'-'+view+'.webp'
+        : 'design/'+(isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+view+'.webp';
       if (img.getAttribute('src') !== src) img.src = src;
-      img.alt = copy[lang]!.slides[view];
+      img.alt = label(view);
       return img;
     }
     function preloadNext() {
@@ -227,7 +232,14 @@ export function featureTours(dialog: HTMLDialogElement) {
     function render() {
       const t = copy[lang]!;
       const [prev,forward,pause,resume] = t.controls;
-      if (!isApp) {
+      if (isRosary) {
+        const device = deviceCopy();
+        document.querySelector('#rosary-heading')!.textContent = device.title;
+        document.querySelector('#rosary-copy')!.textContent = device.body;
+        const link = document.querySelector<HTMLAnchorElement>('#rosary-action')!;
+        link.textContent = device.open;
+        link.search = '?lang='+lang+'&device=esp32-s3-touch-amoled-1-8-portrait';
+      } else if (!isApp) {
         document.querySelector('#dashboard-heading')!.textContent = t.title;
         document.querySelector('#dashboard-copy')!.textContent = t.body;
         document.querySelector('#dashboard-action')!.textContent = t.open;
@@ -238,7 +250,7 @@ export function featureTours(dialog: HTMLDialogElement) {
         button.setAttribute('aria-label',label);
       }
       caption.setAttribute('aria-live',paused ? 'polite' : 'off');
-      caption.textContent = t.slides[views[index]!];
+      caption.textContent = label(views[index]!);
       counter.textContent = (index+1)+' / '+views.length;
       const positions = trio(index,groupSize);
       cards.forEach(({button},i) => {
@@ -305,7 +317,8 @@ export function featureTours(dialog: HTMLDialogElement) {
         ++generation;
         requested = index;
         active = img;
-        dialog.classList.toggle('sr-wide', !isApp);
+        dialog.classList.toggle('sr-wide', !isApp && !isRosary);
+        dialog.classList.toggle('sr-device-zoom',isRosary);
         show(img);
         dialog.showModal();
         schedule();

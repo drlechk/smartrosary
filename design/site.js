@@ -3765,6 +3765,117 @@
     }
   }
 
+  // src/rosary-tour.ts
+  var rosaryScreens = [
+    "mysteries",
+    "parts1",
+    "scheduledIntention",
+    "menu",
+    "statsHistory",
+    "menuSettings",
+    "theme",
+    "touch",
+    "sd"
+  ];
+  var rosaryCopy = {
+    "de": {
+      "title": "Ein Blick auf den Rosary",
+      "body": "W\xE4hle ein Geheimnis, lies dein Anliegen und schau im Verlauf nach, was du schon gebetet hast. Hier siehst du die neue Oberfl\xE4che auf dem rechteckigen Rosary.",
+      "open": "Zum Ger\xE4tehandbuch",
+      "slides": {
+        "mysteries": "W\xE4hle die Geheimnisse f\xFCr dein Gebet. Weitere Gebete findest du beim Scrollen.",
+        "parts1": "Beginne von vorn oder steige direkt bei einem der f\xFCnf Geheimnisse ein.",
+        "scheduledIntention": "Bei \u201EAnliegen (Auto)\u201C siehst du vor dem Beten, welches Anliegen und welches Geheimnis heute anstehen.",
+        "menu": "Vom Gebetsbildschirm f\xFChrt ein Wisch nach oben zum Men\xFC.",
+        "statsHistory": "Die Balken zeigen dir, was du an den einzelnen Tagen gebetet hast.",
+        "menuSettings": "\xD6ffne die Einstellungen f\xFCr Anzeige, Ton oder Energie und passe den Rosary an deinen Alltag an.",
+        "theme": "H\xF6re dir die installierten Klangthemen an, bevor du eines ausw\xE4hlst.",
+        "touch": "Kalibriere den Touchscreen, wenn er auf Ber\xFChrungen ungenau reagiert.",
+        "sd": "Pr\xFCfe den freien Platz auf deiner microSD-Karte und verwalte sie direkt am Rosary."
+      }
+    },
+    "en": {
+      "title": "Explore the Rosary",
+      "body": "Choose a mystery, read your intention and check what you\u2019ve already prayed. See the new interface on the rectangular Rosary.",
+      "open": "Open the device guide",
+      "slides": {
+        "mysteries": "Choose a set of mysteries. Scroll down to find other prayers.",
+        "parts1": "Start at the beginning or go straight to one of the five mysteries.",
+        "scheduledIntention": "With automatic intentions, you can check today\u2019s intention and mystery before you pray.",
+        "menu": "Swipe up from the prayer screen to open the menu.",
+        "statsHistory": "The bars show which prayers you prayed each day.",
+        "menuSettings": "Adjust the display, sound and power settings to suit your routine.",
+        "theme": "Listen to the installed sound themes before choosing one.",
+        "touch": "Calibrate the touchscreen if it stops responding accurately to taps.",
+        "sd": "Check the free space on your microSD card and manage it on the Rosary."
+      }
+    },
+    "pl": {
+      "title": "Zobacz, jak dzia\u0142a r\xF3\u017Caniec",
+      "body": "Wybierz tajemnic\u0119, przeczytaj intencj\u0119 i sprawd\u017A w historii, co ju\u017C uda\u0142o Ci si\u0119 odm\xF3wi\u0107. Tak wygl\u0105da nowy interfejs prostok\u0105tnego r\xF3\u017Ca\u0144ca.",
+      "open": "Otw\xF3rz instrukcj\u0119 urz\u0105dzenia",
+      "slides": {
+        "mysteries": "Wybierz cz\u0119\u015B\u0107 r\xF3\u017Ca\u0144ca. Przewi\u0144 w d\xF3\u0142, aby zobaczy\u0107 inne modlitwy.",
+        "parts1": "Zacznij od pocz\u0105tku lub przejd\u017A od razu do jednej z pi\u0119ciu tajemnic.",
+        "scheduledIntention": "Przed modlitw\u0105 sprawd\u017A, jak\u0105 intencj\u0119 i tajemnic\u0119 wybra\u0142 na dzi\u015B harmonogram.",
+        "menu": "Przesu\u0144 palcem w g\xF3r\u0119 na ekranie modlitwy, aby otworzy\u0107 menu.",
+        "statsHistory": "S\u0142upki pokazuj\u0105, jakie modlitwy by\u0142y odmawiane w poszczeg\xF3lne dni.",
+        "menuSettings": "Dostosuj ustawienia wy\u015Bwietlacza, d\u017Awi\u0119ku i zasilania do swoich potrzeb.",
+        "theme": "Ods\u0142uchaj zainstalowane motywy d\u017Awi\u0119kowe i wybierz ulubiony.",
+        "touch": "Skalibruj ekran dotykowy, je\u015Bli przestanie precyzyjnie reagowa\u0107 na dotyk.",
+        "sd": "Sprawd\u017A ilo\u015B\u0107 wolnego miejsca i zarz\u0105dzaj kart\u0105 microSD na r\xF3\u017Ca\u0144cu."
+      }
+    },
+    "fr": {
+      "title": "D\xE9couvrez le chapelet",
+      "body": "Choisissez un myst\xE8re, lisez votre intention et retrouvez vos pri\xE8res dans l\u2019historique. Voici la nouvelle interface du chapelet rectangulaire.",
+      "open": "Consulter le guide",
+      "slides": {
+        "mysteries": "Choisissez une s\xE9rie de myst\xE8res. Faites d\xE9filer pour d\xE9couvrir les autres pri\xE8res.",
+        "parts1": "Commencez au d\xE9but ou passez directement \xE0 l\u2019un des cinq myst\xE8res.",
+        "scheduledIntention": "V\xE9rifiez l\u2019intention et le myst\xE8re pr\xE9vus aujourd\u2019hui avant de prier.",
+        "menu": "Balayez l\u2019\xE9cran de pri\xE8re vers le haut pour ouvrir le menu.",
+        "statsHistory": "Les barres indiquent les pri\xE8res r\xE9cit\xE9es chaque jour.",
+        "menuSettings": "Adaptez l\u2019affichage, le son et l\u2019alimentation \xE0 vos habitudes.",
+        "theme": "\xC9coutez les th\xE8mes sonores install\xE9s avant de faire votre choix.",
+        "touch": "\xC9talonnez l\u2019\xE9cran tactile si vos gestes deviennent impr\xE9cis.",
+        "sd": "V\xE9rifiez l\u2019espace libre et g\xE9rez votre carte microSD sur le chapelet."
+      }
+    },
+    "es": {
+      "title": "Descubre el rosario",
+      "body": "Elige un misterio, lee tu intenci\xF3n y consulta lo que ya has rezado. As\xED se ve la nueva interfaz del rosario rectangular.",
+      "open": "Abrir el manual",
+      "slides": {
+        "mysteries": "Elige un grupo de misterios. Despl\xE1zate hacia abajo para ver otras oraciones.",
+        "parts1": "Empieza desde el principio o ve directamente a uno de los cinco misterios.",
+        "scheduledIntention": "Antes de rezar, comprueba la intenci\xF3n y el misterio previstos para hoy.",
+        "menu": "Desliza hacia arriba en la pantalla de oraci\xF3n para abrir el men\xFA.",
+        "statsHistory": "Las barras muestran qu\xE9 has rezado cada d\xEDa.",
+        "menuSettings": "Adapta la pantalla, el sonido y el consumo de energ\xEDa a tu rutina.",
+        "theme": "Escucha los temas de sonido instalados antes de elegir uno.",
+        "touch": "Calibra la pantalla t\xE1ctil si deja de responder con precisi\xF3n.",
+        "sd": "Consulta el espacio libre y gestiona la tarjeta microSD desde el rosario."
+      }
+    },
+    "pt": {
+      "title": "Conhece o ros\xE1rio",
+      "body": "Escolhe um mist\xE9rio, l\xEA a tua inten\xE7\xE3o e consulta o que j\xE1 rezaste. V\xEA a nova interface do ros\xE1rio retangular.",
+      "open": "Abrir o manual",
+      "slides": {
+        "mysteries": "Escolhe um grupo de mist\xE9rios. Desliza para ver outras ora\xE7\xF5es.",
+        "parts1": "Come\xE7a do princ\xEDpio ou passa diretamente a um dos cinco mist\xE9rios.",
+        "scheduledIntention": "Antes de rezar, confirma a inten\xE7\xE3o e o mist\xE9rio previstos para hoje.",
+        "menu": "Desliza para cima no ecr\xE3 de ora\xE7\xE3o para abrir o menu.",
+        "statsHistory": "As barras mostram o que rezaste em cada dia.",
+        "menuSettings": "Ajusta o ecr\xE3, o som e a energia \xE0 tua rotina.",
+        "theme": "Ouve os temas sonoros instalados antes de escolher um.",
+        "touch": "Calibra o ecr\xE3 t\xE1til se deixar de responder com precis\xE3o.",
+        "sd": "Consulta o espa\xE7o livre e gere o cart\xE3o microSD no ros\xE1rio."
+      }
+    }
+  };
+
   // src/feature-tours.ts
   var app = ["device", "statistics", "photo", "wallpaper", "card", "wifi", "history"];
   var dashboard = [
@@ -3938,9 +4049,9 @@
       }, load2 = function(i) {
         const { view: view2, img } = cards2[i];
         const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
-        const src = "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
+        const src = isRosary ? "design/rosary/" + lang + "-" + view2 + ".webp" : "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
         if (img.getAttribute("src") !== src) img.src = src;
-        img.alt = copy4[lang].slides[view2];
+        img.alt = label(view2);
         return img;
       }, preloadNext2 = function() {
         if (!visible || paused || document.hidden) return;
@@ -3950,18 +4061,25 @@
       }, render2 = function() {
         const t = copy4[lang];
         const [prev, forward, pause, resume] = t.controls;
-        if (!isApp) {
+        if (isRosary) {
+          const device = deviceCopy();
+          document.querySelector("#rosary-heading").textContent = device.title;
+          document.querySelector("#rosary-copy").textContent = device.body;
+          const link = document.querySelector("#rosary-action");
+          link.textContent = device.open;
+          link.search = "?lang=" + lang + "&device=esp32-s3-touch-amoled-1-8-portrait";
+        } else if (!isApp) {
           document.querySelector("#dashboard-heading").textContent = t.title;
           document.querySelector("#dashboard-copy").textContent = t.body;
           document.querySelector("#dashboard-action").textContent = t.open;
         }
         play.textContent = paused ? "\u25B6" : "\u2161";
-        for (const [button, label] of [[back, prev], [next, forward], [play, paused ? resume : pause]]) {
-          button.title = label;
-          button.setAttribute("aria-label", label);
+        for (const [button, label2] of [[back, prev], [next, forward], [play, paused ? resume : pause]]) {
+          button.title = label2;
+          button.setAttribute("aria-label", label2);
         }
         caption.setAttribute("aria-live", paused ? "polite" : "off");
-        caption.textContent = t.slides[views2[index]];
+        caption.textContent = label(views2[index]);
         counter.textContent = index + 1 + " / " + views2.length;
         const positions = trio(index, groupSize);
         cards2.forEach(({ button }, i) => {
@@ -3983,7 +4101,8 @@
       };
       var schedule = schedule2, load = load2, preloadNext = preloadNext2, render = render2, refresh = refresh2;
       const isApp = root.id === "app-tour";
-      const views2 = isApp ? app : dashboard.flat();
+      const isRosary = root.id === "rosary-tour";
+      const views2 = isRosary ? rosaryScreens : isApp ? app : dashboard.flat();
       const groupSize = isApp ? app.length : dashboard[0].length;
       const frames = root.querySelector(".sr-frames");
       const initial = frames.querySelectorAll("button");
@@ -4012,6 +4131,8 @@
       let paused = !!reduced?.matches;
       let timer;
       const wrap = (i) => (i + views2.length) % views2.length;
+      const deviceCopy = () => rosaryCopy[lang] ?? rosaryCopy.en;
+      const label = (view2) => ({ ...copy4[lang].slides, ...deviceCopy().slides })[view2];
       async function step(delta) {
         window.clearTimeout(timer);
         const token = ++generation;
@@ -4060,7 +4181,8 @@
           ++generation;
           requested = index;
           active = img;
-          dialog.classList.toggle("sr-wide", !isApp);
+          dialog.classList.toggle("sr-wide", !isApp && !isRosary);
+          dialog.classList.toggle("sr-device-zoom", isRosary);
           show(img);
           dialog.showModal();
           schedule2();

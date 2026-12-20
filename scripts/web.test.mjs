@@ -372,7 +372,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -1011,7 +1011,7 @@ test('each visible USB-C port gets the same recessed finish in both themes', () 
   assert.match(base, /\.photo\.sr-photo--exam::after\s*\{\s*background:var\(--socket-shade\)/);
 });
 
-test('both tours keep localized captions, working controls and light and dark screenshots', async () => {
+test('device, app and dashboard tours keep localized captions, working controls and light and dark screenshots', async () => {
   const {JSDOM} = await import('jsdom');
   const {build} = await import('esbuild');
   const bundle = await build({entryPoints:['src/companion.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
@@ -1025,7 +1025,7 @@ test('both tours keep localized captions, working controls and light and dark sc
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));
-        for (const [id,size] of [['app-tour',7],['dashboard-tour',9]]) {
+        for (const [id,size] of [['app-tour',7],['dashboard-tour',9],['rosary-tour',9]]) {
           const tour = doc.getElementById(id);
           const slot = name => tour.querySelector('[data-slot="'+name+'"] img');
           const start = slot('center').src;
@@ -1039,11 +1039,11 @@ test('both tours keep localized captions, working controls and light and dark sc
             assert.equal(new Set(shown.map(button=>button.querySelector('img').src)).size,3);
             assert.equal(slide.alt,tour.querySelector('.sr-tour-caption').textContent);
             assert.ok(slide.alt.length>20);
-            assert.match(slide.src,new RegExp('/'+lang+'-'+mode+'-'));
+            assert.match(slide.src,new RegExp(id==='rosary-tour' ? '/rosary/'+lang+'-' : '/'+lang+'-'+mode+'-'));
             assert.equal(readFileSync('dist/'+slide.src).toString('ascii',8,12),'WEBP');
             frames.add(slide.src);
             tour.querySelector('[data-next]').click();
-            if (id === 'dashboard-tour' && (i+1)%3 === 0) {
+            if (id !== 'app-tour' && (i+1)%3 === 0) {
               assert.notEqual(slot('center'),right);
               assert.ok(shown.every(button=>button.inert));
             } else {
@@ -1058,7 +1058,7 @@ test('both tours keep localized captions, working controls and light and dark sc
               assert.ok([...frames].some(src=>src.endsWith('-'+name+'.webp')));
             }
           }
-          assert.ok([...frames].some(src=>src.endsWith(id==='app-tour'?'-photo.webp':'-upload.webp')));
+          assert.ok([...frames].some(src=>src.endsWith(id==='app-tour'?'-photo.webp':id==='rosary-tour'?'-scheduledIntention.webp':'-upload.webp')));
           tour.querySelector('[data-back]').click();
           assert.notEqual(start,slot('center').src);
           tour.querySelector('[data-next]').click();
