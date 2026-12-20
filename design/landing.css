@@ -456,7 +456,7 @@ html:lang(pt) {
 }
 .sr-photo--pair::before,.sr-other-screen {--face-y:467}
 .sr-photo--pair::before {--face-x:530}
-.sr-other-screen {--face-x:1004; --upright:-1}
+.sr-other-screen {--face-x:1004; --upright:-1; --sr-display:var(--sr-train)}
 html[data-sr-theme="dark"] .sr-photo::before,
 html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
 /* Only darken the recessed ports. Keep the two buttons and their highlights. */

@@ -988,7 +988,7 @@ test('front-facing devices share one case ratio and account for the button side'
   assert.equal((css + landing).match(/--socket-shade:/g).length,4);
   assert.match(landing,/\.sr-photo--hand::before \{[^}]+--upright:-1/);
   assert.match(css,/\.sr-photo--exam::before \{[^}]+--upright:-1/);
-  assert.match(landing,/\.sr-other-screen \{--face-x:\d+; --upright:-1/);
+  assert.match(landing,/\.sr-other-screen \{--face-x:\d+; --upright:-1; --sr-display:var\(--sr-train\)/);
   assert.match(css,/aspect-ratio:1536 \/ var\(--scene-h\)/);
   assert.match(css,/\.sr-photo--car::before \{\s+box-shadow:inset [^,;]+;/);
 });
