@@ -1043,13 +1043,10 @@ test('device, app and dashboard tours keep localized captions, working controls 
             assert.equal(readFileSync('dist/'+slide.src).toString('ascii',8,12),'WEBP');
             frames.add(slide.src);
             tour.querySelector('[data-next]').click();
-            if (id !== 'app-tour' && (i+1)%3 === 0) {
-              assert.notEqual(slot('center'),right);
-              assert.ok(shown.every(button=>button.inert));
-            } else {
-              assert.equal(slot('left'),slide);
-              assert.equal(slot('center'),right);
-            }
+            assert.equal(slot('left'),slide);
+            assert.equal(slot('center'),right);
+            assert.equal(shown.filter(button=>!button.inert).length,2);
+            assert.equal(slot('right').closest('button').dataset.wing,'right');
           }
           assert.equal(frames.size,size);
           assert.equal(start,slot('center').src);

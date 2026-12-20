@@ -1,14 +1,110 @@
-window.SmartRosaryAppVersion = "v1.0.48";
-window.SmartRosaryAppBuild = "49";
+window.SmartRosaryAppVersion = "v1.0.49";
+window.SmartRosaryAppBuild = "50";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.48.apk",
-  "size": "67.8 MiB",
-  "buildDate": "2026-12-19",
-  "sha256": "50b682a7822ef9d0a860ee5630a50532234a98c729a3eda3e5c5d89a19f0b20d"
+  "versioned": "downloads/smartrosary-companion-v1.0.49.apk",
+  "size": "68.0 MiB",
+  "buildDate": "2026-12-20",
+  "sha256": "81bdc472a037d5cbe3ff3d2bc4e36e33ef3eb74b0302a41724dd8dc0c1ade19e"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.49",
+  "date": "2026-12-20",
+  "changes": [
+    {
+      "type": "New",
+      "text": "With firmware 2.01 on the rectangular AMOLED, install 20 mystery wallpapers on a ready microSD card and switch them automatically for each decade.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Mit Firmware 2.01 kannst du auf dem rechteckigen AMOLED 20 Bilder auf einer eingerichteten microSD-Karte installieren. Das Bild wechselt automatisch mit jedem Gesätz."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Na prostokątnym AMOLED z oprogramowaniem 2.01 można zainstalować 20 tapet tajemnic na skonfigurowanej karcie microSD. Tło zmienia się automatycznie przy każdej dziesiątce."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Sur le modèle AMOLED rectangulaire avec le micrologiciel 2.01, installez 20 images des mystères sur une carte microSD configurée. Le fond change à chaque dizaine."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Con el firmware 2.01 en el AMOLED rectangular, instala 20 fondos de los misterios en una tarjeta microSD configurada. El fondo cambia con cada decena."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "No AMOLED retangular com firmware 2.01, instala 20 imagens dos mistérios num cartão microSD configurado. O fundo muda a cada dezena."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Sul modello AMOLED rettangolare con firmware 2.01, installa le 20 immagini dei misteri su una scheda microSD configurata. Lo sfondo cambia a ogni decina."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Review selected pictures by swiping, manage the SD archive and transfer via Wi-Fi.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Wische durch alle ausgewählten Bilder, verwalte das SD-Archiv und übertrage Bilder per WLAN."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Przesuwaj wybrane obrazy, zarządzaj archiwum na karcie SD i przesyłaj pliki przez Wi-Fi."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Faites défiler les images sélectionnées, gérez les archives SD et transférez les images en Wi-Fi."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Desliza las imágenes seleccionadas, gestiona el archivo SD y transfiere imágenes por Wi-Fi."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Percorre as imagens selecionadas, gere o arquivo SD e transfere imagens por Wi-Fi."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Scorri le immagini selezionate, gestisci l’archivio SD e trasferisci immagini tramite Wi-Fi."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Intention packages now use line breaks for the selected display and orientation.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Die Zeilenumbrüche der Anliegen-Pakete passen sich dem gewählten Display und seiner Ausrichtung an."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Teksty intencji mają teraz podział wierszy dostosowany do wybranego wyświetlacza i jego orientacji."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Les retours à la ligne des intentions sont adaptés à l’écran choisi et à son orientation."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Los saltos de línea de las intenciones se adaptan a la pantalla y a la orientación elegidas."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "As quebras de linha das intenções adaptam-se ao ecrã e à orientação escolhidos."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Le interruzioni di riga delle intenzioni si adattano allo schermo e all’orientamento scelti."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.48",
   "date": "2026-12-19",

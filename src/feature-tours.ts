@@ -2,16 +2,13 @@ import { rosaryScreens, rosaryCopy } from './rosary-tour';
 import { translated, type Locale } from './theme';
 
 const app = ['device','statistics','photo','wallpaper','card','wifi','history'] as const;
-// Keep related tools together as each of the three screenshots takes the lead.
 const dashboard = [
-  ['overview','upload','settings'],
-  ['history','history-editor','avg'],
-  ['intentions','intention-editor','prayers']
+  'overview','upload','settings','history','history-editor','avg',
+  'intentions','intention-editor','prayers'
 ] as const;
-function trio(index: number, groupSize: number) {
-  const first = index - index % groupSize;
-  const at = (delta: number) => first + (index + delta + groupSize) % groupSize;
-  return [index,at(-1),at(1)] as const;
+
+function trio(index: number, length: number) {
+  return [index, (index + length - 1) % length, (index + 1) % length] as const;
 }
 
 type Copy = {
@@ -19,7 +16,7 @@ type Copy = {
   body: string;
   open: string;
   controls: [string, string, string, string];
-  slides: Record<typeof app[number] | typeof dashboard[number][number],string>;
+  slides: Record<typeof app[number] | typeof dashboard[number],string>;
 };
 
 const copy: Partial<Record<Locale, Copy>> = {
@@ -33,9 +30,9 @@ const copy: Partial<Record<Locale, Copy>> = {
       device: 'Verfolge in der Live-Ansicht, bei welcher Perle du gerade bist.',
       statistics: 'Vergleiche, wie viel Zeit du dir in den letzten Wochen zum Beten genommen hast.',
       photo: 'Nimm ein Bild mit der Kamera auf oder wähle eines aus deinen Fotos und lade es als Hintergrund auf den Rosenkranz.',
-      wallpaper: 'Vorschau der nächsten Version · Durchsuche die Bildergalerie und wische durch deine Auswahl, bevor du die Bilder sendest.',
-      card: 'Vorschau der nächsten Version · Auf Geräten mit SD-Karte kannst du einzelne Bilder aktivieren und die übrigen im Archiv lassen.',
-      wifi: 'Vorschau der nächsten Version · Tippe auf deinen Rosenkranz, um die Live-Ansicht zu öffnen. Auf kompatiblen Geräten kannst du hier auch WLAN einschalten.',
+      wallpaper: 'Durchsuche die Bildergalerie und wische durch deine Auswahl, bevor du die Bilder sendest.',
+      card: 'Auf Geräten mit SD-Karte kannst du einzelne Bilder aktivieren und die übrigen im Archiv lassen.',
+      wifi: 'Tippe auf deinen Rosenkranz, um die Live-Ansicht zu öffnen. Auf kompatiblen Geräten kannst du hier auch WLAN einschalten.',
       overview: 'Prüfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.',
       upload: 'Lade ein eigenes Foto über „Datei wählen“ hoch oder wähle ein Motiv aus der Bildergalerie.',
       intentions: 'Plane, an welchen Tagen dich dein Rosenkranz an ein Anliegen erinnern soll.',
@@ -56,9 +53,9 @@ const copy: Partial<Record<Locale, Copy>> = {
       device: 'See which bead you’re on in Live view.',
       statistics: 'Compare how much time you spent in prayer over the past few weeks.',
       photo: 'Take a picture with your camera or choose one from your photos and upload it as your rosary wallpaper.',
-      wallpaper: 'Next version preview · Search the gallery and swipe through your selection before sending the pictures.',
-      card: 'Next version preview · On devices with an SD card, activate individual pictures and keep the others in the archive.',
-      wifi: 'Next version preview · Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.',
+      wallpaper: 'Search the gallery and swipe through your selection before sending the pictures.',
+      card: 'On devices with an SD card, activate individual pictures and keep the others in the archive.',
+      wifi: 'Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.',
       overview: 'Check the battery and follow your prayer in Live view.',
       upload: 'Choose a file to upload your own photo or pick a wallpaper from the gallery.',
       intentions: 'Choose which days to pray for each intention.',
@@ -79,9 +76,9 @@ const copy: Partial<Record<Locale, Copy>> = {
       device: 'W podglądzie na żywo zobaczysz, przy którym paciorku jesteś.',
       statistics: 'Porównaj, ile czasu poświęcasz na modlitwę w kolejnych tygodniach.',
       photo: 'Zrób zdjęcie aparatem lub wybierz je z galerii telefonu i prześlij na różaniec jako tapetę.',
-      wallpaper: 'Zapowiedź nowej wersji · Wyszukaj motywy w galerii i przesuwaj palcem po wybranych obrazach, zanim je wyślesz.',
-      card: 'Zapowiedź nowej wersji · Na urządzeniu z kartą SD możesz włączyć wybrane obrazy, a resztę pozostawić w archiwum.',
-      wifi: 'Zapowiedź nowej wersji · Dotknij różańca, aby otworzyć podgląd na żywo. Na zgodnych urządzeniach możesz tu także włączyć Wi-Fi.',
+      wallpaper: 'Wyszukaj motywy w galerii i przesuwaj palcem po wybranych obrazach, zanim je wyślesz.',
+      card: 'Na urządzeniu z kartą SD możesz włączyć wybrane obrazy, a resztę pozostawić w archiwum.',
+      wifi: 'Dotknij różańca, aby otworzyć podgląd na żywo. Na zgodnych urządzeniach możesz tu także włączyć Wi-Fi.',
       overview: 'Sprawdź stan baterii i śledź przebieg modlitwy na żywo.',
       upload: 'Wybierz plik z własnym zdjęciem lub ustaw tapetę z galerii.',
       intentions: 'Zaplanuj, w które dni chcesz się modlić w danej intencji.',
@@ -102,9 +99,9 @@ const copy: Partial<Record<Locale, Copy>> = {
       device: 'Suivez en direct le grain où vous en êtes.',
       statistics: 'Comparez le temps consacré à la prière au fil des semaines.',
       photo: 'Prenez une photo avec l’appareil photo ou choisissez une image dans vos photos et envoyez-la au chapelet comme fond d’écran.',
-      wallpaper: 'Aperçu de la prochaine version · Parcourez la galerie et faites défiler votre sélection avant l’envoi.',
-      card: 'Aperçu de la prochaine version · Sur les appareils avec carte SD, activez les images de votre choix et gardez les autres dans les archives.',
-      wifi: 'Aperçu de la prochaine version · Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.',
+      wallpaper: 'Parcourez la galerie et faites défiler votre sélection avant l’envoi.',
+      card: 'Sur les appareils avec carte SD, activez les images de votre choix et gardez les autres dans les archives.',
+      wifi: 'Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.',
       overview: 'Vérifiez la batterie et suivez votre prière en direct.',
       upload: 'Choisissez un fichier pour envoyer votre propre photo ou sélectionnez une image de la galerie.',
       intentions: 'Planifiez les jours où vous souhaitez prier pour chaque intention.',
@@ -125,9 +122,9 @@ const copy: Partial<Record<Locale, Copy>> = {
       device: 'Sigue en directo la cuenta del rosario en la que estás.',
       statistics: 'Compara el tiempo que has dedicado a la oración en las últimas semanas.',
       photo: 'Haz una foto con la cámara o elige una de tus fotos y súbela al rosario como fondo de pantalla.',
-      wallpaper: 'Avance de la próxima versión · Busca en la galería y desliza el dedo para revisar las imágenes seleccionadas antes de enviarlas.',
-      card: 'Avance de la próxima versión · En dispositivos con tarjeta SD puedes activar algunas imágenes y dejar las demás en el archivo.',
-      wifi: 'Avance de la próxima versión · Toca el rosario para abrir la vista en directo. En dispositivos compatibles también puedes activar la wifi aquí.',
+      wallpaper: 'Busca en la galería y desliza el dedo para revisar las imágenes seleccionadas antes de enviarlas.',
+      card: 'En dispositivos con tarjeta SD puedes activar algunas imágenes y dejar las demás en el archivo.',
+      wifi: 'Toca el rosario para abrir la vista en directo. En dispositivos compatibles también puedes activar la wifi aquí.',
       overview: 'Comprueba la batería y sigue tu oración en directo.',
       upload: 'Selecciona un archivo para subir tu propia foto o elige una imagen de la galería.',
       intentions: 'Elige qué días quieres rezar por cada intención.',
@@ -148,9 +145,9 @@ const copy: Partial<Record<Locale, Copy>> = {
       device: 'Acompanhe em direto em que conta do terço está.',
       statistics: 'Compare o tempo que dedicou à oração nas últimas semanas.',
       photo: 'Tire uma fotografia com a câmara ou escolha uma das suas fotografias e envie-a para o terço como fundo de ecrã.',
-      wallpaper: 'Pré-visualização da próxima versão · Pesquise na galeria e deslize o dedo para rever as imagens selecionadas antes de as enviar.',
-      card: 'Pré-visualização da próxima versão · Nos dispositivos com cartão SD, ative as imagens que quiser e guarde as outras no arquivo.',
-      wifi: 'Pré-visualização da próxima versão · Toque no terço para abrir a vista em direto. Nos dispositivos compatíveis também pode ativar o Wi-Fi aqui.',
+      wallpaper: 'Pesquise na galeria e deslize o dedo para rever as imagens selecionadas antes de as enviar.',
+      card: 'Nos dispositivos com cartão SD, ative as imagens que quiser e guarde as outras no arquivo.',
+      wifi: 'Toque no terço para abrir a vista em direto. Nos dispositivos compatíveis também pode ativar o Wi-Fi aqui.',
       overview: 'Verifique a bateria e acompanhe a oração em direto.',
       upload: 'Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.',
       intentions: 'Escolha em que dias quer rezar por cada intenção.',
@@ -177,12 +174,11 @@ export function featureTours(dialog: HTMLDialogElement) {
   for (const root of document.querySelectorAll<HTMLElement>('.sr-tour')) {
     const isApp = root.id === 'app-tour';
     const isRosary = root.id === 'rosary-tour';
-    const views = isRosary ? rosaryScreens : isApp ? app : dashboard.flat();
-    const groupSize = isApp ? app.length : dashboard[0].length;
+    const views = isRosary ? rosaryScreens : isApp ? app : dashboard;
     const frames = root.querySelector<HTMLElement>('.sr-frames')!;
     const initial = frames.querySelectorAll<HTMLButtonElement>('button');
     // Keep each screenshot on its own element, as in the header portraits.
-    const first = trio(0,groupSize);
+    const first = trio(0,views.length);
     const cards = views.map((view,i) => {
       const button = initial[first.indexOf(i)] ?? document.createElement('button');
       if (!button.parentElement) {
@@ -225,7 +221,7 @@ export function featureTours(dialog: HTMLDialogElement) {
     }
     function preloadNext() {
       if (!visible || paused || document.hidden) return;
-      for (const i of trio(wrap(index+1),groupSize)) {
+      for (const i of trio(wrap(index+1),views.length)) {
         if (cards[i]!.button.inert) load(i).loading = 'eager';
       }
     }
@@ -252,12 +248,17 @@ export function featureTours(dialog: HTMLDialogElement) {
       caption.setAttribute('aria-live',paused ? 'polite' : 'off');
       caption.textContent = label(views[index]!);
       counter.textContent = (index+1)+' / '+views.length;
-      const positions = trio(index,groupSize);
+      const positions = trio(index,views.length);
       cards.forEach(({button},i) => {
         const slot = ['center','left','right'][positions.indexOf(i)] ?? 'back';
         if (slot !== 'back') {
           const img = load(i);
           if (active === img && dialog.open) show(img);
+        }
+        // Park the next hidden screens on the side they will enter from.
+        if (slot === 'back') {
+          const ahead = wrap(i - index);
+          button.dataset.wing = ahead <= views.length / 2 ? 'right' : 'left';
         }
         button.dataset.slot = slot;
         button.inert = slot === 'back';
@@ -272,7 +273,7 @@ export function featureTours(dialog: HTMLDialogElement) {
       const target = requested = wrap(requested+delta);
       // Decode the new trio before changing position. Ignore stale loads when
       // the visitor taps repeatedly, changes language or opens the zoom view.
-      const pending = trio(target,groupSize).map(load).filter(img => !img.complete && img.decode);
+      const pending = trio(target,views.length).map(load).filter(img => !img.complete && img.decode);
       if (pending.length) {
         await Promise.all(pending.map(img => {
           img.loading = 'eager';
@@ -280,9 +281,6 @@ export function featureTours(dialog: HTMLDialogElement) {
         }));
       }
       if (token !== generation) return;
-      // Switching groups brings in a complete new trio. Fade it in as a unit.
-      const changeGroup = Math.floor(index/groupSize) !== Math.floor(target/groupSize);
-      frames.classList.toggle('sr-group-change',changeGroup);
       index = target;
       render();
       if (!reduced?.matches) {

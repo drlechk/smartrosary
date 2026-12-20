@@ -58,8 +58,13 @@ html[data-site] body .card :is(.app-gallery, #app-preview) button {
 .sr-frames [data-slot="left"] {transform:translateX(calc(-1 * var(--offset))) scale(var(--side))}
 .sr-frames [data-slot="right"] {transform:translateX(var(--offset)) scale(var(--side))}
 .sr-frames [data-slot="back"] {
-  z-index:0;visibility:hidden;pointer-events:none;opacity:0;transform:scale(.55);
+  z-index:0;visibility:hidden;pointer-events:none;opacity:0;
+  transform:translateX(calc(1.7 * var(--offset))) scale(var(--side));
 }
+.sr-frames [data-slot="back"][data-wing="left"] {
+  transform:translateX(calc(-1.7 * var(--offset))) scale(var(--side));
+}
+.sr-tour .sr-frames {overflow:clip;overflow-clip-margin:20px}
 .sr-frames button:focus-visible {z-index:5}
 .sr-dashboards img {
   display:block;width:100%;height:auto;border-radius:4%;outline:1px solid var(--sr-line);
@@ -69,7 +74,6 @@ html[data-site] body .card :is(.app-gallery, #app-preview) button {
   .sr-frames button {
     transition:transform 1.18s cubic-bezier(.32,.02,.15,1),filter .9s,z-index 1s,opacity .8s,visibility .9s;
   }
-  .sr-frames.sr-group-change button:not([data-slot="back"]) {transition:opacity .85s ease}
   .sr-frames img {transition:translate .22s ease}
 }
 #app-preview.sr-wide {width:min(96vw,1160px);max-height:95dvh;overflow:auto}

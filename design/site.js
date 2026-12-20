@@ -3879,14 +3879,18 @@
   // src/feature-tours.ts
   var app = ["device", "statistics", "photo", "wallpaper", "card", "wifi", "history"];
   var dashboard = [
-    ["overview", "upload", "settings"],
-    ["history", "history-editor", "avg"],
-    ["intentions", "intention-editor", "prayers"]
+    "overview",
+    "upload",
+    "settings",
+    "history",
+    "history-editor",
+    "avg",
+    "intentions",
+    "intention-editor",
+    "prayers"
   ];
-  function trio(index, groupSize) {
-    const first = index - index % groupSize;
-    const at = (delta) => first + (index + delta + groupSize) % groupSize;
-    return [index, at(-1), at(1)];
+  function trio(index, length) {
+    return [index, (index + length - 1) % length, (index + 1) % length];
   }
   var copy4 = {
     de: {
@@ -3899,9 +3903,9 @@
         device: "Verfolge in der Live-Ansicht, bei welcher Perle du gerade bist.",
         statistics: "Vergleiche, wie viel Zeit du dir in den letzten Wochen zum Beten genommen hast.",
         photo: "Nimm ein Bild mit der Kamera auf oder w\xE4hle eines aus deinen Fotos und lade es als Hintergrund auf den Rosenkranz.",
-        wallpaper: "Vorschau der n\xE4chsten Version \xB7 Durchsuche die Bildergalerie und wische durch deine Auswahl, bevor du die Bilder sendest.",
-        card: "Vorschau der n\xE4chsten Version \xB7 Auf Ger\xE4ten mit SD-Karte kannst du einzelne Bilder aktivieren und die \xFCbrigen im Archiv lassen.",
-        wifi: "Vorschau der n\xE4chsten Version \xB7 Tippe auf deinen Rosenkranz, um die Live-Ansicht zu \xF6ffnen. Auf kompatiblen Ger\xE4ten kannst du hier auch WLAN einschalten.",
+        wallpaper: "Durchsuche die Bildergalerie und wische durch deine Auswahl, bevor du die Bilder sendest.",
+        card: "Auf Ger\xE4ten mit SD-Karte kannst du einzelne Bilder aktivieren und die \xFCbrigen im Archiv lassen.",
+        wifi: "Tippe auf deinen Rosenkranz, um die Live-Ansicht zu \xF6ffnen. Auf kompatiblen Ger\xE4ten kannst du hier auch WLAN einschalten.",
         overview: "Pr\xFCfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.",
         upload: "Lade ein eigenes Foto \xFCber \u201EDatei w\xE4hlen\u201C hoch oder w\xE4hle ein Motiv aus der Bildergalerie.",
         intentions: "Plane, an welchen Tagen dich dein Rosenkranz an ein Anliegen erinnern soll.",
@@ -3922,9 +3926,9 @@
         device: "See which bead you\u2019re on in Live view.",
         statistics: "Compare how much time you spent in prayer over the past few weeks.",
         photo: "Take a picture with your camera or choose one from your photos and upload it as your rosary wallpaper.",
-        wallpaper: "Next version preview \xB7 Search the gallery and swipe through your selection before sending the pictures.",
-        card: "Next version preview \xB7 On devices with an SD card, activate individual pictures and keep the others in the archive.",
-        wifi: "Next version preview \xB7 Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.",
+        wallpaper: "Search the gallery and swipe through your selection before sending the pictures.",
+        card: "On devices with an SD card, activate individual pictures and keep the others in the archive.",
+        wifi: "Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.",
         overview: "Check the battery and follow your prayer in Live view.",
         upload: "Choose a file to upload your own photo or pick a wallpaper from the gallery.",
         intentions: "Choose which days to pray for each intention.",
@@ -3945,9 +3949,9 @@
         device: "W podgl\u0105dzie na \u017Cywo zobaczysz, przy kt\xF3rym paciorku jeste\u015B.",
         statistics: "Por\xF3wnaj, ile czasu po\u015Bwi\u0119casz na modlitw\u0119 w kolejnych tygodniach.",
         photo: "Zr\xF3b zdj\u0119cie aparatem lub wybierz je z galerii telefonu i prze\u015Blij na r\xF3\u017Caniec jako tapet\u0119.",
-        wallpaper: "Zapowied\u017A nowej wersji \xB7 Wyszukaj motywy w galerii i przesuwaj palcem po wybranych obrazach, zanim je wy\u015Blesz.",
-        card: "Zapowied\u017A nowej wersji \xB7 Na urz\u0105dzeniu z kart\u0105 SD mo\u017Cesz w\u0142\u0105czy\u0107 wybrane obrazy, a reszt\u0119 pozostawi\u0107 w archiwum.",
-        wifi: "Zapowied\u017A nowej wersji \xB7 Dotknij r\xF3\u017Ca\u0144ca, aby otworzy\u0107 podgl\u0105d na \u017Cywo. Na zgodnych urz\u0105dzeniach mo\u017Cesz tu tak\u017Ce w\u0142\u0105czy\u0107 Wi-Fi.",
+        wallpaper: "Wyszukaj motywy w galerii i przesuwaj palcem po wybranych obrazach, zanim je wy\u015Blesz.",
+        card: "Na urz\u0105dzeniu z kart\u0105 SD mo\u017Cesz w\u0142\u0105czy\u0107 wybrane obrazy, a reszt\u0119 pozostawi\u0107 w archiwum.",
+        wifi: "Dotknij r\xF3\u017Ca\u0144ca, aby otworzy\u0107 podgl\u0105d na \u017Cywo. Na zgodnych urz\u0105dzeniach mo\u017Cesz tu tak\u017Ce w\u0142\u0105czy\u0107 Wi-Fi.",
         overview: "Sprawd\u017A stan baterii i \u015Bled\u017A przebieg modlitwy na \u017Cywo.",
         upload: "Wybierz plik z w\u0142asnym zdj\u0119ciem lub ustaw tapet\u0119 z galerii.",
         intentions: "Zaplanuj, w kt\xF3re dni chcesz si\u0119 modli\u0107 w danej intencji.",
@@ -3968,9 +3972,9 @@
         device: "Suivez en direct le grain o\xF9 vous en \xEAtes.",
         statistics: "Comparez le temps consacr\xE9 \xE0 la pri\xE8re au fil des semaines.",
         photo: "Prenez une photo avec l\u2019appareil photo ou choisissez une image dans vos photos et envoyez-la au chapelet comme fond d\u2019\xE9cran.",
-        wallpaper: "Aper\xE7u de la prochaine version \xB7 Parcourez la galerie et faites d\xE9filer votre s\xE9lection avant l\u2019envoi.",
-        card: "Aper\xE7u de la prochaine version \xB7 Sur les appareils avec carte SD, activez les images de votre choix et gardez les autres dans les archives.",
-        wifi: "Aper\xE7u de la prochaine version \xB7 Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.",
+        wallpaper: "Parcourez la galerie et faites d\xE9filer votre s\xE9lection avant l\u2019envoi.",
+        card: "Sur les appareils avec carte SD, activez les images de votre choix et gardez les autres dans les archives.",
+        wifi: "Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.",
         overview: "V\xE9rifiez la batterie et suivez votre pri\xE8re en direct.",
         upload: "Choisissez un fichier pour envoyer votre propre photo ou s\xE9lectionnez une image de la galerie.",
         intentions: "Planifiez les jours o\xF9 vous souhaitez prier pour chaque intention.",
@@ -3991,9 +3995,9 @@
         device: "Sigue en directo la cuenta del rosario en la que est\xE1s.",
         statistics: "Compara el tiempo que has dedicado a la oraci\xF3n en las \xFAltimas semanas.",
         photo: "Haz una foto con la c\xE1mara o elige una de tus fotos y s\xFAbela al rosario como fondo de pantalla.",
-        wallpaper: "Avance de la pr\xF3xima versi\xF3n \xB7 Busca en la galer\xEDa y desliza el dedo para revisar las im\xE1genes seleccionadas antes de enviarlas.",
-        card: "Avance de la pr\xF3xima versi\xF3n \xB7 En dispositivos con tarjeta SD puedes activar algunas im\xE1genes y dejar las dem\xE1s en el archivo.",
-        wifi: "Avance de la pr\xF3xima versi\xF3n \xB7 Toca el rosario para abrir la vista en directo. En dispositivos compatibles tambi\xE9n puedes activar la wifi aqu\xED.",
+        wallpaper: "Busca en la galer\xEDa y desliza el dedo para revisar las im\xE1genes seleccionadas antes de enviarlas.",
+        card: "En dispositivos con tarjeta SD puedes activar algunas im\xE1genes y dejar las dem\xE1s en el archivo.",
+        wifi: "Toca el rosario para abrir la vista en directo. En dispositivos compatibles tambi\xE9n puedes activar la wifi aqu\xED.",
         overview: "Comprueba la bater\xEDa y sigue tu oraci\xF3n en directo.",
         upload: "Selecciona un archivo para subir tu propia foto o elige una imagen de la galer\xEDa.",
         intentions: "Elige qu\xE9 d\xEDas quieres rezar por cada intenci\xF3n.",
@@ -4014,9 +4018,9 @@
         device: "Acompanhe em direto em que conta do ter\xE7o est\xE1.",
         statistics: "Compare o tempo que dedicou \xE0 ora\xE7\xE3o nas \xFAltimas semanas.",
         photo: "Tire uma fotografia com a c\xE2mara ou escolha uma das suas fotografias e envie-a para o ter\xE7o como fundo de ecr\xE3.",
-        wallpaper: "Pr\xE9-visualiza\xE7\xE3o da pr\xF3xima vers\xE3o \xB7 Pesquise na galeria e deslize o dedo para rever as imagens selecionadas antes de as enviar.",
-        card: "Pr\xE9-visualiza\xE7\xE3o da pr\xF3xima vers\xE3o \xB7 Nos dispositivos com cart\xE3o SD, ative as imagens que quiser e guarde as outras no arquivo.",
-        wifi: "Pr\xE9-visualiza\xE7\xE3o da pr\xF3xima vers\xE3o \xB7 Toque no ter\xE7o para abrir a vista em direto. Nos dispositivos compat\xEDveis tamb\xE9m pode ativar o Wi-Fi aqui.",
+        wallpaper: "Pesquise na galeria e deslize o dedo para rever as imagens selecionadas antes de as enviar.",
+        card: "Nos dispositivos com cart\xE3o SD, ative as imagens que quiser e guarde as outras no arquivo.",
+        wifi: "Toque no ter\xE7o para abrir a vista em direto. Nos dispositivos compat\xEDveis tamb\xE9m pode ativar o Wi-Fi aqui.",
         overview: "Verifique a bateria e acompanhe a ora\xE7\xE3o em direto.",
         upload: "Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.",
         intentions: "Escolha em que dias quer rezar por cada inten\xE7\xE3o.",
@@ -4055,7 +4059,7 @@
         return img;
       }, preloadNext2 = function() {
         if (!visible || paused || document.hidden) return;
-        for (const i of trio(wrap(index + 1), groupSize)) {
+        for (const i of trio(wrap(index + 1), views2.length)) {
           if (cards2[i].button.inert) load2(i).loading = "eager";
         }
       }, render2 = function() {
@@ -4081,12 +4085,16 @@
         caption.setAttribute("aria-live", paused ? "polite" : "off");
         caption.textContent = label(views2[index]);
         counter.textContent = index + 1 + " / " + views2.length;
-        const positions = trio(index, groupSize);
+        const positions = trio(index, views2.length);
         cards2.forEach(({ button }, i) => {
           const slot = ["center", "left", "right"][positions.indexOf(i)] ?? "back";
           if (slot !== "back") {
             const img = load2(i);
             if (active === img && dialog.open) show(img);
+          }
+          if (slot === "back") {
+            const ahead = wrap(i - index);
+            button.dataset.wing = ahead <= views2.length / 2 ? "right" : "left";
           }
           button.dataset.slot = slot;
           button.inert = slot === "back";
@@ -4102,11 +4110,10 @@
       var schedule = schedule2, load = load2, preloadNext = preloadNext2, render = render2, refresh = refresh2;
       const isApp = root.id === "app-tour";
       const isRosary = root.id === "rosary-tour";
-      const views2 = isRosary ? rosaryScreens : isApp ? app : dashboard.flat();
-      const groupSize = isApp ? app.length : dashboard[0].length;
+      const views2 = isRosary ? rosaryScreens : isApp ? app : dashboard;
       const frames = root.querySelector(".sr-frames");
       const initial = frames.querySelectorAll("button");
-      const first = trio(0, groupSize);
+      const first = trio(0, views2.length);
       const cards2 = views2.map((view2, i) => {
         const button = initial[first.indexOf(i)] ?? document.createElement("button");
         if (!button.parentElement) {
@@ -4137,7 +4144,7 @@
         window.clearTimeout(timer);
         const token = ++generation;
         const target = requested = wrap(requested + delta);
-        const pending2 = trio(target, groupSize).map(load2).filter((img) => !img.complete && img.decode);
+        const pending2 = trio(target, views2.length).map(load2).filter((img) => !img.complete && img.decode);
         if (pending2.length) {
           await Promise.all(pending2.map((img) => {
             img.loading = "eager";
@@ -4145,8 +4152,6 @@
           }));
         }
         if (token !== generation) return;
-        const changeGroup = Math.floor(index / groupSize) !== Math.floor(target / groupSize);
-        frames.classList.toggle("sr-group-change", changeGroup);
         index = target;
         render2();
         if (!reduced?.matches) {
