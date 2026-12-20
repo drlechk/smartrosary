@@ -370,7 +370,7 @@ html[data-sr-theme="dark"] .sr-battery-note {background:#302817; color:#ffe298; 
 
 
 /* Keep the blue tint weakest over the device in each photo. */
-.sr-photo--hand {--sr-focus:35% 35%}
+.sr-photo--hand {--sr-focus:41% 42%}
 .sr-photo--train {--sr-focus:49% 57%}
 .sr-photo--evening {--sr-focus:60% 51%}
 .sr-photo--car {--sr-focus:50% 49%}
@@ -427,7 +427,7 @@ html:lang(pt) {
   --sr-car:url("displays/car-pt.webp");
 }
 .sr-photo--hand,.sr-photo--pair {--sr-display:var(--sr-hand)}
-.sr-photo--exam {--sr-display:var(--sr-exam); --sr-focus:42% 55%}
+.sr-photo--exam {--sr-display:var(--sr-exam); --sr-focus:43% 61%}
 .sr-photo--train {--sr-display:var(--sr-train)}
 .sr-photo--evening {--sr-display:var(--sr-evening)}
 .sr-photo--car {--sr-display:var(--sr-car)}
@@ -439,7 +439,7 @@ html:lang(pt) {
   border-radius:17% / 13%; filter:saturate(.8) brightness(1.05);
 }
 /* Face centres and projected widths/heights. Shear follows the glass. */
-.sr-photo--hand::before {--face-x:530; --face-y:396; --face-w:188; --face-h:281}
+.sr-photo--hand::before {--face-x:621; --face-y:432; --upright:-1}
 .sr-photo--train::before {
   --face-x:681; --face-y:647; --face-w:201; --face-h:260;
   transform:matrix(1,.024,0,1,0,0);
@@ -451,15 +451,22 @@ html:lang(pt) {
   transform:matrix(1,.159,-.215,1,0,0);
 }
 .sr-photo--car::before {
-  --face-x:764; --face-y:514; --face-w:433; --face-h:653;
+  --face-x:764; --face-y:514;
   transform:matrix(1,-.005,0,1,0,0);
 }
-.sr-photo--pair::before,.sr-other-screen {--face-y:435; --face-w:176; --face-h:261}
-.sr-photo--pair::before {--face-x:562}
-.sr-other-screen {--face-x:975; --upright:-1}
+.sr-photo--pair::before,.sr-other-screen {--face-y:467}
+.sr-photo--pair::before {--face-x:530}
+.sr-other-screen {--face-x:1004; --upright:-1}
 html[data-sr-theme="dark"] .sr-photo::before,
 html[data-sr-theme="dark"] .sr-other-screen {filter:saturate(.78) brightness(.93)}
-/* Recess the connector inside the matte side wall at x=991, y=493. */
+/* Only darken the recessed ports. Keep the two buttons and their highlights. */
+.sr-photo--hand {
+  --socket-shade:radial-gradient(ellipse .56% 3.42% at 31.83% 42.96%, #050608cc 0 65%, #07090bd9 77%, transparent 100%);
+}
+.sr-photo--pair {
+  --socket-shade:radial-gradient(ellipse .60% 3.6% at 41.64% 45.7%, #050608cc 0 65%, #07090bd9 77%, transparent 100%),
+    radial-gradient(ellipse .60% 3.6% at 58.26% 45.7%, #050608cc 0 65%, #07090bd9 77%, transparent 100%);
+}
 .sr-photo--car {
   --socket-shade:radial-gradient(ellipse 1.15% 8.7% at 64.52% 48.15%,
     #030508ba 0 62%, #07090cce 74%, transparent 100%);

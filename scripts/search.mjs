@@ -170,9 +170,10 @@ function about(locale) {
   ).join('\n');
   const home = new JSDOM(read(pageSource('index.html')));
   const examImage = home.window.document.querySelector('.sr-photo--exam img').getAttribute('src');
+  const baseCss = home.window.document.querySelector('link[href^="design/base.css"]').getAttribute('href');
   home.window.close();
   const fields = {lang,options,screens,prayers,examImage,prayerCount:copy.prayers.length,locale:locale?' data-locale="'+lang+'"':''};
-  const html = read(storyRoot+'/template.html').replace(/{{([\w.]+)}}/g, (_,key) => {
+  const html = read(storyRoot+'/template.html').replace(/design\/base\.css(?:\?[^"]*)?"/,baseCss+'"').replace(/{{([\w.]+)}}/g, (_,key) => {
     const text = key.startsWith('copy.') ? copy[key.slice(5)] : fields[key];
     if (text == null) throw Error('Missing about translation '+key+' in '+lang);
     return text;

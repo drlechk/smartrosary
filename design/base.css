@@ -201,21 +201,31 @@ html[data-site] main .sr-intro .summary {margin-top:14px; background:none; paddi
     calc(-.5 * var(--rim)) calc(1.2 * var(--rim) * var(--upright,1)) calc(.8 * var(--rim)) calc(6.6 * var(--rim)) #ffffff47,
     0 calc(1.8 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(7.7 * var(--rim)) #050607;
 }
-/* Each front-facing shot records its measured silhouette (including buttons)
-   in 1536 x 1024 source coordinates. Keep the two hand positions symmetrical.
-   Calibrate output heights for a projected body aspect close to 0.81. */
-.sr-photo--hand {--body-w:204; --body-h:282; --scene-h:931}
-.sr-photo--exam {--body-w:171; --body-h:235; --scene-h:936}
-.sr-photo--car {--body-w:465; --body-h:663; --scene-h:880}
-.sr-photo--pair {--body-w:200; --body-h:263; --scene-h:960}
+/* Use the measured 990:1220 outline across the front-facing photos. The source
+   bounds include the button sidewall. The luminous face excludes that edge. */
+.sr-photo--hand {--body-w:276; --body-h:313}
+.sr-photo--exam {--body-w:233; --body-h:250}
+.sr-photo--car {--body-w:465; --body-h:663}
+.sr-photo--pair {--body-w:231; --body-h:282}
 .sr-photo--hand > img, .sr-photo--pair > img, .sr-photo--car > img, .sr-photo--exam > img {
+  --scene-h:calc(1024 * var(--body-w) * 1220 / var(--body-h) / 990);
   display:block; height:auto; aspect-ratio:1536 / var(--scene-h); object-fit:fill;
 }
-.sr-photo--exam::before {--face-x:630; --face-y:565; --face-w:155; --face-h:235}
+.sr-photo--exam::before {--face-x:656; --face-y:620; --upright:-1}
 /* These four photographs already contain the curved cover glass. Keep its
    own reflection rather than tracing a second perimeter inside the case. */
 .sr-photo--hand::before,.sr-photo--pair::before,.sr-other-screen,
 .sr-photo--exam::before,.sr-photo--car::before {
   box-shadow:inset 0 0 calc(.86 * var(--rim)) #0006;
+  --face-w:calc(var(--body-w) * .92);
+  --face-h:var(--body-h);
 }
 .sr-photo--car::before {border-radius:15% / 11.6%}
+
+/* Shade the narrow USB-C recess between the keys in source photo coordinates. */
+.sr-photo--exam {
+  --socket-shade:radial-gradient(ellipse .52% 2.85% at 35.35% 61.04%, #050608cc 0 65%, #07090bd9 77%, transparent 100%);
+}
+.photo.sr-photo--exam::after {
+  background:var(--socket-shade),linear-gradient(125deg,#77a5d014,#0838710c);
+}

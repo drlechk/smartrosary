@@ -972,19 +972,23 @@ test('mystery caption uses the catalog order and the active language',async()=>{
   assert.equal(mysteryCaption({},'en'),'');
 });
 
-test('front-facing case proportions follow the measured reference and approved two-hand framing', () => {
+test('front-facing devices share one case ratio and account for the button side', () => {
   const css = readFileSync('dist/design/base.css', 'utf8');
-  const scenes = [...css.matchAll(/\.sr-photo--(\w+) \{--body-w:(\d+); --body-h:(\d+); --scene-h:(\d+)\}/g)];
+  const landing = readFileSync('dist/design/landing.css','utf8');
+  assert.match(css,/--scene-h:calc\(1024 \* var\(--body-w\) \* 1220 \/ var\(--body-h\) \/ 990\)/);
+  const scenes = [...css.matchAll(/\.sr-photo--(\w+) \{--body-w:(\d+); --body-h:(\d+)\}/g)];
   assert.deepEqual(scenes.map(m => m[1]), ['hand', 'exam', 'car', 'pair']);
-  for (const [,name,width,height,sceneHeight] of scenes) {
-    const aspect = width / (height * sceneHeight / 1024);
-    assert.ok(Math.abs(aspect - 990 / 1220) < .035, name + ' case aspect ' + aspect);
-    if (name === 'hand') {
-      // Preserve the original shopping scene's rendered aspect at the smaller scale.
-      assert.ok(Math.abs(aspect - 241 / (343 * 904 / 1024)) < .001);
-    }
-    if (name === 'pair') assert.equal(+sceneHeight,960);
+  for (const [,name,width,height] of scenes) {
+    const sceneHeight = 1024 * width * 1220 / height / 990;
+    assert.ok(sceneHeight > 850 && sceneHeight < 1200, name);
+    assert.ok((css + landing).includes('.sr-photo--'+name+'::before'));
   }
+  assert.ok(css.includes('--face-w:calc(var(--body-w) * .92)'));
+  assert.ok(css.includes('--face-h:var(--body-h)'));
+  assert.equal((css + landing).match(/--socket-shade:/g).length,4);
+  assert.match(landing,/\.sr-photo--hand::before \{[^}]+--upright:-1/);
+  assert.match(css,/\.sr-photo--exam::before \{[^}]+--upright:-1/);
+  assert.match(landing,/\.sr-other-screen \{--face-x:\d+; --upright:-1/);
   assert.match(css,/aspect-ratio:1536 \/ var\(--scene-h\)/);
   assert.match(css,/\.sr-photo--car::before \{\s+box-shadow:inset [^,;]+;/);
 });
