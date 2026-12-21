@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.50";
-window.SmartRosaryAppBuild = "51";
+window.SmartRosaryAppVersion = "v1.0.51";
+window.SmartRosaryAppBuild = "52";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.50.apk",
-  "size": "68.1 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.51.apk",
+  "size": "68.2 MiB",
   "buildDate": "2026-12-21",
-  "sha256": "8704b3d579b6e3eef2c3273c73119fce6223f3e8a95641f7e84b730fae45e110"
+  "sha256": "0ae20c79083f9404c34a50949423a3782e8280acb326d384752f15ec59351491"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.51",
+  "date": "2026-12-21",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Create or restore a microSD backup on a compatible Rosary. Confirm on the device. Firmware 2.08 also reports progress and the number of backups.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Erstelle eine Sicherung auf der microSD-Karte oder stelle sie wieder her. Bestätige am kompatiblen Rosary. Ab Firmware 2.08 siehst du auch den Fortschritt und die Anzahl der Sicherungen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Utwórz lub przywróć kopię zapasową na karcie microSD. Potwierdź na zgodnym różańcu. Od wersji 2.08 oprogramowania urządzenia zobaczysz też postęp i liczbę kopii."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Créez ou restaurez une sauvegarde sur microSD et confirmez sur le chapelet compatible. Dès la version 2.08 du micrologiciel, vous pouvez suivre la progression et voir le nombre de sauvegardes."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Crea o restaura una copia en la microSD y confirma en el rosario compatible. A partir del firmware 2.08 verás el progreso y el número de copias."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Cria ou restaura uma cópia no cartão microSD e confirma no rosário compatível. A partir do firmware 2.08, podes ver o progresso e o número de cópias."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Preview prayer intentions in the device layout. When no mystery is selected, the preview hides its icon and number. Live View now shows the clock.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Prüfe Anliegen in der Geräteansicht. Ohne ausgewähltes Geheimnis bleiben Symbol und Teilnummer ausgeblendet. In der Live-Ansicht läuft die Uhr mit."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Podgląd intencji odpowiada ekranowi różańca. Bez wybranej tajemnicy nie pojawiają się ikona ani numer części. W widoku na żywo działa zegar."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "L’aperçu des intentions reprend l’écran du chapelet. Sans mystère sélectionné, l’icône et le numéro sont masqués. La vue en direct affiche l’heure."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "La vista previa de las intenciones refleja la pantalla del rosario. Si no eliges un misterio, se ocultan el icono y el número. La vista en directo muestra la hora."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "A pré-visualização das intenções segue o ecrã do rosário. Sem mistério selecionado, o ícone e o número ficam ocultos. A vista em direto mostra as horas."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.50",
   "date": "2026-12-21",
