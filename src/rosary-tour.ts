@@ -14,7 +14,7 @@ export const rosaryCopy = {
     "slides": {
       "mysteries": "Wähle die Geheimnisse für dein Gebet. Weitere Gebete findest du beim Scrollen.",
       "parts1": "Beginne von vorn oder steige direkt bei einem der fünf Geheimnisse ein.",
-      "scheduledIntention": "Bei „Anliegen (Auto)“ siehst du vor dem Beten, welches Anliegen und welches Geheimnis heute anstehen.",
+      "scheduledIntention": "Tippe unter „Weitere Gebete“ auf „Anliegen (Auto)“. Der vollständige Text des geplanten Anliegens öffnet sich direkt. Wische nach oben, um weiterzulesen.",
       "decade": "Beim Beten leuchten die Perlen nacheinander auf. So siehst du, wie weit du im Gesätz bist.",
       "peace": "Bei der Friedenskrone aus Međugorje folgen die Perlen den sieben Gebetsgruppen.",
       "mercy": "Die Krone der Barmherzigkeit betest du vor dem Bild des Barmherzigen Jesus. Die hellen Perlen zeigen deinen Fortschritt.",
@@ -33,7 +33,7 @@ export const rosaryCopy = {
     "slides": {
       "mysteries": "Choose a set of mysteries. Scroll down to find other prayers.",
       "parts1": "Start at the beginning or go straight to one of the five mysteries.",
-      "scheduledIntention": "With automatic intentions, you can check today’s intention and mystery before you pray.",
+      "scheduledIntention": "Under “More prayers”, tap “Intention (Auto)” to open the full text of the scheduled intention. Swipe up to read more.",
       "decade": "The beads light up as you pray, showing your progress through the decade.",
       "peace": "For the Peace Chaplet of Međugorje, the beads follow seven groups of prayers.",
       "mercy": "Pray the Divine Mercy Chaplet with the image of the Merciful Jesus. The lit beads show your progress.",
@@ -52,7 +52,7 @@ export const rosaryCopy = {
     "slides": {
       "mysteries": "Wybierz część różańca. Przewiń w dół, aby zobaczyć inne modlitwy.",
       "parts1": "Zacznij od początku lub przejdź od razu do jednej z pięciu tajemnic.",
-      "scheduledIntention": "Przed modlitwą sprawdź, jaką intencję i tajemnicę wybrał na dziś harmonogram.",
+      "scheduledIntention": "W sekcji „Inne modlitwy” dotknij „Intencja (Auto)”. Od razu otworzy się pełny tekst zaplanowanej intencji. Przesuń palcem w górę, aby czytać dalej.",
       "decade": "Podczas modlitwy zapalają się kolejne paciorki. Widzisz, w którym miejscu dziesiątki jesteś.",
       "peace": "W Koronce Pokoju z Medziugoria paciorki układają się w siedem grup modlitw.",
       "mercy": "Odmawiaj Koronkę do Miłosierdzia Bożego przed obrazem Jezusa Miłosiernego. Rozświetlone paciorki wskazują postęp modlitwy.",
@@ -71,7 +71,7 @@ export const rosaryCopy = {
     "slides": {
       "mysteries": "Choisissez une série de mystères. Faites défiler pour découvrir les autres prières.",
       "parts1": "Commencez au début ou passez directement à l’un des cinq mystères.",
-      "scheduledIntention": "Vérifiez l’intention et le mystère prévus aujourd’hui avant de prier.",
+      "scheduledIntention": "Dans « Autres prières », touchez « Intention (Auto) » pour ouvrir directement le texte intégral de l’intention prévue. Balayez vers le haut pour poursuivre la lecture.",
       "decade": "Les grains s’illuminent au fil de la prière pour vous situer dans la dizaine.",
       "peace": "Pour le chapelet de la paix de Međugorje, les grains suivent les sept groupes de prières.",
       "mercy": "Priez le chapelet de la Divine Miséricorde devant l’image de Jésus miséricordieux. Les grains éclairés indiquent votre progression.",
@@ -90,7 +90,7 @@ export const rosaryCopy = {
     "slides": {
       "mysteries": "Elige un grupo de misterios. Desplázate hacia abajo para ver otras oraciones.",
       "parts1": "Empieza desde el principio o ve directamente a uno de los cinco misterios.",
-      "scheduledIntention": "Antes de rezar, comprueba la intención y el misterio previstos para hoy.",
+      "scheduledIntention": "En «Más oraciones», toca «Intención (Auto)» para abrir el texto completo de la intención programada. Desliza hacia arriba para seguir leyendo.",
       "decade": "Las cuentas se iluminan al rezar para que sepas por dónde vas en la decena.",
       "peace": "En la Corona de la Paz de Međugorje, las cuentas siguen siete grupos de oraciones.",
       "mercy": "Reza la Coronilla de la Divina Misericordia ante la imagen de Jesús Misericordioso. Las cuentas iluminadas indican tu avance.",
@@ -109,7 +109,7 @@ export const rosaryCopy = {
     "slides": {
       "mysteries": "Escolhe um grupo de mistérios. Desliza para ver outras orações.",
       "parts1": "Começa do princípio ou passa diretamente a um dos cinco mistérios.",
-      "scheduledIntention": "Antes de rezar, confirma a intenção e o mistério previstos para hoje.",
+      "scheduledIntention": "Em «Mais orações», toca em «Intenção (Auto)» para abrir diretamente o texto da intenção agendada. Desliza para cima para continuar a ler.",
       "decade": "As contas iluminam-se à medida que rezas e mostram em que ponto da dezena estás.",
       "peace": "Na Coroa da Paz de Međugorje, as contas acompanham os sete grupos de orações.",
       "mercy": "Reza o Terço da Divina Misericórdia diante da imagem de Jesus Misericordioso. As contas iluminadas mostram o teu progresso.",

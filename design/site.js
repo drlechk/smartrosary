@@ -3790,7 +3790,7 @@
       "slides": {
         "mysteries": "W\xE4hle die Geheimnisse f\xFCr dein Gebet. Weitere Gebete findest du beim Scrollen.",
         "parts1": "Beginne von vorn oder steige direkt bei einem der f\xFCnf Geheimnisse ein.",
-        "scheduledIntention": "Bei \u201EAnliegen (Auto)\u201C siehst du vor dem Beten, welches Anliegen und welches Geheimnis heute anstehen.",
+        "scheduledIntention": "Tippe unter \u201EWeitere Gebete\u201C auf \u201EAnliegen (Auto)\u201C. Der vollst\xE4ndige Text des geplanten Anliegens \xF6ffnet sich direkt. Wische nach oben, um weiterzulesen.",
         "decade": "Beim Beten leuchten die Perlen nacheinander auf. So siehst du, wie weit du im Ges\xE4tz bist.",
         "peace": "Bei der Friedenskrone aus Me\u0111ugorje folgen die Perlen den sieben Gebetsgruppen.",
         "mercy": "Die Krone der Barmherzigkeit betest du vor dem Bild des Barmherzigen Jesus. Die hellen Perlen zeigen deinen Fortschritt.",
@@ -3809,7 +3809,7 @@
       "slides": {
         "mysteries": "Choose a set of mysteries. Scroll down to find other prayers.",
         "parts1": "Start at the beginning or go straight to one of the five mysteries.",
-        "scheduledIntention": "With automatic intentions, you can check today\u2019s intention and mystery before you pray.",
+        "scheduledIntention": "Under \u201CMore prayers\u201D, tap \u201CIntention (Auto)\u201D to open the full text of the scheduled intention. Swipe up to read more.",
         "decade": "The beads light up as you pray, showing your progress through the decade.",
         "peace": "For the Peace Chaplet of Me\u0111ugorje, the beads follow seven groups of prayers.",
         "mercy": "Pray the Divine Mercy Chaplet with the image of the Merciful Jesus. The lit beads show your progress.",
@@ -3828,7 +3828,7 @@
       "slides": {
         "mysteries": "Wybierz cz\u0119\u015B\u0107 r\xF3\u017Ca\u0144ca. Przewi\u0144 w d\xF3\u0142, aby zobaczy\u0107 inne modlitwy.",
         "parts1": "Zacznij od pocz\u0105tku lub przejd\u017A od razu do jednej z pi\u0119ciu tajemnic.",
-        "scheduledIntention": "Przed modlitw\u0105 sprawd\u017A, jak\u0105 intencj\u0119 i tajemnic\u0119 wybra\u0142 na dzi\u015B harmonogram.",
+        "scheduledIntention": "W sekcji \u201EInne modlitwy\u201D dotknij \u201EIntencja (Auto)\u201D. Od razu otworzy si\u0119 pe\u0142ny tekst zaplanowanej intencji. Przesu\u0144 palcem w g\xF3r\u0119, aby czyta\u0107 dalej.",
         "decade": "Podczas modlitwy zapalaj\u0105 si\u0119 kolejne paciorki. Widzisz, w kt\xF3rym miejscu dziesi\u0105tki jeste\u015B.",
         "peace": "W Koronce Pokoju z Medziugoria paciorki uk\u0142adaj\u0105 si\u0119 w siedem grup modlitw.",
         "mercy": "Odmawiaj Koronk\u0119 do Mi\u0142osierdzia Bo\u017Cego przed obrazem Jezusa Mi\u0142osiernego. Roz\u015Bwietlone paciorki wskazuj\u0105 post\u0119p modlitwy.",
@@ -3847,7 +3847,7 @@
       "slides": {
         "mysteries": "Choisissez une s\xE9rie de myst\xE8res. Faites d\xE9filer pour d\xE9couvrir les autres pri\xE8res.",
         "parts1": "Commencez au d\xE9but ou passez directement \xE0 l\u2019un des cinq myst\xE8res.",
-        "scheduledIntention": "V\xE9rifiez l\u2019intention et le myst\xE8re pr\xE9vus aujourd\u2019hui avant de prier.",
+        "scheduledIntention": "Dans \xAB Autres pri\xE8res \xBB, touchez \xAB Intention (Auto) \xBB pour ouvrir directement le texte int\xE9gral de l\u2019intention pr\xE9vue. Balayez vers le haut pour poursuivre la lecture.",
         "decade": "Les grains s\u2019illuminent au fil de la pri\xE8re pour vous situer dans la dizaine.",
         "peace": "Pour le chapelet de la paix de Me\u0111ugorje, les grains suivent les sept groupes de pri\xE8res.",
         "mercy": "Priez le chapelet de la Divine Mis\xE9ricorde devant l\u2019image de J\xE9sus mis\xE9ricordieux. Les grains \xE9clair\xE9s indiquent votre progression.",
@@ -3866,7 +3866,7 @@
       "slides": {
         "mysteries": "Elige un grupo de misterios. Despl\xE1zate hacia abajo para ver otras oraciones.",
         "parts1": "Empieza desde el principio o ve directamente a uno de los cinco misterios.",
-        "scheduledIntention": "Antes de rezar, comprueba la intenci\xF3n y el misterio previstos para hoy.",
+        "scheduledIntention": "En \xABM\xE1s oraciones\xBB, toca \xABIntenci\xF3n (Auto)\xBB para abrir el texto completo de la intenci\xF3n programada. Desliza hacia arriba para seguir leyendo.",
         "decade": "Las cuentas se iluminan al rezar para que sepas por d\xF3nde vas en la decena.",
         "peace": "En la Corona de la Paz de Me\u0111ugorje, las cuentas siguen siete grupos de oraciones.",
         "mercy": "Reza la Coronilla de la Divina Misericordia ante la imagen de Jes\xFAs Misericordioso. Las cuentas iluminadas indican tu avance.",
@@ -3885,7 +3885,7 @@
       "slides": {
         "mysteries": "Escolhe um grupo de mist\xE9rios. Desliza para ver outras ora\xE7\xF5es.",
         "parts1": "Come\xE7a do princ\xEDpio ou passa diretamente a um dos cinco mist\xE9rios.",
-        "scheduledIntention": "Antes de rezar, confirma a inten\xE7\xE3o e o mist\xE9rio previstos para hoje.",
+        "scheduledIntention": "Em \xABMais ora\xE7\xF5es\xBB, toca em \xABInten\xE7\xE3o (Auto)\xBB para abrir diretamente o texto da inten\xE7\xE3o agendada. Desliza para cima para continuar a ler.",
         "decade": "As contas iluminam-se \xE0 medida que rezas e mostram em que ponto da dezena est\xE1s.",
         "peace": "Na Coroa da Paz de Me\u0111ugorje, as contas acompanham os sete grupos de ora\xE7\xF5es.",
         "mercy": "Reza o Ter\xE7o da Divina Miseric\xF3rdia diante da imagem de Jesus Misericordioso. As contas iluminadas mostram o teu progresso.",
