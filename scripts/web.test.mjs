@@ -289,7 +289,7 @@ test('each website language supplies localized highlights, motto, mission and ca
         assert.match(node.textContent, /Waveshare.*Shenzhen.*Chin/);
         assert.match(node.textContent, /verkaufen dieses Gerät nicht|do not sell|nie sprzedajemy|ne vendons pas|no vendemos|não vendemos/i);
       }
-      if (node.dataset.hardware === 'battery') assert.ok(node.textContent.includes('1.8-EN'));
+      if (node.dataset.hardware === 'battery') assert.ok(node.textContent.includes('Included'));
       if (node.dataset.hardware === 'ready') assert.ok(node.textContent.includes('V2'));
       if (node.dataset.hardware === 'maleVoice' && ['es','pt'].includes(lang)) {
         assert.equal(node.textContent,'Voz masculina');
@@ -1080,5 +1080,33 @@ test('device, app and dashboard tours keep localized captions, working controls 
         }
       }
     } finally {w.close();}
+  }
+});
+
+test('FAQ uses the page language and the same purchase dialog as the hardware section', async () => {
+  const {JSDOM} = await import('jsdom');
+  const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
+  const titles = {de:'Fragen zu Smart Rosary',en:'Questions about Smart Rosary',pl:'Pytania o Smart Rosary',
+    fr:'Questions sur Smart Rosary',es:'Preguntas sobre Smart Rosary',pt:'Perguntas sobre o Smart Rosary'};
+  for (const [lang, heading] of Object.entries(titles)) {
+    const {window:w} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{runScripts:'outside-only'});
+    try {
+      const doc = w.document;
+      assert.equal(doc.querySelector('#faq-heading').textContent,heading);
+      const shop = doc.querySelector('[data-hardware=details]');
+      const faq = doc.querySelector('.sr-faq [data-i18n=faqShop]');
+      assert.equal(faq.href,shop.href);
+      assert.match(faq.textContent,/Waveshare/);
+      const dialog = doc.querySelector('#sr-purchase');
+      let opened = 0;
+      dialog.showModal = () => opened++;
+      w.eval(bundle.outputFiles[0].text+';ui.hardware("'+lang+'")');
+      for (const link of [faq,shop]) {
+        assert.equal(link.getAttribute('aria-haspopup'),'dialog');
+        assert.equal(link.dispatchEvent(new w.MouseEvent('click',{cancelable:true})),false);
+        assert.equal(dialog.querySelector('[data-hardware=purchaseShop]').href,shop.href);
+      }
+      assert.equal(opened,2);
+    } finally { w.close(); }
   }
 });

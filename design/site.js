@@ -3407,7 +3407,7 @@
       project: "Smart Rosary ist kostenlos und in wenigen Schritten installiert. Das Projekt ist nicht kommerziell. Wir verkaufen keine Hardware.",
       independence: "Wir verkaufen dieses Ger\xE4t nicht und sind mit Waveshare in keiner Weise verbunden. Wir nutzen es f\xFCr Smart Rosary, weil es frei programmierbar ist. Waveshare sitzt in Shenzhen (China). Bei Direktbestellung im Waveshare-Shop kann der Versand aus China erfolgen.",
       assembly: "Akku einbauen \xB7 Waveshare-Video",
-      battery: "W\xE4hle bei Waveshare unbedingt die Variante mit Geh\xE4use (1.8-EN) und Akku.",
+      battery: "W\xE4hle im Waveshare-Shop das Ger\xE4t mit Geh\xE4use und die Akkuoption \u201EIncluded\u201C.",
       ready: "Pr\xFCfe auf der R\xFCckseite, ob du Version V2 hast. Schlie\xDFe das Ger\xE4t per USB an und w\xE4hle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.",
       custom: "Die runden Smart Rosaries wurden ausschlie\xDFlich f\xFCr Tests in kleiner St\xFCckzahl gebaut und sind nicht \xF6ffentlich erh\xE4ltlich. F\xFCr den Einstieg empfehlen wir das Hochformat.",
       display: "Rosenkranz mit leuchtenden Perlen um das Bild der Muttergottes von F\xE1tima",
@@ -3467,7 +3467,7 @@
       project: "Smart Rosary is free and takes just a few steps to install. This is a non-commercial project. We do not sell hardware.",
       independence: "We do not sell this device and have no affiliation with Waveshare. We use it for Smart Rosary because you can program it yourself. Waveshare is based in Shenzhen, China. Orders placed directly with Waveshare may ship from China.",
       assembly: "Install the battery \xB7 Waveshare video",
-      battery: "When ordering from Waveshare, be sure to choose the version with a case (1.8-EN) and battery.",
+      battery: "Choose the device with a case and select \u201CIncluded\u201D for the battery at Waveshare.",
       ready: "Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.",
       custom: "The round Smart Rosaries were made in small numbers for testing only and are not publicly available. We recommend portrait mode to get started.",
       display: "Rosary with glowing beads framing Our Lady of F\xE1tima",
@@ -3527,7 +3527,7 @@
       project: "Smart Rosary jest bezp\u0142atny, a instalacja zajmuje tylko kilka krok\xF3w. Projekt jest niekomercyjny. Nie sprzedajemy sprz\u0119tu.",
       independence: "Nie sprzedajemy tego urz\u0105dzenia i nie jeste\u015Bmy w \u017Caden spos\xF3b powi\u0105zani z firm\u0105 Waveshare. U\u017Cywamy go w projekcie Smart Rosary, poniewa\u017C mo\u017Cna je swobodnie programowa\u0107. Waveshare ma siedzib\u0119 w Shenzhen w Chinach. Zam\xF3wienia ze sklepu producenta mog\u0105 by\u0107 wysy\u0142ane z Chin.",
       assembly: "Monta\u017C akumulatora \xB7 Film Waveshare",
-      battery: "W sklepie Waveshare koniecznie wybierz wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem.",
+      battery: "W sklepie Waveshare wybierz urz\u0105dzenie z obudow\u0105 i opcj\u0119 \u201EIncluded\u201D przy akumulatorze.",
       ready: "Sprawd\u017A oznaczenie V2 z ty\u0142u urz\u0105dzenia, pod\u0142\u0105cz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.",
       custom: "Okr\u0105g\u0142e r\xF3\u017Ca\u0144ce Smart Rosary powsta\u0142y w niewielkiej liczbie wy\u0142\u0105cznie do test\xF3w i nie s\u0105 dost\u0119pne w sprzeda\u017Cy. Na pocz\u0105tek polecamy uk\u0142ad pionowy.",
       display: "R\xF3\u017Caniec ze \u015Bwiec\u0105cymi paciorkami wok\xF3\u0142 wizerunku Matki Bo\u017Cej Fatimskiej",
@@ -3587,7 +3587,7 @@
       project: "Smart Rosary est gratuit et s\u2019installe en quelques \xE9tapes. Ce projet est non commercial. Nous ne vendons pas de mat\xE9riel.",
       independence: "Nous ne vendons pas cet appareil et n\u2019avons aucun lien avec Waveshare. Nous l\u2019utilisons pour Smart Rosary parce que vous pouvez le programmer librement. Waveshare a son si\xE8ge \xE0 Shenzhen, en Chine. Les commandes pass\xE9es directement chez Waveshare peuvent \xEAtre exp\xE9di\xE9es depuis la Chine.",
       assembly: "Installer la batterie \xB7 Vid\xE9o Waveshare",
-      battery: "Chez Waveshare, choisissez bien la version avec bo\xEEtier (1.8-EN) et batterie.",
+      battery: "Chez Waveshare, choisissez l\u2019appareil avec bo\xEEtier et s\xE9lectionnez \xAB Included \xBB pour la batterie.",
       ready: "V\xE9rifiez la mention V2 au dos, branchez l\u2019appareil en USB et s\xE9lectionnez le mod\xE8le 1,8 pouce en mode portrait ou paysage dans l\u2019installateur web.",
       custom: "Les mod\xE8les ronds ont \xE9t\xE9 fabriqu\xE9s en petit nombre pour les essais et ne sont pas propos\xE9s au public. Pour d\xE9buter, nous recommandons le mode portrait.",
       display: "Chapelet aux grains lumineux autour de Notre-Dame de F\xE1tima",
@@ -3647,7 +3647,7 @@
       project: "Smart Rosary es gratuito y se instala en pocos pasos. Es un proyecto sin fines comerciales. No vendemos dispositivos.",
       independence: "No vendemos este dispositivo ni tenemos ning\xFAn v\xEDnculo con Waveshare. Lo usamos para Smart Rosary porque puedes programarlo libremente. Waveshare tiene su sede en Shenzhen, China. Los pedidos realizados directamente en su tienda pueden enviarse desde China.",
       assembly: "Instalar la bater\xEDa \xB7 V\xEDdeo de Waveshare",
-      battery: "Al comprar en Waveshare, aseg\xFArate de elegir la versi\xF3n con carcasa (1.8-EN) y bater\xEDa.",
+      battery: "Elige el dispositivo con carcasa y selecciona \xABIncluded\xBB para la bater\xEDa en Waveshare.",
       ready: "Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientaci\xF3n vertical u horizontal en el instalador web.",
       custom: "Los modelos redondos se fabricaron en peque\xF1as cantidades solo para pruebas y no est\xE1n disponibles al p\xFAblico. Para empezar, recomendamos la orientaci\xF3n vertical.",
       display: "Rosario con cuentas luminosas alrededor de la Virgen de F\xE1tima",
@@ -3707,7 +3707,7 @@
       project: "O Smart Rosary \xE9 gratuito e instala-se em poucos passos. O projeto n\xE3o tem fins comerciais. N\xE3o vendemos equipamentos.",
       independence: "N\xE3o vendemos este dispositivo e n\xE3o temos qualquer liga\xE7\xE3o \xE0 Waveshare. Utilizamo-lo no projeto Smart Rosary porque pode program\xE1-lo livremente. A Waveshare tem sede em Shenzhen, na China. As encomendas feitas diretamente na loja da Waveshare podem ser enviadas da China.",
       assembly: "Instalar a bateria \xB7 V\xEDdeo da Waveshare",
-      battery: "Ao encomendar na Waveshare, certifique-se de que escolhe a vers\xE3o com caixa (1.8-EN) e bateria.",
+      battery: "Na Waveshare, escolha o dispositivo com caixa e selecione \xABIncluded\xBB para a bateria.",
       ready: "Confirme a indica\xE7\xE3o V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.",
       custom: "Os modelos redondos foram produzidos em pequenas quantidades apenas para testes e n\xE3o est\xE3o dispon\xEDveis ao p\xFAblico. Para come\xE7ar, recomendamos a orienta\xE7\xE3o vertical.",
       display: "Ter\xE7o com contas luminosas \xE0 volta de Nossa Senhora de F\xE1tima",
@@ -3754,14 +3754,16 @@
       const install = dialog.querySelector('[data-hardware="purchaseInstaller"]');
       close.setAttribute("aria-label", labels3.purchaseClose);
       close.onclick = proceed.onclick = install.onclick = () => dialog.close();
-      shop.setAttribute("aria-haspopup", "dialog");
-      shop.onclick = (event) => {
-        event.preventDefault();
-        dialog.querySelector('[data-hardware="assembly"]').href = video.href;
-        proceed.href = shop.href;
-        install.href = installer.href;
-        dialog.showModal();
-      };
+      for (const link of document.querySelectorAll('[data-hardware="details"], [data-i18n="faqShop"]')) {
+        link.setAttribute("aria-haspopup", "dialog");
+        link.onclick = (event) => {
+          event.preventDefault();
+          dialog.querySelector('[data-hardware="assembly"]').href = video.href;
+          proceed.href = shop.href;
+          install.href = installer.href;
+          dialog.showModal();
+        };
+      }
     }
   }
 

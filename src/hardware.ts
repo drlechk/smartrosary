@@ -50,7 +50,7 @@ const copy = {
     project: 'Smart Rosary ist kostenlos und in wenigen Schritten installiert. Das Projekt ist nicht kommerziell. Wir verkaufen keine Hardware.',
     independence: 'Wir verkaufen dieses Gerät nicht und sind mit Waveshare in keiner Weise verbunden. Wir nutzen es für Smart Rosary, weil es frei programmierbar ist. Waveshare sitzt in Shenzhen (China). Bei Direktbestellung im Waveshare-Shop kann der Versand aus China erfolgen.',
     assembly: 'Akku einbauen · Waveshare-Video',
-    battery: 'Wähle bei Waveshare unbedingt die Variante mit Gehäuse (1.8-EN) und Akku.',
+    battery: 'Wähle im Waveshare-Shop das Gerät mit Gehäuse und die Akkuoption „Included“.',
     ready: 'Prüfe auf der Rückseite, ob du Version V2 hast. Schließe das Gerät per USB an und wähle im Web-Installer das 1,8-Zoll-Modell im Hoch- oder Querformat.',
     custom: 'Die runden Smart Rosaries wurden ausschließlich für Tests in kleiner Stückzahl gebaut und sind nicht öffentlich erhältlich. Für den Einstieg empfehlen wir das Hochformat.',
     display: 'Rosenkranz mit leuchtenden Perlen um das Bild der Muttergottes von Fátima',
@@ -108,7 +108,7 @@ const copy = {
     project: 'Smart Rosary is free and takes just a few steps to install. This is a non-commercial project. We do not sell hardware.',
     independence: 'We do not sell this device and have no affiliation with Waveshare. We use it for Smart Rosary because you can program it yourself. Waveshare is based in Shenzhen, China. Orders placed directly with Waveshare may ship from China.',
     assembly: 'Install the battery · Waveshare video',
-    battery: 'When ordering from Waveshare, be sure to choose the version with a case (1.8-EN) and battery.',
+    battery: 'Choose the device with a case and select “Included” for the battery at Waveshare.',
     ready: 'Check the label on the back for V2, connect the device via USB and select the 1.8-inch portrait or landscape profile in the web installer.',
     custom: 'The round Smart Rosaries were made in small numbers for testing only and are not publicly available. We recommend portrait mode to get started.',
     display: 'Rosary with glowing beads framing Our Lady of Fátima',
@@ -166,7 +166,7 @@ const copy = {
     project: 'Smart Rosary jest bezpłatny, a instalacja zajmuje tylko kilka kroków. Projekt jest niekomercyjny. Nie sprzedajemy sprzętu.',
     independence: 'Nie sprzedajemy tego urządzenia i nie jesteśmy w żaden sposób powiązani z firmą Waveshare. Używamy go w projekcie Smart Rosary, ponieważ można je swobodnie programować. Waveshare ma siedzibę w Shenzhen w Chinach. Zamówienia ze sklepu producenta mogą być wysyłane z Chin.',
     assembly: 'Montaż akumulatora · Film Waveshare',
-    battery: 'W sklepie Waveshare koniecznie wybierz wersję z obudową (1.8-EN) i akumulatorem.',
+    battery: 'W sklepie Waveshare wybierz urządzenie z obudową i opcję „Included” przy akumulatorze.',
     ready: 'Sprawdź oznaczenie V2 z tyłu urządzenia, podłącz je przez USB i w instalatorze wybierz model 1,8 cala w orientacji pionowej lub poziomej.',
     custom: 'Okrągłe różańce Smart Rosary powstały w niewielkiej liczbie wyłącznie do testów i nie są dostępne w sprzedaży. Na początek polecamy układ pionowy.',
     display: 'Różaniec ze świecącymi paciorkami wokół wizerunku Matki Bożej Fatimskiej',
@@ -224,7 +224,7 @@ const copy = {
     project: 'Smart Rosary est gratuit et s’installe en quelques étapes. Ce projet est non commercial. Nous ne vendons pas de matériel.',
     independence: 'Nous ne vendons pas cet appareil et n’avons aucun lien avec Waveshare. Nous l’utilisons pour Smart Rosary parce que vous pouvez le programmer librement. Waveshare a son siège à Shenzhen, en Chine. Les commandes passées directement chez Waveshare peuvent être expédiées depuis la Chine.',
     assembly: 'Installer la batterie · Vidéo Waveshare',
-    battery: 'Chez Waveshare, choisissez bien la version avec boîtier (1.8-EN) et batterie.',
+    battery: 'Chez Waveshare, choisissez l’appareil avec boîtier et sélectionnez « Included » pour la batterie.',
     ready: 'Vérifiez la mention V2 au dos, branchez l’appareil en USB et sélectionnez le modèle 1,8 pouce en mode portrait ou paysage dans l’installateur web.',
     custom: 'Les modèles ronds ont été fabriqués en petit nombre pour les essais et ne sont pas proposés au public. Pour débuter, nous recommandons le mode portrait.',
     display: 'Chapelet aux grains lumineux autour de Notre-Dame de Fátima',
@@ -282,7 +282,7 @@ const copy = {
     project: 'Smart Rosary es gratuito y se instala en pocos pasos. Es un proyecto sin fines comerciales. No vendemos dispositivos.',
     independence: 'No vendemos este dispositivo ni tenemos ningún vínculo con Waveshare. Lo usamos para Smart Rosary porque puedes programarlo libremente. Waveshare tiene su sede en Shenzhen, China. Los pedidos realizados directamente en su tienda pueden enviarse desde China.',
     assembly: 'Instalar la batería · Vídeo de Waveshare',
-    battery: 'Al comprar en Waveshare, asegúrate de elegir la versión con carcasa (1.8-EN) y batería.',
+    battery: 'Elige el dispositivo con carcasa y selecciona «Included» para la batería en Waveshare.',
     ready: 'Comprueba que la etiqueta trasera indique V2, conecta el dispositivo por USB y elige el modelo de 1,8 pulgadas en orientación vertical u horizontal en el instalador web.',
     custom: 'Los modelos redondos se fabricaron en pequeñas cantidades solo para pruebas y no están disponibles al público. Para empezar, recomendamos la orientación vertical.',
     display: 'Rosario con cuentas luminosas alrededor de la Virgen de Fátima',
@@ -340,7 +340,7 @@ const copy = {
     project: 'O Smart Rosary é gratuito e instala-se em poucos passos. O projeto não tem fins comerciais. Não vendemos equipamentos.',
     independence: 'Não vendemos este dispositivo e não temos qualquer ligação à Waveshare. Utilizamo-lo no projeto Smart Rosary porque pode programá-lo livremente. A Waveshare tem sede em Shenzhen, na China. As encomendas feitas diretamente na loja da Waveshare podem ser enviadas da China.',
     assembly: 'Instalar a bateria · Vídeo da Waveshare',
-    battery: 'Ao encomendar na Waveshare, certifique-se de que escolhe a versão com caixa (1.8-EN) e bateria.',
+    battery: 'Na Waveshare, escolha o dispositivo com caixa e selecione «Included» para a bateria.',
     ready: 'Confirme a indicação V2 no verso, ligue o dispositivo por USB e selecione no instalador web o modelo de 1,8 polegadas na vertical ou na horizontal.',
     custom: 'Os modelos redondos foram produzidos em pequenas quantidades apenas para testes e não estão disponíveis ao público. Para começar, recomendamos a orientação vertical.',
     display: 'Terço com contas luminosas à volta de Nossa Senhora de Fátima',
@@ -387,13 +387,15 @@ export function hardware(locale: Locale) {
     const install = dialog.querySelector<HTMLAnchorElement>('[data-hardware="purchaseInstaller"]')!;
     close.setAttribute('aria-label', labels.purchaseClose);
     close.onclick = proceed.onclick = install.onclick = () => dialog.close();
-    shop.setAttribute('aria-haspopup', 'dialog');
-    shop.onclick = event => {
-      event.preventDefault();
-      dialog.querySelector<HTMLAnchorElement>('[data-hardware="assembly"]')!.href = video.href;
-      proceed.href = shop.href;
-      install.href = installer.href;
-      dialog.showModal();
-    };
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-hardware="details"], [data-i18n="faqShop"]')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.onclick = event => {
+        event.preventDefault();
+        dialog.querySelector<HTMLAnchorElement>('[data-hardware="assembly"]')!.href = video.href;
+        proceed.href = shop.href;
+        install.href = installer.href;
+        dialog.showModal();
+      };
+    }
   }
 }

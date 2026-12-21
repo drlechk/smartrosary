@@ -595,6 +595,7 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 .sr-faq summary {padding-block:15px;cursor:pointer;font-weight:700;line-height:1.55}
 .sr-faq summary::marker,.sr-faq a {color:var(--sr-blue)}
 .sr-faq p {line-height:1.75;max-width:68ch;margin:0 0 8px}
+.sr-faq-actions {display:flex;flex-wrap:wrap;column-gap:1.6rem}
 .sr-faq a {display:inline-block;font-weight:700;padding:6px 0 16px}
 .sr-foot-languages {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
 .sr-foot-languages a {display:inline-block;padding:8px 0}
