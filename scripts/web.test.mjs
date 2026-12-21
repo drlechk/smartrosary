@@ -1036,7 +1036,7 @@ test('device, app and dashboard tours keep localized captions, working controls 
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));
-        for (const [id,size] of [['app-tour',7],['dashboard-tour',9],['rosary-tour',9]]) {
+        for (const [id,size] of [['app-tour',7],['dashboard-tour',9],['rosary-tour',12]]) {
           const tour = doc.getElementById(id);
           const slot = name => tour.querySelector('[data-slot="'+name+'"] img');
           const start = slot('center').src;
@@ -1065,6 +1065,10 @@ test('device, app and dashboard tours keep localized captions, working controls 
             for (const name of ['history-editor','intention-editor','settings','prayers']) {
               assert.ok([...frames].some(src=>src.endsWith('-'+name+'.webp')));
             }
+          }
+          if(id==='rosary-tour') {
+            for(const view of ['decade','peace','mercy'])
+              assert.ok([...frames].some(src=>src.endsWith('-'+view+'.webp')));
           }
           assert.ok([...frames].some(src=>src.endsWith(id==='app-tour'?'-photo.webp':id==='rosary-tour'?'-scheduledIntention.webp':'-upload.webp')));
           tour.querySelector('[data-back]').click();
