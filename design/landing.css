@@ -587,3 +587,15 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 @media(prefers-reduced-motion:no-preference) {
   .sr-shrine [data-set] > g {transition:transform .32s ease}
 }
+
+.sr-faq {width:min(900px,90%);margin:clamp(44px,6vw,80px) auto}
+.sr-faq h2 {margin:0 0 22px;font:normal clamp(28px,3vw,40px)/1.2 Baskerville,Georgia,serif}
+.sr-faq details {border-block-start:1px solid var(--sr-line);padding-block:4px}
+.sr-faq details:last-child {border-block-end:1px solid var(--sr-line)}
+.sr-faq summary {padding-block:15px;cursor:pointer;font-weight:700;line-height:1.55}
+.sr-faq summary::marker,.sr-faq a {color:var(--sr-blue)}
+.sr-faq p {line-height:1.75;max-width:68ch;margin:0 0 8px}
+.sr-faq a {display:inline-block;font-weight:700;padding:6px 0 16px}
+.sr-foot-languages {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.sr-foot-languages a {display:inline-block;padding:8px 0}
+.sr-foot-languages a[aria-current] {font-weight:700;text-decoration:underline;text-underline-offset:4px}

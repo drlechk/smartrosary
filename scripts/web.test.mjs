@@ -372,7 +372,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -825,6 +825,16 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.equal(doc.querySelector('meta[name=description]').content,meta.description);
         assert.equal(doc.querySelector('meta[property="og:description"]').content,meta.description);
         assert.equal(doc.querySelectorAll('.sr-photo .sr-ai').length,6);
+        assert.ok(doc.querySelector('.sr-waveshare > .sr-ai'));
+        assert.equal(doc.querySelector('.sr-hardware figcaption .sr-ai'),null);
+        assert.equal(doc.querySelectorAll('.sr-foot-languages a[hreflang]').length,6);
+        assert.equal(doc.querySelectorAll('.sr-faq details a[href*="-'+lang+'.html"]').length,3);
+        assert.ok(doc.querySelector('.sr-rosaries img').src.includes('/'+lang+'-'));
+        assert.equal(!!meta.author,official);
+        if(official) {
+          assert.ok(doc.querySelector('#project-author').textContent.includes(meta.author.name));
+          assert.equal(meta.author.url,root+'about-'+lang+'.html');
+        }
         const handed = doc.querySelector('.sr-companion + .sr-handed');
         assert.match(handed.querySelector('[data-hardware=handedIntro]').textContent,/180°/);
         const rotation = new URL(handed.querySelector('a').href);
@@ -847,6 +857,7 @@ test('search pages are localized before JavaScript, point back to each other and
         const policy=doc.querySelector('#privacy-content').textContent;
         for(const term of ['Lech Kolonko','Gmail','GitHub Issues','TDDDG','raw.githubusercontent.com']) assert.ok(policy.includes(term));
       }
+      if(prefix==='about-') assert.ok(doc.title.includes(meta.author.name));
       assert.equal(meta.inLanguage,lang);
       assert.equal(doc.documentElement.lang,lang);
       assert.equal(doc.querySelector('#lang').value,lang);

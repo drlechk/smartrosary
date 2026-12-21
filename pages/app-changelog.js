@@ -1,14 +1,80 @@
-window.SmartRosaryAppVersion = "v1.0.49";
-window.SmartRosaryAppBuild = "50";
+window.SmartRosaryAppVersion = "v1.0.50";
+window.SmartRosaryAppBuild = "51";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.49.apk",
-  "size": "68.0 MiB",
-  "buildDate": "2026-12-20",
-  "sha256": "81bdc472a037d5cbe3ff3d2bc4e36e33ef3eb74b0302a41724dd8dc0c1ade19e"
+  "versioned": "downloads/smartrosary-companion-v1.0.50.apk",
+  "size": "68.1 MiB",
+  "buildDate": "2026-12-21",
+  "sha256": "8704b3d579b6e3eef2c3273c73119fce6223f3e8a95641f7e84b730fae45e110"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.50",
+  "date": "2026-12-21",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Browse internal storage and the SD card. Track transfers at the top of the screen.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Sieh dir Dateien im internen Speicher und auf der SD-Karte an. Oben siehst du den Fortschritt der Übertragung."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Przeglądaj pliki w pamięci wewnętrznej i na karcie SD. Postęp przesyłania zobaczysz u góry ekranu."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Parcourez la mémoire interne et la carte SD. Suivez les transferts en haut de l’écran."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Explora la memoria interna y la tarjeta SD. Sigue las transferencias en la parte superior de la pantalla."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Explore a memória interna e o cartão SD. Acompanhe as transferências na parte superior do ecrã."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Sfoglia la memoria interna e la scheda SD. Segui i trasferimenti nella parte superiore dello schermo."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Add a missed prayer or all five mysteries at once in the history editor.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Trage ein Gebet oder alle fünf Gesätze auf einmal im Verlauf nach."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Dodaj do historii pominiętą modlitwę lub wszystkie pięć tajemnic naraz."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Ajoutez une prière oubliée ou les cinq mystères à la fois dans l’historique."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Añade al historial una oración olvidada o los cinco misterios a la vez."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Adicione ao histórico uma oração em falta ou os cinco mistérios de uma só vez."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Aggiungi alla cronologia una preghiera mancante o i cinque misteri insieme."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.49",
   "date": "2026-12-20",

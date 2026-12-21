@@ -24,3 +24,6 @@ button[data-show-email] {
 }
 .sr-story .sr-language-request .sr-language-issue {display:inline;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.16em}
 .sr-story .sr-language-request .sr-language-issue::after {content:none}
+
+/* The area beyond the lower right corner of the glass is clear at every size. */
+.sr-waveshare > .sr-ai {position:absolute; z-index:1; right:-4%; bottom:0}

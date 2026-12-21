@@ -4,6 +4,11 @@ function localizeLinks() {
   const lang = root.lang.split('-')[0];
   if (!lang || !/^(de|en|pl|es|fr|pt|it|la)$/.test(lang)) return;
   for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[href]:not([download])')) {
+    if (anchor.hreflang) {
+      if (anchor.hreflang === lang) anchor.setAttribute('aria-current','page');
+      else anchor.removeAttribute('aria-current');
+      continue;
+    }
     if (anchor.getAttribute('href')?.startsWith('#')) continue;
     const url = new URL(anchor.href, location.href);
     const published = url.hostname === 'drlechk.github.io' &&
@@ -11,7 +16,10 @@ function localizeLinks() {
     const local = root.dataset.site === 'landing-page' && url.origin === location.origin;
     if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
     const page = url.pathname.match(/^\/smartrosary\/(?:(app|privacy|about)(?:-[a-z]{2})?\.html|[a-z]{2}\.html)?$/);
-    if (published && page && root.dataset.locale) {
+    if (published && /\/smartrosary-howto\/howto\/(?:guide|companion|dashboard)-[a-z]{2}\.html$/.test(url.pathname)) {
+      url.pathname = url.pathname.replace(/-[a-z]{2}\.html$/, '-'+lang+'.html');
+      url.searchParams.delete('lang');
+    } else if (published && page && root.dataset.locale) {
       url.pathname = '/smartrosary/' + (page[1] ? page[1]+'-' : '') + lang + '.html';
       url.searchParams.delete('lang');
     } else {

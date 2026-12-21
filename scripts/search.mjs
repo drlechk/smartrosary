@@ -13,6 +13,8 @@ const storyRoot = process.argv[2] === '--story' && process.argv[3];
 if (storyRoot && process.env.GITHUB_REPOSITORY && process.env.GITHUB_REPOSITORY !== 'drlechk/smartrosary') {
   throw Error('Personal stories are excluded from fork builds.');
 }
+// The author comes from the same public biography that the official build includes.
+const authorName = storyRoot && JSON.parse(read(storyRoot+'/pl.json')).name.match(/<strong>([^<]+)<\/strong>/)[1];
 const check = process.argv.includes('--check');
 function save(file, content) {
   if (storyRoot) writeFileSync('dist/'+file,content);
@@ -48,7 +50,7 @@ async function translated(html,page,lang) {
     target.documentElement.dataset.locale = lang;
     target.querySelector('#lang option[value="'+lang+'"]').setAttribute('selected','');
     for (const selector of ['[data-i18n]','[data-product]','[data-history]','[data-welcome]','[data-hardware]',
-      '#dashboard-heading','#dashboard-copy','#dashboard-action','.sr-tour-caption',
+      '#rosary-heading','#rosary-copy','#rosary-action','#dashboard-heading','#dashboard-copy','#dashboard-action','.sr-tour-caption',
       '#language-label','#app-heading','#app-description','#wallpaper-heading','.sr-wallpapers > div > p',
       '.sr-wallpapers > div > a','.sr-wallpapers > div > small','[data-style]','#browse-wallpapers span',
       '#share-title','[data-share-label]','.sr-wordmark span','#privacy-content']) {
@@ -63,7 +65,7 @@ async function translated(html,page,lang) {
       const source = doc.querySelector('[data-hero="'+button.dataset.hero+'"]');
       if (source?.title) button.setAttribute('aria-label',source.title);
     }
-    for (const selector of ['.sr-hand img','.sr-handed img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img','.sr-dashboards img']) {
+    for (const selector of ['.sr-hand img','.sr-handed img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img','.sr-dashboards img','.sr-rosaries img']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => {
         el.alt = sources[i].alt;
@@ -71,7 +73,14 @@ async function translated(html,page,lang) {
       });
     }
     for (const a of target.querySelectorAll('a[href]')) {
+      if (a.hreflang) continue;
       const path = a.getAttribute('href').split('?')[0];
+      if (a.closest('.sr-faq') || a.id==='rosary-action') {
+        const url = new URL(a.href);
+        url.pathname=url.pathname.replace(/(guide|companion|dashboard)\.html$/, '$1-'+lang+'.html');
+        url.searchParams.delete('lang');
+        a.href=url.href;
+      }
       if (path === base || path === './') a.href = localized('index',lang);
       if (path === 'about.html') a.href = localized('about',lang);
       if (path === 'app.html') a.href = localized('app',lang);
@@ -96,6 +105,9 @@ function search(html, page, locale, {title,description,alt}) {
   const data = {
     '@context':'https://schema.org','@type':'WebPage',url,name:title,description,
     inLanguage:locale || languages,
+    ...(storyRoot && ['index','about'].includes(page) && {author:{
+      '@type':'Person', '@id':base+'about.html#author', name:authorName, url:pageUrl('about',locale)
+    }}),
     isPartOf:{'@type':'WebSite','@id':base+'#website',url:base,name:'Smart Rosary',alternateName:'SmartRosary'},
     ...(image && {primaryImageOfPage:{'@type':'ImageObject',...image,caption:alt},image:image.url})
   };
@@ -121,6 +133,7 @@ function withStoryLinks(html) {
   const title = JSON.parse(read(storyRoot+'/pl.json')).about;
   const link = '<a href="about.html" data-i18n="about">'+escape(title)+'</a>';
   const philosophy = `<div class="sr-philosophy">
+          <strong id="project-author">${escape(authorName)} · Smart Rosary</strong>
           <p data-i18n="philosophy">Chcę, by w codziennym życiu łatwiej było znaleźć chwilę na różaniec. Dlatego udostępniam Smart Rosary bezpłatnie.</p>
           <a data-i18n="philosophyLink" href="about.html">Więcej o nas i naszej filozofii</a>
         </div>`;
@@ -130,8 +143,12 @@ function withStoryLinks(html) {
 
 // The personal page and its footer links stay out of fork builds.
 function storyFooter(html,page,lang) {
-  if (!storyRoot) return html;
   const code=lang || 'pl';
+  const names = {pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português'};
+  const links = languages.map(key=>'<a lang="'+key+'" hreflang="'+key+'" href="'+localized(page,key)+'"'+
+    (key===code?' aria-current="page"':'')+'>'+names[key]+'</a>').join('');
+  if (page==='index' && lang) html=html.replace('</footer>','<div class="sr-foot-languages">'+links+'</div></footer>');
+  if (!storyRoot) return html;
   const label=JSON.parse(read(storyRoot+'/'+code+'.json')).about;
   const home=page==='index'?'':'<a data-story-home href="'+code+'.html">Smart Rosary</a>';
   return html.replace('</footer>',home+'<a data-story-about href="about-'+code+'.html">'+escape(label)+'</a></footer>');
@@ -178,7 +195,7 @@ function about(locale) {
     if (text == null) throw Error('Missing about translation '+key+' in '+lang);
     return text;
   });
-  const title = copy.about+' · Smart Rosary';
+  const title = authorName+' · Smart Rosary · '+copy.about;
   const description = copy.name.replace(/<[^>]*>/g,'');
   return search(html,'about',locale,{title,description,alt:copy.desk});
 }
