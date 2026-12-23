@@ -1,3 +1,4 @@
+import { caseMotion } from './case-motion';
 import type { Locale } from './theme';
 
 const copy = {
@@ -394,14 +395,18 @@ export function hardware(locale: Locale) {
   const caseImage = document.querySelector<HTMLImageElement>('#travel-case img');
   const toggle = document.querySelector<HTMLButtonElement>('#travel-case button');
   if (caseImage && toggle) {
+    const moveCase = caseMotion(caseImage, 'design/travel-case.png', 'design/travel-case-open.png');
     const show = (open: boolean) => {
-      caseImage.src = open ? 'design/travel-case-open.png' : 'design/travel-case.png';
       caseImage.alt = open ? labels.caseOpenAlt : labels.caseAlt;
       toggle.textContent = open ? labels.caseClose : labels.caseOpen;
       toggle.dataset.open = String(open);
     };
     show(toggle.dataset.open === 'true');
-    toggle.onclick = () => show(toggle.dataset.open !== 'true');
+    toggle.onclick = () => {
+      const open = toggle.dataset.open !== 'true';
+      show(open);
+      void moveCase(open);
+    };
     toggle.hidden = false;
   }
   document.title = labels.pageTitle;

@@ -16,6 +16,7 @@ test('case preview links directly to the matching guide', () => {
   }
   assert.ok(existsSync('dist/design/travel-case.png'));
   assert.ok(existsSync('dist/design/travel-case-open.png'));
+  assert.ok(existsSync('dist/design/case-motion.webp'));
 });
 
 function pageLanguages(html) {
@@ -278,14 +279,14 @@ test('the hands-free section previews both voices and links to the audio-capable
 });
 
 test('each website language supplies localized highlights, motto, mission and captions', async () => {
-  const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
+  const bundle = await build({entryPoints:['src/hardware.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
   const languageTitles = {
     de:'Mehrsprachig', en:'Multilingual', pl:'Wiele języków',
     es:'Multilingüe', fr:'Multilingue', pt:'Multilingue'
   };
   const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','handsFree','voiceChoice','autoplay','voiceSample','femaleVoice','maleVoice','sampleError','motto','mission','credit','road','mount','peace','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
-  const images = {'#travel-case button':{dataset:{}}, '#travel-case img':{}, '.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
+  const images = {'#travel-case button':{dataset:{}}, '#travel-case img':{getAttribute:()=>null}, '.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
   runInNewContext(bundle.outputFiles[0].text,context);
   const seen = new Set();
@@ -1110,7 +1111,7 @@ test('device, app and dashboard tours keep localized captions, working controls 
 
 test('local case preview opens and closes independently of the assembly link', async () => {
   const {JSDOM}=await import('jsdom');
-  const bundle=await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
+  const bundle=await build({entryPoints:['src/hardware.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
   const labels={de:['Öffnen','Schließen'],en:['Open','Close'],pl:['Otwórz','Zamknij'],
     fr:['Ouvrir','Fermer'],es:['Abrir','Cerrar'],pt:['Abrir','Fechar']};
   for(const [lang,pair] of Object.entries(labels)){
@@ -1137,7 +1138,7 @@ test('local case preview opens and closes independently of the assembly link', a
 
 test('FAQ uses the page language and the same purchase dialog as the hardware section', async () => {
   const {JSDOM} = await import('jsdom');
-  const bundle = await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
+  const bundle = await build({entryPoints:['src/hardware.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
   const titles = {de:'Fragen zu Smart Rosary',en:'Questions about Smart Rosary',pl:'Pytania o Smart Rosary',
     fr:'Questions sur Smart Rosary',es:'Preguntas sobre Smart Rosary',pt:'Perguntas sobre o Smart Rosary'};
   for (const [lang, heading] of Object.entries(titles)) {

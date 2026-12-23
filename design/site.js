@@ -3369,6 +3369,84 @@
     };
   }
 
+  // src/case-motion.ts
+  function caseMotion(image, closed, opened) {
+    const last = 35;
+    let frame = image.getAttribute("src") === opened ? last : 0;
+    let request = 0;
+    let sheet;
+    let layer;
+    return async (open) => {
+      const target = open ? last : 0;
+      const id = ++request;
+      const finish = () => {
+        if (id !== request) return;
+        layer?.remove();
+        layer = void 0;
+        image.style.removeProperty("opacity");
+        frame = target;
+      };
+      const destination = open ? opened : closed;
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+      if (!reduced || reduced.matches || !image.decode || frame === target) {
+        image.src = destination;
+        finish();
+        return;
+      }
+      if (!sheet) {
+        sheet = new Image();
+        sheet.src = "design/case-motion.webp";
+      }
+      const poses = sheet;
+      const timeout = window.setTimeout(() => {
+        if (id !== request) return;
+        image.src = destination;
+        finish();
+        ++request;
+      }, 1200);
+      try {
+        await poses.decode();
+        clearTimeout(timeout);
+        if (id !== request) return;
+        if (poses.naturalWidth !== 4032 || poses.naturalHeight !== 3024) throw Error("Invalid pose sheet");
+        const canvas = layer ?? document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw Error("Canvas unavailable");
+        if (!layer) {
+          layer = canvas;
+          canvas.width = 672;
+          canvas.height = 504;
+          canvas.setAttribute("aria-hidden", "true");
+          image.after(canvas);
+        }
+        const start = frame;
+        const direction = Math.sign(target - start);
+        const time = performance.now();
+        const draw2 = (now) => {
+          if (id !== request) return;
+          const steps = Math.round(Math.max(0, now - time) / 32);
+          frame = start + direction * Math.min(steps, Math.abs(target - start));
+          ctx.clearRect(0, 0, 672, 504);
+          ctx.drawImage(poses, frame % 6 * 672, Math.floor(frame / 6) * 504, 672, 504, 0, 0, 672, 504);
+          if (frame === target || reduced.matches) {
+            image.decode().then(finish, finish);
+          } else {
+            requestAnimationFrame(draw2);
+          }
+        };
+        image.style.opacity = "0";
+        image.src = destination;
+        draw2(time);
+      } catch {
+        clearTimeout(timeout);
+        if (id !== request) return;
+        sheet = void 0;
+        image.src = destination;
+        finish();
+      }
+    };
+  }
+
   // src/hardware.ts
   var copy3 = {
     de: {
@@ -3781,14 +3859,18 @@
     const caseImage = document.querySelector("#travel-case img");
     const toggle = document.querySelector("#travel-case button");
     if (caseImage && toggle) {
+      const moveCase = caseMotion(caseImage, "design/travel-case.png", "design/travel-case-open.png");
       const show = (open) => {
-        caseImage.src = open ? "design/travel-case-open.png" : "design/travel-case.png";
         caseImage.alt = open ? labels3.caseOpenAlt : labels3.caseAlt;
         toggle.textContent = open ? labels3.caseClose : labels3.caseOpen;
         toggle.dataset.open = String(open);
       };
       show(toggle.dataset.open === "true");
-      toggle.onclick = () => show(toggle.dataset.open !== "true");
+      toggle.onclick = () => {
+        const open = toggle.dataset.open !== "true";
+        show(open);
+        void moveCase(open);
+      };
       toggle.hidden = false;
     }
     document.title = labels3.pageTitle;
