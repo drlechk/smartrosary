@@ -11,6 +11,8 @@ test('case preview links directly to the matching guide', () => {
     const page = readFileSync('dist/'+code+'.html','utf8');
     assert.ok(page.includes('https://drlechk.github.io/smartrosary-case/'+lang+'.html'));
     assert.ok(page.includes('design/travel-case.png'));
+    assert.match(page, /id="dashboard-tour"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="travel-case"/);
+    assert.equal(page.split('id="travel-case"').length, 2);
   }
   assert.ok(existsSync('dist/design/travel-case.png'));
 });
@@ -386,8 +388,8 @@ test('new visitors can see the rosary and find the required hardware before the 
   assert.match(page, /<a href="#hardware-title" data-hardware="requirements">[^<]+<\/a>/);
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
-    'hand-title', 'hardware-title', 'purchase-title', 'case-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'case-title', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -857,7 +859,7 @@ test('search pages are localized before JavaScript, point back to each other and
           assert.ok(doc.querySelector('#project-author').textContent.includes(meta.author.name));
           assert.equal(meta.author.url,root+'about-'+lang+'.html');
         }
-        const handed = doc.querySelector('.sr-companion + .sr-handed');
+        const handed = doc.querySelector('.sr-dashboard + #travel-case + .sr-handed');
         assert.match(handed.querySelector('[data-hardware=handedIntro]').textContent,/180°/);
         const rotation = new URL(handed.querySelector('a').href);
         assert.equal(rotation.hash, '#rotation');
@@ -1131,6 +1133,29 @@ test('FAQ uses the page language and the same purchase dialog as the hardware se
       assert.equal(opened,2);
     } finally { w.close(); }
   }
+});
+
+test('mystery ring keeps the active marker clear of the inner portrait', async () => {
+  const {JSDOM} = await import('jsdom');
+  const css = readFileSync('dist/design/landing.css','utf8');
+  const {window} = new JSDOM(`<style>${css}</style>
+    <div class="sr-slide" data-category="mysteries"><div class="sr-product sr-shrine">
+      <svg class="halo"><circle class="sr-marker" r="30"/></svg>
+    </div></div>`);
+  try {
+    const frame = window.document.querySelector('.sr-shrine');
+    const inset = parseFloat(window.getComputedStyle(frame).padding);
+    const scale = parseFloat(window.getComputedStyle(frame.querySelector('.halo')).width) / 100;
+    const stroke = parseFloat(window.getComputedStyle(frame.querySelector('.sr-marker')).strokeWidth);
+    // The marker is centred at radius 234 in a 520-unit SVG. The gold rim adds 3px.
+    for (const width of [157, 194, 222, 314]) {
+      const innerEdge = (234 - 30 - stroke / 2) * scale * width / 520;
+      const gap = innerEdge - (width / 2 - inset + 3);
+      assert.ok(gap >= 7 && gap <= 10, 'portrait gap at ' + width + 'px: ' + gap);
+    }
+    frame.parentElement.dataset.category = 'mary';
+    assert.equal(parseFloat(window.getComputedStyle(frame).padding) || 0, 0);
+  } finally { window.close(); }
 });
 
 test('mystery ring leaves a gap at all eight arc ends', async () => {

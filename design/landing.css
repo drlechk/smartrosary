@@ -282,7 +282,8 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 
 #travel-case {display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,68px);align-items:center}
 #travel-case p {line-height:1.65;color:var(--sr-muted);max-width:62ch}
-#travel-case img {width:100%;height:auto;max-width:430px;justify-self:center;filter:drop-shadow(0 10px 12px #112f5220)}
+#travel-case img {width:100%;height:auto;max-width:430px;justify-self:center;box-sizing:border-box;padding:12px;border-radius:18px;background:#edf0f3}
+html[data-sr-theme="dark"] #travel-case img {background:#2d4157}
 @media(max-width:720px){#travel-case {grid-template-columns:1fr}#travel-case img{max-width:330px;grid-row:1}}
 .sr-hardware {display:grid; grid-template-columns:minmax(240px, .75fr) 1.4fr; align-items:center; gap:clamp(24px,6vw,78px)}
 .sr-hardware figure {margin:0; text-align:center}
@@ -587,6 +588,8 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 .sr-shrine .sr-active {color:#ffe09a}
 .sr-shrine .sr-active :is(.sr-marker,.sr-engraving) {opacity:1}
 .sr-shrine .sr-active > g {transform:scale(1.02);stroke-width:2.4}
+/* Inset the painting only. The absolute halo keeps its full diameter. */
+.sr-slide[data-category="mysteries"] .sr-shrine {padding:9px}
 .sr-slide[data-category="mysteries"] .sr-place {letter-spacing:.1em}
 @media(prefers-reduced-motion:no-preference) {
   .sr-shrine [data-set] > g {transition:transform .32s ease}
