@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.51";
-window.SmartRosaryAppBuild = "52";
+window.SmartRosaryAppVersion = "v1.0.52";
+window.SmartRosaryAppBuild = "53";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.51.apk",
-  "size": "68.2 MiB",
-  "buildDate": "2026-12-21",
-  "sha256": "0ae20c79083f9404c34a50949423a3782e8280acb326d384752f15ec59351491"
+  "versioned": "downloads/smartrosary-companion-v1.0.52.apk",
+  "size": "68.3 MiB",
+  "buildDate": "2026-12-23",
+  "sha256": "a22c10cbf7e067df173919be9d9031ccd07445be9b2f37c437a23275a4009853"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.52",
+  "date": "2026-12-23",
+  "changes": [
+    {
+      "type": "New",
+      "text": "With firmware 2.09, choose a wallpaper for each intention in the schedule or under Prayer wallpapers. Tap a thumbnail to save it immediately.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Mit Firmware 2.09 kannst du für jedes Anliegen ein Hintergrundbild im Zeitplan oder unter „Gebetshintergründe“ wählen. Tippe auf ein Vorschaubild, um die Auswahl sofort zu speichern."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Z oprogramowaniem 2.09 możesz wybrać tło dla każdej intencji w harmonogramie lub w sekcji „Tapety modlitw”. Dotknij miniatury, aby od razu zapisać wybór."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Avec le micrologiciel 2.09, choisissez un fond d’écran pour chaque intention dans le calendrier ou dans « Fonds de prière ». Touchez une miniature pour enregistrer aussitôt votre choix."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Con el firmware 2.09, elige un fondo para cada intención en el calendario o en los fondos de oración. Toca una miniatura para guardar la selección al instante."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Com o firmware 2.09, escolhe um fundo para cada intenção no calendário ou nos fundos de oração. Toca numa miniatura para guardar a escolha de imediato."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Preview the image when you change the mystery. Automatic mode uses the picture for that mystery first, then the usual background. Compatible devices also let you choose pictures from a microSD card.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Wenn du das Geheimnis wechselst, siehst du eine Vorschau. Die Automatik verwendet zuerst das Bild des jeweiligen Geheimnisses und danach den gewohnten Hintergrund. Auf kompatiblen Geräten kannst du auch Bilder von der microSD-Karte wählen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Po zmianie tajemnicy zobaczysz podgląd. Tryb automatyczny wybiera najpierw obraz danej tajemnicy, a jeśli go brakuje, zwykłe tło. Na zgodnych urządzeniach możesz też wybierać obrazy z karty microSD."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Un aperçu apparaît quand vous changez de mystère. Le mode automatique utilise en priorité l’image du mystère, puis le fond habituel. Sur les appareils compatibles, vous pouvez aussi choisir des images sur la carte microSD."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Al cambiar de misterio verás una vista previa. El modo automático usa primero la imagen de ese misterio y, si falta, el fondo habitual. En dispositivos compatibles también puedes elegir imágenes de la tarjeta microSD."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Ao mudares de mistério, vês uma pré-visualização. O modo automático usa primeiro a imagem desse mistério e, se faltar, o fundo habitual. Nos dispositivos compatíveis também podes escolher imagens do cartão microSD."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.51",
   "date": "2026-12-21",
