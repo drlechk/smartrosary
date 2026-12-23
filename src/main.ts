@@ -191,36 +191,44 @@ addEventListener('DOMContentLoaded', () => translated(lang => {
 }));
 
 const guideCopy = {
-  it: ['Guida rapida','Due pagine per imparare i quattro gesti, iniziare una preghiera e trovare le voci principali del menu.','Apri PDF'],
-  la: ['Brevis institutio','In duabus paginis disce quattuor gestus, quomodo orationem incipias et ubi praecipua indicis invenias.','Aperi PDF'],
+  it: [
+    "Guida rapida da stampare",
+    "Quattro pagine A4 per Smart Rosary con schermo AMOLED da 1,8 pollici in verticale. Le immagini mostrano i gesti, la prima preghiera e come trovare intenzioni, cronologia e impostazioni.",
+    "Apri PDF"
+  ],
+  la: [
+    "Brevis institutio imprimenda",
+    "Quattuor paginae A4 pro Smart Rosary cum ecrano AMOLED 1,8″ erecto. Imagines gestus et initium orationis demonstrant. Disce ubi sint intentiones, historia et optiones.",
+    "Aperi PDF"
+  ],
   "de": [
-    "Schnellanleitung",
-    "Auf zwei Seiten lernst du die vier Wischgesten kennen, wählst dein erstes Gebet und findest die wichtigsten Menüpunkte.",
+    "Schnellanleitung zum Ausdrucken",
+    "Vier A4-Seiten für den Smart Rosary mit 1,8-Zoll-AMOLED im Hochformat. Die Bilder zeigen dir die Wischgesten, das erste Gebet und die Wege zu Anliegen, Verlauf und Einstellungen.",
     "PDF ansehen"
   ],
   "pl": [
-    "Skrócona instrukcja",
-    "Na dwóch stronach poznasz cztery gesty, wybierzesz pierwszą modlitwę i znajdziesz najważniejsze pozycje w menu.",
+    "Skrócona instrukcja do druku",
+    "Cztery strony A4 dla Smart Rosary z pionowym ekranem AMOLED 1,8 cala. Ilustracje pokazują gesty, rozpoczęcie modlitwy oraz drogę do intencji, historii i ustawień.",
     "Otwórz PDF"
   ],
   "en": [
-    "Quick start guide",
-    "Two pages show you the four swipes, how to start a prayer and where to find the most useful menu items.",
+    "Printable quick start guide",
+    "Four A4 pages for Smart Rosary on the 1.8-inch AMOLED in portrait mode. Follow the screens to learn the gestures, begin a prayer and find intentions, history and settings.",
     "View PDF"
   ],
   "fr": [
-    "Guide de démarrage",
-    "En deux pages, découvrez les quatre gestes, comment commencer une prière et où trouver les principales commandes du menu.",
+    "Guide de démarrage à imprimer",
+    "Quatre pages A4 pour Smart Rosary sur écran AMOLED de 1,8 pouce en mode portrait. Les images montrent les gestes, la première prière et l’accès aux intentions, à l’historique et aux réglages.",
     "Voir le PDF"
   ],
   "es": [
-    "Guía de inicio rápido",
-    "En dos páginas aprenderás los cuatro gestos, cómo empezar a rezar y dónde encontrar las opciones principales del menú.",
+    "Guía de inicio rápido para imprimir",
+    "Cuatro páginas A4 para Smart Rosary con pantalla AMOLED de 1,8 pulgadas en vertical. Las imágenes muestran los gestos, la primera oración y cómo acceder a las intenciones, el historial y los ajustes.",
     "Ver PDF"
   ],
   "pt": [
-    "Guia de início rápido",
-    "Em duas páginas, aprende os quatro gestos, como iniciar uma oração e onde encontrar as principais opções do menu.",
+    "Guia de início rápido para imprimir",
+    "Quatro páginas A4 para o Smart Rosary com ecrã AMOLED de 1,8 polegadas na vertical. As imagens mostram os gestos, a primeira oração e como aceder às intenções, ao histórico e às definições.",
     "Ver PDF"
   ]
 } as const;

@@ -372,7 +372,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'motto-title', 'share-title', 'contribute-title', 'quick-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -1149,6 +1149,11 @@ test('all eight guides download directly and each translated home has its own pr
   for (const lang of ['pl','de','en','es','fr','pt']) {
     const {window} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'));
     const area = window.document.querySelector('#quick-guide');
+    assert.ok(area.previousElementSibling.matches('.sr-faq'));
+    assert.ok(area.nextElementSibling.matches('.sr-motto'));
+    assert.equal(area.nextElementSibling.nextElementSibling.id,'share');
+    assert.match(area.querySelector('p').textContent,/AMOLED/);
+    if (lang==='de') assert.equal(area.querySelector('h2').textContent,'Schnellanleitung zum Ausdrucken');
     const links = [...area.querySelectorAll('[download]')];
     assert.deepEqual(links.map(a=>a.hreflang).sort(),['de','en','es','fr','it','la','pl','pt']);
     for (const link of links) {

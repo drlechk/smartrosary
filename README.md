@@ -137,7 +137,7 @@ The gallery in `#wallpapers` reads manifest.json and categories.json from the wa
 ## Printable quick start
 
 [Choose one of eight PDF editions](https://drlechk.github.io/smartrosary/#quick-guide).
-The landing page ships the finished two-page guides and PNG previews in
+The printable section follows the FAQ. It ships four-page A4 guides and PNG previews in
 `design/guides`. Normal builds require no PDF tools.
 
 To update the editions, keep the matching smartrosary-howto and
@@ -147,5 +147,8 @@ Run `node scripts/quick-guide/render.cjs` from this repository. The optional
 `CHROME` variable selects a Chromium executable. Check the rendered pages
 in the temporary folder printed by the script. Check both page margins,
 QR destinations, text and screenshots before running the usual compile,
-build and web tests. Each ten-line block in `scripts/quick-guide/texts.txt`
-covers one language. Button names come from the language fixtures.
+build and web tests. Each thirteen-line block in `scripts/quick-guide/texts.txt`
+covers one language. Button names come from the language fixtures. Each
+edition uses the home page's SVG ring and favicon, 20 portrait screens
+(368 × 448) from the 1.8″ V2 and a link to the same profile in the manual.
+Regenerate the guides after changing the emblem or any featured screen.
