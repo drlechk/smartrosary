@@ -4,7 +4,7 @@ Vom Gebetsbildschirm aus|Nach oben|Nach rechts|Nach links|Nach unten|Geheimnisse
 Ein Gebet beginnen|Gruppe wählen|Wische nach rechts. Tippe auf die Gruppe, die du beten möchtest.|Startpunkt wählen|Wähle „{start}“ oder tippe auf I bis V. Bestätige mit „{pray}“.|Perle für Perle|Drücke die Taste für jede weitere Perle einmal kurz. Der leuchtende Punkt zeigt deine Position.
 Weitere Gebete|Wische in der Gruppenübersicht nach oben, um eine Krone zu wählen. Bestätige mit „{pray}“. Bei Kronen entfällt die Auswahl I bis V.
 Das Menü im Überblick|Wische im Gebetsbildschirm nach oben. Tippe auf eine Kachel. Wische in längeren Listen nach oben, um weitere Einträge zu sehen.
-Regle die Helligkeit von Anzeige und Bild getrennt.|Stelle den Start und die automatische Abschaltung ein.|Stelle die Rollen ein. Tippe darunter auf die Formate für 12 oder 24 Stunden und die Reihenfolge von Tag und Monat.
+Regle die Helligkeit von Anzeige und Bild getrennt.|Stelle den Start und die automatische Abschaltung ein.|Stelle Datum und Uhrzeit mit den Rollen ein. Öffne für 12/24 h und die Datumsanzeige den eigenen Menüpunkt „{formats}“.
 Zurück zum Gebet|Zeigt der Pfeil nach links, wische nach rechts, um eine Ebene zurückzugehen. Wische im Menü auf der Kopfzeile nach oben, um wieder zum Rosenkranz zu gelangen.
 Wähle Tag, Woche, Monat oder Jahr. Wische im Diagramm nach links für frühere Zeiträume und nach rechts in Richtung heute. Ziehe die Kopfzeile nach unten, um zurückzukehren.
 Ausführliche Anleitung|Scanne den Code oder tippe hier.
@@ -17,7 +17,7 @@ From the prayer screen|Swipe up|Swipe right|Swipe left|Swipe down|Mysteries|Inte
 Start a prayer|Choose a group|Swipe right. Tap the group of mysteries you want to pray.|Choose where to start|Select “{start}” or tap I to V. Confirm with “{pray}”.|One bead at a time|Press the button briefly for each new bead. The glowing dot shows your position.
 More prayers|Swipe up in the group list to choose a chaplet. Confirm with “{pray}”. Chaplets skip the I to V selection.
 Find your way around|Swipe up from the prayer screen. Tap a tile. In a long list, swipe up to reveal more entries.
-Adjust the screen and background brightness separately.|Choose how the device starts and when it turns off automatically.|Set the rollers. Tap the labels below to choose 12 or 24 hours and the order of the day and month.
+Adjust the screen and background brightness separately.|Choose how the device starts and when it turns off automatically.|Use the rollers to set the date and time. Open “{formats}” separately to choose 12/24 h and the date order.
 Back to prayer|When the arrow points left, swipe right to go back one level. In the menu, swipe up on the header to return to the rosary.
 Choose day, week, month or year. Swipe left across the chart to see earlier periods and right to move towards today. Drag the header down to go back.
 Full user guide|Scan the code or tap here.
@@ -30,7 +30,7 @@ Na ekranie modlitwy|W górę|W prawo|W lewo|W dół|Tajemnice|Intencje|Kolejny o
 Jak zacząć modlitwę|Wybierz część|Przesuń palcem w prawo. Dotknij wybranej części różańca.|Wybierz początek|Wybierz „{start}” lub dotknij numeru od I do V. Potwierdź przyciskiem „{pray}”.|Paciorek po paciorku|Naciskaj krótko przycisk, aby przejść do następnego paciorka. Świecący punkt wskazuje twoje miejsce.
 Inne modlitwy|Przesuń listę części w górę, aby wybrać koronkę. Potwierdź przyciskiem „{pray}”. Przy koronkach pomija się wybór od I do V.
 Gdzie szukać w menu|Na ekranie modlitwy przesuń palcem w górę. Dotknij kafelka. Aby zobaczyć więcej pozycji, przesuń listę w górę.
-Ustaw osobno jasność ekranu i tła.|Wybierz sposób uruchamiania i czas automatycznego wyłączenia.|Ustaw datę i godzinę rolkami. Dotknij podpisów poniżej, aby wybrać zegar 12- lub 24-godzinny i kolejność dnia i miesiąca.
+Ustaw osobno jasność ekranu i tła.|Wybierz sposób uruchamiania i czas automatycznego wyłączenia.|Ustaw datę i godzinę rolkami. W osobnej pozycji „{formats}” wybierz zegar 12/24 h i kolejność dnia i miesiąca.
 Powrót do modlitwy|Gdy strzałka wskazuje w lewo, przesuń palcem w prawo, aby cofnąć się o jeden poziom. W menu przesuń palcem w górę po nagłówku, aby wrócić do różańca.
 Wybierz dzień, tydzień, miesiąc lub rok. Przesuń wykres w lewo, by zobaczyć wcześniejsze okresy, lub w prawo, by wrócić do dziś. Pociągnij nagłówek w dół, aby wrócić do listy.
 Pełna instrukcja|Zeskanuj kod lub dotknij tutaj.
@@ -43,7 +43,7 @@ Sur l’écran de prière|Vers le haut|Vers la droite|Vers la gauche|Vers le bas
 Commencer à prier|Choisir un groupe|Balayez vers la droite. Touchez le groupe de mystères que vous voulez prier.|Choisir le début|Sélectionnez « {start} » ou un chiffre de I à V. Validez avec « {pray} ».|Grain après grain|Appuyez brièvement pour avancer d’un grain. Le point lumineux indique où vous en êtes.
 Autres prières|Balayez la liste des groupes vers le haut et choisissez un chapelet. Validez avec « {pray} ». Le choix de I à V est alors omis.
 Se repérer dans le menu|Balayez l’écran de prière vers le haut. Touchez une tuile. Balayez les longues listes vers le haut pour voir la suite.
-Réglez séparément la luminosité de l’écran et du fond.|Choisissez le mode de démarrage et le délai d’arrêt automatique.|Réglez les rouleaux. Touchez les libellés dessous pour choisir le format 12 ou 24 h et l’ordre du jour et du mois.
+Réglez séparément la luminosité de l’écran et du fond.|Choisissez le mode de démarrage et le délai d’arrêt automatique.|Réglez la date et l’heure avec les rouleaux. Ouvrez « {formats} » pour choisir 12/24 h et l’ordre du jour et du mois.
 Retour à la prière|Si la flèche pointe vers la gauche, balayez vers la droite pour revenir au niveau précédent. Dans le menu, balayez le titre vers le haut pour revenir au chapelet.
 Choisissez le jour, la semaine, le mois ou l’année. Balayez le graphique vers la gauche pour remonter le temps et vers la droite pour revenir vers aujourd’hui. Tirez l’en-tête vers le bas pour revenir à la liste.
 Guide complet|Scannez le code ou touchez ici.
@@ -56,7 +56,7 @@ Desde la pantalla de oración|Hacia arriba|A la derecha|A la izquierda|Hacia aba
 Empezar a rezar|Elige un grupo|Desliza el dedo a la derecha. Toca el grupo de misterios que quieras rezar.|Elige el inicio|Selecciona «{start}» o un número del I al V. Confirma con «{pray}».|Cuenta a cuenta|Pulsa brevemente el botón para avanzar una cuenta. El punto luminoso indica dónde vas.
 Otras oraciones|Desliza la lista de grupos hacia arriba y elige una coronilla. Confirma con «{pray}». Las coronillas omiten la selección del I al V.
 Cómo moverte por el menú|Desliza hacia arriba en la pantalla de oración. Toca una opción. Desliza hacia arriba en las listas largas para ver más opciones.
-Ajusta por separado el brillo de la pantalla y del fondo.|Elige cómo iniciar el rosario y cuándo se apaga automáticamente.|Ajusta los selectores. Toca los rótulos de abajo para elegir 12 o 24 horas y el orden del día y del mes.
+Ajusta por separado el brillo de la pantalla y del fondo.|Elige cómo iniciar el rosario y cuándo se apaga automáticamente.|Ajusta la fecha y la hora con los selectores. Abre «{formats}» para elegir 12/24 h y el orden del día y del mes.
 Volver a la oración|Si la flecha apunta a la izquierda, desliza hacia la derecha para volver al nivel anterior. En el menú, desliza hacia arriba sobre el título para volver al rosario.
 Elige día, semana, mes o año. Desliza el gráfico a la izquierda para ver períodos anteriores y a la derecha para volver hacia hoy. Arrastra la cabecera hacia abajo para volver a la lista.
 Guía completa|Escanea el código o toca aquí.
@@ -69,7 +69,7 @@ No ecrã de oração|Para cima|Para a direita|Para a esquerda|Para baixo|Mistér
 Começar a rezar|Escolhe um grupo|Desliza para a direita. Toca no grupo de mistérios que queres rezar.|Escolhe onde começar|Seleciona «{start}» ou um número de I a V. Confirma com «{pray}».|Conta a conta|Prime brevemente o botão para avançar uma conta. O ponto luminoso indica a tua posição.
 Outras orações|Desliza a lista de grupos para cima e escolhe uma coroa. Confirma com «{pray}». Nas coroas não é preciso escolher de I a V.
 Como navegar no menu|Desliza para cima no ecrã de oração. Toca numa opção. Desliza as listas longas para cima para veres as restantes opções.
-Ajusta separadamente o brilho do ecrã e do fundo.|Escolhe como iniciar o rosário e quando se desliga automaticamente.|Ajusta os seletores. Toca nas legendas por baixo para escolher 12 ou 24 horas e a ordem do dia e do mês.
+Ajusta separadamente o brilho do ecrã e do fundo.|Escolhe como iniciar o rosário e quando se desliga automaticamente.|Acerta a data e a hora nos seletores. Abre «{formats}» para escolher 12/24 h e a ordem do dia e do mês.
 Voltar à oração|Se a seta apontar para a esquerda, desliza para a direita para voltar ao nível anterior. No menu, desliza para cima sobre o título para voltar ao rosário.
 Escolhe dia, semana, mês ou ano. Desliza o gráfico para a esquerda para ver períodos anteriores e para a direita para regressar ao presente. Puxa o cabeçalho para baixo para voltar à lista.
 Guia completo|Lê o código ou toca aqui.
@@ -82,7 +82,7 @@ Dalla schermata di preghiera|Verso l’alto|A destra|A sinistra|Verso il basso|M
 Iniziare a pregare|Scegli un gruppo|Scorri verso destra. Tocca il gruppo di misteri che vuoi pregare.|Scegli da dove iniziare|Seleziona «{start}» oppure un numero da I a V. Conferma con «{pray}».|Grano dopo grano|Premi brevemente il pulsante per avanzare di un grano. Il punto luminoso indica dove sei.
 Altre preghiere|Scorri l’elenco dei gruppi verso l’alto e scegli una coroncina. Conferma con «{pray}». Per le coroncine si salta la scelta da I a V.
 Orientarsi nel menu|Scorri verso l’alto dalla schermata di preghiera. Tocca un riquadro. Scorri gli elenchi verso l’alto per vedere altre voci.
-Regola separatamente la luminosità dello schermo e dello sfondo.|Scegli l’avvio e lo spegnimento automatico.|Regola i selettori. Tocca le etichette sotto per scegliere 12 o 24 ore e l’ordine di giorno e mese.
+Regola separatamente la luminosità dello schermo e dello sfondo.|Scegli l’avvio e lo spegnimento automatico.|Imposta data e ora con i selettori. Apri «{formats}» per scegliere 12/24 h e l’ordine di giorno e mese.
 Tornare alla preghiera|Se la freccia indica la sinistra, scorri verso destra per tornare al livello precedente. Nel menu, scorri verso l’alto sul titolo per tornare al rosario.
 Scegli giorno, settimana, mese o anno. Scorri il grafico a sinistra per i periodi passati e a destra per tornare verso oggi. Trascina l’intestazione verso il basso per tornare all’elenco.
 Guida completa|Scansiona il codice o tocca qui.
@@ -95,7 +95,7 @@ In imagine precationis|Sursum|Dextrorsum|Sinistrorsum|Deorsum|Mysteria|Intention
 Incipe orare|Elige mysteria|Trahe dextrorsum. Tange seriem mysteriorum quam meditari vis.|Elige initium|Elige «{start}» aut numerum ab I ad V. Confirma tangendo «{pray}».|De grano ad granum|Breviter preme bullam ut ad proximum granum procedas. Punctum lucidum locum tuum indicat.
 Aliae preces|Trahe seriem sursum et elige coronam. Confirma tangendo «{pray}». Pro coronis numerum ab I ad V eligere non oportet.
 Quomodo indice utaris|In imagine precationis trahe sursum. Tange quod vis. Si index longus est, trahe sursum ut cetera videas.
-Splendorem ecrani et imaginis separatim muta.|Elige quomodo instrumentum incipiat et quando sponte exstinguatur.|Rotulis diem et horam statue. Tange titulos infra ut eligas horas XII vel XXIV et ordinem diei mensisque.
+Splendorem ecrani et imaginis separatim muta.|Elige quomodo instrumentum incipiat et quando sponte exstinguatur.|Rotulis diem et horam dispone. Aperi «{formats}» ut 12/24 h et ordinem diei et mensis eligas.
 Ad preces redire|Si sagitta sinistrorsum spectat, trahe dextrorsum ut ad priorem gradum redeas. In indice titulum sursum trahe ut ad Rosarium redeas.
 Elige diem, hebdomadam, mensem vel annum. Trahe sinistrorsum ad tempora praeterita, dextrorsum ad hodiernum diem. Trahe titulum deorsum ut ad indicem redeas.
 Institutio plena|Lege codicem aut tange hic.

@@ -30,7 +30,7 @@ const lang=lines.shift();
 const entries=fs.readFileSync(path.join(project,'smartrosary-language/fixtures',lang+'.js'),'utf8');
 const words=Object.fromEntries(JSON.parse(entries.slice(entries.indexOf('{'),entries.lastIndexOf('}')+1)).state.entries.map(e=>[e.key,e.value.split('\n')]));
 const m=words.l102,s=words.l103;
-const [title,swipe,steps,tip,menu,config,back,chart,qr,settings,storage,pray]=lines.splice(0,12).map(l=>l.replaceAll('{start}',words.l099[0]).replaceAll('{pray}',words.l105[14]).replaceAll('{sound}',s[1]).replaceAll('{settings}',m[2])
+const [title,swipe,steps,tip,menu,config,back,chart,qr,settings,storage,pray]=lines.splice(0,12).map(l=>l.replaceAll('{start}',words.l099[0]).replaceAll('{pray}',words.l105[14]).replaceAll('{sound}',s[1]).replaceAll('{settings}',m[2]).replaceAll('{formats}',s[5])
  .replaceAll('{voice}',words.l105[4]).replaceAll('{play}',words.l105[5]).split('|'));
 const shot=name=>'<img alt="" class="shot" src="'+pathToFileURL(path.resolve(models,lang,'portrait',name+'.webp')).href+'">';
 const header='<header><div class="brand"><img alt="" src="'+brand+'">Smart Rosary</div><div class="page">AMOLED 1.8″ V2<b>'+flags[lang].toUpperCase()+'</b></div></header>';
@@ -52,8 +52,8 @@ heading(steps[0])+'<section class="steps">'+['mysteries','parts1','praying4'].ma
 '<section class="chart"><div>'+route(m[1],words.l104[0])+'<p>'+chart[0]+'</p><div class="periods">'+[45,46,47,48].map(n=>'<b>'+words['l0'+n][0]+'</b>').join('')+'</div></div>'+'<div class="examples">'+shot('menuStats')+shot('statsHistory')+'</div>'+'</section>'+
 '<a class="strip" href="'+url+'"><img alt="QR" src="data:image/png;base64,'+code+'"><div><h3>'+qr[0]+'</h3><p>'+qr[1]+'</p><small>drlechk.github.io/smartrosary-howto</small></div></a>'+footer(2)+'</article>'+
 '<article class="p2 settings">'+header+'<h1>'+m[2]+'</h1><p>'+settings[0]+'</p>'+
-pair(route(m[0],m[2]),settings[1],shot('menuSettings'),shot('menuSettingsEnd'))+
-'<section class="tiles">'+tile('menuDisplay',s[0])+tile('menuSound',s[1])+tile('menuPower',s[2])+tile('datetime',s[3])+'</section>'+
+pair(route(m[0],m[2]),settings[1],shot('menuSettings'),shot('menuSettingsMid'))+
+'<section class="tiles">'+tile('menuDisplay',s[0])+tile('menuSound',s[1])+tile('menuPower',s[2])+tile('clockFormat',s[5])+'</section>'+
 heading(settings[2])+pair(m[3]+' · '+m[4],storage[0],shot('wifiOff'),shot('sd'))+footer(3)+'</article>'+
 '<article class="p2 prayers">'+header+'<h1>'+pray[0]+'</h1>'+
 pair(swipe[6],pray[1],shot('intentionsList'),shot('intentions'))+
