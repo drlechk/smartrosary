@@ -1,14 +1,46 @@
-window.SmartRosaryAppVersion = "v1.0.53";
-window.SmartRosaryAppBuild = "54";
+window.SmartRosaryAppVersion = "v1.0.54";
+window.SmartRosaryAppBuild = "55";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.53.apk",
-  "size": "68.3 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.54.apk",
+  "size": "68.7 MiB",
   "buildDate": "2026-12-23",
-  "sha256": "e34180c893785d9d83c1c60e0c6ad4c21e9581d0473675374c345322aed16627"
+  "sha256": "117143fabb56499ac4c34fb1fe7c5c19bd9cf50fec9195a89b7ff8858c893789"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.54",
+  "date": "2026-12-23",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Download firmware, languages, voices or intentions before joining Rosary Wi-Fi. Keep Bluetooth enabled. On compatible S3 models the app preloads notification tones when you enable Wi-Fi. Choose up to three themes without changing the voice or SD card.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Lade Firmware, Sprachen, Stimmen oder Anliegen vor dem WLAN-Wechsel. Lass Bluetooth eingeschaltet. Auf kompatiblen S3-Geräten lädt die App beim Einschalten von WLAN die Hinweistöne. Wähle bis zu drei Klangthemen. Stimme und SD-Karte bleiben unverändert."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Pobierz oprogramowanie, języki, głosy lub intencje przed zmianą sieci Wi-Fi. Nie wyłączaj Bluetooth. Na zgodnych modelach S3 po włączeniu Wi-Fi aplikacja pobiera dźwięki powiadomień. Wybierz do trzech motywów bez zmiany głosu i zawartości karty SD."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Téléchargez le micrologiciel, les langues, les voix ou les intentions avant de changer de réseau Wi-Fi. Gardez le Bluetooth activé. Sur les S3 compatibles, les sons sont téléchargés dès l’activation du Wi-Fi. Choisissez jusqu’à trois thèmes sans modifier la voix ni la carte SD."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Descarga firmware, idiomas, voces o intenciones antes de cambiar de red Wi-Fi. Mantén Bluetooth activado. En los S3 compatibles, la aplicación descarga los tonos de aviso al activar el Wi-Fi. Elige hasta tres temas sin modificar la voz ni la tarjeta SD."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Transfira firmware, idiomas, vozes ou intenções antes de mudar de rede Wi-Fi. Mantenha o Bluetooth ligado. Nos S3 compatíveis, a aplicação transfere os tons de aviso quando ativa o Wi-Fi. Escolha até três temas sem alterar a voz nem o cartão SD."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.53",
   "date": "2026-12-23",
