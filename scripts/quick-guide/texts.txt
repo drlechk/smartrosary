@@ -8,7 +8,7 @@ Regle die Helligkeit von Anzeige und Bild getrennt.|Stelle den Start und die aut
 Zurück zum Gebet|Zeigt der Pfeil nach links, wische nach rechts, um eine Ebene zurückzugehen. Wische im Menü auf der Kopfzeile nach oben, um wieder zum Rosenkranz zu gelangen.
 Wähle Tag, Woche, Monat oder Jahr. Wische im Diagramm nach links für frühere Zeiträume und nach rechts in Richtung heute. Ziehe die Kopfzeile nach unten, um zurückzukehren.
 Ausführliche Anleitung|Scanne den Code oder tippe hier.
-Tippe im Menü oben rechts auf „{settings}“.|Wische in der Liste nach oben, um die unteren Einträge zu sehen. Tippe auf den gewünschten Eintrag.|Verbindung und Speicher
+Tippe im Menü oben rechts auf „{settings}“.|Unter „Anliegen“ blendest du abgelaufene Einträge aus. Ein Enddatum im Planer schaltet den Filter ein.|Verbindung und Speicher
 Schalte WLAN bei Bedarf ein. Folge den Angaben auf deinem Display. Unter „SD-Karte“ siehst du den freien Platz und kannst eine Sicherung anlegen.
 Beim Beten|Wische nach links und tippe auf ein gespeichertes Anliegen. Lies den Text und tippe auf „{pray}“. Mit einem Wisch nach rechts kommst du zurück zur Liste.|Wische nach rechts zu den Geheimnissen und in der Liste nach oben. Wähle eine der beiden Kronen und tippe auf „{pray}“. Die Perlen zeigen dir den Fortschritt.|Öffne auf Geräten mit Lautsprecher „{sound}“. Aktiviere unter „{voice}“ die Stimme und stelle die Lautstärke ein. Unter „{play}“ kannst du die Perlen automatisch weiterschalten lassen.
 en
@@ -21,7 +21,7 @@ Adjust the screen and background brightness separately.|Choose how the device st
 Back to prayer|When the arrow points left, swipe right to go back one level. In the menu, swipe up on the header to return to the rosary.
 Choose day, week, month or year. Swipe left across the chart to see earlier periods and right to move towards today. Drag the header down to go back.
 Full user guide|Scan the code or tap here.
-Tap “{settings}” at the top right of the menu.|Swipe up through the list to see the lower entries. Tap the one you want.|Connection and storage
+Tap “{settings}” at the top right of the menu.|Under Intentions, hide expired entries. Adding an end date in the scheduler turns on this filter.|Connection and storage
 Switch on Wi-Fi when needed and follow the instructions on your display. Open SD card to check free space or make a backup.
 While you pray|Swipe left and tap a saved intention. Read it and tap “{pray}”. Swipe right to return to the list.|Swipe right to Mysteries and scroll up through the list. Choose a chaplet and tap “{pray}”. The beads show your progress.|On models with a speaker, open “{sound}”. Enable “{voice}” and set the volume. Under “{play}” you can have the beads advance automatically.
 pl
@@ -34,7 +34,7 @@ Ustaw osobno jasność ekranu i tła.|Wybierz sposób uruchamiania i czas automa
 Powrót do modlitwy|Gdy strzałka wskazuje w lewo, przesuń palcem w prawo, aby cofnąć się o jeden poziom. W menu przesuń palcem w górę po nagłówku, aby wrócić do różańca.
 Wybierz dzień, tydzień, miesiąc lub rok. Przesuń wykres w lewo, by zobaczyć wcześniejsze okresy, lub w prawo, by wrócić do dziś. Pociągnij nagłówek w dół, aby wrócić do listy.
 Pełna instrukcja|Zeskanuj kod lub dotknij tutaj.
-W prawym górnym rogu menu wybierz „{settings}”.|Przesuń palcem w górę na liście, aby zobaczyć dalsze pozycje. Dotknij wybranej pozycji.|Łączność i pamięć
+W prawym górnym rogu menu wybierz „{settings}”.|W sekcji Intencje ukryjesz wygasłe wpisy. Dodanie daty końcowej w harmonogramie włącza ten filtr.|Łączność i pamięć
 W razie potrzeby włącz Wi-Fi i postępuj zgodnie ze wskazówkami na ekranie. W menu karty SD sprawdzisz wolne miejsce i utworzysz kopię zapasową.
 Podczas modlitwy|Przesuń palcem w lewo i dotknij zapisanej intencji. Przeczytaj ją i wybierz „{pray}”. Przesuń palcem w prawo, aby wrócić do listy.|Przesuń palcem w prawo do tajemnic, a potem w górę na liście. Wybierz koronkę i dotknij „{pray}”. Paciorki wskazują postęp.|Na urządzeniu z głośnikiem otwórz „{sound}”. Włącz głos w opcji „{voice}” i ustaw głośność. W sekcji „{play}” możesz włączyć automatyczne przesuwanie paciorków.
 fr
@@ -47,7 +47,7 @@ Réglez séparément la luminosité de l’écran et du fond.|Choisissez le mode
 Retour à la prière|Si la flèche pointe vers la gauche, balayez vers la droite pour revenir au niveau précédent. Dans le menu, balayez le titre vers le haut pour revenir au chapelet.
 Choisissez le jour, la semaine, le mois ou l’année. Balayez le graphique vers la gauche pour remonter le temps et vers la droite pour revenir vers aujourd’hui. Tirez l’en-tête vers le bas pour revenir à la liste.
 Guide complet|Scannez le code ou touchez ici.
-Touchez « {settings} » en haut à droite du menu.|Balayez la liste vers le haut pour voir la suite. Touchez l’option souhaitée.|Connexion et stockage
+Touchez « {settings} » en haut à droite du menu.|Sous Intentions, masquez les entrées expirées. Une date de fin dans le calendrier active le filtre.|Connexion et stockage
 Activez le Wi-Fi si nécessaire et suivez les indications à l’écran. Le menu de la carte SD permet de vérifier l’espace libre et de créer une sauvegarde.
 Pendant la prière|Balayez vers la gauche et touchez une intention enregistrée. Lisez-la et touchez « {pray} ». Balayez vers la droite pour revenir à la liste.|Balayez vers la droite pour voir les mystères, puis vers le haut dans la liste. Choisissez un chapelet et touchez « {pray} ». Les grains indiquent votre progression.|Sur les modèles avec haut-parleur, ouvrez « {sound} ». Activez la voix sous « {voice} » et réglez le volume. Sous « {play} », vous pouvez activer l’avancement automatique des grains.
 es
@@ -60,7 +60,7 @@ Ajusta por separado el brillo de la pantalla y del fondo.|Elige cómo iniciar el
 Volver a la oración|Si la flecha apunta a la izquierda, desliza hacia la derecha para volver al nivel anterior. En el menú, desliza hacia arriba sobre el título para volver al rosario.
 Elige día, semana, mes o año. Desliza el gráfico a la izquierda para ver períodos anteriores y a la derecha para volver hacia hoy. Arrastra la cabecera hacia abajo para volver a la lista.
 Guía completa|Escanea el código o toca aquí.
-Toca «{settings}» en la esquina superior derecha del menú.|Desliza la lista hacia arriba para ver más opciones. Toca la que necesites.|Conexión y almacenamiento
+Toca «{settings}» en la esquina superior derecha del menú.|En Intenciones, oculta las que hayan vencido. Al fijar una fecha de fin se activa el filtro.|Conexión y almacenamiento
 Activa el wifi cuando lo necesites y sigue las indicaciones de la pantalla. En el menú de la tarjeta SD puedes consultar el espacio libre y hacer una copia de seguridad.
 Durante la oración|Desliza hacia la izquierda y toca una intención guardada. Léela y toca «{pray}». Desliza hacia la derecha para volver a la lista.|Desliza hacia la derecha para ver los misterios y luego hacia arriba en la lista. Elige una coronilla y toca «{pray}». Las cuentas indican tu progreso.|En los modelos con altavoz, abre «{sound}». Activa la voz en «{voice}» y ajusta el volumen. En «{play}» puedes activar el avance automático de las cuentas.
 pt
@@ -73,7 +73,7 @@ Ajusta separadamente o brilho do ecrã e do fundo.|Escolhe como iniciar o rosár
 Voltar à oração|Se a seta apontar para a esquerda, desliza para a direita para voltar ao nível anterior. No menu, desliza para cima sobre o título para voltar ao rosário.
 Escolhe dia, semana, mês ou ano. Desliza o gráfico para a esquerda para ver períodos anteriores e para a direita para regressar ao presente. Puxa o cabeçalho para baixo para voltar à lista.
 Guia completo|Lê o código ou toca aqui.
-Toca em «{settings}» no canto superior direito do menu.|Desliza a lista para cima para veres as restantes opções. Toca na que pretendes.|Ligação e armazenamento
+Toca em «{settings}» no canto superior direito do menu.|Em Intenções, oculte as que já terminaram. Ao definir uma data de fim, ativa o filtro.|Ligação e armazenamento
 Ativa o Wi-Fi quando precisares e segue as indicações no ecrã. No menu do cartão SD podes consultar o espaço livre e fazer uma cópia de segurança.
 Durante a oração|Desliza para a esquerda e toca numa intenção guardada. Lê o texto e toca em «{pray}». Desliza para a direita para voltares à lista.|Desliza para a direita para veres os mistérios e depois para cima na lista. Escolhe uma coroa e toca em «{pray}». As contas mostram o teu progresso.|Nos modelos com altifalante, abre «{sound}». Ativa a voz em «{voice}» e ajusta o volume. Em «{play}» podes ativar o avanço automático das contas.
 it
@@ -86,7 +86,7 @@ Regola separatamente la luminosità dello schermo e dello sfondo.|Scegli l’avv
 Tornare alla preghiera|Se la freccia indica la sinistra, scorri verso destra per tornare al livello precedente. Nel menu, scorri verso l’alto sul titolo per tornare al rosario.
 Scegli giorno, settimana, mese o anno. Scorri il grafico a sinistra per i periodi passati e a destra per tornare verso oggi. Trascina l’intestazione verso il basso per tornare all’elenco.
 Guida completa|Scansiona il codice o tocca qui.
-Tocca «{settings}» in alto a destra nel menu.|Scorri l’elenco verso l’alto per vedere le altre voci. Tocca quella che ti interessa.|Connessione e memoria
+Tocca «{settings}» in alto a destra nel menu.|In Intenzioni puoi nascondere le voci scadute. Se imposti una data di fine, il filtro si attiva.|Connessione e memoria
 Attiva il Wi-Fi quando serve e segui le indicazioni sullo schermo. Nel menu della scheda SD puoi controllare lo spazio libero e creare una copia di sicurezza.
 Durante la preghiera|Scorri verso sinistra e tocca un’intenzione salvata. Leggila e tocca «{pray}». Scorri verso destra per tornare all’elenco.|Scorri verso destra per vedere i misteri e poi verso l’alto nell’elenco. Scegli una coroncina e tocca «{pray}». I grani mostrano a che punto sei.|Sui modelli con altoparlante, apri «{sound}». Attiva la voce in «{voice}» e regola il volume. In «{play}» puoi attivare l’avanzamento automatico dei grani.
 la
@@ -99,6 +99,6 @@ Splendorem ecrani et imaginis separatim muta.|Elige quomodo instrumentum incipia
 Ad preces redire|Si sagitta sinistrorsum spectat, trahe dextrorsum ut ad priorem gradum redeas. In indice titulum sursum trahe ut ad Rosarium redeas.
 Elige diem, hebdomadam, mensem vel annum. Trahe sinistrorsum ad tempora praeterita, dextrorsum ad hodiernum diem. Trahe titulum deorsum ut ad indicem redeas.
 Institutio plena|Lege codicem aut tange hic.
-In indice supra ad dextram tange «{settings}».|Trahe indicem sursum ut cetera videas. Tange quod vis eligere.|Conexio et memoria
+In indice supra ad dextram tange «{settings}».|In intentionibus exactas celare potes. Si diem finalem statuis, hae sponte celantur.|Conexio et memoria
 Si opus est, Wi-Fi activa et sequere quae in ecrano indicantur. In indice chartae SD spatium liberum inspice et exemplar serva.
 Dum oras|Trahe sinistrorsum et tange intentionem servatam. Lege eam et tange «{pray}». Trahe dextrorsum ut ad indicem redeas.|Trahe dextrorsum ad mysteria, deinde sursum in indice. Elige coronam et tange «{pray}». Grana indicant quousque perveneris.|Si instrumentum vocem reddit, aperi «{sound}». Sub «{voice}» vocem activa et sonum tempera. Sub «{play}» efficere potes ut grana sua sponte procedant.

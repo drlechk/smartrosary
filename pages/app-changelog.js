@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.54";
-window.SmartRosaryAppBuild = "55";
+window.SmartRosaryAppVersion = "v1.0.55";
+window.SmartRosaryAppBuild = "56";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.54.apk",
-  "size": "68.7 MiB",
-  "buildDate": "2026-12-23",
-  "sha256": "117143fabb56499ac4c34fb1fe7c5c19bd9cf50fec9195a89b7ff8858c893789"
+  "versioned": "downloads/smartrosary-companion-v1.0.55.apk",
+  "size": "68.8 MiB",
+  "buildDate": "2026-12-24",
+  "sha256": "3c24eddcd2a7858d52b67073b84544ad1d52d5a28e597544a2eea952995f4662"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.55",
+  "date": "2026-12-24",
+  "changes": [
+    {
+      "type": "New",
+      "text": "From firmware 2.14, set an end date in the scheduler or editor to enable the filter automatically. Turn it off in Settings or the editor to see all intentions again. No entries are deleted. An intention expires at 00:00 UTC on this date. Leave it blank to keep it visible.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Ab Firmware 2.14 kannst du im Anliegen-Planer oder im Editor ein Enddatum setzen. Damit schaltest du den Filter automatisch ein. Schalte ihn in den Einstellungen oder im Editor aus, um alle Anliegen wieder anzuzeigen. Gespeicherte Einträge bleiben erhalten. Ab diesem Tag (00:00 UTC) gilt das Anliegen als abgelaufen. Ohne Enddatum bleibt es sichtbar."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Od wersji 2.14 ustawienie daty końcowej w harmonogramie lub edytorze automatycznie włącza filtr. Wyłącz go w ustawieniach lub w edytorze, aby znów zobaczyć wszystkie intencje. Żadna nie zostanie usunięta. Intencja wygasa tego dnia o 00:00 UTC. Bez daty końcowej pozostaje widoczna."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "À partir de la version 2.14, saisir une date de fin dans le calendrier ou l’éditeur active le filtre. Désactivez-le dans les réglages ou l’éditeur pour revoir toutes les intentions. Aucune n’est supprimée. L’intention expire ce jour à 00:00 UTC. Sans date de fin, elle reste visible."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Desde la versión 2.14, al fijar una fecha de fin en el planificador o el editor se activa el filtro. Desactívalo en Ajustes o en el editor para ver todas las intenciones. No se borra ninguna. La intención vence ese día a las 00:00 UTC. Sin fecha de fin seguirá visible."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "A partir da versão 2.14, definir uma data de fim no agendador ou no editor ativa o filtro. Desative-o nas definições ou no editor para voltar a ver todas as intenções. Nenhuma é eliminada. A intenção expira nesse dia às 00:00 UTC. Sem data de fim, permanece visível."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Dalla versione 2.14, impostando una data di fine nel calendario o nell’editor si attiva il filtro. Disattivalo nelle impostazioni o nell’editor per rivedere tutte le intenzioni. Nessuna viene eliminata. L’intenzione scade alle 00:00 UTC di questa data. Senza una data di fine rimane visibile."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.54",
   "date": "2026-12-23",
