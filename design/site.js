@@ -3044,6 +3044,18 @@
     node.className = className;
     return node;
   }
+  function spaceMysteryArcs(halo) {
+    const radius = 234;
+    const angle = 11 * Math.PI / 180;
+    const x = (radius * Math.sin(angle)).toFixed(2);
+    const y = (radius * Math.cos(angle)).toFixed(2);
+    for (const arc of halo.querySelectorAll(':scope > g[transform^="rotate"]')) {
+      arc.querySelector("path")?.setAttribute("d", "M" + x + " -" + y + " A234 234 0 0 1 " + y + " -" + x);
+      const ends = arc.querySelectorAll('circle[r="1.45"]');
+      ends[0]?.setAttribute("transform", "translate(" + x + " -" + y + ")");
+      ends[1]?.setAttribute("transform", "translate(" + y + " -" + x + ")");
+    }
+  }
   async function prepare(visit, ring) {
     const { group } = visit;
     const category = group[0].category;
@@ -3057,6 +3069,7 @@
       const halo = ring.cloneNode(true);
       art.append(halo);
       if (category === "mysteries") {
+        spaceMysteryArcs(halo);
         const icons = halo.querySelectorAll(':scope > g[transform^="translate"]');
         icons.forEach((icon, i) => {
           const disc = document.createElementNS("http://www.w3.org/2000/svg", "circle");

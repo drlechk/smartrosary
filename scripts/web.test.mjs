@@ -1117,3 +1117,29 @@ test('FAQ uses the page language and the same purchase dialog as the hardware se
     } finally { w.close(); }
   }
 });
+
+test('mystery ring leaves a gap at all eight arc ends', async () => {
+  const {JSDOM} = await import('jsdom');
+  const {spaceMysteryArcs} = await featureExports('hero');
+  for (const lang of ['pl','de','en','es','fr','pt']) {
+    const {window} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'));
+    const original = window.document.querySelector('.sr-hero .halo');
+    const ring = original.cloneNode(true);
+    spaceMysteryArcs(ring);
+    const arcs = ring.querySelectorAll(':scope > g[transform^="rotate"]');
+    assert.equal(arcs.length,4);
+    for (const arc of arcs) {
+      const ends = arc.querySelectorAll('circle[r="1.45"]');
+      assert.equal(ends.length,2);
+      const points = [...ends].map(node => node.getAttribute('transform').slice(10,-1));
+      assert.equal(arc.querySelector('path').getAttribute('d'),'M'+points[0]+' A234 234 0 0 1 '+points[1]);
+      points.forEach((point,i) => {
+        const [x,y] = point.split(' ').map(Number);
+        const gap = Math.hypot(x-(i?234:0),y+(i?0:234)) - 30 - 3 - 1.45;
+        assert.ok(gap>=9 && gap<=12);
+      });
+    }
+    assert.notEqual(original.innerHTML,ring.innerHTML);
+    window.close();
+  }
+});

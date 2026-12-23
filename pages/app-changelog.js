@@ -1,14 +1,72 @@
-window.SmartRosaryAppVersion = "v1.0.52";
-window.SmartRosaryAppBuild = "53";
+window.SmartRosaryAppVersion = "v1.0.53";
+window.SmartRosaryAppBuild = "54";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.52.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.53.apk",
   "size": "68.3 MiB",
   "buildDate": "2026-12-23",
-  "sha256": "a22c10cbf7e067df173919be9d9031ccd07445be9b2f37c437a23275a4009853"
+  "sha256": "e34180c893785d9d83c1c60e0c6ad4c21e9581d0473675374c345322aed16627"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.53",
+  "date": "2026-12-23",
+  "changes": [
+    {
+      "type": "New",
+      "text": "With firmware 2.10, choose a 12- or 24-hour clock and DD.MM.YYYY or MM/DD/YYYY in Settings. The Rosary and Dashboard share your choices.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Mit Firmware 2.10 wählst du in den Einstellungen die 12- oder 24-Stunden-Anzeige und TT.MM.JJJJ oder MM/TT/JJJJ. Rosary und Dashboard übernehmen die Auswahl."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Z firmware 2.10 w ustawieniach wybierzesz zegar 12- lub 24-godzinny oraz datę DD.MM.RRRR lub MM/DD/RRRR. Różaniec i panel korzystają z tych samych ustawień."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Avec le micrologiciel 2.10, choisissez le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA dans les réglages. Le chapelet et le tableau de bord reprennent vos choix."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Con el firmware 2.10, elige el formato de 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA en los ajustes. El rosario y el panel comparten tu selección."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Com o firmware 2.10, escolhe nas definições o formato de 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O rosário e o painel usam as mesmas opções."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Vibration appears only on devices with a vibration motor.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Vibration erscheint nur bei Geräten mit Vibrationsmotor."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Wibracje są widoczne tylko na urządzeniach z silnikiem wibracyjnym."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "La vibration apparaît uniquement sur les appareils équipés d’un vibreur."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "La vibración solo aparece en dispositivos con motor de vibración."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "A vibração só aparece em dispositivos com motor de vibração."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.52",
   "date": "2026-12-23",
