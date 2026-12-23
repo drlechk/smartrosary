@@ -5,6 +5,11 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, normalize } from 'node:path';
 import { Script } from 'node:vm';
 
+function pageLanguages(html) {
+  const selector = html.split('id="lang"')[1].split('</select>')[0];
+  return [...selector.matchAll(/<option value="([a-z]{2})"/g)].map(match => match[1]);
+}
+
 const official = process.env.SMARTROSARY_OFFICIAL === '1';
 
 test('static pages live under pages and publish at the original URLs', () => {
@@ -59,7 +64,7 @@ test('release includes the theme, license, local dependencies and all entry poin
 test('share links keep each language, its public card and its destination together', () => {
   const base = 'https://drlechk.github.io/smartrosary/';
   const home = readFileSync('dist/index.html', 'utf8');
-  const locales = [...home.matchAll(/<option value="([a-z]{2})"/g)].map(m => m[1]);
+  const locales = pageLanguages(home);
   assert.ok(locales.includes('pl'));
   for (const lang of new Set([...locales, 'it'])) {
     const path = 'wa/' + lang + '/';
@@ -456,7 +461,7 @@ test('cached landing markup still resolves real screenshots and accessible label
 test('each photo has a separate localized device screen for every page language', () => {
   const css = readFileSync('dist/design/landing.css','utf8');
   const html = readFileSync('dist/index.html','utf8');
-  const languages = [...html.matchAll(/<option value="([a-z]{2})"/g)].map(match=>match[1]);
+  const languages = pageLanguages(html);
   assert.ok(languages.length >= 6);
   for (const language of languages) {
     const rules = css.split('html:lang(' + language + ') {')[1].split('}')[0];
@@ -478,7 +483,7 @@ async function featureExports(entry, globals = {}) {
 test('hero covers every local image with one distinct prayer per subject in each language',async()=>{
   const { motifs, headings, heroTitle } = await featureExports('hero-prayers');
   const page = readFileSync('dist/index.html','utf8');
-  const languages = [...page.matchAll(/<option value="([a-z]{2})"/g)].map(m=>m[1]).sort();
+  const languages = pageLanguages(page).sort();
   assert.deepEqual(Object.keys(headings).sort(), languages);
   const parish = motifs.filter(entry=>entry.id==='pmkdus');
   assert.equal(parish.length,1);
@@ -628,7 +633,7 @@ test('sharing uses localized destinations, captions and the published artwork', 
     assert.equal(body.replace(/<[^>]+>/g,''),'');
   }
   const platforms = Array.from(page.matchAll(/data-social="(\w+)"/g),m=>m[1]);
-  const languages = Array.from(page.matchAll(/<option value="([a-z]{2})"/g),m=>m[1]);
+  const languages = pageLanguages(page);
   assert.deepEqual(Object.keys(cards).sort(),languages.sort());
   for (const lang of languages) {
     const card = cards[lang];
@@ -1144,26 +1149,70 @@ test('mystery ring leaves a gap at all eight arc ends', async () => {
   }
 });
 
-test('all eight guides download directly and each translated home has its own preview', async () => {
+function checkGuide(area, lang) {
+  const file = 'design/guides/smart-rosary-' + lang;
+  const download = area.querySelector('a[download]');
+  assert.equal(area.querySelector('#guide-language').value, lang);
+  assert.equal(download.hreflang, lang);
+  assert.equal(download.getAttribute('href'), file + '.pdf');
+  assert.equal(area.querySelector('.sr-guide-cover').getAttribute('href'), file + '.pdf');
+  assert.equal(area.querySelector('img').getAttribute('src'), file + '.png');
+}
+
+test('guide selector defaults to the page language after the FAQ', async () => {
   const {JSDOM} = await import('jsdom');
-  for (const lang of ['pl','de','en','es','fr','pt']) {
+  const home = readFileSync('dist/index.html','utf8');
+  for (const lang of pageLanguages(home)) {
     const {window} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'));
     const area = window.document.querySelector('#quick-guide');
     assert.ok(area.previousElementSibling.matches('.sr-faq'));
     assert.ok(area.nextElementSibling.matches('.sr-motto'));
     assert.equal(area.nextElementSibling.nextElementSibling.id,'share');
     assert.match(area.querySelector('p').textContent,/AMOLED/);
-    if (lang==='de') assert.equal(area.querySelector('h2').textContent,'Schnellanleitung zum Ausdrucken');
-    const links = [...area.querySelectorAll('[download]')];
-    assert.deepEqual(links.map(a=>a.hreflang).sort(),['de','en','es','fr','it','la','pl','pt']);
-    for (const link of links) {
-      const file = 'design/guides/smart-rosary-'+link.hreflang+'.pdf';
-      assert.equal(link.getAttribute('href'),file);
-      assert.equal(readFileSync('dist/'+file).toString('ascii',0,5),'%PDF-');
+    const picker = area.querySelector('select');
+    assert.equal(picker.labels.length, 1);
+    assert.deepEqual([...picker.options].map(o => o.value).sort(), ['de','en','es','fr','it','la','pl','pt']);
+    assert.equal(area.querySelectorAll('[download]').length, 1);
+    assert.ok(picker.nextElementSibling.matches('a[download]'));
+    if (lang === 'de') {
+      assert.equal(area.querySelector('h2').textContent,'Schnellanleitung zum Ausdrucken');
+      assert.equal(picker.labels[0].textContent,'PDF-Sprache');
+      assert.equal(area.querySelector('[download]').textContent,'PDF herunterladen');
     }
-    assert.equal(area.querySelector('.sr-preferred').hreflang,lang);
-    assert.equal(area.querySelector('.sr-guide-cover').getAttribute('href'),'design/guides/smart-rosary-'+lang+'.pdf');
-    assert.equal(area.querySelector('img').getAttribute('src'),'design/guides/smart-rosary-'+lang+'.png');
+    checkGuide(area, lang);
     window.close();
   }
+});
+
+test('guide selector updates both links and the preview independently of the site language', async () => {
+  const {JSDOM} = await import('jsdom');
+  const {window:w} = new JSDOM(readFileSync('dist/index.html','utf8'), {
+    url:'https://drlechk.github.io/smartrosary/?lang=de', runScripts:'outside-only'
+  });
+  try {
+    const doc = w.document;
+    w.matchMedia = () => ({matches:false,addEventListener(){}});
+    w.eval(doc.querySelector('body script:not([src])').textContent);
+    w.eval(readFileSync('dist/design/site.js','utf8'));
+    await new Promise(resolve => w.addEventListener('load',resolve,{once:true}));
+    const area = doc.querySelector('#quick-guide');
+    const picker = area.querySelector('#guide-language');
+    const site = doc.querySelector('#lang');
+    checkGuide(area, 'de');
+    for (const option of picker.options) {
+      picker.value = option.value;
+      picker.dispatchEvent(new w.Event('change',{bubbles:true}));
+      checkGuide(area, option.value);
+      assert.equal(doc.documentElement.lang, 'de');
+      assert.equal(site.value, 'de');
+      assert.equal(area.querySelector('[download]').textContent, 'PDF herunterladen');
+      const pdf = readFileSync('dist/' + area.querySelector('[download]').getAttribute('href'));
+      assert.equal(pdf.toString('ascii',0,5),'%PDF-');
+    }
+    site.value = 'en';
+    site.dispatchEvent(new w.Event('change',{bubbles:true}));
+    await Promise.resolve();
+    checkGuide(area, 'en');
+    assert.equal(area.querySelector('[download]').textContent,'Download PDF');
+  } finally { w.close(); }
 });

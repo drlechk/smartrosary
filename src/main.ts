@@ -194,55 +194,69 @@ const guideCopy = {
   it: [
     "Guida rapida da stampare",
     "Quattro pagine A4 per Smart Rosary con schermo AMOLED da 1,8 pollici in verticale. Le immagini mostrano i gesti, la prima preghiera e come trovare intenzioni, cronologia e impostazioni.",
-    "Apri PDF"
+    "Apri PDF", "Lingua del PDF", "Scarica PDF"
   ],
   la: [
     "Brevis institutio imprimenda",
     "Quattuor paginae A4 pro Smart Rosary cum ecrano AMOLED 1,8″ erecto. Imagines gestus et initium orationis demonstrant. Disce ubi sint intentiones, historia et optiones.",
-    "Aperi PDF"
+    "Aperi PDF", "Lingua documenti", "Depone PDF"
   ],
   "de": [
     "Schnellanleitung zum Ausdrucken",
     "Vier A4-Seiten für den Smart Rosary mit 1,8-Zoll-AMOLED im Hochformat. Die Bilder zeigen dir die Wischgesten, das erste Gebet und die Wege zu Anliegen, Verlauf und Einstellungen.",
-    "PDF ansehen"
+    "PDF ansehen", "PDF-Sprache", "PDF herunterladen"
   ],
   "pl": [
     "Skrócona instrukcja do druku",
     "Cztery strony A4 dla Smart Rosary z pionowym ekranem AMOLED 1,8 cala. Ilustracje pokazują gesty, rozpoczęcie modlitwy oraz drogę do intencji, historii i ustawień.",
-    "Otwórz PDF"
+    "Otwórz PDF", "Język PDF", "Pobierz PDF"
   ],
   "en": [
     "Printable quick start guide",
     "Four A4 pages for Smart Rosary on the 1.8-inch AMOLED in portrait mode. Follow the screens to learn the gestures, begin a prayer and find intentions, history and settings.",
-    "View PDF"
+    "View PDF", "PDF language", "Download PDF"
   ],
   "fr": [
     "Guide de démarrage à imprimer",
     "Quatre pages A4 pour Smart Rosary sur écran AMOLED de 1,8 pouce en mode portrait. Les images montrent les gestes, la première prière et l’accès aux intentions, à l’historique et aux réglages.",
-    "Voir le PDF"
+    "Voir le PDF", "Langue du PDF", "Télécharger le PDF"
   ],
   "es": [
     "Guía de inicio rápido para imprimir",
     "Cuatro páginas A4 para Smart Rosary con pantalla AMOLED de 1,8 pulgadas en vertical. Las imágenes muestran los gestos, la primera oración y cómo acceder a las intenciones, el historial y los ajustes.",
-    "Ver PDF"
+    "Ver PDF", "Idioma del PDF", "Descargar PDF"
   ],
   "pt": [
     "Guia de início rápido para imprimir",
     "Quatro páginas A4 para o Smart Rosary com ecrã AMOLED de 1,8 polegadas na vertical. As imagens mostram os gestos, a primeira oração e como aceder às intenções, ao histórico e às definições.",
-    "Ver PDF"
+    "Ver PDF", "Idioma do PDF", "Descarregar PDF"
   ]
 } as const;
-addEventListener('DOMContentLoaded', () => translated(lang => {
+addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector<HTMLElement>('#quick-guide');
   if (!section) return;
-  const [title, description, view] = guideCopy[lang];
-  section.querySelector('h2')!.textContent = title;
-  section.querySelector('p')!.textContent = description;
+  const picker = section.querySelector<HTMLSelectElement>('#guide-language')!;
   const preview = section.querySelector<HTMLAnchorElement>('.sr-guide-cover')!;
-  preview.href = 'design/guides/smart-rosary-' + lang + '.pdf';
-  preview.querySelector('img')!.src = 'design/guides/smart-rosary-' + lang + '.png';
-  preview.querySelector('span')!.textContent = view;
-  section.querySelectorAll<HTMLAnchorElement>('a[download]').forEach(link => {
-    link.classList.toggle('sr-preferred', link.hreflang === lang);
+  const download = section.querySelector<HTMLAnchorElement>('a[download]')!;
+
+  function updateGuide() {
+    const file = 'design/guides/smart-rosary-' + picker.value;
+    download.hreflang = picker.value;
+    download.href = preview.href = file + '.pdf';
+    preview.querySelector('img')!.src = file + '.png';
+  }
+
+  picker.addEventListener('change', updateGuide);
+  translated(lang => {
+    const [title, description, view, label, action] = guideCopy[lang];
+    section.querySelector('h2')!.textContent = title;
+    section.querySelector('p')!.textContent = description;
+    preview.querySelector('span')!.textContent = view;
+    section.querySelector('label')!.textContent = label;
+    download.querySelector('span')!.textContent = action;
+    // The static page generator serializes the selected attribute.
+    for (const option of picker.options) option.defaultSelected = option.value === lang;
+    picker.value = lang;
+    updateGuide();
   });
-}));
+});

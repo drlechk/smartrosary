@@ -137,7 +137,10 @@ The gallery in `#wallpapers` reads manifest.json and categories.json from the wa
 ## Printable quick start
 
 [Choose one of eight PDF editions](https://drlechk.github.io/smartrosary/#quick-guide).
-The printable section follows the FAQ. It ships four-page A4 guides and PNG previews in
+The selector after the FAQ defaults to the current page language. Choosing
+another edition updates the preview and the single download link without
+changing the site language. Add new editions to `#guide-language` in
+`pages/index.html` with matching four-page A4 PDFs and PNG previews in
 `design/guides`. Normal builds require no PDF tools.
 
 To update the editions, keep the matching smartrosary-howto and
