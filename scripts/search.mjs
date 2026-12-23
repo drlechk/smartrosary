@@ -154,6 +154,15 @@ function storyFooter(html,page,lang) {
   return html.replace('</footer>',home+'<a data-story-about href="about-'+code+'.html">'+escape(label)+'</a></footer>');
 }
 
+// Content release dates across the published translations. Update only the
+// affected pages, including About when its pinned story or images change.
+const modified = {
+  index: '2026-12-23',
+  app: '2026-12-23',
+  privacy: '2026-12-16',
+  about: '2026-12-21'
+};
+const entry = (page,lang) => '  <url><loc>'+pageUrl(page,lang)+'</loc><lastmod>'+modified[page]+'</lastmod>';
 const entries = [];
 for (const page of ['index','app','privacy']) {
   const file = page+'.html';
@@ -167,7 +176,7 @@ for (const page of ['index','app','privacy']) {
   for (const lang of [null,...languages]) {
     const images = page === 'index' ? ['smartrosary-hand-pl.jpg','waveshare-hand.webp','waveshare-train.webp','waveshare-evening.webp'] :
       page === 'app' ? ['statistics','home'].map(view => 'companion/'+(lang||'pl')+'-light-'+view+'.webp') : [];
-    entries.push('  <url><loc>'+pageUrl(page,lang)+'</loc>'+
+    entries.push(entry(page,lang)+
       images.map(path => '<image:image><image:loc>'+base+'design/'+path+'</image:loc></image:image>').join('')+'</url>');
   }
 }
@@ -205,7 +214,7 @@ if (storyRoot) {
   cpSync(storyRoot+'/about.css','dist/design/about.css');
   for (const lang of [null,...languages]) {
     save(lang ? localized('about',lang) : 'about.html',about(lang));
-    entries.push('  <url><loc>'+pageUrl('about',lang)+'</loc>'+
+    entries.push(entry('about',lang)+
       ['werkbank.webp','flug.webp'].map(file => '<image:image><image:loc>'+base+'design/about/'+file+'</image:loc></image:image>').join('')+'</url>');
   }
 }

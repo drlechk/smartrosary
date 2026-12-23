@@ -784,6 +784,13 @@ test('search pages are localized before JavaScript, point back to each other and
   const languages = ['de','en','es','fr','pl','pt'];
   const locations = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
   assert.equal(locations.length,official?28:21);
+  for (const [,entry] of xml.matchAll(/<url>(.*?)<\/url>/gs)) {
+    const dates = [...entry.matchAll(/<lastmod>(.*?)<\/lastmod>/g)];
+    assert.equal(dates.length, 1);
+    const date = dates[0][1];
+    assert.equal(new Date(date).toISOString().slice(0,10), date);
+    assert.ok(Date.parse(date) <= Date.now());
+  }
   assert.equal(new Set(locations).size,locations.length);
   assert.equal(locations.includes(root+'about.html'),official);
   if (official) {
