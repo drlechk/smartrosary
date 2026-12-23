@@ -33,7 +33,7 @@ const m=words.l102,s=words.l103;
 const [title,swipe,steps,tip,menu,config,back,chart,qr,settings,storage,pray]=lines.splice(0,12).map(l=>l.replaceAll('{start}',words.l099[0]).replaceAll('{pray}',words.l105[14]).replaceAll('{sound}',s[1]).replaceAll('{settings}',m[2])
  .replaceAll('{voice}',words.l105[4]).replaceAll('{play}',words.l105[5]).split('|'));
 const shot=name=>'<img alt="" class="shot" src="'+pathToFileURL(path.resolve(models,lang,'portrait',name+'.webp')).href+'">';
-const header='<header><div class="brand"><img alt="" src="'+brand+'">Smart Rosary</div><div class="page">AMOLED 1.8″ V2 · 2.10<b>'+flags[lang].toUpperCase()+'</b></div></header>';
+const header='<header><div class="brand"><img alt="" src="'+brand+'">Smart Rosary</div><div class="page">AMOLED 1.8″ V2<b>'+flags[lang].toUpperCase()+'</b></div></header>';
 const footer=n=>'<footer><a href="https://drlechk.github.io/smartrosary/">drlechk.github.io/smartrosary</a><span>0'+n+' / 04</span></footer>';
 const heading=t=>'<h2 class="h">'+t+'</h2>';
 const route=(a,b)=>'<span class="route">'+a+'<i></i>'+b+'</span>';

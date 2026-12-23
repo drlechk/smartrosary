@@ -160,7 +160,7 @@ const modified = {
   index: '2026-12-23',
   app: '2026-12-23',
   privacy: '2026-12-16',
-  about: '2026-12-21'
+  about: '2026-12-23'
 };
 const entry = (page,lang) => '  <url><loc>'+pageUrl(page,lang)+'</loc><lastmod>'+modified[page]+'</lastmod>';
 const entries = [];
