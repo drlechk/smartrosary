@@ -5,6 +5,16 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, normalize } from 'node:path';
 import { Script } from 'node:vm';
 
+test('case preview links directly to the matching guide', () => {
+  for (const code of ['de','en','pl','es','fr','pt','index']) {
+    const lang = code === 'index' ? 'pl' : code;
+    const page = readFileSync('dist/'+code+'.html','utf8');
+    assert.ok(page.includes('https://drlechk.github.io/smartrosary-case/'+lang+'.html'));
+    assert.ok(page.includes('design/travel-case.png'));
+  }
+  assert.ok(existsSync('dist/design/travel-case.png'));
+});
+
 function pageLanguages(html) {
   const selector = html.split('id="lang"')[1].split('</select>')[0];
   return [...selector.matchAll(/<option value="([a-z]{2})"/g)].map(match => match[1]);
@@ -376,7 +386,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   assert.match(page, /<a href="#hardware-title" data-hardware="requirements">[^<]+<\/a>/);
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
-    'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
+    'hand-title', 'hardware-title', 'purchase-title', 'case-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
     'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);

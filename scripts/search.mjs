@@ -57,7 +57,7 @@ async function translated(html,page,lang) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.innerHTML = sources[i].innerHTML; });
     }
-    for (const selector of ['.sr-quick','.sr-tour-buttons','.sr-ai','.sr-language-request','button[data-show-email]']) {
+    for (const selector of ['#travel-case','.sr-quick','.sr-tour-buttons','.sr-ai','.sr-language-request','button[data-show-email]']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.outerHTML = sources[i].outerHTML; });
     }

@@ -3372,6 +3372,10 @@
   // src/hardware.ts
   var copy3 = {
     de: {
+      caseTitle: "Ein Reiseetui f\xFCr deinen Smart Rosary",
+      caseInfo: "Drucke das Etui f\xFCr das rechteckige Waveshare 1.8 V2 in einer oder zwei Farben. Die Anleitung zeigt, wie du die drei Teile mit zwei Filamentstiften verbindest. Auch ein 3D-Druckdienst kann die Teile liefern.",
+      caseGuide: "Zur Druck- und Montageanleitung",
+      caseAlt: "Blaues Reiseetui mit wei\xDFer Lasche und Marienmonogramm",
       handedTitle: "F\xFCr Links- und Rechtsh\xE4nder",
       handedIntro: "Nimm den Smart Rosary in die Hand, die dir lieber ist. Drehst du ihn um 180\xB0, wechseln die beiden Tasten die Seite. Bei aktivierter Automatik dreht sich die Anzeige mit und bleibt f\xFCr dich lesbar.",
       handedFormat: "F\xFCr das rechteckige Waveshare-Modell w\xE4hlst du bei der Installation eine von zwei Firmware-Versionen. Im Hochformat liegen die Tasten links oder rechts, im Querformat oben oder unten.",
@@ -3432,6 +3436,10 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      caseTitle: "A travel case for your Smart Rosary",
+      caseInfo: "Print the case for the rectangular Waveshare 1.8 V2 in one or two colours. Learn how to join the three pieces with two filament pins. You can also order the parts from a 3D printing service.",
+      caseGuide: "Get the print files and assembly guide",
+      caseAlt: "Blue travel case with a white latch and Marian monogram",
       handedTitle: "For left and right hands",
       handedIntro: "Hold Smart Rosary in whichever hand feels natural. Turn it 180\xB0 to bring both buttons to the other side. With automatic rotation on, the display stays upright.",
       handedFormat: "The rectangular Waveshare model has two firmware versions. Choose portrait at installation to keep the buttons on the left or right, or landscape to have them at the top or bottom.",
@@ -3492,6 +3500,10 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      caseTitle: "Etui podr\xF3\u017Cne na Smart Rosary",
+      caseInfo: "Wydrukuj etui do prostok\u0105tnego Waveshare 1.8 V2 w jednym lub dw\xF3ch kolorach. Zobacz, jak po\u0142\u0105czy\u0107 trzy cz\u0119\u015Bci dwiema osiami z filamentu. Mo\u017Cesz te\u017C zam\xF3wi\u0107 cz\u0119\u015Bci w drukarni 3D.",
+      caseGuide: "Pliki do druku i instrukcja monta\u017Cu",
+      caseAlt: "Niebieskie etui z bia\u0142ym zatrzaskiem i monogramem maryjnym",
       handedTitle: "Dla lewo- i prawor\u0119cznych",
       handedIntro: "Trzymaj Smart Rosary w tej d\u0142oni, w kt\xF3rej jest Ci wygodniej. Obr\xF3\u0107 go o 180\xB0, a oba przyciski znajd\u0105 si\u0119 po drugiej stronie. Przy w\u0142\u0105czonym automatycznym obrocie obraz pozostanie czytelny.",
       handedFormat: "Dla prostok\u0105tnego modelu Waveshare podczas instalacji wybierasz jedn\u0105 z dw\xF3ch wersji oprogramowania. W pionie przyciski mog\u0105 by\u0107 po lewej lub prawej stronie, a w poziomie u g\xF3ry lub na dole.",
@@ -3552,6 +3564,10 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      caseTitle: "Un \xE9tui de voyage pour votre Smart Rosary",
+      caseInfo: "Imprimez l\u2019\xE9tui du Waveshare 1.8 V2 rectangulaire en une ou deux couleurs. D\xE9couvrez comment assembler les trois pi\xE8ces avec deux axes en filament. Vous pouvez aussi commander les pi\xE8ces aupr\xE8s d\u2019un service d\u2019impression 3D.",
+      caseGuide: "Fichiers et guide de montage",
+      caseAlt: "\xC9tui bleu avec loquet blanc et monogramme de Marie",
       handedTitle: "Pour gauchers et droitiers",
       handedIntro: "Tenez Smart Rosary dans la main de votre choix. Faites-le pivoter de 180\xB0 pour placer les deux boutons de l\u2019autre c\xF4t\xE9. Si la rotation automatique est activ\xE9e, l\u2019\xE9cran reste \xE0 l\u2019endroit.",
       handedFormat: "Pour le mod\xE8le rectangulaire Waveshare, choisissez l\u2019une des deux versions du micrologiciel \xE0 l\u2019installation. En mode portrait, les boutons se trouvent \xE0 gauche ou \xE0 droite. En mode paysage, ils sont en haut ou en bas.",
@@ -3612,6 +3628,10 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      caseTitle: "Un estuche de viaje para tu Smart Rosary",
+      caseInfo: "Imprime el estuche para el Waveshare 1.8 V2 rectangular en uno o dos colores. Aprende a unir las tres piezas con dos pasadores de filamento. Tambi\xE9n puedes encargarlas a un servicio de impresi\xF3n 3D.",
+      caseGuide: "Archivos e instrucciones de montaje",
+      caseAlt: "Estuche azul con cierre blanco y monograma de Mar\xEDa",
       handedTitle: "Para zurdos y diestros",
       handedIntro: "Sujeta Smart Rosary con la mano que prefieras. G\xEDralo 180\xB0 para que los dos botones queden al otro lado. Si activas el giro autom\xE1tico, la pantalla se mantiene en la posici\xF3n de lectura.",
       handedFormat: "Al instalar el firmware del modelo rectangular de Waveshare, elige una de las dos versiones. En vertical, los botones quedan a la izquierda o a la derecha. En horizontal, arriba o abajo.",
@@ -3672,6 +3692,10 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      caseTitle: "Um estojo de viagem para o seu Smart Rosary",
+      caseInfo: "Imprima o estojo para o Waveshare 1.8 V2 retangular numa ou duas cores. Veja como unir as tr\xEAs pe\xE7as com dois pinos de filamento. Tamb\xE9m pode encomendar as pe\xE7as a um servi\xE7o de impress\xE3o 3D.",
+      caseGuide: "Ficheiros e instru\xE7\xF5es de montagem",
+      caseAlt: "Estojo azul com fecho branco e monograma de Maria",
       handedTitle: "Para canhotos e destros",
       handedIntro: "Segure o Smart Rosary na m\xE3o que preferir. Rode-o 180\xB0 para colocar os dois bot\xF5es do outro lado. Com a rota\xE7\xE3o autom\xE1tica ativa, a imagem mant\xE9m-se na posi\xE7\xE3o de leitura.",
       handedFormat: "Na instala\xE7\xE3o do modelo retangular Waveshare, escolha uma de duas vers\xF5es do firmware. Na vertical, os bot\xF5es ficam \xE0 esquerda ou \xE0 direita. Na horizontal, ficam em cima ou em baixo.",
@@ -3734,6 +3758,10 @@
   };
   function hardware(locale2) {
     const labels3 = copy3[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    const caseGuide = document.querySelector("#travel-case a");
+    if (caseGuide) caseGuide.href = "https://drlechk.github.io/smartrosary-case/" + locale2 + ".html";
+    const caseImage = document.querySelector("#travel-case img");
+    if (caseImage) caseImage.alt = labels3.caseAlt;
     document.title = labels3.pageTitle;
     const socialTitle = document.querySelector('meta[property="og:title"]');
     if (socialTitle) socialTitle.content = labels3.pageTitle;

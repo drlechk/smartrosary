@@ -280,6 +280,10 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
   font-size:clamp(16px,1.35vw,19px); text-wrap:balance;
 }
 
+#travel-case {display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,68px);align-items:center}
+#travel-case p {line-height:1.65;color:var(--sr-muted);max-width:62ch}
+#travel-case img {width:100%;height:auto;max-width:430px;justify-self:center;filter:drop-shadow(0 10px 12px #112f5220)}
+@media(max-width:720px){#travel-case {grid-template-columns:1fr}#travel-case img{max-width:330px;grid-row:1}}
 .sr-hardware {display:grid; grid-template-columns:minmax(240px, .75fr) 1.4fr; align-items:center; gap:clamp(24px,6vw,78px)}
 .sr-hardware figure {margin:0; text-align:center}
 /* The screen stays independent of the case so it can follow firmware changes. */
