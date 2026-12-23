@@ -15,6 +15,7 @@ test('case preview links directly to the matching guide', () => {
     assert.equal(page.split('id="travel-case"').length, 2);
   }
   assert.ok(existsSync('dist/design/travel-case.png'));
+  assert.ok(existsSync('dist/design/travel-case-open.png'));
 });
 
 function pageLanguages(html) {
@@ -284,7 +285,7 @@ test('each website language supplies localized highlights, motto, mission and ca
   };
   const nodes = ['requirements','independence','battery','ready','languagesTitle','languagesText','handsFree','voiceChoice','autoplay','voiceSample','femaleVoice','maleVoice','sampleError','motto','mission','credit','road','mount','peace','spoken','voice','safety','example','handTitle','handText','handAlt','examTitle','examText','examAlt','trainTitle','trainText','trainAlt','eveningTitle','eveningText','eveningAlt'].map(hardware => ({dataset:{hardware}}));
   const screen = {};
-  const images = {'.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
+  const images = {'#travel-case button':{dataset:{}}, '#travel-case img':{}, '.sr-hand img': {}, '.sr-exam': {}, '.sr-train': {}, '.sr-evening': {}, '.sr-road img': {}};
   const context = {document:{querySelectorAll:() => nodes, querySelector:selector => images[selector] ?? screen}};
   runInNewContext(bundle.outputFiles[0].text,context);
   const seen = new Set();
@@ -1103,6 +1104,33 @@ test('device, app and dashboard tours keep localized captions, working controls 
           assert.ok(tour.querySelector('[data-play]').title);
         }
       }
+    } finally {w.close();}
+  }
+});
+
+test('local case preview opens and closes independently of the assembly link', async () => {
+  const {JSDOM}=await import('jsdom');
+  const bundle=await build({entryPoints:['src/hardware.ts'],write:false,format:'iife',globalName:'ui'});
+  const labels={de:['Öffnen','Schließen'],en:['Open','Close'],pl:['Otwórz','Zamknij'],
+    fr:['Ouvrir','Fermer'],es:['Abrir','Cerrar'],pt:['Abrir','Fechar']};
+  for(const [lang,pair] of Object.entries(labels)){
+    const {window:w}=new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{runScripts:'outside-only'});
+    try {
+      w.eval(bundle.outputFiles[0].text+';ui.hardware("'+lang+'")');
+      const section=w.document.querySelector('.sr-dashboard + #travel-case');
+      const button=section.querySelector('button'), img=section.querySelector('img');
+      const alt=img.alt, href=section.querySelector('a').href;
+      assert.equal(button.hidden,false);
+      assert.equal(button.textContent,pair[0]);
+      button.click();
+      assert.equal(button.textContent,pair[1]);
+      assert.equal(img.getAttribute('src'),'design/travel-case-open.png');
+      assert.notEqual(img.alt,alt);
+      button.click();
+      assert.equal(button.textContent,pair[0]);
+      assert.equal(img.getAttribute('src'),'design/travel-case.png');
+      assert.equal(img.alt,alt);
+      assert.equal(section.querySelector('a').href,href);
     } finally {w.close();}
   }
 });

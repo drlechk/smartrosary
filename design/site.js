@@ -3372,6 +3372,9 @@
   // src/hardware.ts
   var copy3 = {
     de: {
+      caseOpen: "\xD6ffnen",
+      caseClose: "Schlie\xDFen",
+      caseOpenAlt: "Ge\xF6ffnetes Reiseetui mit hochgeklapptem Deckel und wei\xDFer Lasche",
       caseTitle: "Ein Reiseetui f\xFCr deinen Smart Rosary",
       caseInfo: "Drucke das Etui f\xFCr das rechteckige Waveshare 1.8 V2 in einer oder zwei Farben. Die Anleitung zeigt, wie du die drei Teile mit zwei Filamentstiften verbindest. Auch ein 3D-Druckdienst kann die Teile liefern.",
       caseGuide: "Zur Druck- und Montageanleitung",
@@ -3436,6 +3439,9 @@
       github: "Auf GitHub mitmachen"
     },
     en: {
+      caseOpen: "Open",
+      caseClose: "Close",
+      caseOpenAlt: "Open travel case with raised lid and white latch",
       caseTitle: "A travel case for your Smart Rosary",
       caseInfo: "Print the case for the rectangular Waveshare 1.8 V2 in one or two colours. Learn how to join the three pieces with two filament pins. You can also order the parts from a 3D printing service.",
       caseGuide: "Get the print files and assembly guide",
@@ -3500,6 +3506,9 @@
       github: "Contribute on GitHub"
     },
     pl: {
+      caseOpen: "Otw\xF3rz",
+      caseClose: "Zamknij",
+      caseOpenAlt: "Otwarte etui z uniesion\u0105 pokryw\u0105 i bia\u0142ym zatrzaskiem",
       caseTitle: "Etui podr\xF3\u017Cne na Smart Rosary",
       caseInfo: "Wydrukuj etui do prostok\u0105tnego Waveshare 1.8 V2 w jednym lub dw\xF3ch kolorach. Zobacz, jak po\u0142\u0105czy\u0107 trzy cz\u0119\u015Bci dwiema osiami z filamentu. Mo\u017Cesz te\u017C zam\xF3wi\u0107 cz\u0119\u015Bci w drukarni 3D.",
       caseGuide: "Pliki do druku i instrukcja monta\u017Cu",
@@ -3564,6 +3573,9 @@
       github: "Do\u0142\u0105cz na GitHubie"
     },
     fr: {
+      caseOpen: "Ouvrir",
+      caseClose: "Fermer",
+      caseOpenAlt: "\xC9tui ouvert avec couvercle relev\xE9 et loquet blanc",
       caseTitle: "Un \xE9tui de voyage pour votre Smart Rosary",
       caseInfo: "Imprimez l\u2019\xE9tui du Waveshare 1.8 V2 rectangulaire en une ou deux couleurs. D\xE9couvrez comment assembler les trois pi\xE8ces avec deux axes en filament. Vous pouvez aussi commander les pi\xE8ces aupr\xE8s d\u2019un service d\u2019impression 3D.",
       caseGuide: "Fichiers et guide de montage",
@@ -3628,6 +3640,9 @@
       github: "Contribuer sur GitHub"
     },
     es: {
+      caseOpen: "Abrir",
+      caseClose: "Cerrar",
+      caseOpenAlt: "Estuche abierto con la tapa levantada y el cierre blanco",
       caseTitle: "Un estuche de viaje para tu Smart Rosary",
       caseInfo: "Imprime el estuche para el Waveshare 1.8 V2 rectangular en uno o dos colores. Aprende a unir las tres piezas con dos pasadores de filamento. Tambi\xE9n puedes encargarlas a un servicio de impresi\xF3n 3D.",
       caseGuide: "Archivos e instrucciones de montaje",
@@ -3692,6 +3707,9 @@
       github: "Colaborar en GitHub"
     },
     pt: {
+      caseOpen: "Abrir",
+      caseClose: "Fechar",
+      caseOpenAlt: "Estojo aberto com a tampa levantada e o fecho branco",
       caseTitle: "Um estojo de viagem para o seu Smart Rosary",
       caseInfo: "Imprima o estojo para o Waveshare 1.8 V2 retangular numa ou duas cores. Veja como unir as tr\xEAs pe\xE7as com dois pinos de filamento. Tamb\xE9m pode encomendar as pe\xE7as a um servi\xE7o de impress\xE3o 3D.",
       caseGuide: "Ficheiros e instru\xE7\xF5es de montagem",
@@ -3761,7 +3779,18 @@
     const caseGuide = document.querySelector("#travel-case a");
     if (caseGuide) caseGuide.href = "https://drlechk.github.io/smartrosary-case/" + locale2 + ".html";
     const caseImage = document.querySelector("#travel-case img");
-    if (caseImage) caseImage.alt = labels3.caseAlt;
+    const toggle = document.querySelector("#travel-case button");
+    if (caseImage && toggle) {
+      const show = (open) => {
+        caseImage.src = open ? "design/travel-case-open.png" : "design/travel-case.png";
+        caseImage.alt = open ? labels3.caseOpenAlt : labels3.caseAlt;
+        toggle.textContent = open ? labels3.caseClose : labels3.caseOpen;
+        toggle.dataset.open = String(open);
+      };
+      show(toggle.dataset.open === "true");
+      toggle.onclick = () => show(toggle.dataset.open !== "true");
+      toggle.hidden = false;
+    }
     document.title = labels3.pageTitle;
     const socialTitle = document.querySelector('meta[property="og:title"]');
     if (socialTitle) socialTitle.content = labels3.pageTitle;

@@ -2,6 +2,8 @@ import type { Locale } from './theme';
 
 const copy = {
   de: {
+    caseOpen: "Öffnen", caseClose: "Schließen",
+    caseOpenAlt: "Geöffnetes Reiseetui mit hochgeklapptem Deckel und weißer Lasche",
     caseTitle: "Ein Reiseetui für deinen Smart Rosary",
     caseInfo: "Drucke das Etui für das rechteckige Waveshare 1.8 V2 in einer oder zwei Farben. Die Anleitung zeigt, wie du die drei Teile mit zwei Filamentstiften verbindest. Auch ein 3D-Druckdienst kann die Teile liefern.",
     caseGuide: "Zur Druck- und Montageanleitung",
@@ -64,6 +66,8 @@ const copy = {
     github: 'Auf GitHub mitmachen'
   },
   en: {
+    caseOpen: "Open", caseClose: "Close",
+    caseOpenAlt: "Open travel case with raised lid and white latch",
     caseTitle: "A travel case for your Smart Rosary",
     caseInfo: "Print the case for the rectangular Waveshare 1.8 V2 in one or two colours. Learn how to join the three pieces with two filament pins. You can also order the parts from a 3D printing service.",
     caseGuide: "Get the print files and assembly guide",
@@ -126,6 +130,8 @@ const copy = {
     github: 'Contribute on GitHub'
   },
   pl: {
+    caseOpen: "Otwórz", caseClose: "Zamknij",
+    caseOpenAlt: "Otwarte etui z uniesioną pokrywą i białym zatrzaskiem",
     caseTitle: "Etui podróżne na Smart Rosary",
     caseInfo: "Wydrukuj etui do prostokątnego Waveshare 1.8 V2 w jednym lub dwóch kolorach. Zobacz, jak połączyć trzy części dwiema osiami z filamentu. Możesz też zamówić części w drukarni 3D.",
     caseGuide: "Pliki do druku i instrukcja montażu",
@@ -188,6 +194,8 @@ const copy = {
     github: 'Dołącz na GitHubie'
   },
   fr: {
+    caseOpen: "Ouvrir", caseClose: "Fermer",
+    caseOpenAlt: "Étui ouvert avec couvercle relevé et loquet blanc",
     caseTitle: "Un étui de voyage pour votre Smart Rosary",
     caseInfo: "Imprimez l’étui du Waveshare 1.8 V2 rectangulaire en une ou deux couleurs. Découvrez comment assembler les trois pièces avec deux axes en filament. Vous pouvez aussi commander les pièces auprès d’un service d’impression 3D.",
     caseGuide: "Fichiers et guide de montage",
@@ -250,6 +258,8 @@ const copy = {
     github: 'Contribuer sur GitHub'
   },
   es: {
+    caseOpen: "Abrir", caseClose: "Cerrar",
+    caseOpenAlt: "Estuche abierto con la tapa levantada y el cierre blanco",
     caseTitle: "Un estuche de viaje para tu Smart Rosary",
     caseInfo: "Imprime el estuche para el Waveshare 1.8 V2 rectangular en uno o dos colores. Aprende a unir las tres piezas con dos pasadores de filamento. También puedes encargarlas a un servicio de impresión 3D.",
     caseGuide: "Archivos e instrucciones de montaje",
@@ -312,6 +322,8 @@ const copy = {
     github: 'Colaborar en GitHub'
   },
   pt: {
+    caseOpen: "Abrir", caseClose: "Fechar",
+    caseOpenAlt: "Estojo aberto com a tampa levantada e o fecho branco",
     caseTitle: "Um estojo de viagem para o seu Smart Rosary",
     caseInfo: "Imprima o estojo para o Waveshare 1.8 V2 retangular numa ou duas cores. Veja como unir as três peças com dois pinos de filamento. Também pode encomendar as peças a um serviço de impressão 3D.",
     caseGuide: "Ficheiros e instruções de montagem",
@@ -380,7 +392,18 @@ export function hardware(locale: Locale) {
   const caseGuide = document.querySelector<HTMLAnchorElement>('#travel-case a');
   if (caseGuide) caseGuide.href = 'https://drlechk.github.io/smartrosary-case/' + locale + '.html';
   const caseImage = document.querySelector<HTMLImageElement>('#travel-case img');
-  if (caseImage) caseImage.alt = labels.caseAlt;
+  const toggle = document.querySelector<HTMLButtonElement>('#travel-case button');
+  if (caseImage && toggle) {
+    const show = (open: boolean) => {
+      caseImage.src = open ? 'design/travel-case-open.png' : 'design/travel-case.png';
+      caseImage.alt = open ? labels.caseOpenAlt : labels.caseAlt;
+      toggle.textContent = open ? labels.caseClose : labels.caseOpen;
+      toggle.dataset.open = String(open);
+    };
+    show(toggle.dataset.open === 'true');
+    toggle.onclick = () => show(toggle.dataset.open !== 'true');
+    toggle.hidden = false;
+  }
   document.title = labels.pageTitle;
   const socialTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
   if (socialTitle) socialTitle.content = labels.pageTitle;
