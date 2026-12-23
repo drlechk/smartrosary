@@ -4595,4 +4595,52 @@
     link.href = "about-" + lang + ".html";
     if (home) home.href = lang + ".html";
   }));
+  var guideCopy = {
+    it: ["Guida rapida", "Due pagine per imparare i quattro gesti, iniziare una preghiera e trovare le voci principali del menu.", "Apri PDF"],
+    la: ["Brevis institutio", "In duabus paginis disce quattuor gestus, quomodo orationem incipias et ubi praecipua indicis invenias.", "Aperi PDF"],
+    "de": [
+      "Schnellanleitung",
+      "Auf zwei Seiten lernst du die vier Wischgesten kennen, w\xE4hlst dein erstes Gebet und findest die wichtigsten Men\xFCpunkte.",
+      "PDF ansehen"
+    ],
+    "pl": [
+      "Skr\xF3cona instrukcja",
+      "Na dw\xF3ch stronach poznasz cztery gesty, wybierzesz pierwsz\u0105 modlitw\u0119 i znajdziesz najwa\u017Cniejsze pozycje w menu.",
+      "Otw\xF3rz PDF"
+    ],
+    "en": [
+      "Quick start guide",
+      "Two pages show you the four swipes, how to start a prayer and where to find the most useful menu items.",
+      "View PDF"
+    ],
+    "fr": [
+      "Guide de d\xE9marrage",
+      "En deux pages, d\xE9couvrez les quatre gestes, comment commencer une pri\xE8re et o\xF9 trouver les principales commandes du menu.",
+      "Voir le PDF"
+    ],
+    "es": [
+      "Gu\xEDa de inicio r\xE1pido",
+      "En dos p\xE1ginas aprender\xE1s los cuatro gestos, c\xF3mo empezar a rezar y d\xF3nde encontrar las opciones principales del men\xFA.",
+      "Ver PDF"
+    ],
+    "pt": [
+      "Guia de in\xEDcio r\xE1pido",
+      "Em duas p\xE1ginas, aprende os quatro gestos, como iniciar uma ora\xE7\xE3o e onde encontrar as principais op\xE7\xF5es do menu.",
+      "Ver PDF"
+    ]
+  };
+  addEventListener("DOMContentLoaded", () => translated((lang) => {
+    const section = document.querySelector("#quick-guide");
+    if (!section) return;
+    const [title, description, view2] = guideCopy[lang];
+    section.querySelector("h2").textContent = title;
+    section.querySelector("p").textContent = description;
+    const preview = section.querySelector(".sr-guide-cover");
+    preview.href = "design/guides/smart-rosary-" + lang + ".pdf";
+    preview.querySelector("img").src = "design/guides/smart-rosary-" + lang + ".png";
+    preview.querySelector("span").textContent = view2;
+    section.querySelectorAll("a[download]").forEach((link) => {
+      link.classList.toggle("sr-preferred", link.hreflang === lang);
+    });
+  }));
 })();

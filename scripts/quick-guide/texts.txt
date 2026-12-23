@@ -1,0 +1,80 @@
+de
+Schnellanleitung|Drücke die Gerätetaste kurz, um den Rosenkranz einzuschalten. Warte, bis die Perlen erscheinen.
+Vom Gebetsbildschirm aus|Nach oben|Nach rechts|Nach links|Nach unten|Geheimnisse|Anliegen|Nächstes Bild
+Ein Gebet beginnen|Gruppe wählen|Wische nach rechts. Tippe auf die Gruppe, die du beten möchtest.|Startpunkt wählen|Wähle „{start}“ oder tippe auf I bis V. Bestätige mit „{pray}“.|Perle für Perle|Drücke die Taste für jede weitere Perle einmal kurz. Der leuchtende Punkt zeigt deine Position.
+Weitere Gebete|Wische in der Gruppenübersicht nach oben, um eine Krone zu wählen. Bestätige mit „{pray}“. Bei Kronen entfällt die Auswahl I bis V.
+Das Menü im Überblick|Wische im Gebetsbildschirm nach oben. Tippe auf eine Kachel. Wische in längeren Listen nach oben, um weitere Einträge zu sehen.
+Regle die Helligkeit von Anzeige und Bild getrennt. Hier kannst du auch die Anzeige drehen.|Stelle den Start und die automatische Abschaltung ein.|Stelle die Rollen ein. Tippe darunter auf die Formate für 12 oder 24 Stunden und die Reihenfolge von Tag und Monat.
+Je nach Modell|Auf runden Geräten findest du unten die Geräteinfo und je nach Ausstattung Vibration, Ton oder Anzeige. Rechteckige Modelle zeigen dort WLAN und SD-Karte. Auf Geräten mit Lautsprecher findest du den Ton auch in den Einstellungen.
+Wähle Tag, Woche, Monat oder Jahr. Wische im Diagramm nach links für frühere Zeiträume und nach rechts in Richtung heute. Ziehe die Kopfzeile nach unten, um zurückzukehren.
+Ausführliche Anleitung|Scanne den Code oder tippe hier. Wähle im Handbuch dein Modell.
+en
+Quick start guide|Press the device button briefly to turn on your rosary. Wait for the beads to appear.
+From the prayer screen|Swipe up|Swipe right|Swipe left|Swipe down|Mysteries|Intentions|Next image
+Start a prayer|Choose a group|Swipe right. Tap the group of mysteries you want to pray.|Choose where to start|Select “{start}” or tap I to V. Confirm with “{pray}”.|One bead at a time|Press the button briefly for each new bead. The glowing dot shows your position.
+More prayers|Swipe up in the group list to choose a chaplet. Confirm with “{pray}”. Chaplets skip the I to V selection.
+Find your way around|Swipe up from the prayer screen. Tap a tile. In a long list, swipe up to reveal more entries.
+Adjust the screen and background brightness separately. You can also rotate the display here.|Choose how the device starts and when it turns off automatically.|Set the rollers. Tap the labels below to choose 12 or 24 hours and the order of the day and month.
+On your model|The lower tiles on round models show device info and vibration, sound or display, depending on the hardware. Rectangular models show Wi-Fi and SD card. On models with a speaker, sound is also in Settings.
+Choose day, week, month or year. Swipe left across the chart to see earlier periods and right to move towards today. Drag the header down to go back.
+Full user guide|Scan the code or tap here. Choose your model in the guide.
+pl
+Skrócona instrukcja|Naciśnij krótko przycisk urządzenia, aby włączyć różaniec. Poczekaj, aż pojawią się paciorki.
+Na ekranie modlitwy|W górę|W prawo|W lewo|W dół|Tajemnice|Intencje|Kolejny obraz
+Jak zacząć modlitwę|Wybierz część|Przesuń palcem w prawo. Dotknij wybranej części różańca.|Wybierz początek|Wybierz „{start}” lub dotknij numeru od I do V. Potwierdź przyciskiem „{pray}”.|Paciorek po paciorku|Naciskaj krótko przycisk, aby przejść do następnego paciorka. Świecący punkt wskazuje twoje miejsce.
+Inne modlitwy|Przesuń listę części w górę, aby wybrać koronkę. Potwierdź przyciskiem „{pray}”. Przy koronkach pomija się wybór od I do V.
+Gdzie szukać w menu|Na ekranie modlitwy przesuń palcem w górę. Dotknij kafelka. Aby zobaczyć więcej pozycji, przesuń listę w górę.
+Ustaw osobno jasność ekranu i tła. Możesz tu też obrócić ekran.|Wybierz sposób uruchamiania i czas automatycznego wyłączenia.|Ustaw datę i godzinę rolkami. Dotknij podpisów poniżej, aby wybrać zegar 12- lub 24-godzinny i kolejność dnia i miesiąca.
+Zależnie od modelu|Na dole okrągłego ekranu są informacje o urządzeniu oraz wibracje, dźwięk lub ekran. Modele prostokątne mają tu Wi-Fi i kartę SD. W modelach z głośnikiem dźwięk znajdziesz też w ustawieniach.
+Wybierz dzień, tydzień, miesiąc lub rok. Przesuń wykres w lewo, by zobaczyć wcześniejsze okresy, lub w prawo, by wrócić do dziś. Pociągnij nagłówek w dół, aby wrócić do listy.
+Pełna instrukcja|Zeskanuj kod lub dotknij tutaj. W instrukcji wybierz swój model.
+fr
+Guide de démarrage|Appuyez brièvement sur le bouton pour allumer le chapelet. Attendez que les grains apparaissent.
+Sur l’écran de prière|Vers le haut|Vers la droite|Vers la gauche|Vers le bas|Mystères|Intentions|Image suivante
+Commencer à prier|Choisir un groupe|Balayez vers la droite. Touchez le groupe de mystères que vous voulez prier.|Choisir le début|Sélectionnez « {start} » ou un chiffre de I à V. Validez avec « {pray} ».|Grain après grain|Appuyez brièvement pour avancer d’un grain. Le point lumineux indique où vous en êtes.
+Autres prières|Balayez la liste des groupes vers le haut et choisissez un chapelet. Validez avec « {pray} ». Le choix de I à V est alors omis.
+Se repérer dans le menu|Balayez l’écran de prière vers le haut. Touchez une tuile. Balayez les longues listes vers le haut pour voir la suite.
+Réglez séparément la luminosité de l’écran et du fond. Vous pouvez aussi faire pivoter l’affichage.|Choisissez le mode de démarrage et le délai d’arrêt automatique.|Réglez les rouleaux. Touchez les libellés dessous pour choisir le format 12 ou 24 h et l’ordre du jour et du mois.
+Selon le modèle|En bas de l’écran rond figurent les informations et, selon le modèle, la vibration, le son ou l’affichage. Les modèles rectangulaires proposent le Wi-Fi et la carte SD. Avec un haut-parleur, le son figure aussi dans les réglages.
+Choisissez le jour, la semaine, le mois ou l’année. Balayez le graphique vers la gauche pour remonter le temps et vers la droite pour revenir vers aujourd’hui. Tirez l’en-tête vers le bas pour revenir à la liste.
+Guide complet|Scannez le code ou touchez ici. Sélectionnez votre modèle dans le guide.
+es
+Guía de inicio rápido|Pulsa brevemente el botón para encender el rosario. Espera a que aparezcan las cuentas.
+Desde la pantalla de oración|Hacia arriba|A la derecha|A la izquierda|Hacia abajo|Misterios|Intenciones|Imagen siguiente
+Empezar a rezar|Elige un grupo|Desliza el dedo a la derecha. Toca el grupo de misterios que quieras rezar.|Elige el inicio|Selecciona «{start}» o un número del I al V. Confirma con «{pray}».|Cuenta a cuenta|Pulsa brevemente el botón para avanzar una cuenta. El punto luminoso indica dónde vas.
+Otras oraciones|Desliza la lista de grupos hacia arriba y elige una coronilla. Confirma con «{pray}». Las coronillas omiten la selección del I al V.
+Cómo moverte por el menú|Desliza hacia arriba en la pantalla de oración. Toca una opción. Desliza hacia arriba en las listas largas para ver más opciones.
+Ajusta por separado el brillo de la pantalla y del fondo. También puedes girar la pantalla.|Elige cómo iniciar el rosario y cuándo se apaga automáticamente.|Ajusta los selectores. Toca los rótulos de abajo para elegir 12 o 24 horas y el orden del día y del mes.
+Según el modelo|Abajo, los modelos redondos muestran información y vibración, sonido o pantalla. Los rectangulares muestran Wi-Fi y tarjeta SD. Si el dispositivo tiene altavoz, también encontrarás el sonido en los ajustes.
+Elige día, semana, mes o año. Desliza el gráfico a la izquierda para ver períodos anteriores y a la derecha para volver hacia hoy. Arrastra la cabecera hacia abajo para volver a la lista.
+Guía completa|Escanea el código o toca aquí. Elige tu modelo en la guía.
+pt
+Guia de início rápido|Prime brevemente o botão para ligar o rosário. Aguarda até aparecerem as contas.
+No ecrã de oração|Para cima|Para a direita|Para a esquerda|Para baixo|Mistérios|Intenções|Imagem seguinte
+Começar a rezar|Escolhe um grupo|Desliza para a direita. Toca no grupo de mistérios que queres rezar.|Escolhe onde começar|Seleciona «{start}» ou um número de I a V. Confirma com «{pray}».|Conta a conta|Prime brevemente o botão para avançar uma conta. O ponto luminoso indica a tua posição.
+Outras orações|Desliza a lista de grupos para cima e escolhe uma coroa. Confirma com «{pray}». Nas coroas não é preciso escolher de I a V.
+Como navegar no menu|Desliza para cima no ecrã de oração. Toca numa opção. Desliza as listas longas para cima para veres as restantes opções.
+Ajusta separadamente o brilho do ecrã e do fundo. Também podes rodar o ecrã.|Escolhe como iniciar o rosário e quando se desliga automaticamente.|Ajusta os seletores. Toca nas legendas por baixo para escolher 12 ou 24 horas e a ordem do dia e do mês.
+Consoante o modelo|Em baixo, os modelos redondos mostram informações e vibração, som ou ecrã. Os retangulares mostram Wi-Fi e cartão SD. Nos modelos com altifalante, o som também está nas definições.
+Escolhe dia, semana, mês ou ano. Desliza o gráfico para a esquerda para ver períodos anteriores e para a direita para regressar ao presente. Puxa o cabeçalho para baixo para voltar à lista.
+Guia completo|Lê o código ou toca aqui. Escolhe o teu modelo no guia.
+it
+Guida rapida|Premi brevemente il pulsante per accendere il rosario. Attendi che appaiano i grani.
+Dalla schermata di preghiera|Verso l’alto|A destra|A sinistra|Verso il basso|Misteri|Intenzioni|Immagine seguente
+Iniziare a pregare|Scegli un gruppo|Scorri verso destra. Tocca il gruppo di misteri che vuoi pregare.|Scegli da dove iniziare|Seleziona «{start}» oppure un numero da I a V. Conferma con «{pray}».|Grano dopo grano|Premi brevemente il pulsante per avanzare di un grano. Il punto luminoso indica dove sei.
+Altre preghiere|Scorri l’elenco dei gruppi verso l’alto e scegli una coroncina. Conferma con «{pray}». Per le coroncine si salta la scelta da I a V.
+Orientarsi nel menu|Scorri verso l’alto dalla schermata di preghiera. Tocca un riquadro. Scorri gli elenchi verso l’alto per vedere altre voci.
+Regola separatamente la luminosità dello schermo e dello sfondo. Qui puoi anche ruotare lo schermo.|Scegli l’avvio e lo spegnimento automatico.|Regola i selettori. Tocca le etichette sotto per scegliere 12 o 24 ore e l’ordine di giorno e mese.
+In base al modello|In basso i modelli rotondi mostrano le informazioni e, a seconda del dispositivo, vibrazione, suono o schermo. Quelli rettangolari mostrano Wi-Fi e scheda SD. Con l’altoparlante, l’audio è anche nelle impostazioni.
+Scegli giorno, settimana, mese o anno. Scorri il grafico a sinistra per i periodi passati e a destra per tornare verso oggi. Trascina l’intestazione verso il basso per tornare all’elenco.
+Guida completa|Scansiona il codice o tocca qui. Scegli il modello nella guida.
+la
+Brevis institutio|Breviter preme bullam ut Rosarium accendas. Exspecta dum grana appareant.
+In imagine precationis|Sursum|Dextrorsum|Sinistrorsum|Deorsum|Mysteria|Intentiones|Alia imago
+Incipe orare|Elige mysteria|Trahe dextrorsum. Tange seriem mysteriorum quam meditari vis.|Elige initium|Elige «{start}» aut numerum ab I ad V. Confirma tangendo «{pray}».|De grano ad granum|Breviter preme bullam ut ad proximum granum procedas. Punctum lucidum locum tuum indicat.
+Aliae preces|Trahe seriem sursum et elige coronam. Confirma tangendo «{pray}». Pro coronis numerum ab I ad V eligere non oportet.
+Quomodo indice utaris|In imagine precationis trahe sursum. Tange quod vis. Si index longus est, trahe sursum ut cetera videas.
+Splendorem ecrani et imaginis separatim muta. Hic quoque ecranum vertere potes.|Elige quomodo instrumentum incipiat et quando sponte exstinguatur.|Rotulis diem et horam statue. Tange titulos infra ut eligas horas XII vel XXIV et ordinem diei mensisque.
+Pro genere instrumenti|In ecrano rotundo infra sunt notitiae et, pro instrumento, vibratio, sonus vel ecranum. In rectangulo ibi sunt Wi-Fi et charta SD. Si instrumentum vocem reddit, sonus etiam in optionibus est.
+Elige diem, hebdomadam, mensem vel annum. Trahe sinistrorsum ad tempora praeterita, dextrorsum ad hodiernum diem. Trahe titulum deorsum ut ad indicem redeas.
+Institutio plena|Lege codicem aut tange hic. In libro elige genus instrumenti tui.

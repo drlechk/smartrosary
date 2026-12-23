@@ -372,7 +372,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'handed-title', '11', 'faq-heading', 'motto-title', 'share-title', 'contribute-title', 'quick-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -1140,6 +1140,25 @@ test('mystery ring leaves a gap at all eight arc ends', async () => {
       });
     }
     assert.notEqual(original.innerHTML,ring.innerHTML);
+    window.close();
+  }
+});
+
+test('all eight guides download directly and each translated home has its own preview', async () => {
+  const {JSDOM} = await import('jsdom');
+  for (const lang of ['pl','de','en','es','fr','pt']) {
+    const {window} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'));
+    const area = window.document.querySelector('#quick-guide');
+    const links = [...area.querySelectorAll('[download]')];
+    assert.deepEqual(links.map(a=>a.hreflang).sort(),['de','en','es','fr','it','la','pl','pt']);
+    for (const link of links) {
+      const file = 'design/guides/smart-rosary-'+link.hreflang+'.pdf';
+      assert.equal(link.getAttribute('href'),file);
+      assert.equal(readFileSync('dist/'+file).toString('ascii',0,5),'%PDF-');
+    }
+    assert.equal(area.querySelector('.sr-preferred').hreflang,lang);
+    assert.equal(area.querySelector('.sr-guide-cover').getAttribute('href'),'design/guides/smart-rosary-'+lang+'.pdf');
+    assert.equal(area.querySelector('img').getAttribute('src'),'design/guides/smart-rosary-'+lang+'.png');
     window.close();
   }
 });

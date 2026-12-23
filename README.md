@@ -133,3 +133,19 @@ The centre phone uses the Flutter Live View with a simulated Waveshare 1.8 V2 po
 The sharing section at `#share` above the contribution and coffee links follows the page language. Its platform links use the static `wa/<language>/` entries so readers reach the localized homepage and preview crawlers can read the correct Open Graph metadata without executing JavaScript. Keep the image, caption and alt text in `src/share-cards.ts` in sync with those entries when replacing a preview. The Instagram post (1080 × 1350), story (1080 × 1920) and Pinterest pin (1000 × 1500) are in `design/share/`. Instagram uses the system file share sheet where supported. The image download and caption copy work independently.
 
 The gallery in `#wallpapers` reads manifest.json and categories.json from the wallpaper repository. On phones, a category dropdown below the previews opens the selected group via the gallery button. Inside the gallery the dropdown counts reflect the search and style filters. The same image ID across screen sizes appears once. Keep names and category memberships in the shared manifests. Browsing, filtering and viewing full images are independent of device pairing and the dashboard link.
+
+## Printable quick start
+
+[Choose one of eight PDF editions](https://drlechk.github.io/smartrosary/#quick-guide).
+The landing page ships the finished two-page guides and PNG previews in
+`design/guides`. Normal builds require no PDF tools.
+
+To update the editions, keep the matching smartrosary-howto and
+smartrosary-language checkouts beside this repository. Use a Node environment
+with Playwright and its Chromium browser, qrencode and Poppler on PATH.
+Run `node scripts/quick-guide/render.cjs` from this repository. The optional
+`CHROME` variable selects a Chromium executable. Check the rendered pages
+in the temporary folder printed by the script. Check both page margins,
+QR destinations, text and screenshots before running the usual compile,
+build and web tests. Each ten-line block in `scripts/quick-guide/texts.txt`
+covers one language. Button names come from the language fixtures.
