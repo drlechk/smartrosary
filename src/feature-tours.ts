@@ -27,7 +27,7 @@ type Copy = {
 const copy: Partial<Record<Locale, Copy>> = {
   de: {
     title: 'Dein Rosenkranz im Browser',
-    body: 'Verbinde deinen Rosenkranz direkt über Bluetooth. Am Computer brauchst du dafür kein Smartphone. Auf dem Handy geht es auch ohne Companion-App. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.',
+    body: 'Verbinde den Rosary über Bluetooth oder bei unterstützten Modellen am Computer über USB. Tippe auf dem Rosary links auf „Erlauben“. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.',
     open: 'Dashboard öffnen',
     controls: ['Zurück','Weiter','Pause','Abspielen'],
     slides: {
@@ -60,7 +60,7 @@ const copy: Partial<Record<Locale, Copy>> = {
   },
   en: {
     title: 'Your rosary in the browser',
-    body: 'Connect directly over Bluetooth. You can use a computer without a phone or a mobile browser without the Companion app. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.',
+    body: 'Connect via Bluetooth or, on supported models, via USB on a computer. Tap “Allow” on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.',
     open: 'Open dashboard',
     controls: ['Previous','Next','Pause','Play'],
     slides: {
@@ -93,7 +93,7 @@ const copy: Partial<Record<Locale, Copy>> = {
   },
   pl: {
     title: 'Twój różaniec w przeglądarce',
-    body: 'Połącz się z różańcem przez Bluetooth. Na komputerze nie potrzebujesz telefonu, a na telefonie możesz korzystać z przeglądarki bez aplikacji Companion. Wybierz Chrome na komputerze lub Androidzie albo Bluefy na iPhonie i iPadzie.',
+    body: 'Połącz się przez Bluetooth lub, w obsługiwanych modelach, przez USB na komputerze. Na ekranie różańca dotknij „Zezwól” po lewej stronie. Użyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie.',
     open: 'Otwórz panel',
     controls: ['Wstecz','Dalej','Pauza','Odtwórz'],
     slides: {
@@ -126,7 +126,7 @@ const copy: Partial<Record<Locale, Copy>> = {
   },
   fr: {
     title: 'Votre chapelet dans le navigateur',
-    body: 'Connectez votre chapelet par Bluetooth. Sur ordinateur, pas besoin de téléphone. Sur mobile, le navigateur suffit, même sans l’application Companion. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.',
+    body: 'Connectez le chapelet en Bluetooth ou, sur les modèles compatibles, en USB sur ordinateur. Touchez « Autoriser » à gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.',
     open: 'Ouvrir le tableau de bord',
     controls: ['Précédent','Suivant','Pause','Lecture'],
     slides: {
@@ -159,7 +159,7 @@ const copy: Partial<Record<Locale, Copy>> = {
   },
   es: {
     title: 'Tu rosario en el navegador',
-    body: 'Conecta el rosario por Bluetooth. En el ordenador no necesitas un móvil y en el móvil puedes usar el navegador sin la aplicación Companion. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.',
+    body: 'Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca «Permitir» a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.',
     open: 'Abrir el panel',
     controls: ['Anterior','Siguiente','Pausa','Reproducir'],
     slides: {
@@ -192,7 +192,7 @@ const copy: Partial<Record<Locale, Copy>> = {
   },
   pt: {
     title: 'O seu terço no navegador',
-    body: 'Ligue o terço por Bluetooth. No computador, pode usar o painel sem telemóvel. No telemóvel, basta o navegador, mesmo sem a aplicação Companion. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.',
+    body: 'Ligue o terço por Bluetooth ou, nos modelos compatíveis, por USB no computador. Toque em «Permitir» à esquerda no ecrã do terço. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.',
     open: 'Abrir o painel',
     controls: ['Anterior','Seguinte','Pausa','Reproduzir'],
     slides: {

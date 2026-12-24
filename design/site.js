@@ -4099,7 +4099,7 @@
   var copy4 = {
     de: {
       title: "Dein Rosenkranz im Browser",
-      body: "Verbinde deinen Rosenkranz direkt \xFCber Bluetooth. Am Computer brauchst du daf\xFCr kein Smartphone. Auf dem Handy geht es auch ohne Companion-App. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.",
+      body: "Verbinde den Rosary \xFCber Bluetooth oder bei unterst\xFCtzten Modellen am Computer \xFCber USB. Tippe auf dem Rosary links auf \u201EErlauben\u201C. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.",
       open: "Dashboard \xF6ffnen",
       controls: ["Zur\xFCck", "Weiter", "Pause", "Abspielen"],
       slides: {
@@ -4132,7 +4132,7 @@
     },
     en: {
       title: "Your rosary in the browser",
-      body: "Connect directly over Bluetooth. You can use a computer without a phone or a mobile browser without the Companion app. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.",
+      body: "Connect via Bluetooth or, on supported models, via USB on a computer. Tap \u201CAllow\u201D on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.",
       open: "Open dashboard",
       controls: ["Previous", "Next", "Pause", "Play"],
       slides: {
@@ -4165,7 +4165,7 @@
     },
     pl: {
       title: "Tw\xF3j r\xF3\u017Caniec w przegl\u0105darce",
-      body: "Po\u0142\u0105cz si\u0119 z r\xF3\u017Ca\u0144cem przez Bluetooth. Na komputerze nie potrzebujesz telefonu, a na telefonie mo\u017Cesz korzysta\u0107 z przegl\u0105darki bez aplikacji Companion. Wybierz Chrome na komputerze lub Androidzie albo Bluefy na iPhonie i iPadzie.",
+      body: "Po\u0142\u0105cz si\u0119 przez Bluetooth lub, w obs\u0142ugiwanych modelach, przez USB na komputerze. Na ekranie r\xF3\u017Ca\u0144ca dotknij \u201EZezw\xF3l\u201D po lewej stronie. U\u017Cyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie.",
       open: "Otw\xF3rz panel",
       controls: ["Wstecz", "Dalej", "Pauza", "Odtw\xF3rz"],
       slides: {
@@ -4198,7 +4198,7 @@
     },
     fr: {
       title: "Votre chapelet dans le navigateur",
-      body: "Connectez votre chapelet par Bluetooth. Sur ordinateur, pas besoin de t\xE9l\xE9phone. Sur mobile, le navigateur suffit, m\xEAme sans l\u2019application Companion. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.",
+      body: "Connectez le chapelet en Bluetooth ou, sur les mod\xE8les compatibles, en USB sur ordinateur. Touchez \xAB Autoriser \xBB \xE0 gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.",
       open: "Ouvrir le tableau de bord",
       controls: ["Pr\xE9c\xE9dent", "Suivant", "Pause", "Lecture"],
       slides: {
@@ -4231,7 +4231,7 @@
     },
     es: {
       title: "Tu rosario en el navegador",
-      body: "Conecta el rosario por Bluetooth. En el ordenador no necesitas un m\xF3vil y en el m\xF3vil puedes usar el navegador sin la aplicaci\xF3n Companion. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.",
+      body: "Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca \xABPermitir\xBB a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.",
       open: "Abrir el panel",
       controls: ["Anterior", "Siguiente", "Pausa", "Reproducir"],
       slides: {
@@ -4264,7 +4264,7 @@
     },
     pt: {
       title: "O seu ter\xE7o no navegador",
-      body: "Ligue o ter\xE7o por Bluetooth. No computador, pode usar o painel sem telem\xF3vel. No telem\xF3vel, basta o navegador, mesmo sem a aplica\xE7\xE3o Companion. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.",
+      body: "Ligue o ter\xE7o por Bluetooth ou, nos modelos compat\xEDveis, por USB no computador. Toque em \xABPermitir\xBB \xE0 esquerda no ecr\xE3 do ter\xE7o. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.",
       open: "Abrir o painel",
       controls: ["Anterior", "Seguinte", "Pausa", "Reproduzir"],
       slides: {
