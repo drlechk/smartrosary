@@ -376,13 +376,13 @@
           </h2>
           <span class="status" data-i18n="available">Disponible</span>
           <p class="meta" data-i18n="androidText">Descarga el archivo APK actual e instálalo en tu teléfono Android.</p>
-          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.55.apk" download="" data-i18n="downloadApk">Descargar APK</a>
+          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.56.apk" download="" data-i18n="downloadApk">Descargar APK</a>
           <p class="meta">
             <span data-i18n="versionLabel">Versión</span>:
-            <strong id="appVersion">v1.0.55</strong>
+            <strong id="appVersion">v1.0.56</strong>
             ·
             <span data-i18n="sizeLabel">Tamaño</span>:
-            <span id="apkSize">68.8 MiB</span>
+            <span id="apkSize">68.9 MiB</span>
           </p>
           <p class="meta">
             <span data-i18n="buildDateLabel">Fecha de compilación</span>:
@@ -390,7 +390,7 @@
           </p>
           <p class="meta">
             <span data-i18n="shaLabel">SHA-256</span>:
-            <code id="apkSha">3c24eddcd2a7858d52b67073b84544ad1d52d5a28e597544a2eea952995f4662</code>
+            <code id="apkSha">18eb68acd17f7b4c8c6c388c85e2b35d7bf4cde04991198685aa0da6dface3ee</code>
           </p>
         </article>
 
@@ -437,7 +437,7 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script src="app-changelog.js?v=1.0.55"></script>
+  <script src="app-changelog.js?v=1.0.56"></script>
   <script>
     (function () {
       const DEFAULT = 'pl';
@@ -664,7 +664,7 @@
         const download = $('#apkDownload');
         if (download && apk.versioned) download.href = apk.versioned;
         const version = $('#appVersion');
-        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.55';
+        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.56';
         const size = $('#apkSize');
         if (size && apk.size) size.textContent = apk.size;
         const buildDate = $('#apkBuildDate');

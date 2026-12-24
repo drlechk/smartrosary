@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.55";
-window.SmartRosaryAppBuild = "56";
+window.SmartRosaryAppVersion = "v1.0.56";
+window.SmartRosaryAppBuild = "57";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.55.apk",
-  "size": "68.8 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.56.apk",
+  "size": "68.9 MiB",
   "buildDate": "2026-12-24",
-  "sha256": "3c24eddcd2a7858d52b67073b84544ad1d52d5a28e597544a2eea952995f4662"
+  "sha256": "18eb68acd17f7b4c8c6c388c85e2b35d7bf4cde04991198685aa0da6dface3ee"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.56",
+  "date": "2026-12-24",
+  "changes": [
+    {
+      "type": "New",
+      "text": "At launch the app checks for missing or changed files and shows how many are needed. Choose “Download now” or “Later”. You can keep using the app during the download. To retry, open Updates & Data and tap “Check for updates”. New end dates include 23:59:59 UTC. With filtering enabled, only the rosary selection list hides expired intentions. Companion 1.0.56, Dashboard and the editor keep them labeled and editable. Existing timestamps are preserved.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Beim Start prüft die App, welche Dateien fehlen oder sich geändert haben, und zeigt die Anzahl an. Wähle „Jetzt laden“ oder „Später“. Während des Downloads kannst du die App weiter benutzen. Zum Nachholen tippe unter „Updates & Daten“ auf „Nach Updates suchen“. Neue Enddaten gelten bis einschließlich 23:59:59 UTC. Nur die Auswahlliste auf dem Rosenkranz blendet abgelaufene Anliegen bei aktiviertem Filter aus. In Companion 1.0.56, Dashboard und Editor bleiben sie markiert und bearbeitbar. Gespeicherte Zeitpunkte bleiben erhalten."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Przy uruchomieniu aplikacja sprawdza, ile plików brakuje lub uległo zmianie. Wybierz „Pobierz teraz” lub „Później”. Podczas pobierania możesz nadal korzystać z aplikacji. Aby ponowić próbę, wybierz „Sprawdź aktualizacje” w sekcji „Aktualizacje i dane”. Nowe daty końcowe obejmują cały dzień do 23:59:59 UTC. Filtr ukrywa wygasłe intencje tylko na liście wyboru różańca. W Companion 1.0.56, panelu i edytorze pozostają oznaczone i można je edytować. Zapisane terminy pozostają bez zmian."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Au démarrage, l’application indique le nombre de fichiers manquants ou modifiés. Choisissez « Télécharger » ou « Plus tard ». Vous pouvez continuer à utiliser l’application. Pour reprendre, touchez « Rechercher des mises à jour » dans la rubrique des mises à jour. Les nouvelles dates de fin incluent 23:59:59 UTC. Le filtre masque les intentions expirées uniquement dans la liste du chapelet. Elles restent signalées et modifiables dans Companion 1.0.56, le tableau de bord et l’éditeur. Les dates enregistrées sont conservées."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Al abrirse, la app indica cuántos archivos faltan o han cambiado. Elige «Descargar ahora» o «Más tarde». Puedes seguir usando la app durante la descarga. Para retomarla, pulsa «Buscar actualizaciones» en la sección de actualizaciones. Las nuevas fechas de fin incluyen las 23:59:59 UTC. El filtro oculta las intenciones vencidas solo en la lista del rosario. Siguen marcadas y editables en Companion 1.0.56, el panel y el editor. Se conservan las fechas guardadas."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Ao iniciar, a aplicação indica quantos ficheiros faltam ou foram alterados. Escolha «Transferir agora» ou «Mais tarde». Pode continuar a usar a aplicação. Para retomar, toque em «Procurar atualizações» na secção de atualizações. As novas datas de fim incluem as 23:59:59 UTC. O filtro oculta intenções expiradas apenas na lista do rosário. Continuam assinaladas e editáveis no Companion 1.0.56, no painel e no editor. As datas guardadas são mantidas."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "All’avvio l’app indica quanti file mancano o sono cambiati. Scegli «Scarica ora» o «Più tardi». Puoi continuare a usare l’app durante il download. Per riprendere, tocca «Controlla aggiornamenti» nella sezione degli aggiornamenti. Le nuove date di fine includono le 23:59:59 UTC. Il filtro nasconde le intenzioni scadute solo nell’elenco del rosario. Restano contrassegnate e modificabili in Companion 1.0.56, nella dashboard e nell’editor. Le date salvate sono conservate."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.55",
   "date": "2026-12-24",
