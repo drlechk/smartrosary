@@ -2,7 +2,7 @@ de
 Schnellanleitung zum Ausdrucken|Drücke die Gerätetaste kurz, um den Rosenkranz einzuschalten. Warte, bis die Perlen erscheinen.
 Vom Gebetsbildschirm aus|Nach oben|Nach rechts|Nach links|Nach unten|Geheimnisse|Anliegen|Nächstes Bild
 Ein Gebet beginnen|Gruppe wählen|Wische nach rechts. Tippe auf die Gruppe, die du beten möchtest.|Startpunkt wählen|Wähle „{start}“ oder tippe auf I bis V. Bestätige mit „{pray}“.|Perle für Perle|Drücke die Taste für jede weitere Perle einmal kurz. Der leuchtende Punkt zeigt deine Position.
-Weitere Gebete|Wische in der Gruppenübersicht nach oben, um eine Krone zu wählen. Bestätige mit „{pray}“. Bei Kronen entfällt die Auswahl I bis V.
+Weitere Gebete|Wische in der Gruppenübersicht nach oben und wähle die Barmherzigkeitskorone. Bestätige mit „{pray}“. Die Auswahl I bis V entfällt.
 Das Menü im Überblick|Wische im Gebetsbildschirm nach oben. Tippe auf eine Kachel. Wische in längeren Listen nach oben, um weitere Einträge zu sehen.
 Regle die Helligkeit von Anzeige und Bild getrennt.|Stelle den Start und die automatische Abschaltung ein.|Stelle Datum und Uhrzeit mit den Rollen ein. Öffne für 12/24 h und die Datumsanzeige den eigenen Menüpunkt „{formats}“.
 Zurück zum Gebet|Zeigt der Pfeil nach links, wische nach rechts, um eine Ebene zurückzugehen. Wische im Menü auf der Kopfzeile nach oben, um wieder zum Rosenkranz zu gelangen.
@@ -10,7 +10,7 @@ Wähle Tag, Woche, Monat oder Jahr. Wische im Diagramm nach links für frühere 
 Ausführliche Anleitung|Scanne den Code oder tippe hier.
 Tippe im Menü oben rechts auf „{settings}“.|Unter „Anliegen“ blendest du abgelaufene Einträge aus. Ein Enddatum im Planer schaltet den Filter ein.|Verbindung und Speicher
 Schalte WLAN bei Bedarf ein. Folge den Angaben auf deinem Display. Unter „SD-Karte“ siehst du den freien Platz und kannst eine Sicherung anlegen.
-Beim Beten|Wische nach links und tippe auf ein gespeichertes Anliegen. Lies den Text und tippe auf „{pray}“. Mit einem Wisch nach rechts kommst du zurück zur Liste.|Wische nach rechts zu den Geheimnissen und in der Liste nach oben. Wähle eine der beiden Kronen und tippe auf „{pray}“. Die Perlen zeigen dir den Fortschritt.|Öffne auf Geräten mit Lautsprecher „{sound}“. Aktiviere unter „{voice}“ die Stimme und stelle die Lautstärke ein. Unter „{play}“ kannst du die Perlen automatisch weiterschalten lassen.
+Beim Beten|Wische nach links und tippe auf ein gespeichertes Anliegen. Lies den Text und tippe auf „{pray}“. Mit einem Wisch nach rechts kommst du zurück zur Liste.|Wische nach rechts zu den Geheimnissen und in der Liste nach oben. Wähle die Barmherzigkeitskorone und tippe auf „{pray}“. Die Perlen zeigen dir den Fortschritt.|Öffne auf Geräten mit Lautsprecher „{sound}“. Aktiviere unter „{voice}“ die Stimme und stelle die Lautstärke ein. Unter „{play}“ kannst du die Perlen automatisch weiterschalten lassen.
 en
 Printable quick start guide|Press the device button briefly to turn on your rosary. Wait for the beads to appear.
 From the prayer screen|Swipe up|Swipe right|Swipe left|Swipe down|Mysteries|Intentions|Next image

@@ -17,7 +17,7 @@ export const rosaryCopy = {
       "scheduledIntention": "Tippe unter „Weitere Gebete“ auf „Anliegen (Auto)“. Der vollständige Text des geplanten Anliegens öffnet sich direkt. Wische nach oben, um weiterzulesen.",
       "decade": "Beim Beten leuchten die Perlen nacheinander auf. So siehst du, wie weit du im Gesätz bist.",
       "peace": "Bei der Friedenskrone aus Međugorje folgen die Perlen den sieben Gebetsgruppen.",
-      "mercy": "Die Krone der Barmherzigkeit betest du vor dem Bild des Barmherzigen Jesus. Die hellen Perlen zeigen deinen Fortschritt.",
+      "mercy": "Die Barmherzigkeitskorone betest du vor dem Bild des Barmherzigen Jesus. Die hellen Perlen zeigen deinen Fortschritt.",
       "menu": "Vom Gebetsbildschirm führt ein Wisch nach oben zum Menü.",
       "statsHistory": "Die Balken zeigen dir, was du an den einzelnen Tagen gebetet hast.",
       "menuSettings": "Öffne die Einstellungen für Anzeige, Ton oder Energie und passe den Rosary an deinen Alltag an.",

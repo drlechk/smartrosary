@@ -1293,7 +1293,7 @@ test('guide selector updates both links and the preview independently of the sit
   } finally { w.close(); }
 });
 
-test('Companion download page rotates sixteen captioned views in each language and theme', async () => {
+test('Companion download page rotates seventeen captioned views in each language and theme', async () => {
   const {JSDOM} = await import('jsdom');
   const {build} = await import('esbuild');
   const bundle = await build({entryPoints:['src/companion.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});

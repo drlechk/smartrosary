@@ -32,7 +32,7 @@ const copy = {
     sampleError: "Die Hörprobe konnte nicht abgespielt werden.",
     trainTitle: 'Zwischen zwei Haltestellen',
     trainText: "Im Zug kannst du den Rosenkranz oder den Barmherzigkeitsrosenkranz in Stille beten. Schalte die Stimme aus und folge den Perlen auf dem Display.",
-    trainAlt: 'Smart Rosary auf einem blauen Notizbuch am Zugfenster. Draußen ziehen Hügel vorbei. Barmherzigkeitskrone.',
+    trainAlt: 'Smart Rosary auf einem blauen Notizbuch am Zugfenster. Draußen ziehen Hügel vorbei. Barmherzigkeitskorone.',
     examTitle: 'Ein stilles Gebet im Hörsaal',
     examText: 'Du führst Aufsicht bei einer Klausur. Schalte Stimme und Signaltöne aus und halte den Smart Rosary diskret in der Hand. So kannst du für die Prüflinge um Ruhe und einen klaren Kopf beten oder ein eigenes Anliegen vor Gott bringen, ohne jemanden zu stören.',
     examAlt: 'Die Prüfungsaufsicht hält den Smart Rosary in der Hand. Im Hintergrund schreiben Studierende eine Klausur. Ihre Gesichter sind unscharf.',
