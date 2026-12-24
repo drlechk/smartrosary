@@ -1,14 +1,80 @@
-window.SmartRosaryAppVersion = "v1.0.57";
-window.SmartRosaryAppBuild = "58";
+window.SmartRosaryAppVersion = "v1.0.58";
+window.SmartRosaryAppBuild = "59";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.57.apk",
-  "size": "68.9 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.58.apk",
+  "size": "69.0 MiB",
   "buildDate": "2026-12-25",
-  "sha256": "a6fcd6dba5591a56b025c125ac5eecf99f3280388bf5d2dcc4b19d13b24e2cb5"
+  "sha256": "e9aff12b7f899b8f74417378c6f78bfe40e8a49be6a5dd179c91938aba2eb082"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.58",
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "type": "New",
+      "text": "See the remaining download size for wallpapers, voices, tones, device languages and intentions.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Sieh vor dem Laden, wie viele Daten für Hintergrundbilder, Stimmen, Töne, Gerätesprachen und Anliegen noch fehlen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Sprawdź, ile danych zajmą brakujące tapety, głosy, dźwięki, języki urządzenia i intencje."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Vérifiez le volume restant pour les fonds d’écran, les voix, les sons, les langues de l’appareil et les intentions."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Consulta cuánto falta por descargar de fondos, voces, sonidos, idiomas del dispositivo e intenciones."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Consulta o volume em falta de fundos, vozes, sons, idiomas do dispositivo e intenções."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Controlla quanti dati mancano per sfondi, voci, suoni, lingue del dispositivo e intenzioni."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Skip optional content and get it later in Updates & Data. Firmware downloads separately when you install it.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Überspringe die Zusatzinhalte und lade sie bei Bedarf unter „Updates & Daten“. Firmware wird separat bei der Installation geladen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Pomiń dodatkowe treści i pobierz je później w sekcji „Aktualizacje i dane”. Oprogramowanie pobiera się osobno podczas instalacji."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Ignorez ces contenus et retrouvez-les dans Mises à jour et données. Le micrologiciel se télécharge séparément à l’installation."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Omite el contenido opcional y descárgalo cuando lo necesites en Actualizaciones y datos. El firmware se descarga por separado al instalarlo."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Ignora os conteúdos opcionais e transfere-os mais tarde em Atualizações e dados. O firmware é transferido à parte durante a instalação."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Salta i contenuti facoltativi e scaricali quando servono in Aggiornamenti e dati. Il firmware si scarica separatamente durante l’installazione."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.57",
   "date": "2026-12-25",

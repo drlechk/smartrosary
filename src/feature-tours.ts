@@ -5,7 +5,7 @@ const app = ['device','statistics','photo','wallpaper','card','wifi','history'] 
 const companionViews = [
   'device','statistics','history','remote','intentions-editor','intention-schedule',
   'wallpaper','photo','prayer-wallpapers','mystery-pack','card','files','backup',
-  'wifi','connection','home'
+  'wifi','connection','downloads','home'
 ] as const;
 const dashboard = [
   'overview','upload','settings','history','history-editor','avg',
@@ -36,6 +36,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "intentions-editor": "Formuliere ein eigenes Gebetsanliegen und bearbeite den Text direkt auf dem Smartphone.",
       "intention-schedule": "Wähle die Dauer eines Anliegens oder trage die Daten selbst ein. Abgelaufene Anliegen bleiben markiert.",
       "prayer-wallpapers": "Ordne einer Geheimnisgruppe ein Bild zu und lege für einzelne Gesätze eigene Motive fest.",
+      "downloads": "Überspringe die Zusatzinhalte und lade sie bei Bedarf unter „Updates & Daten“. Firmware wird separat bei der Installation geladen.",
       "mystery-pack": "Installiere das Rosenkranz-Paket auf der SD-Karte. Vier Startbilder führen zu den 20 Bildern der einzelnen Gesätze.",
       "files": "Suche im internen Speicher und auf der SD-Karte nach Dateien und verwalte deine Bilder.",
       "backup": "Sichere deine Daten und wähle bei Bedarf eine frühere Sicherung zum Wiederherstellen aus.",
@@ -68,6 +69,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "intentions-editor": "Write a personal prayer intention and edit its text on your phone.",
       "intention-schedule": "Choose a duration or enter the dates yourself. Expired intentions stay labeled.",
       "prayer-wallpapers": "Choose a picture for a group of mysteries and set different pictures for individual decades.",
+      "downloads": "Skip optional content and get it later in Updates & Data. Firmware downloads separately when you install it.",
       "mystery-pack": "Install the rosary pack on the SD card. Four opening pictures introduce the 20 individual mysteries.",
       "files": "Search internal storage and the SD card for files and manage your pictures.",
       "backup": "Back up your data and choose a previous backup to restore when needed.",
@@ -100,6 +102,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "intentions-editor": "Zapisz własną intencję modlitewną i edytuj jej treść w telefonie.",
       "intention-schedule": "Wybierz okres lub wpisz daty ręcznie. Wygasłe intencje pozostają na liście z oznaczeniem.",
       "prayer-wallpapers": "Wybierz obraz dla całej części różańca i osobne obrazy dla poszczególnych tajemnic.",
+      "downloads": "Pomiń dodatkowe treści i pobierz je później w sekcji „Aktualizacje i dane”. Oprogramowanie pobiera się osobno podczas instalacji.",
       "mystery-pack": "Zainstaluj pakiet na karcie SD. Cztery obrazy początkowe wprowadzają w 20 tajemnic różańca.",
       "files": "Wyszukuj pliki w pamięci wewnętrznej i na karcie SD oraz zarządzaj obrazami.",
       "backup": "Utwórz kopię zapasową danych i w razie potrzeby przywróć poprzednią kopię.",
@@ -132,6 +135,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "intentions-editor": "Rédigez une intention de prière et modifiez son texte sur votre téléphone.",
       "intention-schedule": "Choisissez une durée ou saisissez les dates. Les intentions expirées restent signalées.",
       "prayer-wallpapers": "Associez une image à un groupe de mystères et choisissez une image par dizaine.",
+      "downloads": "Ignorez ces contenus et retrouvez-les dans Mises à jour et données. Le micrologiciel se télécharge séparément à l’installation.",
       "mystery-pack": "Installez le pack sur la carte SD. Quatre images d’ouverture introduisent les 20 mystères du rosaire.",
       "files": "Recherchez des fichiers dans la mémoire interne et sur la carte SD et gérez vos images.",
       "backup": "Sauvegardez vos données et choisissez une sauvegarde à restaurer si nécessaire.",
@@ -164,6 +168,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "intentions-editor": "Escribe una intención de oración y edita el texto desde el móvil.",
       "intention-schedule": "Elige una duración o introduce las fechas. Las intenciones vencidas siguen marcadas.",
       "prayer-wallpapers": "Asigna una imagen a un grupo de misterios y elige otras para cada decena.",
+      "downloads": "Omite el contenido opcional y descárgalo cuando lo necesites en Actualizaciones y datos. El firmware se descarga por separado al instalarlo.",
       "mystery-pack": "Instala el paquete en la tarjeta SD. Cuatro imágenes iniciales presentan los 20 misterios del rosario.",
       "files": "Busca archivos en la memoria interna y en la tarjeta SD y gestiona tus imágenes.",
       "backup": "Crea una copia de seguridad y elige una copia anterior para restaurar tus datos.",
@@ -196,6 +201,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "intentions-editor": "Escreva uma intenção de oração e edite o texto no telemóvel.",
       "intention-schedule": "Escolha uma duração ou introduza as datas. As intenções expiradas ficam assinaladas.",
       "prayer-wallpapers": "Associe uma imagem a um grupo de mistérios e escolha outras para cada dezena.",
+      "downloads": "Ignora os conteúdos opcionais e transfere-os mais tarde em Atualizações e dados. O firmware é transferido à parte durante a instalação.",
       "mystery-pack": "Instale o pacote no cartão SD. Quatro imagens iniciais apresentam os 20 mistérios do rosário.",
       "files": "Pesquise ficheiros na memória interna e no cartão SD e faça a gestão das suas imagens.",
       "backup": "Crie uma cópia de segurança e escolha uma cópia anterior para restaurar os dados.",

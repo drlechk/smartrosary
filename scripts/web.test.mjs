@@ -1306,16 +1306,16 @@ test('Companion download page rotates sixteen captioned views in each language a
         w.document.documentElement.dataset.srTheme=mode;
         w.document.dispatchEvent(new w.Event('sr-theme'));
         const captions=new Set();
-        for (let i=0;i<16;i++) {
+        for (let i=0;i<17;i++) {
           const image=tour.querySelector('[data-slot=center] img');
           assert.ok(image.src.startsWith('design/companion/'+lang+'-'+mode+'-'));
           assert.ok(existsSync('dist/'+image.src));
           assert.equal(image.alt,tour.querySelector('.sr-tour-caption').textContent);
-          assert.equal(tour.querySelector('output').textContent,(i+1)+' / 16');
+          assert.equal(tour.querySelector('output').textContent,(i+1)+' / 17');
           captions.add(image.alt);
           tour.querySelector('[data-next]').click();
         }
-        assert.equal(captions.size,16);
+        assert.equal(captions.size,17);
       }
     } finally {w.close();}
   }
