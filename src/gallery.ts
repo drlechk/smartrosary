@@ -1,3 +1,4 @@
+import { parishName } from './parish';
 import { showBiography, type Biography } from './biography';
 import { wallpaperPreview } from './wallpapers';
 import { translated } from './theme';
@@ -56,7 +57,7 @@ const strings = {
 type Language = keyof typeof strings;
 const places:Record<string,string> = {
   fatima:'Fátima',guadalupe:'Guadalupe',czestochowa:'Częstochowa',medjugorje:'Međugorje',
-  neviges:'Neviges',gietrzwald:'Gietrzwałd',lasalette:'La Salette',lourdes:'Lourdes',pmkdus:'PMK Düsseldorf'
+  neviges:'Neviges',gietrzwald:'Gietrzwałd',lasalette:'La Salette',lourdes:'Lourdes'
 };
 const sizes=['368x448','466','448x368','240'] as const;
 type Size=typeof sizes[number];
@@ -138,7 +139,7 @@ export function describe(entry:Entry,lang:Language,groups=categories) {
   const key=entry.category??['','mary','jesus','mysteries','saints','community'][legacy];
   const memberships=groups.length?groups.flatMap((g,i)=>g.id===key||g.include?.includes(id)?[i+1]:[]):[legacy];
   const category=memberships[0]??0;
-  const title=places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
+  const title=id==='pmkdus' ? parishName[lang] : places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(' · ')[0]!;
   const t=strings[lang];
   const labels=groupLabels(lang,groups);
   const categoryTitles=memberships.flatMap(i=>i && labels[i] ? [labels[i]!] : []);

@@ -58,7 +58,7 @@ a{text-decoration:none;color:inherit}
 .sr-slide h2.sr-extra-long em{font-size:.58em}
 .sr-slide .sr-copy p{font-size:clamp(16px,1.45vw,19px);max-width:26em;margin:0;text-wrap:balance}
 .sr-slide .sr-over{flex-wrap:wrap;row-gap:4px}
-.sr-slide .sr-place{color:var(--sr-ink);padding-left:14px;border-left:1px solid var(--sr-gold)}
+.sr-slide .sr-place{white-space:normal;text-wrap:balance;overflow-wrap:anywhere;color:var(--sr-ink);padding-left:14px;border-left:1px solid var(--sr-gold)}
 .sr-shrine{aspect-ratio:1}
 .sr-shrine::after{display:none}
 .sr-portrait,.sr-wallpapers figure img,.sr-motifs [aria-pressed=false] img,.sr-stage img {

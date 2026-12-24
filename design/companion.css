@@ -18,21 +18,24 @@
 #app-preview::backdrop {background:#04172dd9}
 #app-preview button {cursor:zoom-out; width:100%}
 
-.app-gallery {margin:32px 0; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2vw,24px)}
-html[data-site] body .card :is(.app-gallery, #app-preview) button {
-  width:100%; border:0; background:none; border-radius:12% / 6%;
+#app-tour.app-gallery {width:min(100%, 720px, 88dvh); margin:36px auto}
+html[data-site] body .card #app-tour .sr-frames button,
+html[data-site] body .card #app-preview button {
+  border:0; background:none; border-radius:12% / 6%; padding:0;
 }
-.card :is(.app-gallery, #app-preview) img {outline:none}
-.app-gallery button:focus-visible, #app-preview button:focus-visible {
-  outline:3px solid var(--sr-blue); outline-offset:3px;
+html[data-site] body .card #app-tour .sr-tour-buttons button {
+  border-radius:50%; color:var(--sr-blue); background:transparent;
 }
-@media(max-width:640px) {.app-gallery {grid-template-columns:repeat(2,1fr)}}
+html[data-site] body .card #app-tour .sr-tour-buttons button:hover {
+  background:var(--sr-blue); color:var(--sr-on);
+}
+#app-preview button:focus-visible {outline:3px solid var(--sr-blue); outline-offset:3px}
 .sr-companion a {margin-right:20px}
 .sr-intro a[data-i18n="appGuide"] {display:inline-block; margin-top:12px; font-weight:700}
 .sr-intro a[data-i18n="appGuide"]::after {content:" →"}
 
 .sr-tour {min-width:0;text-align:center}
-.sr-companion .sr-tour-caption {
+:is(.sr-companion,.app-gallery) .sr-tour-caption {
   font-size:clamp(15px,1.35vw,17px); line-height:1.55; min-height:4.65em;
   max-width:52ch; margin:14px auto 8px; text-wrap:pretty;
 }
@@ -87,7 +90,7 @@ html[data-site] body .card :is(.app-gallery, #app-preview) button {
 .sr-browsers a {font-size:14px}
 .sr-story .sr-browsers a::after {content:"↗"}
 @media(max-width:640px) {
-  .sr-companion .sr-tour-caption {min-height:6.2em}
+  :is(.sr-companion,.app-gallery) .sr-tour-caption {min-height:6.2em}
 }
 
 /* Rectangular 1.8-inch device, black glass and housing around a 368 × 448 OLED. */

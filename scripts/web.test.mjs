@@ -169,7 +169,7 @@ test('the gallery ships every localised light and dark App view', () => {
     const html = readFileSync('dist/'+file,'utf8');
     assert.ok(html.includes('href="https://drlechk.github.io/smartrosary-howto/howto/companion.html"'));
     assert.equal(html.split('appGuide: ').length-1,6);
-    assert.equal(html.split('data-view="').length-1,file==='app.html'?4:3);
+    assert.equal(html.split('data-view="').length-1,3);
   }
   for (const language of ['de','en','pl','fr','es','pt']) {
     for (const mode of ['light','dark']) {
@@ -209,6 +209,17 @@ test('coffee links explain where the money goes in each language', async () => {
       const file = prefix + lang + '.html';
       const {window} = new JSDOM(readFileSync('dist/' + file, 'utf8'));
       const section = window.document.querySelector(prefix ? '#danke' : '.sr-coffee');
+      if (prefix) {
+        const card = window.document.querySelector('.community');
+        assert.doesNotMatch(window.document.querySelector('.prayer-pages').textContent,/(?<!\p{L})(Anna|Annie|Anne|Ana|Annę)(?!\p{L})/iu);
+        const example = window.document.querySelector('.folge');
+        assert.match(example.querySelectorAll('figcaption')[2].textContent,/ IV$/);
+        assert.match(window.document.querySelector('#motiv img').alt,/microSD.*Bluetooth/);
+        const {parishName} = await featureExports('parish');
+        assert.equal(card.querySelector('h3[lang="pl"]').textContent,parishName.pl);
+        assert.equal(card.querySelector('.parish-translation').textContent,'('+parishName[lang]+')');
+        assert.equal(window.document.querySelector('#motiv .over').textContent,parishName[lang]);
+      }
       const coffee = section.querySelector('a[href="https://buymeacoffee.com/drlechk"]');
       assert.ok(coffee, file);
       if (!prefix) {
@@ -782,14 +793,15 @@ test('every Marian caption includes a localized country and other prayers keep t
         continue;
       }
       assert.match(item.country,/^[A-Z]{2}$/);
-      assert.ok(label.startsWith(item.place+' · '));
+      if(item.id!=='pmkdus') assert.ok(label.startsWith(item.place+' · '));
       assert.notEqual(label.split(' · ').at(-1),item.country);
     }
   }
   const caption=(id,lang)=>heroPlace(motifs.find(item=>item.id===id),lang);
   assert.equal(caption('fatima','de'),'Fátima · Portugal');
   assert.equal(caption('czestochowa','pl'),'Częstochowa · Polska');
-  assert.equal(caption('pmkdus','pl'),'PMK Düsseldorf · Niemcy');
+  assert.equal(caption('pmkdus','pl'),'Polska Misja Katolicka w Düsseldorfie · Niemcy');
+  assert.equal(caption('pmkdus','de'),'Polnische Katholische Mission Düsseldorf · Deutschland');
   assert.equal(caption('guadalupe','es'),'Guadalupe · México');
   assert.equal(caption('akita','fr'),'Akita · Japon');
   assert.equal(caption('lourdes','pt'),'Lourdes · França');
@@ -1279,4 +1291,32 @@ test('guide selector updates both links and the preview independently of the sit
     checkGuide(area, 'en');
     assert.equal(area.querySelector('[download]').textContent,'Download PDF');
   } finally { w.close(); }
+});
+
+test('Companion download page rotates sixteen captioned views in each language and theme', async () => {
+  const {JSDOM} = await import('jsdom');
+  const {build} = await import('esbuild');
+  const bundle = await build({entryPoints:['src/companion.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
+  for (const lang of ['de','en','fr','pl','es','pt']) {
+    const {window:w} = new JSDOM(readFileSync('dist/app-'+lang+'.html','utf8'),{runScripts:'outside-only'});
+    try {
+      w.eval(bundle.outputFiles[0].text+'\nui.companion();');
+      const tour=w.document.querySelector('#app-tour');
+      for (const mode of ['light','dark']) {
+        w.document.documentElement.dataset.srTheme=mode;
+        w.document.dispatchEvent(new w.Event('sr-theme'));
+        const captions=new Set();
+        for (let i=0;i<16;i++) {
+          const image=tour.querySelector('[data-slot=center] img');
+          assert.ok(image.src.startsWith('design/companion/'+lang+'-'+mode+'-'));
+          assert.ok(existsSync('dist/'+image.src));
+          assert.equal(image.alt,tour.querySelector('.sr-tour-caption').textContent);
+          assert.equal(tour.querySelector('output').textContent,(i+1)+' / 16');
+          captions.add(image.alt);
+          tour.querySelector('[data-next]').click();
+        }
+        assert.equal(captions.size,16);
+      }
+    } finally {w.close();}
+  }
 });

@@ -2,6 +2,11 @@ import { rosaryScreens, rosaryCopy } from './rosary-tour';
 import { translated, type Locale } from './theme';
 
 const app = ['device','statistics','photo','wallpaper','card','wifi','history'] as const;
+const companionViews = [
+  'device','statistics','history','remote','intentions-editor','intention-schedule',
+  'wallpaper','photo','prayer-wallpapers','mystery-pack','card','files','backup',
+  'wifi','connection','home'
+] as const;
 const dashboard = [
   'overview','upload','settings','history','history-editor','avg',
   'intentions','intention-editor','prayers'
@@ -16,7 +21,7 @@ type Copy = {
   body: string;
   open: string;
   controls: [string, string, string, string];
-  slides: Record<typeof app[number] | typeof dashboard[number],string>;
+  slides: Record<typeof companionViews[number] | typeof dashboard[number],string>;
 };
 
 const copy: Partial<Record<Locale, Copy>> = {
@@ -26,6 +31,15 @@ const copy: Partial<Record<Locale, Copy>> = {
     open: 'Dashboard öffnen',
     controls: ['Zurück','Weiter','Pause','Abspielen'],
     slides: {
+      "home": "Öffne auf der Startseite deinen Rosenkranz und sieh, wie viele Gesätze du bereits gebetet hast.",
+      "remote": "Steuere den Rosenkranz mit dem Touchfeld oder den Richtungstasten auf deinem Smartphone.",
+      "intentions-editor": "Formuliere ein eigenes Gebetsanliegen und bearbeite den Text direkt auf dem Smartphone.",
+      "intention-schedule": "Wähle die Dauer eines Anliegens oder trage die Daten selbst ein. Abgelaufene Anliegen bleiben markiert.",
+      "prayer-wallpapers": "Ordne einer Geheimnisgruppe ein Bild zu und lege für einzelne Gesätze eigene Motive fest.",
+      "mystery-pack": "Installiere das Rosenkranz-Paket auf der SD-Karte. Vier Startbilder führen zu den 20 Bildern der einzelnen Gesätze.",
+      "files": "Suche im internen Speicher und auf der SD-Karte nach Dateien und verwalte deine Bilder.",
+      "backup": "Sichere deine Daten und wähle bei Bedarf eine frühere Sicherung zum Wiederherstellen aus.",
+      "connection": "Verbinde dich über Bluetooth oder wähle einen bereits gekoppelten Rosenkranz aus.",
       history: 'Sieh im Verlauf, welche Geheimnisse du an den einzelnen Tagen gebetet hast.',
       device: 'Verfolge in der Live-Ansicht, bei welcher Perle du gerade bist.',
       statistics: 'Vergleiche, wie viel Zeit du dir in den letzten Wochen zum Beten genommen hast.',
@@ -35,7 +49,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       wifi: 'Tippe auf deinen Rosenkranz, um die Live-Ansicht zu öffnen. Auf kompatiblen Geräten kannst du hier auch WLAN einschalten.',
       overview: 'Prüfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.',
       upload: 'Lade ein eigenes Foto über „Datei wählen“ hoch oder wähle ein Motiv aus der Bildergalerie.',
-      intentions: "Ein Enddatum aktiviert den Filter auf dem Rosenkranz. Im Dashboard bleiben abgelaufene Anliegen markiert und bearbeitbar.",
+      intentions: "Wähle die Dauer ab heute oder trage die Daten selbst ein. Abgelaufene Anliegen bleiben im Dashboard markiert und bearbeitbar.",
       settings: 'Passe die Helligkeit des Displays, die Lautstärke und die Hinweistöne an.',
       'history-editor': 'Filtere den Verlauf und korrigiere bei Bedarf Datum, Uhrzeit oder Geheimnis eines Eintrags.',
       'intention-editor': 'Formuliere ein eigenes Anliegen und prüfe in der Vorschau, wie der Text auf dem Rosenkranz aussieht.',
@@ -49,6 +63,15 @@ const copy: Partial<Record<Locale, Copy>> = {
     open: 'Open dashboard',
     controls: ['Previous','Next','Pause','Play'],
     slides: {
+      "home": "Open your rosary from the home screen and see how many decades you have prayed.",
+      "remote": "Control the rosary from your phone using the touchpad or direction buttons.",
+      "intentions-editor": "Write a personal prayer intention and edit its text on your phone.",
+      "intention-schedule": "Choose a duration or enter the dates yourself. Expired intentions stay labeled.",
+      "prayer-wallpapers": "Choose a picture for a group of mysteries and set different pictures for individual decades.",
+      "mystery-pack": "Install the rosary pack on the SD card. Four opening pictures introduce the 20 individual mysteries.",
+      "files": "Search internal storage and the SD card for files and manage your pictures.",
+      "backup": "Back up your data and choose a previous backup to restore when needed.",
+      "connection": "Connect via Bluetooth or select a rosary you have already paired.",
       history: 'Look back at the mysteries you prayed each day.',
       device: 'See which bead you’re on in Live view.',
       statistics: 'Compare how much time you spent in prayer over the past few weeks.',
@@ -58,7 +81,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       wifi: 'Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.',
       overview: 'Check the battery and follow your prayer in Live view.',
       upload: 'Choose a file to upload your own photo or pick a wallpaper from the gallery.',
-      intentions: "An end date enables the filter on the rosary. Expired intentions stay labeled and editable in the dashboard.",
+      intentions: "Choose a duration from today or enter the dates yourself. Expired intentions stay labeled and editable in the dashboard.",
       settings: 'Adjust display brightness, volume and notification sounds.',
       'history-editor': 'Filter your history and correct the date, time or mystery of an entry.',
       'intention-editor': 'Write your own intention and preview how it will look on your rosary.',
@@ -72,6 +95,15 @@ const copy: Partial<Record<Locale, Copy>> = {
     open: 'Otwórz panel',
     controls: ['Wstecz','Dalej','Pauza','Odtwórz'],
     slides: {
+      "home": "Na ekranie głównym otwórz swój różaniec i sprawdź liczbę odmówionych dziesiątek.",
+      "remote": "Steruj różańcem z telefonu za pomocą panelu dotykowego lub strzałek.",
+      "intentions-editor": "Zapisz własną intencję modlitewną i edytuj jej treść w telefonie.",
+      "intention-schedule": "Wybierz okres lub wpisz daty ręcznie. Wygasłe intencje pozostają na liście z oznaczeniem.",
+      "prayer-wallpapers": "Wybierz obraz dla całej części różańca i osobne obrazy dla poszczególnych tajemnic.",
+      "mystery-pack": "Zainstaluj pakiet na karcie SD. Cztery obrazy początkowe wprowadzają w 20 tajemnic różańca.",
+      "files": "Wyszukuj pliki w pamięci wewnętrznej i na karcie SD oraz zarządzaj obrazami.",
+      "backup": "Utwórz kopię zapasową danych i w razie potrzeby przywróć poprzednią kopię.",
+      "connection": "Połącz się przez Bluetooth lub wybierz wcześniej sparowany różaniec.",
       history: 'Sprawdź w historii, które tajemnice rozważasz w poszczególne dni.',
       device: 'W podglądzie na żywo zobaczysz, przy którym paciorku jesteś.',
       statistics: 'Porównaj, ile czasu poświęcasz na modlitwę w kolejnych tygodniach.',
@@ -81,7 +113,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       wifi: 'Dotknij różańca, aby otworzyć podgląd na żywo. Na zgodnych urządzeniach możesz tu także włączyć Wi-Fi.',
       overview: 'Sprawdź stan baterii i śledź przebieg modlitwy na żywo.',
       upload: 'Wybierz plik z własnym zdjęciem lub ustaw tapetę z galerii.',
-      intentions: "Data końcowa włącza filtr w różańcu. W panelu wygasłe intencje pozostają oznaczone i można je edytować.",
+      intentions: "Wybierz okres od dziś lub wpisz daty ręcznie. W panelu wygasłe intencje pozostają oznaczone i można je edytować.",
       settings: 'Ustaw jasność ekranu, głośność i dźwięki powiadomień.',
       'history-editor': 'Filtruj historię i w razie potrzeby popraw datę, godzinę lub tajemnicę we wpisie.',
       'intention-editor': 'Napisz własną intencję i sprawdź w podglądzie, jak tekst będzie wyglądał na różańcu.',
@@ -95,6 +127,15 @@ const copy: Partial<Record<Locale, Copy>> = {
     open: 'Ouvrir le tableau de bord',
     controls: ['Précédent','Suivant','Pause','Lecture'],
     slides: {
+      "home": "Sur l’écran d’accueil, ouvrez votre chapelet et consultez le nombre de dizaines priées.",
+      "remote": "Pilotez le chapelet avec le pavé tactile ou les flèches du téléphone.",
+      "intentions-editor": "Rédigez une intention de prière et modifiez son texte sur votre téléphone.",
+      "intention-schedule": "Choisissez une durée ou saisissez les dates. Les intentions expirées restent signalées.",
+      "prayer-wallpapers": "Associez une image à un groupe de mystères et choisissez une image par dizaine.",
+      "mystery-pack": "Installez le pack sur la carte SD. Quatre images d’ouverture introduisent les 20 mystères du rosaire.",
+      "files": "Recherchez des fichiers dans la mémoire interne et sur la carte SD et gérez vos images.",
+      "backup": "Sauvegardez vos données et choisissez une sauvegarde à restaurer si nécessaire.",
+      "connection": "Connectez-vous par Bluetooth ou choisissez un chapelet déjà associé.",
       history: 'Retrouvez dans l’historique les mystères médités chaque jour.',
       device: 'Suivez en direct le grain où vous en êtes.',
       statistics: 'Comparez le temps consacré à la prière au fil des semaines.',
@@ -104,7 +145,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       wifi: 'Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.',
       overview: 'Vérifiez la batterie et suivez votre prière en direct.',
       upload: 'Choisissez un fichier pour envoyer votre propre photo ou sélectionnez une image de la galerie.',
-      intentions: "Une date de fin active le filtre du chapelet. Les intentions expirées restent signalées et modifiables dans le tableau de bord.",
+      intentions: "Choisissez une durée à partir d’aujourd’hui ou saisissez les dates. Les intentions expirées restent signalées et modifiables dans le tableau de bord.",
       settings: 'Réglez la luminosité de l’écran, le volume et les sons de notification.',
       'history-editor': 'Filtrez l’historique et rectifiez la date, l’heure ou le mystère d’une entrée.',
       'intention-editor': 'Rédigez une intention et vérifiez son apparence sur l’écran du chapelet grâce à l’aperçu.',
@@ -118,6 +159,15 @@ const copy: Partial<Record<Locale, Copy>> = {
     open: 'Abrir el panel',
     controls: ['Anterior','Siguiente','Pausa','Reproducir'],
     slides: {
+      "home": "Abre tu rosario en la pantalla de inicio y consulta cuántas decenas has rezado.",
+      "remote": "Controla el rosario desde el móvil con el panel táctil o las flechas.",
+      "intentions-editor": "Escribe una intención de oración y edita el texto desde el móvil.",
+      "intention-schedule": "Elige una duración o introduce las fechas. Las intenciones vencidas siguen marcadas.",
+      "prayer-wallpapers": "Asigna una imagen a un grupo de misterios y elige otras para cada decena.",
+      "mystery-pack": "Instala el paquete en la tarjeta SD. Cuatro imágenes iniciales presentan los 20 misterios del rosario.",
+      "files": "Busca archivos en la memoria interna y en la tarjeta SD y gestiona tus imágenes.",
+      "backup": "Crea una copia de seguridad y elige una copia anterior para restaurar tus datos.",
+      "connection": "Conéctate por Bluetooth o elige un rosario que ya hayas vinculado.",
       history: 'Consulta en el historial qué misterios has rezado cada día.',
       device: 'Sigue en directo la cuenta del rosario en la que estás.',
       statistics: 'Compara el tiempo que has dedicado a la oración en las últimas semanas.',
@@ -127,7 +177,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       wifi: 'Toca el rosario para abrir la vista en directo. En dispositivos compatibles también puedes activar la wifi aquí.',
       overview: 'Comprueba la batería y sigue tu oración en directo.',
       upload: 'Selecciona un archivo para subir tu propia foto o elige una imagen de la galería.',
-      intentions: "La fecha de fin activa el filtro del rosario. Las intenciones vencidas siguen marcadas y editables en el panel.",
+      intentions: "Elige una duración desde hoy o introduce las fechas a mano. Las intenciones vencidas siguen marcadas y editables en el panel.",
       settings: 'Ajusta el brillo de la pantalla, el volumen y los sonidos de aviso.',
       'history-editor': 'Filtra el historial y corrige la fecha, la hora o el misterio de una entrada.',
       'intention-editor': 'Escribe tu propia intención y comprueba en la vista previa cómo se verá en el rosario.',
@@ -141,6 +191,15 @@ const copy: Partial<Record<Locale, Copy>> = {
     open: 'Abrir o painel',
     controls: ['Anterior','Seguinte','Pausa','Reproduzir'],
     slides: {
+      "home": "Abra o terço no ecrã inicial e veja quantas dezenas já rezou.",
+      "remote": "Controle o terço com o painel tátil ou as setas do telemóvel.",
+      "intentions-editor": "Escreva uma intenção de oração e edite o texto no telemóvel.",
+      "intention-schedule": "Escolha uma duração ou introduza as datas. As intenções expiradas ficam assinaladas.",
+      "prayer-wallpapers": "Associe uma imagem a um grupo de mistérios e escolha outras para cada dezena.",
+      "mystery-pack": "Instale o pacote no cartão SD. Quatro imagens iniciais apresentam os 20 mistérios do rosário.",
+      "files": "Pesquise ficheiros na memória interna e no cartão SD e faça a gestão das suas imagens.",
+      "backup": "Crie uma cópia de segurança e escolha uma cópia anterior para restaurar os dados.",
+      "connection": "Ligue-se por Bluetooth ou escolha um terço já emparelhado.",
       history: 'Consulte no histórico os mistérios que rezou em cada dia.',
       device: 'Acompanhe em direto em que conta do terço está.',
       statistics: 'Compare o tempo que dedicou à oração nas últimas semanas.',
@@ -150,7 +209,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       wifi: 'Toque no terço para abrir a vista em direto. Nos dispositivos compatíveis também pode ativar o Wi-Fi aqui.',
       overview: 'Verifique a bateria e acompanhe a oração em direto.',
       upload: 'Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.',
-      intentions: "A data de fim ativa o filtro no rosário. As intenções expiradas continuam assinaladas e editáveis no painel.",
+      intentions: "Escolha uma duração a partir de hoje ou introduza as datas à mão. As intenções expiradas continuam assinaladas e editáveis no painel.",
       settings: 'Ajuste o brilho do ecrã, o volume e os sons de aviso.',
       'history-editor': 'Filtre o histórico e corrija a data, a hora ou o mistério de um registo.',
       'intention-editor': 'Escreva a sua intenção e veja na pré-visualização como ficará no ecrã do terço.',
@@ -174,7 +233,8 @@ export function featureTours(dialog: HTMLDialogElement) {
   for (const root of document.querySelectorAll<HTMLElement>('.sr-tour')) {
     const isApp = root.id === 'app-tour';
     const isRosary = root.id === 'rosary-tour';
-    const views = isRosary ? rosaryScreens : isApp ? app : dashboard;
+    const views = isRosary ? rosaryScreens : !isApp ? dashboard
+      : root.classList.contains('app-gallery') ? companionViews : app;
     const frames = root.querySelector<HTMLElement>('.sr-frames')!;
     const initial = frames.querySelectorAll<HTMLButtonElement>('button');
     // Keep each screenshot on its own element, as in the header portraits.

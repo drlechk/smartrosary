@@ -1,14 +1,80 @@
-window.SmartRosaryAppVersion = "v1.0.56";
-window.SmartRosaryAppBuild = "57";
+window.SmartRosaryAppVersion = "v1.0.57";
+window.SmartRosaryAppBuild = "58";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.56.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.57.apk",
   "size": "68.9 MiB",
-  "buildDate": "2026-12-24",
-  "sha256": "18eb68acd17f7b4c8c6c388c85e2b35d7bf4cde04991198685aa0da6dface3ee"
+  "buildDate": "2026-12-25",
+  "sha256": "a6fcd6dba5591a56b025c125ac5eecf99f3280388bf5d2dcc4b19d13b24e2cb5"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.57",
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Choose an intention duration to fill both dates at once. You can still edit either date and see expired intentions.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Wähle die Dauer eines Anliegens, um Anfang und Ende automatisch einzutragen. Beide Daten bleiben änderbar. Abgelaufene Anliegen bleiben sichtbar."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Wybierz czas trwania intencji, aby uzupełnić obie daty. Możesz je zmienić ręcznie. Wygasłe intencje pozostają widoczne."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Choisissez la durée d’une intention pour remplir les deux dates. Vous pouvez les modifier et les intentions expirées restent visibles."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Elige la duración de la intención para completar ambas fechas. Puedes editarlas y las intenciones vencidas siguen visibles."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Escolhe a duração da intenção para preencher as duas datas. Podes alterá-las e as intenções expiradas continuam visíveis."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Scegli la durata di un’intenzione per inserire entrambe le date. Puoi modificarle e le intenzioni scadute restano visibili."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "On devices with microSD and firmware 2.16, the mystery pack includes four opening pictures for the first beads. Install your style again to add them.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Auf Geräten mit microSD und Firmware 2.16 enthält das Rosenkranz-Paket vier Startbilder für die ersten Perlen. Installiere deinen Stil erneut, um sie zu ergänzen."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Na urządzeniach z kartą microSD i oprogramowaniem 2.16 pakiet tajemnic zawiera cztery obrazy na pierwsze paciorki. Zainstaluj ponownie wybrany styl, aby je dodać."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Sur les appareils avec microSD et micrologiciel 2.16, le pack des mystères inclut quatre images pour les premiers grains. Réinstallez votre style pour les ajouter."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "En dispositivos con microSD y firmware 2.16, el paquete incluye cuatro imágenes para las primeras cuentas. Vuelve a instalar el estilo elegido para añadirlas."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Nos dispositivos com microSD e firmware 2.16, o pacote inclui quatro imagens para as primeiras contas. Volta a instalar o estilo escolhido para as adicionar."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Sui dispositivi con microSD e firmware 2.16 il pacchetto contiene quattro immagini per i primi grani. Reinstalla lo stile scelto per aggiungerle."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.56",
   "date": "2026-12-24",

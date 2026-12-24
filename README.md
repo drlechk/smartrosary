@@ -39,7 +39,7 @@ The header and mobile menu link to the dashboard, web installer and instructions
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
-Links pass the chosen language using `lang` (the audio catalogue uses `ui` for the interface). The homepage shows Live view, History and Statistics. The [Companion page](pages/app.html) also shows Home and links to the [illustrated app guide](https://drlechk.github.io/smartrosary-howto/howto/companion.html?lang=en). Both galleries use Flutter captures with sample data in six languages and two themes. When updating them, check the selected week contains sample records and keep the filenames under `design/companion/` in sync with `src/companion.ts`.
+Links pass the chosen language using `lang` (the audio catalogue uses `ui` for the interface). The homepage rotates seven Companion views. The [Companion page](pages/app.html) shows 16 captioned views including the SD package, planner and remote control. The gallery advances every eight seconds while in view, pauses for zoom or reduced motion and supports manual navigation. Both pages use Flutter captures with sample data in six languages and two themes. Keep the filenames under `design/companion/` in sync with `src/feature-tours.ts` and the [illustrated app guide](https://drlechk.github.io/smartrosary-howto/howto/companion.html?lang=en).
 
 The language list under the product highlights shows the eight device menu and prayer audio languages available in the installer. Language names are written in their own language. Flags are decorative, with the Vatican flag representing Latin. The website language selector remains separate.
 

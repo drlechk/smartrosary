@@ -1,3 +1,4 @@
+import { parishName } from './parish';
 // Original prayers inspired by the wallpapers, the litanies and the Divine Mercy Chaplet.
 export const headings = {
   de: { mysteries: 'Betrachtung der', mary: 'Zeit für', saints: 'Beten mit', jesus: 'Jesus Christus' },
@@ -24,7 +25,8 @@ export function heroPlace(motif: Motif, lang: Language) {
     names = new Intl.DisplayNames(lang, {type: 'region'});
     regions.set(lang, names);
   }
-  return motif.place + ' · ' + names.of(motif.country);
+  const place = motif.id === 'pmkdus' ? parishName[lang] : motif.place;
+  return place + ' · ' + names.of(motif.country);
 }
 const saint = (id: string, gender: 'm' | 'f', text: Prayers, blessed = false): Motif => ({id, category:'saints', gender, text, blessed});
 const christ = (id: string, text: Prayers): Motif => ({id, category:'jesus', text});

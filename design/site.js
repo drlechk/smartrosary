@@ -385,6 +385,16 @@
     });
   }
 
+  // src/parish.ts
+  var parishName = {
+    pl: "Polska Misja Katolicka w D\xFCsseldorfie",
+    de: "Polnische Katholische Mission D\xFCsseldorf",
+    en: "Polish Catholic Mission in D\xFCsseldorf",
+    es: "Misi\xF3n Cat\xF3lica Polaca de D\xFCsseldorf",
+    fr: "Mission catholique polonaise de D\xFCsseldorf",
+    pt: "Miss\xE3o Cat\xF3lica Polaca de D\xFCsseldorf"
+  };
+
   // src/biography.ts
   var labels2 = {
     de: ["Mehr erfahren", "\xDCber diese Gruppe"],
@@ -988,8 +998,7 @@
     neviges: "Neviges",
     gietrzwald: "Gietrzwa\u0142d",
     lasalette: "La Salette",
-    lourdes: "Lourdes",
-    pmkdus: "PMK D\xFCsseldorf"
+    lourdes: "Lourdes"
   };
   var sizes = ["368x448", "466", "448x368", "240"];
   var repository = "https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/";
@@ -1052,7 +1061,7 @@
     const key = entry.category ?? ["", "mary", "jesus", "mysteries", "saints", "community"][legacy];
     const memberships = groups.length ? groups.flatMap((g, i) => g.id === key || g.include?.includes(id) ? [i + 1] : []) : [legacy];
     const category = memberships[0] ?? 0;
-    const title = places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
+    const title = id === "pmkdus" ? parishName[lang] : places[id] ?? entry.names?.[lang] ?? entry.name ?? names[lang]?.[id] ?? entry.label.split(" \xB7 ")[0];
     const t = strings[lang];
     const labels3 = groupLabels(lang, groups);
     const categoryTitles = memberships.flatMap((i) => i && labels3[i] ? [labels3[i]] : []);
@@ -1337,7 +1346,8 @@
       names2 = new Intl.DisplayNames(lang, { type: "region" });
       regions.set(lang, names2);
     }
-    return motif.place + " \xB7 " + names2.of(motif.country);
+    const place = motif.id === "pmkdus" ? parishName[lang] : motif.place;
+    return place + " \xB7 " + names2.of(motif.country);
   }
   var saint = (id, gender, text, blessed = false) => ({ id, category: "saints", gender, text, blessed });
   var christ = (id, text) => ({ id, category: "jesus", text });
@@ -4053,6 +4063,24 @@
 
   // src/feature-tours.ts
   var app = ["device", "statistics", "photo", "wallpaper", "card", "wifi", "history"];
+  var companionViews = [
+    "device",
+    "statistics",
+    "history",
+    "remote",
+    "intentions-editor",
+    "intention-schedule",
+    "wallpaper",
+    "photo",
+    "prayer-wallpapers",
+    "mystery-pack",
+    "card",
+    "files",
+    "backup",
+    "wifi",
+    "connection",
+    "home"
+  ];
   var dashboard = [
     "overview",
     "upload",
@@ -4074,6 +4102,15 @@
       open: "Dashboard \xF6ffnen",
       controls: ["Zur\xFCck", "Weiter", "Pause", "Abspielen"],
       slides: {
+        "home": "\xD6ffne auf der Startseite deinen Rosenkranz und sieh, wie viele Ges\xE4tze du bereits gebetet hast.",
+        "remote": "Steuere den Rosenkranz mit dem Touchfeld oder den Richtungstasten auf deinem Smartphone.",
+        "intentions-editor": "Formuliere ein eigenes Gebetsanliegen und bearbeite den Text direkt auf dem Smartphone.",
+        "intention-schedule": "W\xE4hle die Dauer eines Anliegens oder trage die Daten selbst ein. Abgelaufene Anliegen bleiben markiert.",
+        "prayer-wallpapers": "Ordne einer Geheimnisgruppe ein Bild zu und lege f\xFCr einzelne Ges\xE4tze eigene Motive fest.",
+        "mystery-pack": "Installiere das Rosenkranz-Paket auf der SD-Karte. Vier Startbilder f\xFChren zu den 20 Bildern der einzelnen Ges\xE4tze.",
+        "files": "Suche im internen Speicher und auf der SD-Karte nach Dateien und verwalte deine Bilder.",
+        "backup": "Sichere deine Daten und w\xE4hle bei Bedarf eine fr\xFChere Sicherung zum Wiederherstellen aus.",
+        "connection": "Verbinde dich \xFCber Bluetooth oder w\xE4hle einen bereits gekoppelten Rosenkranz aus.",
         history: "Sieh im Verlauf, welche Geheimnisse du an den einzelnen Tagen gebetet hast.",
         device: "Verfolge in der Live-Ansicht, bei welcher Perle du gerade bist.",
         statistics: "Vergleiche, wie viel Zeit du dir in den letzten Wochen zum Beten genommen hast.",
@@ -4083,7 +4120,7 @@
         wifi: "Tippe auf deinen Rosenkranz, um die Live-Ansicht zu \xF6ffnen. Auf kompatiblen Ger\xE4ten kannst du hier auch WLAN einschalten.",
         overview: "Pr\xFCfe den Akkustand und sieh in der Live-Ansicht, wo du im Gebet stehst.",
         upload: "Lade ein eigenes Foto \xFCber \u201EDatei w\xE4hlen\u201C hoch oder w\xE4hle ein Motiv aus der Bildergalerie.",
-        intentions: "Ein Enddatum aktiviert den Filter auf dem Rosenkranz. Im Dashboard bleiben abgelaufene Anliegen markiert und bearbeitbar.",
+        intentions: "W\xE4hle die Dauer ab heute oder trage die Daten selbst ein. Abgelaufene Anliegen bleiben im Dashboard markiert und bearbeitbar.",
         settings: "Passe die Helligkeit des Displays, die Lautst\xE4rke und die Hinweist\xF6ne an.",
         "history-editor": "Filtere den Verlauf und korrigiere bei Bedarf Datum, Uhrzeit oder Geheimnis eines Eintrags.",
         "intention-editor": "Formuliere ein eigenes Anliegen und pr\xFCfe in der Vorschau, wie der Text auf dem Rosenkranz aussieht.",
@@ -4097,6 +4134,15 @@
       open: "Open dashboard",
       controls: ["Previous", "Next", "Pause", "Play"],
       slides: {
+        "home": "Open your rosary from the home screen and see how many decades you have prayed.",
+        "remote": "Control the rosary from your phone using the touchpad or direction buttons.",
+        "intentions-editor": "Write a personal prayer intention and edit its text on your phone.",
+        "intention-schedule": "Choose a duration or enter the dates yourself. Expired intentions stay labeled.",
+        "prayer-wallpapers": "Choose a picture for a group of mysteries and set different pictures for individual decades.",
+        "mystery-pack": "Install the rosary pack on the SD card. Four opening pictures introduce the 20 individual mysteries.",
+        "files": "Search internal storage and the SD card for files and manage your pictures.",
+        "backup": "Back up your data and choose a previous backup to restore when needed.",
+        "connection": "Connect via Bluetooth or select a rosary you have already paired.",
         history: "Look back at the mysteries you prayed each day.",
         device: "See which bead you\u2019re on in Live view.",
         statistics: "Compare how much time you spent in prayer over the past few weeks.",
@@ -4106,7 +4152,7 @@
         wifi: "Tap your rosary to open Live view. On compatible devices you can also turn on Wi-Fi here.",
         overview: "Check the battery and follow your prayer in Live view.",
         upload: "Choose a file to upload your own photo or pick a wallpaper from the gallery.",
-        intentions: "An end date enables the filter on the rosary. Expired intentions stay labeled and editable in the dashboard.",
+        intentions: "Choose a duration from today or enter the dates yourself. Expired intentions stay labeled and editable in the dashboard.",
         settings: "Adjust display brightness, volume and notification sounds.",
         "history-editor": "Filter your history and correct the date, time or mystery of an entry.",
         "intention-editor": "Write your own intention and preview how it will look on your rosary.",
@@ -4120,6 +4166,15 @@
       open: "Otw\xF3rz panel",
       controls: ["Wstecz", "Dalej", "Pauza", "Odtw\xF3rz"],
       slides: {
+        "home": "Na ekranie g\u0142\xF3wnym otw\xF3rz sw\xF3j r\xF3\u017Caniec i sprawd\u017A liczb\u0119 odm\xF3wionych dziesi\u0105tek.",
+        "remote": "Steruj r\xF3\u017Ca\u0144cem z telefonu za pomoc\u0105 panelu dotykowego lub strza\u0142ek.",
+        "intentions-editor": "Zapisz w\u0142asn\u0105 intencj\u0119 modlitewn\u0105 i edytuj jej tre\u015B\u0107 w telefonie.",
+        "intention-schedule": "Wybierz okres lub wpisz daty r\u0119cznie. Wygas\u0142e intencje pozostaj\u0105 na li\u015Bcie z oznaczeniem.",
+        "prayer-wallpapers": "Wybierz obraz dla ca\u0142ej cz\u0119\u015Bci r\xF3\u017Ca\u0144ca i osobne obrazy dla poszczeg\xF3lnych tajemnic.",
+        "mystery-pack": "Zainstaluj pakiet na karcie SD. Cztery obrazy pocz\u0105tkowe wprowadzaj\u0105 w 20 tajemnic r\xF3\u017Ca\u0144ca.",
+        "files": "Wyszukuj pliki w pami\u0119ci wewn\u0119trznej i na karcie SD oraz zarz\u0105dzaj obrazami.",
+        "backup": "Utw\xF3rz kopi\u0119 zapasow\u0105 danych i w razie potrzeby przywr\xF3\u0107 poprzedni\u0105 kopi\u0119.",
+        "connection": "Po\u0142\u0105cz si\u0119 przez Bluetooth lub wybierz wcze\u015Bniej sparowany r\xF3\u017Caniec.",
         history: "Sprawd\u017A w historii, kt\xF3re tajemnice rozwa\u017Casz w poszczeg\xF3lne dni.",
         device: "W podgl\u0105dzie na \u017Cywo zobaczysz, przy kt\xF3rym paciorku jeste\u015B.",
         statistics: "Por\xF3wnaj, ile czasu po\u015Bwi\u0119casz na modlitw\u0119 w kolejnych tygodniach.",
@@ -4129,7 +4184,7 @@
         wifi: "Dotknij r\xF3\u017Ca\u0144ca, aby otworzy\u0107 podgl\u0105d na \u017Cywo. Na zgodnych urz\u0105dzeniach mo\u017Cesz tu tak\u017Ce w\u0142\u0105czy\u0107 Wi-Fi.",
         overview: "Sprawd\u017A stan baterii i \u015Bled\u017A przebieg modlitwy na \u017Cywo.",
         upload: "Wybierz plik z w\u0142asnym zdj\u0119ciem lub ustaw tapet\u0119 z galerii.",
-        intentions: "Data ko\u0144cowa w\u0142\u0105cza filtr w r\xF3\u017Ca\u0144cu. W panelu wygas\u0142e intencje pozostaj\u0105 oznaczone i mo\u017Cna je edytowa\u0107.",
+        intentions: "Wybierz okres od dzi\u015B lub wpisz daty r\u0119cznie. W panelu wygas\u0142e intencje pozostaj\u0105 oznaczone i mo\u017Cna je edytowa\u0107.",
         settings: "Ustaw jasno\u015B\u0107 ekranu, g\u0142o\u015Bno\u015B\u0107 i d\u017Awi\u0119ki powiadomie\u0144.",
         "history-editor": "Filtruj histori\u0119 i w razie potrzeby popraw dat\u0119, godzin\u0119 lub tajemnic\u0119 we wpisie.",
         "intention-editor": "Napisz w\u0142asn\u0105 intencj\u0119 i sprawd\u017A w podgl\u0105dzie, jak tekst b\u0119dzie wygl\u0105da\u0142 na r\xF3\u017Ca\u0144cu.",
@@ -4143,6 +4198,15 @@
       open: "Ouvrir le tableau de bord",
       controls: ["Pr\xE9c\xE9dent", "Suivant", "Pause", "Lecture"],
       slides: {
+        "home": "Sur l\u2019\xE9cran d\u2019accueil, ouvrez votre chapelet et consultez le nombre de dizaines pri\xE9es.",
+        "remote": "Pilotez le chapelet avec le pav\xE9 tactile ou les fl\xE8ches du t\xE9l\xE9phone.",
+        "intentions-editor": "R\xE9digez une intention de pri\xE8re et modifiez son texte sur votre t\xE9l\xE9phone.",
+        "intention-schedule": "Choisissez une dur\xE9e ou saisissez les dates. Les intentions expir\xE9es restent signal\xE9es.",
+        "prayer-wallpapers": "Associez une image \xE0 un groupe de myst\xE8res et choisissez une image par dizaine.",
+        "mystery-pack": "Installez le pack sur la carte SD. Quatre images d\u2019ouverture introduisent les 20 myst\xE8res du rosaire.",
+        "files": "Recherchez des fichiers dans la m\xE9moire interne et sur la carte SD et g\xE9rez vos images.",
+        "backup": "Sauvegardez vos donn\xE9es et choisissez une sauvegarde \xE0 restaurer si n\xE9cessaire.",
+        "connection": "Connectez-vous par Bluetooth ou choisissez un chapelet d\xE9j\xE0 associ\xE9.",
         history: "Retrouvez dans l\u2019historique les myst\xE8res m\xE9dit\xE9s chaque jour.",
         device: "Suivez en direct le grain o\xF9 vous en \xEAtes.",
         statistics: "Comparez le temps consacr\xE9 \xE0 la pri\xE8re au fil des semaines.",
@@ -4152,7 +4216,7 @@
         wifi: "Touchez le chapelet pour ouvrir la vue en direct. Sur les appareils compatibles, vous pouvez aussi activer le Wi-Fi ici.",
         overview: "V\xE9rifiez la batterie et suivez votre pri\xE8re en direct.",
         upload: "Choisissez un fichier pour envoyer votre propre photo ou s\xE9lectionnez une image de la galerie.",
-        intentions: "Une date de fin active le filtre du chapelet. Les intentions expir\xE9es restent signal\xE9es et modifiables dans le tableau de bord.",
+        intentions: "Choisissez une dur\xE9e \xE0 partir d\u2019aujourd\u2019hui ou saisissez les dates. Les intentions expir\xE9es restent signal\xE9es et modifiables dans le tableau de bord.",
         settings: "R\xE9glez la luminosit\xE9 de l\u2019\xE9cran, le volume et les sons de notification.",
         "history-editor": "Filtrez l\u2019historique et rectifiez la date, l\u2019heure ou le myst\xE8re d\u2019une entr\xE9e.",
         "intention-editor": "R\xE9digez une intention et v\xE9rifiez son apparence sur l\u2019\xE9cran du chapelet gr\xE2ce \xE0 l\u2019aper\xE7u.",
@@ -4166,6 +4230,15 @@
       open: "Abrir el panel",
       controls: ["Anterior", "Siguiente", "Pausa", "Reproducir"],
       slides: {
+        "home": "Abre tu rosario en la pantalla de inicio y consulta cu\xE1ntas decenas has rezado.",
+        "remote": "Controla el rosario desde el m\xF3vil con el panel t\xE1ctil o las flechas.",
+        "intentions-editor": "Escribe una intenci\xF3n de oraci\xF3n y edita el texto desde el m\xF3vil.",
+        "intention-schedule": "Elige una duraci\xF3n o introduce las fechas. Las intenciones vencidas siguen marcadas.",
+        "prayer-wallpapers": "Asigna una imagen a un grupo de misterios y elige otras para cada decena.",
+        "mystery-pack": "Instala el paquete en la tarjeta SD. Cuatro im\xE1genes iniciales presentan los 20 misterios del rosario.",
+        "files": "Busca archivos en la memoria interna y en la tarjeta SD y gestiona tus im\xE1genes.",
+        "backup": "Crea una copia de seguridad y elige una copia anterior para restaurar tus datos.",
+        "connection": "Con\xE9ctate por Bluetooth o elige un rosario que ya hayas vinculado.",
         history: "Consulta en el historial qu\xE9 misterios has rezado cada d\xEDa.",
         device: "Sigue en directo la cuenta del rosario en la que est\xE1s.",
         statistics: "Compara el tiempo que has dedicado a la oraci\xF3n en las \xFAltimas semanas.",
@@ -4175,7 +4248,7 @@
         wifi: "Toca el rosario para abrir la vista en directo. En dispositivos compatibles tambi\xE9n puedes activar la wifi aqu\xED.",
         overview: "Comprueba la bater\xEDa y sigue tu oraci\xF3n en directo.",
         upload: "Selecciona un archivo para subir tu propia foto o elige una imagen de la galer\xEDa.",
-        intentions: "La fecha de fin activa el filtro del rosario. Las intenciones vencidas siguen marcadas y editables en el panel.",
+        intentions: "Elige una duraci\xF3n desde hoy o introduce las fechas a mano. Las intenciones vencidas siguen marcadas y editables en el panel.",
         settings: "Ajusta el brillo de la pantalla, el volumen y los sonidos de aviso.",
         "history-editor": "Filtra el historial y corrige la fecha, la hora o el misterio de una entrada.",
         "intention-editor": "Escribe tu propia intenci\xF3n y comprueba en la vista previa c\xF3mo se ver\xE1 en el rosario.",
@@ -4189,6 +4262,15 @@
       open: "Abrir o painel",
       controls: ["Anterior", "Seguinte", "Pausa", "Reproduzir"],
       slides: {
+        "home": "Abra o ter\xE7o no ecr\xE3 inicial e veja quantas dezenas j\xE1 rezou.",
+        "remote": "Controle o ter\xE7o com o painel t\xE1til ou as setas do telem\xF3vel.",
+        "intentions-editor": "Escreva uma inten\xE7\xE3o de ora\xE7\xE3o e edite o texto no telem\xF3vel.",
+        "intention-schedule": "Escolha uma dura\xE7\xE3o ou introduza as datas. As inten\xE7\xF5es expiradas ficam assinaladas.",
+        "prayer-wallpapers": "Associe uma imagem a um grupo de mist\xE9rios e escolha outras para cada dezena.",
+        "mystery-pack": "Instale o pacote no cart\xE3o SD. Quatro imagens iniciais apresentam os 20 mist\xE9rios do ros\xE1rio.",
+        "files": "Pesquise ficheiros na mem\xF3ria interna e no cart\xE3o SD e fa\xE7a a gest\xE3o das suas imagens.",
+        "backup": "Crie uma c\xF3pia de seguran\xE7a e escolha uma c\xF3pia anterior para restaurar os dados.",
+        "connection": "Ligue-se por Bluetooth ou escolha um ter\xE7o j\xE1 emparelhado.",
         history: "Consulte no hist\xF3rico os mist\xE9rios que rezou em cada dia.",
         device: "Acompanhe em direto em que conta do ter\xE7o est\xE1.",
         statistics: "Compare o tempo que dedicou \xE0 ora\xE7\xE3o nas \xFAltimas semanas.",
@@ -4198,7 +4280,7 @@
         wifi: "Toque no ter\xE7o para abrir a vista em direto. Nos dispositivos compat\xEDveis tamb\xE9m pode ativar o Wi-Fi aqui.",
         overview: "Verifique a bateria e acompanhe a ora\xE7\xE3o em direto.",
         upload: "Selecione um ficheiro para enviar uma fotografia sua ou escolha uma imagem da galeria.",
-        intentions: "A data de fim ativa o filtro no ros\xE1rio. As inten\xE7\xF5es expiradas continuam assinaladas e edit\xE1veis no painel.",
+        intentions: "Escolha uma dura\xE7\xE3o a partir de hoje ou introduza as datas \xE0 m\xE3o. As inten\xE7\xF5es expiradas continuam assinaladas e edit\xE1veis no painel.",
         settings: "Ajuste o brilho do ecr\xE3, o volume e os sons de aviso.",
         "history-editor": "Filtre o hist\xF3rico e corrija a data, a hora ou o mist\xE9rio de um registo.",
         "intention-editor": "Escreva a sua inten\xE7\xE3o e veja na pr\xE9-visualiza\xE7\xE3o como ficar\xE1 no ecr\xE3 do ter\xE7o.",
@@ -4285,7 +4367,7 @@
       var schedule = schedule2, load = load2, preloadNext = preloadNext2, render = render2, refresh = refresh2;
       const isApp = root.id === "app-tour";
       const isRosary = root.id === "rosary-tour";
-      const views2 = isRosary ? rosaryScreens : isApp ? app : dashboard;
+      const views2 = isRosary ? rosaryScreens : !isApp ? dashboard : root.classList.contains("app-gallery") ? companionViews : app;
       const frames = root.querySelector(".sr-frames");
       const initial = frames.querySelectorAll("button");
       const first = trio(0, views2.length);
@@ -4407,8 +4489,10 @@
     if (document.querySelector("#app-tour")) {
       translated((lang) => {
         const labels3 = captions[lang] ?? captions.en;
-        document.querySelector("#app-heading").textContent = labels3[0];
-        document.querySelector("#app-description").textContent = labels3[1];
+        const heading = document.querySelector("#app-heading");
+        const description = document.querySelector("#app-description");
+        if (heading) heading.textContent = labels3[0];
+        if (description) description.textContent = labels3[1];
         dialog.querySelector("button").setAttribute("aria-label", labels3[5]);
       });
       featureTours(dialog);

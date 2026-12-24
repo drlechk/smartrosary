@@ -24,10 +24,10 @@
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="550">
   <meta property="og:image:height" content="1143">
-  <meta property="og:image:alt" content="Statistiques">
+  <meta property="og:image:alt" content="Comparez le temps consacré à la prière au fil des semaines.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://drlechk.github.io/smartrosary/design/companion/fr-light-statistics.webp">
-  <meta name="twitter:image:alt" content="Statistiques">
+  <meta name="twitter:image:alt" content="Comparez le temps consacré à la prière au fil des semaines.">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +48,7 @@
     "url": "https://drlechk.github.io/smartrosary/design/companion/fr-light-statistics.webp",
     "width": 550,
     "height": 1143,
-    "caption": "Statistiques"
+    "caption": "Comparez le temps consacré à la prière au fil des semaines."
   },
   "image": "https://drlechk.github.io/smartrosary/design/companion/fr-light-statistics.webp"
 }
@@ -332,9 +332,9 @@
     }
   </style>
   <link rel="stylesheet" href="design/base.css">
-  <link rel="stylesheet" href="design/companion.css">
+  <link rel="stylesheet" href="design/companion.css?v=3">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=gallery-2"></script>
+  <script defer="" src="design/site.js?v=gallery-3"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -376,21 +376,21 @@
           </h2>
           <span class="status" data-i18n="available">Disponible</span>
           <p class="meta" data-i18n="androidText">Téléchargez le fichier APK actuel et installez-le sur votre téléphone Android.</p>
-          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.56.apk" download="" data-i18n="downloadApk">Télécharger l’APK</a>
+          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.57.apk" download="" data-i18n="downloadApk">Télécharger l’APK</a>
           <p class="meta">
             <span data-i18n="versionLabel">Version</span>:
-            <strong id="appVersion">v1.0.56</strong>
+            <strong id="appVersion">v1.0.57</strong>
             ·
             <span data-i18n="sizeLabel">Taille</span>:
             <span id="apkSize">68.9 MiB</span>
           </p>
           <p class="meta">
             <span data-i18n="buildDateLabel">Date de compilation</span>:
-            <span id="apkBuildDate">2026-12-24</span>
+            <span id="apkBuildDate">2026-12-25</span>
           </p>
           <p class="meta">
             <span data-i18n="shaLabel">SHA-256</span>:
-            <code id="apkSha">18eb68acd17f7b4c8c6c388c85e2b35d7bf4cde04991198685aa0da6dface3ee</code>
+            <code id="apkSha">a6fcd6dba5591a56b025c125ac5eecf99f3280388bf5d2dcc4b19d13b24e2cb5</code>
           </p>
         </article>
 
@@ -411,11 +411,19 @@
         </article>
       </div>
 
-      <div class="sr-phones app-gallery">
-        <button type="button"><img data-view="home" src="design/companion/fr-light-home.webp" loading="lazy" width="550" height="1143" alt="Accueil"></button>
-        <button type="button"><img data-view="device" src="design/companion/fr-light-device.webp" loading="lazy" width="550" height="1143" alt="Waveshare AMOLED 1.8 V2 · Vue en direct au format portrait"></button>
-        <button type="button"><img data-view="history" src="design/companion/fr-light-history.webp" loading="lazy" width="550" height="1143" alt="Historique de prière"></button>
-        <button type="button"><img data-view="statistics" src="design/companion/fr-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Statistiques"></button>
+      <div class="sr-tour app-gallery" id="app-tour">
+        <div class="sr-phones sr-frames">
+          <button type="button" data-slot="center"><img data-view="device" src="design/companion/fr-light-device.webp" loading="lazy" width="550" height="1143" alt="Suivez en direct le grain où vous en êtes."></button>
+          <button type="button" data-slot="left"><img data-view="home" src="design/companion/fr-light-home.webp" loading="lazy" width="550" height="1143" alt="Sur l’écran d’accueil, ouvrez votre chapelet et consultez le nombre de dizaines priées."></button>
+          <button type="button" data-slot="right"><img data-view="statistics" src="design/companion/fr-light-statistics.webp" loading="lazy" width="550" height="1143" alt="Comparez le temps consacré à la prière au fil des semaines."></button>
+        </div>
+        <p class="sr-tour-caption">Suivez en direct le grain où vous en êtes.</p>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back="" title="Précédent" aria-label="Précédent">←</button>
+          <button type="button" data-play="" title="Pause" aria-label="Pause">Ⅱ</button>
+          <button type="button" data-next="" title="Suivant" aria-label="Suivant">→</button>
+          <output aria-hidden="true">1 / 16</output>
+        </div>
       </div>
       <dialog id="app-preview"><button type="button"><img alt=""></button></dialog>
 
@@ -437,7 +445,7 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script src="app-changelog.js?v=1.0.56"></script>
+  <script src="app-changelog.js?v=1.0.57"></script>
   <script>
     (function () {
       const DEFAULT = 'pl';
@@ -664,7 +672,7 @@
         const download = $('#apkDownload');
         if (download && apk.versioned) download.href = apk.versioned;
         const version = $('#appVersion');
-        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.56';
+        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.57';
         const size = $('#apkSize');
         if (size && apk.size) size.textContent = apk.size;
         const buildDate = $('#apkBuildDate');

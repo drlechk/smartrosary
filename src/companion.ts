@@ -19,8 +19,10 @@ export function companion() {
   if (document.querySelector('#app-tour')) {
     translated(lang => {
       const labels = captions[lang] ?? captions.en!;
-      document.querySelector('#app-heading')!.textContent = labels[0];
-      document.querySelector('#app-description')!.textContent = labels[1];
+      const heading = document.querySelector('#app-heading');
+      const description = document.querySelector('#app-description');
+      if (heading) heading.textContent = labels[0];
+      if (description) description.textContent = labels[1];
       dialog.querySelector('button')!.setAttribute('aria-label',labels[5]);
     });
     featureTours(dialog);
