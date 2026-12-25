@@ -395,21 +395,118 @@
         <p data-assistant="draft">You can also draft an intention in ChatGPT, Claude or Gemini without connecting your Rosary. Review the text and save it yourself in the Dashboard.</p>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp">See the guide and example prompts</a>
       </div>
-      <figure class="sr-dialogue">
-        <figcaption>
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-            <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
-            <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
-          </svg>
-          <span data-assistant="example">Example AI conversation</span>
-        </figcaption>
-        <p data-assistant="question">Write a short intention for people who are lonely. Use the second Joyful Mystery from 1 to 31 May 2027.</p>
-        <blockquote>
-          <strong data-assistant="title">For people who are alone</strong>
-          <p data-assistant="answer">Mary, just as you visited Elizabeth, help us reach out today to someone who longs for company.</p>
-          <div class="sr-dialogue-dates"><span data-assistant="part">Joyful · II</span><span data-assistant="period">1–31 May 2027</span></div>
-        </blockquote>
-      </figure>
+      <div id="assistant-tour" role="group" aria-label="Example AI conversation">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" aria-hidden="false">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Example AI conversation</span>
+              </figcaption>
+              <p data-assistant="question">Which mysteries have I prayed least often so far this year?</p>
+              <blockquote>
+                <strong data-assistant="title">The Luminous Mysteries</strong>
+                <p data-assistant="answer">Your history shows 14 Luminous decades, 21 Joyful, 24 Sorrowful and 27 Glorious.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP compares all four groups using the decades recorded since the start of the year.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Example AI conversation</span>
+              </figcaption>
+              <p data-assistant="question">I have time for one decade today. Which mystery have I prayed least this year?</p>
+              <blockquote>
+                <strong data-assistant="title">The Wedding at Cana</strong>
+                <p data-assistant="answer">The second Luminous Mystery appears just twice in your history. How about praying that decade today?</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">The assistant compares all 20 mysteries and suggests one for your next prayer.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Example AI conversation</span>
+              </figcaption>
+              <p data-assistant="question">How many more rosaries do I need to reach 100?</p>
+              <blockquote>
+                <strong data-assistant="title">Eight more rosaries</strong>
+                <p data-assistant="answer">Your total is 92. At one rosary a day, you will reach your goal in eight days.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">The assistant uses your lifetime count to calculate how close you are to your goal.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Example AI conversation</span>
+              </figcaption>
+              <p data-assistant="question">I’m heading out. How much battery is left and is the SD card ready?</p>
+              <blockquote>
+                <strong data-assistant="title">78% battery · SD card ready</strong>
+                <p data-assistant="answer">Your Smart Rosary reports a 78% charge. The SD card is ready to use.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP reads the connected device’s latest status. Files on the card stay private.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Example AI conversation</span>
+              </figcaption>
+              <p data-assistant="question">Install the Pope’s official prayer intentions for 2027 if the package is available.</p>
+              <blockquote>
+                <strong data-assistant="title">Check the package first</strong>
+                <p data-assistant="answer">I’ll check the 2027 catalogue. If there is no match, your list stays as it is. Otherwise I’ll ask you to confirm before replacing it.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">Example for the planned 2027 package. Only listed packages can be installed. The transfer replaces all intentions.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Example AI conversation</span>
+              </figcaption>
+              <p data-assistant="question">Write a short intention for people who are lonely. Use the second Joyful Mystery from 1 to 31 May 2027.</p>
+              <blockquote>
+                <strong data-assistant="title">For people who are alone</strong>
+                <p data-assistant="answer">Mary, just as you visited Elizabeth, help us reach out today to someone who longs for company.</p>
+                <div class="sr-dialogue-dates"><span data-assistant="part">Joyful · II</span><span data-assistant="period">1–31 May 2027</span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">This is a chat draft. Review the text and save the intention yourself in the Dashboard.</p>
+          </div></div>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back="" aria-label="Previous" title="Previous">←</button>
+          <button type="button" data-play="" aria-label="Pause" title="Pause">Ⅱ</button>
+          <button type="button" data-next="" aria-label="Next" title="Next">→</button>
+          <output aria-hidden="true">1 / 6</output>
+        </div>
+        <!-- ai-responsibility -->
+      </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">
       <div>

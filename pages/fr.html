@@ -395,21 +395,118 @@
         <p data-assistant="draft">Vous pouvez aussi rédiger une intention avec ChatGPT, Claude ou Gemini sans connecter le chapelet. Relisez le texte et enregistrez-le dans le tableau de bord.</p>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-fr.html#webmcp">Voir le guide et les exemples</a>
       </div>
-      <figure class="sr-dialogue">
-        <figcaption>
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-            <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
-            <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
-          </svg>
-          <span data-assistant="example">Exemple de discussion avec l’IA</span>
-        </figcaption>
-        <p data-assistant="question">Rédige une courte intention pour les personnes seules, pour le deuxième mystère joyeux, du 1er au 31 mai 2027.</p>
-        <blockquote>
-          <strong data-assistant="title">Pour les personnes seules</strong>
-          <p data-assistant="answer">Marie, toi qui as rendu visite à Élisabeth, aide-nous à aller aujourd’hui vers quelqu’un qui attend une présence.</p>
-          <div class="sr-dialogue-dates"><span data-assistant="part">Joyeux · II</span><span data-assistant="period">1er–31 mai 2027</span></div>
-        </blockquote>
-      </figure>
+      <div id="assistant-tour" role="group" aria-label="Exemple de discussion avec l’IA">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" aria-hidden="false">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Exemple de discussion avec l’IA</span>
+              </figcaption>
+              <p data-assistant="question">Quels mystères ai-je le moins priés depuis le début de l’année ?</p>
+              <blockquote>
+                <strong data-assistant="title">Les mystères lumineux</strong>
+                <p data-assistant="answer">Votre historique indique 14 dizaines pour les mystères lumineux, 21 pour les joyeux, 24 pour les douloureux et 27 pour les glorieux.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP compare les quatre groupes à partir des dizaines enregistrées depuis le début de l’année.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Exemple de discussion avec l’IA</span>
+              </figcaption>
+              <p data-assistant="question">J’ai le temps de dire une dizaine. Quel mystère ai-je le moins prié cette année ?</p>
+              <blockquote>
+                <strong data-assistant="title">Les noces de Cana</strong>
+                <p data-assistant="answer">Le deuxième mystère lumineux apparaît seulement deux fois dans votre historique. Pourquoi ne pas le méditer aujourd’hui ?</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">L’assistant compare les 20 mystères et en propose un pour votre prochaine prière.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Exemple de discussion avec l’IA</span>
+              </figcaption>
+              <p data-assistant="question">Combien de chapelets me reste-t-il à réciter pour arriver à cent ?</p>
+              <blockquote>
+                <strong data-assistant="title">Encore huit chapelets</strong>
+                <p data-assistant="answer">Votre compteur indique 92. À raison d’un chapelet par jour, vous atteindrez votre objectif dans huit jours.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">L’assistant utilise le compteur total pour calculer ce qui vous reste à faire.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Exemple de discussion avec l’IA</span>
+              </figcaption>
+              <p data-assistant="question">Je vais sortir. Quel est le niveau de la batterie et la carte SD est-elle prête ?</p>
+              <blockquote>
+                <strong data-assistant="title">Batterie à 78 % · Carte SD prête</strong>
+                <p data-assistant="answer">Votre Smart Rosary indique une charge de 78 %. La carte SD est prête à l’emploi.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP lit le dernier état de l’appareil connecté. Les fichiers de la carte restent privés.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Exemple de discussion avec l’IA</span>
+              </figcaption>
+              <p data-assistant="question">Installe les intentions de prière officielles du pape pour 2027 si le pack est disponible.</p>
+              <blockquote>
+                <strong data-assistant="title">Vérification du pack</strong>
+                <p data-assistant="answer">Je vérifie le catalogue pour 2027. Sans le bon pack, votre liste reste intacte. Sinon, je vous demanderai de confirmer son remplacement.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">Exemple pour le pack prévu en 2027. Seuls les packs du catalogue sont disponibles. L’envoi remplace toutes les intentions.</p>
+          </div><div class="sr-chat-slide" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Exemple de discussion avec l’IA</span>
+              </figcaption>
+              <p data-assistant="question">Rédige une courte intention pour les personnes seules, pour le deuxième mystère joyeux, du 1er au 31 mai 2027.</p>
+              <blockquote>
+                <strong data-assistant="title">Pour les personnes seules</strong>
+                <p data-assistant="answer">Marie, toi qui as rendu visite à Élisabeth, aide-nous à aller aujourd’hui vers quelqu’un qui attend une présence.</p>
+                <div class="sr-dialogue-dates"><span data-assistant="part">Joyeux · II</span><span data-assistant="period">1er–31 mai 2027</span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">Il s’agit d’un brouillon. Relisez le texte et enregistrez vous-même l’intention dans le tableau de bord.</p>
+          </div></div>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back="" aria-label="Précédent" title="Précédent">←</button>
+          <button type="button" data-play="" aria-label="Pause" title="Pause">Ⅱ</button>
+          <button type="button" data-next="" aria-label="Suivant" title="Suivant">→</button>
+          <output aria-hidden="true">1 / 6</output>
+        </div>
+        <!-- ai-responsibility -->
+      </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">
       <div>

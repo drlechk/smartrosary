@@ -1,3 +1,4 @@
+import { assistantExamples } from './assistant-examples';
 import { rosaryScreens, rosaryCopy } from './rosary-tour';
 import { translated, type Locale } from './theme';
 
@@ -311,6 +312,7 @@ const copy: Partial<Record<Locale, Copy>> = {
 };
 
 export function featureTours(dialog: HTMLDialogElement) {
+  assistantExamples(copy);
   const zoom = dialog.querySelector('img')!;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   let active: HTMLImageElement | undefined;
@@ -390,11 +392,6 @@ export function featureTours(dialog: HTMLDialogElement) {
         document.querySelector('#dashboard-heading')!.textContent = t.title;
         document.querySelector('#dashboard-copy')!.textContent = t.body;
         document.querySelector('#dashboard-action')!.textContent = t.open;
-        const guide = document.querySelector<HTMLAnchorElement>('#smart-assistant a')!;
-        guide.href = 'https://drlechk.github.io/smartrosary-howto/howto/dashboard-'+lang+'.html#webmcp';
-        for (const [key,text] of Object.entries(t.assistant)) {
-          document.querySelector('[data-assistant="'+key+'"]')!.textContent = text;
-        }
       }
       play.textContent = paused ? '▶' : 'Ⅱ';
       for (const [button,label] of [[back,prev],[next,forward],[play,paused ? resume : pause]] as const) {

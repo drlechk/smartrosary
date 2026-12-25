@@ -3931,6 +3931,334 @@
     }
   }
 
+  // src/assistant-examples.ts
+  var examples = {
+    "de": {
+      "responsibility": "Nutze KI gewissenhaft",
+      "draftCaption": "Entwurf im Chat. Pr\xFCfe den Text und speichere das Anliegen selbst im Dashboard.",
+      "slides": [
+        [
+          "Welche Geheimnisse habe ich in diesem Jahr bisher am seltensten gebetet?",
+          "Die lichtreichen Geheimnisse",
+          "Dein Verlauf zeigt 14 lichtreiche Ges\xE4tze. Bei den freudenreichen sind es 21, bei den schmerzensreichen 24 und bei den glorreichen 27.",
+          "WebMCP vergleicht die vier Gruppen vom Jahresbeginn bis heute. Es z\xE4hlt die Ges\xE4tze im gespeicherten Verlauf."
+        ],
+        [
+          "Ich habe heute Zeit f\xFCr ein Ges\xE4tz. Welches habe ich dieses Jahr am wenigsten gebetet?",
+          "Die Hochzeit zu Kana",
+          "Das zweite lichtreiche Geheimnis kommt in deinem Verlauf erst zweimal vor. Wie w\xE4re es heute mit diesem Ges\xE4tz?",
+          "Die KI vergleicht alle 20 Geheimnisse und schl\xE4gt eines f\xFCr dein n\xE4chstes Gebet vor."
+        ],
+        [
+          "Wie viele Rosenkr\xE4nze fehlen mir noch bis zum hundertsten?",
+          "Noch acht Rosenkr\xE4nze",
+          "Dein Z\xE4hler steht bei 92. Wenn du jeden Tag einen Rosenkranz betest, erreichst du dein Ziel in acht Tagen.",
+          "Die KI nutzt den Gesamtz\xE4hler und rechnet aus, wie weit du von deinem pers\xF6nlichen Ziel entfernt bist."
+        ],
+        [
+          "Ich m\xF6chte den Rosenkranz mitnehmen. Wie voll ist der Akku und ist die SD-Karte bereit?",
+          "78 % Akku \xB7 SD-Karte bereit",
+          "Dein Smart Rosary meldet 78 % Ladung. Die SD-Karte ist einsatzbereit.",
+          "WebMCP liest die letzte Statusmeldung des verbundenen Ger\xE4ts. Dateien auf der Karte bleiben privat."
+        ],
+        [
+          "Installiere die offiziellen Gebetsanliegen des Papstes f\xFCr 2027, falls das Paket verf\xFCgbar ist.",
+          "Erst das Paket pr\xFCfen",
+          "Ich pr\xFCfe den Katalog f\xFCr 2027. Wenn das passende Paket fehlt, bleibt deine Liste unver\xE4ndert. Sonst bitte ich dich vor dem Ersetzen um Best\xE4tigung.",
+          "Beispiel f\xFCr das geplante Paket 2027. Nur vorhandene Pakete lassen sich installieren. Die \xDCbertragung ersetzt alle Anliegen."
+        ]
+      ]
+    },
+    "en": {
+      "responsibility": "Use AI responsibly",
+      "draftCaption": "This is a chat draft. Review the text and save the intention yourself in the Dashboard.",
+      "slides": [
+        [
+          "Which mysteries have I prayed least often so far this year?",
+          "The Luminous Mysteries",
+          "Your history shows 14 Luminous decades, 21 Joyful, 24 Sorrowful and 27 Glorious.",
+          "WebMCP compares all four groups using the decades recorded since the start of the year."
+        ],
+        [
+          "I have time for one decade today. Which mystery have I prayed least this year?",
+          "The Wedding at Cana",
+          "The second Luminous Mystery appears just twice in your history. How about praying that decade today?",
+          "The assistant compares all 20 mysteries and suggests one for your next prayer."
+        ],
+        [
+          "How many more rosaries do I need to reach 100?",
+          "Eight more rosaries",
+          "Your total is 92. At one rosary a day, you will reach your goal in eight days.",
+          "The assistant uses your lifetime count to calculate how close you are to your goal."
+        ],
+        [
+          "I\u2019m heading out. How much battery is left and is the SD card ready?",
+          "78% battery \xB7 SD card ready",
+          "Your Smart Rosary reports a 78% charge. The SD card is ready to use.",
+          "WebMCP reads the connected device\u2019s latest status. Files on the card stay private."
+        ],
+        [
+          "Install the Pope\u2019s official prayer intentions for 2027 if the package is available.",
+          "Check the package first",
+          "I\u2019ll check the 2027 catalogue. If there is no match, your list stays as it is. Otherwise I\u2019ll ask you to confirm before replacing it.",
+          "Example for the planned 2027 package. Only listed packages can be installed. The transfer replaces all intentions."
+        ]
+      ]
+    },
+    "pl": {
+      "responsibility": "Korzystaj ze sztucznej inteligencji odpowiedzialnie",
+      "draftCaption": "To szkic z czatu. Sprawd\u017A tekst i samodzielnie zapisz intencj\u0119 w panelu.",
+      "slides": [
+        [
+          "Kt\xF3re tajemnice zdarza\u0142o mi si\u0119 odmawia\u0107 najrzadziej od pocz\u0105tku roku?",
+          "Tajemnice \u015Bwiat\u0142a",
+          "W historii jest 14 dziesi\u0105tek tajemnic \u015Bwiat\u0142a, 21 radosnych, 24 bolesne i 27 chwalebnych.",
+          "WebMCP por\xF3wnuje cztery cz\u0119\u015Bci r\xF3\u017Ca\u0144ca, licz\u0105c dziesi\u0105tki zapisane od pocz\u0105tku roku."
+        ],
+        [
+          "Mam dzi\u015B czas na jedn\u0105 dziesi\u0105tk\u0119. Kt\xF3r\u0105 tajemnic\u0119 od pocz\u0105tku roku zdarza\u0142o mi si\u0119 rozwa\u017Ca\u0107 najrzadziej?",
+          "Wesele w Kanie Galilejskiej",
+          "Druga tajemnica \u015Bwiat\u0142a pojawia si\u0119 w historii tylko dwa razy. Mo\u017Ce dzi\u015B warto j\u0105 rozwa\u017Cy\u0107?",
+          "Asystent por\xF3wnuje wszystkie 20 tajemnic i proponuje jedn\u0105 do nast\u0119pnej modlitwy."
+        ],
+        [
+          "Ile r\xF3\u017Ca\u0144c\xF3w brakuje mi do stu?",
+          "Jeszcze osiem r\xF3\u017Ca\u0144c\xF3w",
+          "Licznik wskazuje 92. Je\u015Bli codziennie odm\xF3wisz jeden r\xF3\u017Caniec, osi\u0105gniesz cel za osiem dni.",
+          "Asystent korzysta z \u0142\u0105cznego licznika i oblicza, ile brakuje do wybranego celu."
+        ],
+        [
+          "Wychodz\u0119 z domu. Ile jest baterii i czy karta SD jest gotowa?",
+          "Bateria 78% \xB7 Karta SD gotowa",
+          "Smart Rosary pokazuje poziom na\u0142adowania 78%. Karta SD jest gotowa do u\u017Cycia.",
+          "WebMCP odczytuje ostatni stan po\u0142\u0105czonego urz\u0105dzenia. Pliki na karcie pozostaj\u0105 prywatne."
+        ],
+        [
+          "Zainstaluj oficjalne papieskie intencje modlitewne na rok 2027, je\u015Bli pakiet jest dost\u0119pny.",
+          "Najpierw sprawd\u017A pakiet",
+          "Sprawdz\u0119 katalog na rok 2027. Je\u015Bli nie ma w\u0142a\u015Bciwego pakietu, lista pozostanie bez zmian. Je\u015Bli jest, poprosz\u0119 o potwierdzenie przed zast\u0105pieniem listy.",
+          "Przyk\u0142ad dla planowanego pakietu na 2027 rok. Instalowa\u0107 mo\u017Cna tylko pakiety z katalogu. Wys\u0142anie zast\u0119puje wszystkie intencje."
+        ]
+      ]
+    },
+    "fr": {
+      "responsibility": "Utilisez l\u2019IA de mani\xE8re responsable",
+      "draftCaption": "Il s\u2019agit d\u2019un brouillon. Relisez le texte et enregistrez vous-m\xEAme l\u2019intention dans le tableau de bord.",
+      "slides": [
+        [
+          "Quels myst\xE8res ai-je le moins pri\xE9s depuis le d\xE9but de l\u2019ann\xE9e ?",
+          "Les myst\xE8res lumineux",
+          "Votre historique indique 14 dizaines pour les myst\xE8res lumineux, 21 pour les joyeux, 24 pour les douloureux et 27 pour les glorieux.",
+          "WebMCP compare les quatre groupes \xE0 partir des dizaines enregistr\xE9es depuis le d\xE9but de l\u2019ann\xE9e."
+        ],
+        [
+          "J\u2019ai le temps de dire une dizaine. Quel myst\xE8re ai-je le moins pri\xE9 cette ann\xE9e ?",
+          "Les noces de Cana",
+          "Le deuxi\xE8me myst\xE8re lumineux appara\xEEt seulement deux fois dans votre historique. Pourquoi ne pas le m\xE9diter aujourd\u2019hui ?",
+          "L\u2019assistant compare les 20 myst\xE8res et en propose un pour votre prochaine pri\xE8re."
+        ],
+        [
+          "Combien de chapelets me reste-t-il \xE0 r\xE9citer pour arriver \xE0 cent ?",
+          "Encore huit chapelets",
+          "Votre compteur indique 92. \xC0 raison d\u2019un chapelet par jour, vous atteindrez votre objectif dans huit jours.",
+          "L\u2019assistant utilise le compteur total pour calculer ce qui vous reste \xE0 faire."
+        ],
+        [
+          "Je vais sortir. Quel est le niveau de la batterie et la carte SD est-elle pr\xEAte ?",
+          "Batterie \xE0 78 % \xB7 Carte SD pr\xEAte",
+          "Votre Smart Rosary indique une charge de 78 %. La carte SD est pr\xEAte \xE0 l\u2019emploi.",
+          "WebMCP lit le dernier \xE9tat de l\u2019appareil connect\xE9. Les fichiers de la carte restent priv\xE9s."
+        ],
+        [
+          "Installe les intentions de pri\xE8re officielles du pape pour 2027 si le pack est disponible.",
+          "V\xE9rification du pack",
+          "Je v\xE9rifie le catalogue pour 2027. Sans le bon pack, votre liste reste intacte. Sinon, je vous demanderai de confirmer son remplacement.",
+          "Exemple pour le pack pr\xE9vu en 2027. Seuls les packs du catalogue sont disponibles. L\u2019envoi remplace toutes les intentions."
+        ]
+      ]
+    },
+    "es": {
+      "responsibility": "Usa la IA de forma responsable",
+      "draftCaption": "Es un borrador del chat. Revisa el texto y guarda la intenci\xF3n en el panel.",
+      "slides": [
+        [
+          "\xBFQu\xE9 misterios he rezado menos en lo que va de a\xF1o?",
+          "Los misterios luminosos",
+          "Tu historial muestra 14 decenas de los luminosos, 21 de los gozosos, 24 de los dolorosos y 27 de los gloriosos.",
+          "WebMCP compara los cuatro grupos a partir de las decenas registradas desde principios de a\xF1o."
+        ],
+        [
+          "Hoy tengo tiempo para una decena. \xBFQu\xE9 misterio he rezado menos este a\xF1o?",
+          "Las bodas de Can\xE1",
+          "El segundo misterio luminoso solo aparece dos veces en tu historial. \xBFQu\xE9 tal si lo meditas hoy?",
+          "El asistente compara los 20 misterios y propone uno para tu pr\xF3xima oraci\xF3n."
+        ],
+        [
+          "\xBFCu\xE1ntos rosarios me faltan para llegar a cien?",
+          "Ocho rosarios m\xE1s",
+          "El contador marca 92. Si rezas un rosario al d\xEDa, alcanzar\xE1s tu meta en ocho d\xEDas.",
+          "El asistente usa el contador total para calcular cu\xE1nto te falta para alcanzar tu meta."
+        ],
+        [
+          "Voy a salir. \xBFCu\xE1nta bater\xEDa queda y est\xE1 lista la tarjeta SD?",
+          "Bater\xEDa al 78 % \xB7 Tarjeta SD lista",
+          "Tu Smart Rosary indica un 78 % de carga. La tarjeta SD est\xE1 lista para usar.",
+          "WebMCP lee el \xFAltimo estado del dispositivo conectado. Los archivos de la tarjeta siguen siendo privados."
+        ],
+        [
+          "Instala las intenciones de oraci\xF3n oficiales del papa para 2027 si est\xE1 disponible el paquete.",
+          "Primero se comprueba el paquete",
+          "Voy a consultar el cat\xE1logo de 2027. Si falta el paquete, tu lista seguir\xE1 intacta. Si est\xE1 disponible, te pedir\xE9 confirmaci\xF3n antes de reemplazarla.",
+          "Ejemplo para el paquete previsto de 2027. Solo se instalan paquetes del cat\xE1logo. El env\xEDo sustituye todas las intenciones."
+        ]
+      ]
+    },
+    "pt": {
+      "responsibility": "Use a IA de forma respons\xE1vel",
+      "draftCaption": "\xC9 um rascunho da conversa. Reveja o texto e guarde a inten\xE7\xE3o no painel.",
+      "slides": [
+        [
+          "Que mist\xE9rios rezei menos desde o in\xEDcio do ano?",
+          "Os mist\xE9rios luminosos",
+          "O hist\xF3rico mostra 14 dezenas dos luminosos, 21 dos gozosos, 24 dos dolorosos e 27 dos gloriosos.",
+          "O WebMCP compara os quatro grupos a partir das dezenas registadas desde o in\xEDcio do ano."
+        ],
+        [
+          "Hoje tenho tempo para uma dezena. Qual foi o mist\xE9rio que menos rezei este ano?",
+          "As bodas de Can\xE1",
+          "O segundo mist\xE9rio luminoso aparece apenas duas vezes no seu hist\xF3rico. Que tal medit\xE1-lo hoje?",
+          "O assistente compara os 20 mist\xE9rios e sugere um para a sua pr\xF3xima ora\xE7\xE3o."
+        ],
+        [
+          "Quantos ter\xE7os me faltam para chegar aos cem?",
+          "Mais oito ter\xE7os",
+          "O contador marca 92. Se rezar um ter\xE7o por dia, alcan\xE7ar\xE1 o objetivo em oito dias.",
+          "O assistente usa o contador total para calcular quanto falta para atingir o objetivo."
+        ],
+        [
+          "Vou sair. Quanta bateria resta e o cart\xE3o SD est\xE1 pronto?",
+          "Bateria a 78% \xB7 Cart\xE3o SD pronto",
+          "O Smart Rosary indica 78% de carga. O cart\xE3o SD est\xE1 pronto a usar.",
+          "O WebMCP l\xEA o \xFAltimo estado do dispositivo ligado. Os ficheiros do cart\xE3o permanecem privados."
+        ],
+        [
+          "Instala as inten\xE7\xF5es oficiais de ora\xE7\xE3o do Papa para 2027 se o pacote estiver dispon\xEDvel.",
+          "Primeiro, verificar o pacote",
+          "Vou consultar o cat\xE1logo de 2027. Se o pacote n\xE3o estiver dispon\xEDvel, a lista ficar\xE1 intacta. Caso contr\xE1rio, pedirei confirma\xE7\xE3o antes de a substituir.",
+          "Exemplo para o pacote previsto para 2027. S\xF3 \xE9 poss\xEDvel instalar pacotes do cat\xE1logo. O envio substitui todas as inten\xE7\xF5es."
+        ]
+      ]
+    }
+  };
+  function assistantExamples(copy5) {
+    const section = document.querySelector("#smart-assistant");
+    if (!section) return;
+    const tour = section.querySelector("#assistant-tour");
+    const stack = tour.querySelector(".sr-chat-slides");
+    const template = stack.firstElementChild.cloneNode(true);
+    const play = tour.querySelector("[data-play]");
+    const back = tour.querySelector("[data-back]");
+    const next = tour.querySelector("[data-next]");
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let paused = !!reduced?.matches;
+    let visible = false;
+    let index = 0;
+    let timer;
+    let labels3 = copy5.en.controls;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!paused && visible && !document.hidden && !document.querySelector("dialog[open]")) {
+        timer = window.setTimeout(() => show(index + 1), 14e3);
+      }
+    }
+    function show(position) {
+      const slides = Array.from(stack.children);
+      index = (position + slides.length) % slides.length;
+      slides.forEach((card, i) => {
+        card.setAttribute("aria-hidden", String(index !== i));
+        card.inert = index !== i;
+      });
+      tour.querySelector("output").textContent = index + 1 + " / " + slides.length;
+      play.textContent = paused ? "\u25B6" : "\u2161";
+      play.title = paused ? labels3[3] : labels3[2];
+      play.setAttribute("aria-label", play.title);
+      stack.setAttribute("aria-live", paused ? "polite" : "off");
+      schedule();
+    }
+    function step(delta) {
+      paused = true;
+      show(index + delta);
+    }
+    back.onclick = () => step(-1);
+    next.onclick = () => step(1);
+    play.onclick = () => {
+      paused = !paused;
+      show(index);
+    };
+    tour.onkeydown = (event) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1);
+    };
+    let start;
+    stack.addEventListener("touchstart", (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : void 0;
+    }, { passive: true });
+    stack.addEventListener("touchcancel", () => {
+      start = void 0;
+    });
+    stack.addEventListener("touchend", (e) => {
+      const end = e.changedTouches[0];
+      if (start && end) {
+        const dx = end.clientX - start.clientX;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) step(dx < 0 ? 1 : -1);
+      }
+      start = void 0;
+    }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = !!entry?.isIntersecting;
+        schedule();
+      }, { threshold: 0.25 }).observe(tour);
+    }
+    document.addEventListener("visibilitychange", schedule);
+    document.addEventListener("close", schedule, true);
+    reduced?.addEventListener?.("change", () => {
+      paused = !!reduced.matches;
+      show(index);
+    });
+    translated((value) => {
+      const lang = examples[value] && copy5[value] ? value : "en";
+      const group = examples[lang];
+      const t = copy5[lang].assistant;
+      labels3 = copy5[lang].controls;
+      back.title = labels3[0];
+      next.title = labels3[1];
+      for (const button of [back, next]) button.setAttribute("aria-label", button.title);
+      const guide = section.querySelector("[data-assistant=link]");
+      guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp";
+      const responsibility = section.querySelector("[data-ai-responsibility]");
+      if (responsibility) {
+        responsibility.textContent = group.responsibility;
+        responsibility.href = "about-" + lang + ".html#ki";
+      }
+      for (const key of ["heading", "read", "draft", "link"]) {
+        section.querySelector("[data-assistant=" + key + "]").textContent = t[key];
+      }
+      tour.setAttribute("aria-label", t.example);
+      const slides = [...group.slides, [t.question, t.title, t.answer, group.draftCaption]];
+      stack.replaceChildren(...slides.map(([question, title, answer, caption], i) => {
+        const card = template.cloneNode(true);
+        const draft = i === slides.length - 1;
+        const data = { example: t.example, question, title, answer, caption, part: draft ? t.part : "", period: draft ? t.period : "" };
+        for (const [key, text] of Object.entries(data)) card.querySelector("[data-assistant=" + key + "]").textContent = text;
+        card.querySelector(".sr-dialogue-dates").hidden = !draft;
+        return card;
+      }));
+      show(index);
+    });
+  }
+
   // src/rosary-tour.ts
   var rosaryScreens = [
     "mysteries",
@@ -4385,6 +4713,7 @@
     }
   };
   function featureTours(dialog) {
+    assistantExamples(copy4);
     const zoom = dialog.querySelector("img");
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let active;
@@ -4428,11 +4757,6 @@
           document.querySelector("#dashboard-heading").textContent = t.title;
           document.querySelector("#dashboard-copy").textContent = t.body;
           document.querySelector("#dashboard-action").textContent = t.open;
-          const guide = document.querySelector("#smart-assistant a");
-          guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp";
-          for (const [key, text] of Object.entries(t.assistant)) {
-            document.querySelector('[data-assistant="' + key + '"]').textContent = text;
-          }
         }
         play.textContent = paused ? "\u25B6" : "\u2161";
         for (const [button, label2] of [[back, prev], [next, forward], [play, paused ? resume : pause]]) {

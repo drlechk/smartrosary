@@ -16,6 +16,8 @@ test('case preview links directly to the matching guide', () => {
     for (const label of ['WebMCP','ChatGPT','Claude','Gemini','II','2027','dashboard-'+lang+'.html#webmcp'])
       assert.ok(ai.includes(label),lang+' '+label);
     assert.equal(page.split('id="travel-case"').length, 2);
+    assert.equal(ai.includes('href="about-'+lang+'.html#ki"'),process.env.SMARTROSARY_OFFICIAL==='1');
+    if(process.env.SMARTROSARY_OFFICIAL==='1')assert.ok(readFileSync('dist/about-'+lang+'.html','utf8').includes('id="ki"'));
   }
   assert.ok(existsSync('dist/design/travel-case.png'));
   assert.ok(existsSync('dist/design/travel-case-open.png'));
@@ -1081,6 +1083,20 @@ test('device, app and dashboard tours keep localized captions, working controls 
       assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
       assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
       w.eval(bundle.outputFiles[0].text+'\nui.companion();');
+      const chats=doc.querySelector('#assistant-tour');
+      const active=()=>chats.querySelector('.sr-chat-slide[aria-hidden=false]');
+      const captions=new Set();
+      for(let i=0;i<6;i++) {
+        assert.equal(chats.querySelectorAll('.sr-chat-slide[aria-hidden=false]').length,1);
+        assert.equal(chats.querySelector('output').textContent,(i+1)+' / 6');
+        captions.add(active().querySelector('[data-assistant=caption]').textContent);
+        if(i===0) assert.match(active().textContent,/14.*21.*24.*27/s);
+        if(i===4) assert.match(active().textContent,/2027/);
+        chats.querySelector('[data-next]').click();
+      }
+      assert.equal(captions.size,6);
+      chats.querySelector('[data-back]').click();
+      assert.equal(chats.querySelector('output').textContent,'6 / 6');
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));

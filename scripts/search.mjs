@@ -137,7 +137,8 @@ function withStoryLinks(html) {
           <p data-i18n="philosophy">Chcę, by w codziennym życiu łatwiej było znaleźć chwilę na różaniec. Dlatego udostępniam Smart Rosary bezpłatnie.</p>
           <a data-i18n="philosophyLink" href="about.html">Więcej o nas i naszej filozofii</a>
         </div>`;
-  return html.replace('<!-- project-philosophy -->',philosophy).replace(/^( +)(.*data-i18n="mobileApp".*)$/gm, (_,indent,item) =>
+  const responsibility = '<a data-ai-responsibility href="about-pl.html#ki">Korzystaj ze sztucznej inteligencji odpowiedzialnie</a>';
+  return html.replace('<!-- ai-responsibility -->',responsibility).replace('<!-- project-philosophy -->',philosophy).replace(/^( +)(.*data-i18n="mobileApp".*)$/gm, (_,indent,item) =>
     indent+item+'\n'+indent+(item.startsWith('<li>') ? '<li>'+link+'</li>' : link));
 }
 

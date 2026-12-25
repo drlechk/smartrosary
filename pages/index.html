@@ -404,21 +404,35 @@
         <p data-assistant="draft">Możesz też ułożyć intencję w ChatGPT, Claude lub Gemini bez łączenia różańca. Sprawdź tekst i zapisz go samodzielnie w panelu.</p>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-pl.html#webmcp">Zobacz instrukcję i przykładowe pytania</a>
       </div>
-      <figure class="sr-dialogue">
-        <figcaption>
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-            <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"/>
-            <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"/>
-          </svg>
-          <span data-assistant="example">Przykład rozmowy z AI</span>
-        </figcaption>
-        <p data-assistant="question">Napisz krótką intencję za osoby samotne do drugiej tajemnicy radosnej, od 1 do 31 maja 2027.</p>
-        <blockquote>
-          <strong data-assistant="title">Za osoby samotne</strong>
-          <p data-assistant="answer">Maryjo, tak jak odwiedziłaś Elżbietę, pomóż nam dziś wyjść do kogoś, kto tęskni za bliskością.</p>
-          <div class="sr-dialogue-dates"><span data-assistant="part">Radosne · II</span><span data-assistant="period">1–31 maja 2027</span></div>
-        </blockquote>
-      </figure>
+      <div id="assistant-tour" role="group" aria-label="Przykład rozmowy z AI">
+        <div class="sr-chat-slides">
+          <div class="sr-chat-slide">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"/>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"/>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Napisz krótką intencję za osoby samotne do drugiej tajemnicy radosnej, od 1 do 31 maja 2027.</p>
+              <blockquote>
+                <strong data-assistant="title">Za osoby samotne</strong>
+                <p data-assistant="answer">Maryjo, tak jak odwiedziłaś Elżbietę, pomóż nam dziś wyjść do kogoś, kto tęskni za bliskością.</p>
+                <div class="sr-dialogue-dates"><span data-assistant="part">Radosne · II</span><span data-assistant="period">1–31 maja 2027</span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">To szkic z czatu. Sprawdź tekst i samodzielnie zapisz intencję w panelu.</p>
+          </div>
+        </div>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back aria-label="Wstecz">←</button>
+          <button type="button" data-play aria-label="Pauza">Ⅱ</button>
+          <button type="button" data-next aria-label="Dalej">→</button>
+          <output aria-hidden="true">1 / 6</output>
+        </div>
+        <!-- ai-responsibility -->
+      </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">
       <div>
