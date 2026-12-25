@@ -4126,7 +4126,7 @@
         settings: "Passe die Helligkeit des Displays, die Lautst\xE4rke und die Hinweist\xF6ne an.",
         "history-editor": "Filtere den Verlauf und korrigiere bei Bedarf Datum, Uhrzeit oder Geheimnis eines Eintrags.",
         "intention-editor": "Formuliere ein eigenes Anliegen und pr\xFCfe in der Vorschau, wie der Text auf dem Rosenkranz aussieht.",
-        prayers: "Ordne einer Gebetsgruppe oder einem einzelnen Geheimnis ein eigenes Hintergrundbild zu.",
+        prayers: "Unter \u201EEinzelne Geheimnisse\u201C siehst du die Bilder des aktiven SD-Pakets. Deine eigenen Zuordnungen bleiben gespeichert.",
         avg: "Entdecke, welche Geheimnisse du am h\xE4ufigsten betest und wie lange ein Rosenkranz bei dir im Schnitt dauert."
       }
     },
@@ -4159,7 +4159,7 @@
         settings: "Adjust display brightness, volume and notification sounds.",
         "history-editor": "Filter your history and correct the date, time or mystery of an entry.",
         "intention-editor": "Write your own intention and preview how it will look on your rosary.",
-        prayers: "Assign a wallpaper to a group of mysteries or choose one for an individual mystery.",
+        prayers: "Open Individual mysteries to see pictures from the active SD pack. Your own assignments stay saved.",
         avg: "See which mysteries you pray most often and how long a rosary usually takes you."
       }
     },
@@ -4192,7 +4192,7 @@
         settings: "Ustaw jasno\u015B\u0107 ekranu, g\u0142o\u015Bno\u015B\u0107 i d\u017Awi\u0119ki powiadomie\u0144.",
         "history-editor": "Filtruj histori\u0119 i w razie potrzeby popraw dat\u0119, godzin\u0119 lub tajemnic\u0119 we wpisie.",
         "intention-editor": "Napisz w\u0142asn\u0105 intencj\u0119 i sprawd\u017A w podgl\u0105dzie, jak tekst b\u0119dzie wygl\u0105da\u0142 na r\xF3\u017Ca\u0144cu.",
-        prayers: "Przypisz tapet\u0119 do cz\u0119\u015Bci r\xF3\u017Ca\u0144ca lub do pojedynczej tajemnicy.",
+        prayers: "W sekcji \u201EPoszczeg\xF3lne tajemnice\u201D zobaczysz obrazy z aktywnego pakietu na karcie SD. Twoje przypisania pozostaj\u0105 zapisane.",
         avg: "Zobacz, kt\xF3re tajemnice rozwa\u017Casz najcz\u0119\u015Bciej i ile czasu \u015Brednio zajmuje Ci odm\xF3wienie r\xF3\u017Ca\u0144ca."
       }
     },
@@ -4225,7 +4225,7 @@
         settings: "R\xE9glez la luminosit\xE9 de l\u2019\xE9cran, le volume et les sons de notification.",
         "history-editor": "Filtrez l\u2019historique et rectifiez la date, l\u2019heure ou le myst\xE8re d\u2019une entr\xE9e.",
         "intention-editor": "R\xE9digez une intention et v\xE9rifiez son apparence sur l\u2019\xE9cran du chapelet gr\xE2ce \xE0 l\u2019aper\xE7u.",
-        prayers: "Attribuez un fond d\u2019\xE9cran \xE0 un groupe de myst\xE8res ou \xE0 un seul myst\xE8re.",
+        prayers: "Sous \xAB Myst\xE8res individuels \xBB, retrouvez les images du pack SD actif. Vos choix personnels restent enregistr\xE9s.",
         avg: "D\xE9couvrez les myst\xE8res que vous m\xE9ditez le plus souvent et la dur\xE9e moyenne de votre chapelet."
       }
     },
@@ -4258,7 +4258,7 @@
         settings: "Ajusta el brillo de la pantalla, el volumen y los sonidos de aviso.",
         "history-editor": "Filtra el historial y corrige la fecha, la hora o el misterio de una entrada.",
         "intention-editor": "Escribe tu propia intenci\xF3n y comprueba en la vista previa c\xF3mo se ver\xE1 en el rosario.",
-        prayers: "Asigna un fondo a un grupo de misterios o elige uno para un misterio en particular.",
+        prayers: "En \xABMisterios individuales\xBB ver\xE1s las im\xE1genes del paquete activo de la tarjeta SD. Tus asignaciones se conservan.",
         avg: "Descubre qu\xE9 misterios rezas con m\xE1s frecuencia y cu\xE1nto tardas de media en rezar el rosario."
       }
     },
@@ -4291,7 +4291,7 @@
         settings: "Ajuste o brilho do ecr\xE3, o volume e os sons de aviso.",
         "history-editor": "Filtre o hist\xF3rico e corrija a data, a hora ou o mist\xE9rio de um registo.",
         "intention-editor": "Escreva a sua inten\xE7\xE3o e veja na pr\xE9-visualiza\xE7\xE3o como ficar\xE1 no ecr\xE3 do ter\xE7o.",
-        prayers: "Atribua um fundo a um grupo de mist\xE9rios ou escolha um para um mist\xE9rio espec\xEDfico.",
+        prayers: "Em \xABMist\xE9rios individuais\xBB, veja as imagens do pacote ativo no cart\xE3o SD. As suas escolhas ficam guardadas.",
         avg: "Descubra que mist\xE9rios reza com mais frequ\xEAncia e quanto tempo demora, em m\xE9dia, a rezar o ter\xE7o."
       }
     }

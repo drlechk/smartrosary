@@ -54,7 +54,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       settings: 'Passe die Helligkeit des Displays, die Lautstärke und die Hinweistöne an.',
       'history-editor': 'Filtere den Verlauf und korrigiere bei Bedarf Datum, Uhrzeit oder Geheimnis eines Eintrags.',
       'intention-editor': 'Formuliere ein eigenes Anliegen und prüfe in der Vorschau, wie der Text auf dem Rosenkranz aussieht.',
-      prayers: 'Ordne einer Gebetsgruppe oder einem einzelnen Geheimnis ein eigenes Hintergrundbild zu.',
+      prayers: 'Unter „Einzelne Geheimnisse“ siehst du die Bilder des aktiven SD-Pakets. Deine eigenen Zuordnungen bleiben gespeichert.',
       avg: 'Entdecke, welche Geheimnisse du am häufigsten betest und wie lange ein Rosenkranz bei dir im Schnitt dauert.'
     }
   },
@@ -87,7 +87,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       settings: 'Adjust display brightness, volume and notification sounds.',
       'history-editor': 'Filter your history and correct the date, time or mystery of an entry.',
       'intention-editor': 'Write your own intention and preview how it will look on your rosary.',
-      prayers: 'Assign a wallpaper to a group of mysteries or choose one for an individual mystery.',
+      prayers: 'Open Individual mysteries to see pictures from the active SD pack. Your own assignments stay saved.',
       avg: 'See which mysteries you pray most often and how long a rosary usually takes you.'
     }
   },
@@ -120,7 +120,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       settings: 'Ustaw jasność ekranu, głośność i dźwięki powiadomień.',
       'history-editor': 'Filtruj historię i w razie potrzeby popraw datę, godzinę lub tajemnicę we wpisie.',
       'intention-editor': 'Napisz własną intencję i sprawdź w podglądzie, jak tekst będzie wyglądał na różańcu.',
-      prayers: 'Przypisz tapetę do części różańca lub do pojedynczej tajemnicy.',
+      prayers: 'W sekcji „Poszczególne tajemnice” zobaczysz obrazy z aktywnego pakietu na karcie SD. Twoje przypisania pozostają zapisane.',
       avg: 'Zobacz, które tajemnice rozważasz najczęściej i ile czasu średnio zajmuje Ci odmówienie różańca.'
     }
   },
@@ -153,7 +153,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       settings: 'Réglez la luminosité de l’écran, le volume et les sons de notification.',
       'history-editor': 'Filtrez l’historique et rectifiez la date, l’heure ou le mystère d’une entrée.',
       'intention-editor': 'Rédigez une intention et vérifiez son apparence sur l’écran du chapelet grâce à l’aperçu.',
-      prayers: 'Attribuez un fond d’écran à un groupe de mystères ou à un seul mystère.',
+      prayers: 'Sous « Mystères individuels », retrouvez les images du pack SD actif. Vos choix personnels restent enregistrés.',
       avg: 'Découvrez les mystères que vous méditez le plus souvent et la durée moyenne de votre chapelet.'
     }
   },
@@ -186,7 +186,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       settings: 'Ajusta el brillo de la pantalla, el volumen y los sonidos de aviso.',
       'history-editor': 'Filtra el historial y corrige la fecha, la hora o el misterio de una entrada.',
       'intention-editor': 'Escribe tu propia intención y comprueba en la vista previa cómo se verá en el rosario.',
-      prayers: 'Asigna un fondo a un grupo de misterios o elige uno para un misterio en particular.',
+      prayers: 'En «Misterios individuales» verás las imágenes del paquete activo de la tarjeta SD. Tus asignaciones se conservan.',
       avg: 'Descubre qué misterios rezas con más frecuencia y cuánto tardas de media en rezar el rosario.'
     }
   },
@@ -219,7 +219,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       settings: 'Ajuste o brilho do ecrã, o volume e os sons de aviso.',
       'history-editor': 'Filtre o histórico e corrija a data, a hora ou o mistério de um registo.',
       'intention-editor': 'Escreva a sua intenção e veja na pré-visualização como ficará no ecrã do terço.',
-      prayers: 'Atribua um fundo a um grupo de mistérios ou escolha um para um mistério específico.',
+      prayers: 'Em «Mistérios individuais», veja as imagens do pacote ativo no cartão SD. As suas escolhas ficam guardadas.',
       avg: 'Descubra que mistérios reza com mais frequência e quanto tempo demora, em média, a rezar o terço.'
     }
   }
