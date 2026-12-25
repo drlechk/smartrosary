@@ -76,7 +76,8 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-stage button:disabled {opacity:.45;cursor:default}
 .sr-stage img {max-width:100%;max-height:min(60dvh,520px);justify-self:center;border-radius:16px;touch-action:pan-y pinch-zoom}
 .sr-stage img.sr-round {border-radius:50%}
-.sr-view-bottom {color:var(--sr-muted);font-size:14px}
+.sr-view-bottom {flex-wrap:wrap;color:var(--sr-muted);font-size:14px}
+.sr-view-bottom output {flex-basis:100%;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:735px){
   .sr-networks {width:100%;max-width:340px;gap:2px}
   .sr-networks :is(a,button) {width:min(44px,calc((100% - 12px)/7))}
@@ -91,7 +92,6 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
   .sr-categories span {font-size:12px}
   .sr-wall-grid {padding:12px;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(126px,44%),1fr))}
   .sr-stage {padding:0 6px;gap:4px}
-  .sr-view-bottom {flex-wrap:wrap}
   .sr-ig-body {grid-template-columns:1fr;gap:12px;padding:0 16px 14px}
   .sr-ig-body img {max-height:30dvh}
   .sr-ig-body p {font-size:14px}

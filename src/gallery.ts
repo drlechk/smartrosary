@@ -190,6 +190,7 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language],lang:La
   const caption=create(bottom,'span');
   caption.setAttribute('aria-live','polite');
   const format=create(bottom,'select');
+  const position=create(bottom,'output');
   format.setAttribute('aria-label',t.format);
   let preferred:Size='368x448';
   function move(delta:number) {
@@ -198,7 +199,8 @@ function view(pictures:Picture[],index:number,t:typeof strings[Language],lang:La
     const available=sizes.filter(s=>picture.sources[s]);
     const size=available.includes(preferred)?preferred:available[0]!;
     title.textContent=picture.title;
-    caption.textContent=[...picture.categoryTitles,t.styles[picture.style]].join(' · ')+' · '+(index+1)+' / '+pictures.length;
+    caption.textContent=[...picture.categoryTitles,t.styles[picture.style]].join(' · ');
+    position.textContent=(index+1)+' / '+pictures.length;
     format.replaceChildren(...available.map(s=>new Option(s.includes('x')?s.replace('x',' × '):'○ '+s,s)));
     format.value=size;
     format.disabled=available.length===1;

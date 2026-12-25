@@ -1115,6 +1115,7 @@
     const caption = create(bottom, "span");
     caption.setAttribute("aria-live", "polite");
     const format = create(bottom, "select");
+    const position = create(bottom, "output");
     format.setAttribute("aria-label", t.format);
     let preferred = "368x448";
     function move(delta) {
@@ -1123,7 +1124,8 @@
       const available = sizes.filter((s) => picture.sources[s]);
       const size = available.includes(preferred) ? preferred : available[0];
       title.textContent = picture.title;
-      caption.textContent = [...picture.categoryTitles, t.styles[picture.style]].join(" \xB7 ") + " \xB7 " + (index + 1) + " / " + pictures.length;
+      caption.textContent = [...picture.categoryTitles, t.styles[picture.style]].join(" \xB7 ");
+      position.textContent = index + 1 + " / " + pictures.length;
       format.replaceChildren(...available.map((s) => new Option(s.includes("x") ? s.replace("x", " \xD7 ") : "\u25CB " + s, s)));
       format.value = size;
       format.disabled = available.length === 1;
@@ -4100,6 +4102,18 @@
   }
   var copy4 = {
     de: {
+      assistant: {
+        "heading": "So smart ist dein Rosenkranz",
+        "read": "Frag deinen Browser-Assistenten, wie viele Rosenkr\xE4nze du gebetet hast. Wenn er WebMCP unterst\xFCtzt, kann er mit deiner Freigabe den Ger\xE4testatus und die Gebetsz\xE4hler direkt im offenen Dashboard lesen.",
+        "draft": "Mit ChatGPT, Claude oder Gemini kannst du auch ohne Verbindung ein Anliegen formulieren. Du pr\xFCfst den Text und speicherst ihn selbst im Dashboard.",
+        "link": "Zur Anleitung mit Beispielfragen",
+        "example": "Beispiel f\xFCr deinen KI-Chat",
+        "question": "Schreib mir ein kurzes Anliegen f\xFCr einsame Menschen zum zweiten freudenreichen Geheimnis, vom 1. bis 31. Mai 2027.",
+        "title": "F\xFCr Menschen, die allein sind",
+        "answer": "Maria, wie du Elisabet besucht hast, so lass uns heute auf jemanden zugehen, der sich nach N\xE4he sehnt.",
+        "part": "Freudenreiche \xB7 II",
+        "period": "1.\u201331. Mai 2027"
+      },
       title: "Dein Rosenkranz im Browser",
       body: "Verbinde den Rosary \xFCber Bluetooth oder bei unterst\xFCtzten Modellen am Computer \xFCber USB. Tippe auf dem Rosary links auf \u201EErlauben\u201C. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.",
       open: "Dashboard \xF6ffnen",
@@ -4135,6 +4149,18 @@
       }
     },
     en: {
+      assistant: {
+        "heading": "What makes your Rosary smart?",
+        "read": "Ask your browser assistant how many rosaries you have prayed. With WebMCP support and your permission, it can read device status and prayer counts directly from the open Dashboard.",
+        "draft": "You can also draft an intention in ChatGPT, Claude or Gemini without connecting your Rosary. Review the text and save it yourself in the Dashboard.",
+        "link": "See the guide and example prompts",
+        "example": "Example AI conversation",
+        "question": "Write a short intention for people who are lonely. Use the second Joyful Mystery from 1 to 31 May 2027.",
+        "title": "For people who are alone",
+        "answer": "Mary, just as you visited Elizabeth, help us reach out today to someone who longs for company.",
+        "part": "Joyful \xB7 II",
+        "period": "1\u201331 May 2027"
+      },
       title: "Your rosary in the browser",
       body: "Connect via Bluetooth or, on supported models, via USB on a computer. Tap \u201CAllow\u201D on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.",
       open: "Open dashboard",
@@ -4170,6 +4196,18 @@
       }
     },
     pl: {
+      assistant: {
+        "heading": "Co potrafi Smart Rosary?",
+        "read": "Zapytaj asystenta przegl\u0105darki o liczb\u0119 odm\xF3wionych r\xF3\u017Ca\u0144c\xF3w. Je\u015Bli obs\u0142uguje WebMCP, za Twoj\u0105 zgod\u0105 odczyta stan urz\u0105dzenia i liczniki modlitw z otwartego panelu.",
+        "draft": "Mo\u017Cesz te\u017C u\u0142o\u017Cy\u0107 intencj\u0119 w ChatGPT, Claude lub Gemini bez \u0142\u0105czenia r\xF3\u017Ca\u0144ca. Sprawd\u017A tekst i zapisz go samodzielnie w panelu.",
+        "link": "Zobacz instrukcj\u0119 i przyk\u0142adowe pytania",
+        "example": "Przyk\u0142ad rozmowy z AI",
+        "question": "Napisz kr\xF3tk\u0105 intencj\u0119 za osoby samotne do drugiej tajemnicy radosnej, od 1 do 31 maja 2027.",
+        "title": "Za osoby samotne",
+        "answer": "Maryjo, tak jak odwiedzi\u0142a\u015B El\u017Cbiet\u0119, pom\xF3\u017C nam dzi\u015B wyj\u015B\u0107 do kogo\u015B, kto t\u0119skni za blisko\u015Bci\u0105.",
+        "part": "Radosne \xB7 II",
+        "period": "1\u201331 maja 2027"
+      },
       title: "Tw\xF3j r\xF3\u017Caniec w przegl\u0105darce",
       body: "Po\u0142\u0105cz si\u0119 przez Bluetooth lub, w obs\u0142ugiwanych modelach, przez USB na komputerze. Na ekranie r\xF3\u017Ca\u0144ca dotknij \u201EZezw\xF3l\u201D po lewej stronie. U\u017Cyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie.",
       open: "Otw\xF3rz panel",
@@ -4205,6 +4243,18 @@
       }
     },
     fr: {
+      assistant: {
+        "heading": "Un chapelet vraiment intelligent",
+        "read": "Demandez \xE0 l\u2019assistant du navigateur combien de chapelets vous avez r\xE9cit\xE9s. S\u2019il prend en charge WebMCP, il peut, avec votre accord, lire l\u2019\xE9tat de l\u2019appareil et les compteurs de pri\xE8res dans le tableau de bord ouvert.",
+        "draft": "Vous pouvez aussi r\xE9diger une intention avec ChatGPT, Claude ou Gemini sans connecter le chapelet. Relisez le texte et enregistrez-le dans le tableau de bord.",
+        "link": "Voir le guide et les exemples",
+        "example": "Exemple de discussion avec l\u2019IA",
+        "question": "R\xE9dige une courte intention pour les personnes seules, pour le deuxi\xE8me myst\xE8re joyeux, du 1er au 31 mai 2027.",
+        "title": "Pour les personnes seules",
+        "answer": "Marie, toi qui as rendu visite \xE0 \xC9lisabeth, aide-nous \xE0 aller aujourd\u2019hui vers quelqu\u2019un qui attend une pr\xE9sence.",
+        "part": "Joyeux \xB7 II",
+        "period": "1er\u201331 mai 2027"
+      },
       title: "Votre chapelet dans le navigateur",
       body: "Connectez le chapelet en Bluetooth ou, sur les mod\xE8les compatibles, en USB sur ordinateur. Touchez \xAB Autoriser \xBB \xE0 gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.",
       open: "Ouvrir le tableau de bord",
@@ -4240,6 +4290,18 @@
       }
     },
     es: {
+      assistant: {
+        "heading": "Un rosario realmente inteligente",
+        "read": "Pregunta al asistente del navegador cu\xE1ntos rosarios has rezado. Si admite WebMCP y le das permiso, puede leer el estado del dispositivo y los contadores de oraciones en el panel abierto.",
+        "draft": "Tambi\xE9n puedes redactar una intenci\xF3n con ChatGPT, Claude o Gemini sin conectar el rosario. Revisa el texto y gu\xE1rdalo t\xFA mismo en el panel.",
+        "link": "Ver la gu\xEDa y los ejemplos",
+        "example": "Ejemplo de conversaci\xF3n con IA",
+        "question": "Redacta una intenci\xF3n breve por las personas que se sienten solas para el segundo misterio gozoso, del 1 al 31 de mayo de 2027.",
+        "title": "Por las personas que est\xE1n solas",
+        "answer": "Mar\xEDa, as\xED como visitaste a Isabel, ay\xFAdanos hoy a acercarnos a alguien que anhela compa\xF1\xEDa.",
+        "part": "Gozosos \xB7 II",
+        "period": "1\u201331 de mayo de 2027"
+      },
       title: "Tu rosario en el navegador",
       body: "Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca \xABPermitir\xBB a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.",
       open: "Abrir el panel",
@@ -4275,6 +4337,18 @@
       }
     },
     pt: {
+      assistant: {
+        "heading": "Um ter\xE7o verdadeiramente inteligente",
+        "read": "Pergunte ao assistente do navegador quantos ter\xE7os rezou. Se for compat\xEDvel com WebMCP e tiver a sua autoriza\xE7\xE3o, pode ler o estado do dispositivo e os contadores de ora\xE7\xF5es no painel aberto.",
+        "draft": "Tamb\xE9m pode escrever uma inten\xE7\xE3o com ChatGPT, Claude ou Gemini sem ligar o ter\xE7o. Reveja o texto e guarde-o no painel.",
+        "link": "Ver o guia e os exemplos",
+        "example": "Exemplo de conversa com IA",
+        "question": "Escreve uma inten\xE7\xE3o breve pelas pessoas que se sentem s\xF3s, para o segundo mist\xE9rio gozoso, de 1 a 31 de maio de 2027.",
+        "title": "Pelas pessoas que est\xE3o s\xF3s",
+        "answer": "Maria, tal como visitaste Isabel, ajuda-nos hoje a ir ao encontro de algu\xE9m que anseia por companhia.",
+        "part": "Gozosos \xB7 II",
+        "period": "1\u201331 de maio de 2027"
+      },
       title: "O seu ter\xE7o no navegador",
       body: "Ligue o ter\xE7o por Bluetooth ou, nos modelos compat\xEDveis, por USB no computador. Toque em \xABPermitir\xBB \xE0 esquerda no ecr\xE3 do ter\xE7o. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.",
       open: "Abrir o painel",
@@ -4354,6 +4428,11 @@
           document.querySelector("#dashboard-heading").textContent = t.title;
           document.querySelector("#dashboard-copy").textContent = t.body;
           document.querySelector("#dashboard-action").textContent = t.open;
+          const guide = document.querySelector("#smart-assistant a");
+          guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp";
+          for (const [key, text] of Object.entries(t.assistant)) {
+            document.querySelector('[data-assistant="' + key + '"]').textContent = text;
+          }
         }
         play.textContent = paused ? "\u25B6" : "\u2161";
         for (const [button, label2] of [[back, prev], [next, forward], [play, paused ? resume : pause]]) {

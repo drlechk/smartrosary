@@ -20,12 +20,25 @@ type Copy = {
   title: string;
   body: string;
   open: string;
+  assistant: Record<'heading'|'read'|'draft'|'link'|'example'|'question'|'title'|'answer'|'part'|'period',string>;
   controls: [string, string, string, string];
   slides: Record<typeof companionViews[number] | typeof dashboard[number],string>;
 };
 
 const copy: Partial<Record<Locale, Copy>> = {
   de: {
+    assistant: {
+      "heading": "So smart ist dein Rosenkranz",
+      "read": "Frag deinen Browser-Assistenten, wie viele Rosenkränze du gebetet hast. Wenn er WebMCP unterstützt, kann er mit deiner Freigabe den Gerätestatus und die Gebetszähler direkt im offenen Dashboard lesen.",
+      "draft": "Mit ChatGPT, Claude oder Gemini kannst du auch ohne Verbindung ein Anliegen formulieren. Du prüfst den Text und speicherst ihn selbst im Dashboard.",
+      "link": "Zur Anleitung mit Beispielfragen",
+      "example": "Beispiel für deinen KI-Chat",
+      "question": "Schreib mir ein kurzes Anliegen für einsame Menschen zum zweiten freudenreichen Geheimnis, vom 1. bis 31. Mai 2027.",
+      "title": "Für Menschen, die allein sind",
+      "answer": "Maria, wie du Elisabet besucht hast, so lass uns heute auf jemanden zugehen, der sich nach Nähe sehnt.",
+      "part": "Freudenreiche · II",
+      "period": "1.–31. Mai 2027"
+    },
     title: 'Dein Rosenkranz im Browser',
     body: 'Verbinde den Rosary über Bluetooth oder bei unterstützten Modellen am Computer über USB. Tippe auf dem Rosary links auf „Erlauben“. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.',
     open: 'Dashboard öffnen',
@@ -61,6 +74,18 @@ const copy: Partial<Record<Locale, Copy>> = {
     }
   },
   en: {
+    assistant: {
+      "heading": "What makes your Rosary smart?",
+      "read": "Ask your browser assistant how many rosaries you have prayed. With WebMCP support and your permission, it can read device status and prayer counts directly from the open Dashboard.",
+      "draft": "You can also draft an intention in ChatGPT, Claude or Gemini without connecting your Rosary. Review the text and save it yourself in the Dashboard.",
+      "link": "See the guide and example prompts",
+      "example": "Example AI conversation",
+      "question": "Write a short intention for people who are lonely. Use the second Joyful Mystery from 1 to 31 May 2027.",
+      "title": "For people who are alone",
+      "answer": "Mary, just as you visited Elizabeth, help us reach out today to someone who longs for company.",
+      "part": "Joyful · II",
+      "period": "1–31 May 2027"
+    },
     title: 'Your rosary in the browser',
     body: 'Connect via Bluetooth or, on supported models, via USB on a computer. Tap “Allow” on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.',
     open: 'Open dashboard',
@@ -96,6 +121,18 @@ const copy: Partial<Record<Locale, Copy>> = {
     }
   },
   pl: {
+    assistant: {
+      "heading": "Co potrafi Smart Rosary?",
+      "read": "Zapytaj asystenta przeglądarki o liczbę odmówionych różańców. Jeśli obsługuje WebMCP, za Twoją zgodą odczyta stan urządzenia i liczniki modlitw z otwartego panelu.",
+      "draft": "Możesz też ułożyć intencję w ChatGPT, Claude lub Gemini bez łączenia różańca. Sprawdź tekst i zapisz go samodzielnie w panelu.",
+      "link": "Zobacz instrukcję i przykładowe pytania",
+      "example": "Przykład rozmowy z AI",
+      "question": "Napisz krótką intencję za osoby samotne do drugiej tajemnicy radosnej, od 1 do 31 maja 2027.",
+      "title": "Za osoby samotne",
+      "answer": "Maryjo, tak jak odwiedziłaś Elżbietę, pomóż nam dziś wyjść do kogoś, kto tęskni za bliskością.",
+      "part": "Radosne · II",
+      "period": "1–31 maja 2027"
+    },
     title: 'Twój różaniec w przeglądarce',
     body: 'Połącz się przez Bluetooth lub, w obsługiwanych modelach, przez USB na komputerze. Na ekranie różańca dotknij „Zezwól” po lewej stronie. Użyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie.',
     open: 'Otwórz panel',
@@ -131,6 +168,18 @@ const copy: Partial<Record<Locale, Copy>> = {
     }
   },
   fr: {
+    assistant: {
+      "heading": "Un chapelet vraiment intelligent",
+      "read": "Demandez à l’assistant du navigateur combien de chapelets vous avez récités. S’il prend en charge WebMCP, il peut, avec votre accord, lire l’état de l’appareil et les compteurs de prières dans le tableau de bord ouvert.",
+      "draft": "Vous pouvez aussi rédiger une intention avec ChatGPT, Claude ou Gemini sans connecter le chapelet. Relisez le texte et enregistrez-le dans le tableau de bord.",
+      "link": "Voir le guide et les exemples",
+      "example": "Exemple de discussion avec l’IA",
+      "question": "Rédige une courte intention pour les personnes seules, pour le deuxième mystère joyeux, du 1er au 31 mai 2027.",
+      "title": "Pour les personnes seules",
+      "answer": "Marie, toi qui as rendu visite à Élisabeth, aide-nous à aller aujourd’hui vers quelqu’un qui attend une présence.",
+      "part": "Joyeux · II",
+      "period": "1er–31 mai 2027"
+    },
     title: 'Votre chapelet dans le navigateur',
     body: 'Connectez le chapelet en Bluetooth ou, sur les modèles compatibles, en USB sur ordinateur. Touchez « Autoriser » à gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.',
     open: 'Ouvrir le tableau de bord',
@@ -166,6 +215,18 @@ const copy: Partial<Record<Locale, Copy>> = {
     }
   },
   es: {
+    assistant: {
+      "heading": "Un rosario realmente inteligente",
+      "read": "Pregunta al asistente del navegador cuántos rosarios has rezado. Si admite WebMCP y le das permiso, puede leer el estado del dispositivo y los contadores de oraciones en el panel abierto.",
+      "draft": "También puedes redactar una intención con ChatGPT, Claude o Gemini sin conectar el rosario. Revisa el texto y guárdalo tú mismo en el panel.",
+      "link": "Ver la guía y los ejemplos",
+      "example": "Ejemplo de conversación con IA",
+      "question": "Redacta una intención breve por las personas que se sienten solas para el segundo misterio gozoso, del 1 al 31 de mayo de 2027.",
+      "title": "Por las personas que están solas",
+      "answer": "María, así como visitaste a Isabel, ayúdanos hoy a acercarnos a alguien que anhela compañía.",
+      "part": "Gozosos · II",
+      "period": "1–31 de mayo de 2027"
+    },
     title: 'Tu rosario en el navegador',
     body: 'Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca «Permitir» a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.',
     open: 'Abrir el panel',
@@ -201,6 +262,18 @@ const copy: Partial<Record<Locale, Copy>> = {
     }
   },
   pt: {
+    assistant: {
+      "heading": "Um terço verdadeiramente inteligente",
+      "read": "Pergunte ao assistente do navegador quantos terços rezou. Se for compatível com WebMCP e tiver a sua autorização, pode ler o estado do dispositivo e os contadores de orações no painel aberto.",
+      "draft": "Também pode escrever uma intenção com ChatGPT, Claude ou Gemini sem ligar o terço. Reveja o texto e guarde-o no painel.",
+      "link": "Ver o guia e os exemplos",
+      "example": "Exemplo de conversa com IA",
+      "question": "Escreve uma intenção breve pelas pessoas que se sentem sós, para o segundo mistério gozoso, de 1 a 31 de maio de 2027.",
+      "title": "Pelas pessoas que estão sós",
+      "answer": "Maria, tal como visitaste Isabel, ajuda-nos hoje a ir ao encontro de alguém que anseia por companhia.",
+      "part": "Gozosos · II",
+      "period": "1–31 de maio de 2027"
+    },
     title: 'O seu terço no navegador',
     body: 'Ligue o terço por Bluetooth ou, nos modelos compatíveis, por USB no computador. Toque em «Permitir» à esquerda no ecrã do terço. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.',
     open: 'Abrir o painel',
@@ -317,6 +390,11 @@ export function featureTours(dialog: HTMLDialogElement) {
         document.querySelector('#dashboard-heading')!.textContent = t.title;
         document.querySelector('#dashboard-copy')!.textContent = t.body;
         document.querySelector('#dashboard-action')!.textContent = t.open;
+        const guide = document.querySelector<HTMLAnchorElement>('#smart-assistant a')!;
+        guide.href = 'https://drlechk.github.io/smartrosary-howto/howto/dashboard-'+lang+'.html#webmcp';
+        for (const [key,text] of Object.entries(t.assistant)) {
+          document.querySelector('[data-assistant="'+key+'"]')!.textContent = text;
+        }
       }
       play.textContent = paused ? '▶' : 'Ⅱ';
       for (const [button,label] of [[back,prev],[next,forward],[play,paused ? resume : pause]] as const) {

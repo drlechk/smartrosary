@@ -11,7 +11,10 @@ test('case preview links directly to the matching guide', () => {
     const page = readFileSync('dist/'+code+'.html','utf8');
     assert.ok(page.includes('https://drlechk.github.io/smartrosary-case/'+lang+'.html'));
     assert.ok(page.includes('design/travel-case.png'));
-    assert.match(page, /id="dashboard-tour"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="travel-case"/);
+    assert.match(page, /id="dashboard-tour"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="smart-assistant"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="travel-case"/);
+    const ai = page.split('id="smart-assistant"')[1].split('</section>')[0];
+    for (const label of ['WebMCP','ChatGPT','Claude','Gemini','II','2027','dashboard-'+lang+'.html#webmcp'])
+      assert.ok(ai.includes(label),lang+' '+label);
     assert.equal(page.split('id="travel-case"').length, 2);
   }
   assert.ok(existsSync('dist/design/travel-case.png'));
@@ -402,7 +405,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'case-title', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'assistant-heading', 'case-title', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -744,6 +747,13 @@ test('mobile wallpaper pickers track new categories, desktop buttons and filtere
     assert.equal(category.selectedOptions[0].textContent,'Maria (0)');
     el('.sr-notice button').click();
     assert.equal(category.selectedOptions[0].textContent,'Alle (2)');
+    el('.sr-wall-grid button').click();
+    assert.equal(el('.sr-view-bottom output').textContent,'1 / 2');
+    assert.doesNotMatch(el('.sr-view-bottom span').textContent,/\d+ \/ \d+/);
+    el('.sr-stage button:last-child').click();
+    assert.equal(el('.sr-view-bottom output').textContent,'2 / 2');
+    el('.sr-stage button:last-child').click();
+    assert.equal(el('.sr-view-bottom output').textContent,'1 / 2');
   } finally { window.close() }
 });
 
@@ -873,7 +883,7 @@ test('search pages are localized before JavaScript, point back to each other and
           assert.ok(doc.querySelector('#project-author').textContent.includes(meta.author.name));
           assert.equal(meta.author.url,root+'about-'+lang+'.html');
         }
-        const handed = doc.querySelector('.sr-dashboard + #travel-case + .sr-handed');
+        const handed = doc.querySelector('.sr-dashboard + #smart-assistant + #travel-case + .sr-handed');
         assert.match(handed.querySelector('[data-hardware=handedIntro]').textContent,/180°/);
         const rotation = new URL(handed.querySelector('a').href);
         assert.equal(rotation.hash, '#rotation');
@@ -1130,7 +1140,7 @@ test('local case preview opens and closes independently of the assembly link', a
     const {window:w}=new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{runScripts:'outside-only'});
     try {
       w.eval(bundle.outputFiles[0].text+';ui.hardware("'+lang+'")');
-      const section=w.document.querySelector('.sr-dashboard + #travel-case');
+      const section=w.document.querySelector('.sr-dashboard + #smart-assistant + #travel-case');
       const button=section.querySelector('button'), img=section.querySelector('img');
       const alt=img.alt, href=section.querySelector('a').href;
       assert.equal(button.hidden,false);

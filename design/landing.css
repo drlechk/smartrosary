@@ -635,3 +635,32 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
   .sr-quick .sr-guide-cover img {width:160px}
   .sr-guide-download {max-width:none}
 }
+
+/* Example conversation next to the read-only Dashboard description. */
+#smart-assistant {
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); align-items:center;
+}
+#smart-assistant .sr-over {display:flex; margin-bottom:16px}
+#smart-assistant > div p {line-height:1.65; color:var(--sr-muted); max-width:60ch}
+.sr-dialogue {margin:0; padding:clamp(18px,2.4vw,32px); background:var(--sr-soft); border-radius:24px}
+.sr-dialogue figcaption {display:flex; gap:10px; align-items:center; font-size:14px; font-weight:750}
+.sr-dialogue svg {color:var(--sr-gold); flex:none}
+.sr-dialogue p {margin:0; line-height:1.55; font-size:15px}
+.sr-dialogue [data-assistant=question] {
+  margin:20px 0 14px 8%; padding:14px 18px; border-radius:18px 18px 3px 18px;
+  color:var(--sr-on); background:var(--sr-blue); font-weight:550;
+}
+.sr-dialogue blockquote {
+  background:var(--sr-card); padding:18px; margin:0 6% 0 0; border-radius:18px 18px 18px 3px;
+  box-shadow:var(--sr-shadow);
+}
+.sr-dialogue strong {display:block; font-size:17px; margin-bottom:6px}
+.sr-dialogue-dates {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; margin-top:14px;
+  padding-top:12px; border-top:1px solid var(--sr-line); color:var(--sr-muted); font-weight:700; font-size:13px;
+}
+@media(max-width:850px) {
+  #smart-assistant {grid-template-columns:1fr}
+  .sr-dialogue blockquote {margin-right:0}
+  .sr-dialogue [data-assistant=question] {margin-left:4%}
+}
