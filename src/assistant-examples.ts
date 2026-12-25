@@ -36,6 +36,12 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Erst das Paket prüfen",
         "Ich prüfe die Sprache und frage nach, bevor ich die zwölf Anliegen hinzufüge. Soll ich auch die Termine für die einzelnen Monate 2027 übernehmen?",
         "Pakete werden angehängt. Vorhandene Anliegen und Termine bleiben erhalten."
+      ],
+      [
+        "Plane „Frieden“, Eintrag 2, vom 1. bis 31. Dezember 2026 für das zweite lichtreiche Geheimnis.",
+        "Die Hochzeit zu Kana",
+        "Eintrag 2 · 1.–31. Dezember 2026 · Lichtreiche II. Soll ich das so speichern?",
+        "WebMCP prüft den Titel und ändert nach deiner Bestätigung nur diesen Eintrag."
       ]
     ]
   },
@@ -72,6 +78,12 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Check the package first",
         "I’ll check the language and ask before adding the twelve intentions. Would you like the dates for each month of 2027 too?",
         "Packages are appended. Existing intentions and dates stay in place."
+      ],
+      [
+        "For “Peace”, entry 2, set 1–31 December 2026 and the second Luminous Mystery.",
+        "The Wedding at Cana",
+        "Entry 2 · 1–31 December 2026 · Luminous II. Shall I save this schedule?",
+        "WebMCP verifies the title and updates just this entry after you confirm."
       ]
     ]
   },
@@ -108,6 +120,12 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Najpierw sprawdź pakiet",
         "Sprawdzę język i poproszę o zgodę na dodanie dwunastu intencji. Czy ustawić też daty na kolejne miesiące 2027 roku?",
         "Pakiety są dodawane na końcu. Dotychczasowe intencje i daty pozostają bez zmian."
+      ],
+      [
+        "Dla intencji „Pokój”, numer 2, ustaw okres od 1 do 31 grudnia 2026 i drugą tajemnicę światła.",
+        "Wesele w Kanie Galilejskiej",
+        "Wpis 2 · 1–31 grudnia 2026 · Druga tajemnica światła. Zapisać?",
+        "WebMCP sprawdza tytuł i po potwierdzeniu zmienia tylko ten wpis."
       ]
     ]
   },
@@ -144,6 +162,12 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Vérification du pack",
         "Je vérifie la langue et demande confirmation avant d’ajouter les douze intentions. Voulez-vous aussi les dates de chaque mois de 2027 ?",
         "Les packs sont ajoutés à la suite. Vos intentions et dates sont conservées."
+      ],
+      [
+        "Pour « Paix », entrée 2, choisis la période du 1er au 31 décembre 2026 et le deuxième mystère lumineux.",
+        "Les noces de Cana",
+        "Entrée 2 · 1er–31 décembre 2026 · Deuxième mystère lumineux. Enregistrer ?",
+        "WebMCP vérifie le titre et modifie uniquement cette entrée après confirmation."
       ]
     ]
   },
@@ -180,6 +204,12 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Primero se comprueba el paquete",
         "Comprobaré el idioma y pediré confirmación para añadir las doce intenciones. ¿Quieres las fechas de cada mes de 2027?",
         "Los paquetes se añaden al final. Se conservan las intenciones y fechas anteriores."
+      ],
+      [
+        "Asigna a «Paz», entrada 2, el segundo misterio luminoso del 1 al 31 de diciembre de 2026.",
+        "Las bodas de Caná",
+        "Entrada 2 · 1–31 de diciembre de 2026 · Segundo misterio luminoso. ¿Lo guardo?",
+        "WebMCP comprueba el título y solo cambia esta entrada cuando confirmas."
       ]
     ]
   },
@@ -216,6 +246,12 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Primeiro, verificar o pacote",
         "Vou verificar o idioma e pedir confirmação para adicionar as doze intenções. Quer as datas de cada mês de 2027?",
         "Os pacotes são adicionados no fim. As intenções e datas existentes são mantidas."
+      ],
+      [
+        "Para «Paz», entrada 2, escolhe o segundo mistério luminoso de 1 a 31 de dezembro de 2026.",
+        "As bodas de Caná",
+        "Entrada 2 · 1–31 de dezembro de 2026 · Segundo mistério luminoso. Guardar?",
+        "O WebMCP verifica o título e altera apenas esta entrada após a confirmação."
       ]
     ]
   }

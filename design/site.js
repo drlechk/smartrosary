@@ -3966,6 +3966,12 @@
           "Erst das Paket pr\xFCfen",
           "Ich pr\xFCfe die Sprache und frage nach, bevor ich die zw\xF6lf Anliegen hinzuf\xFCge. Soll ich auch die Termine f\xFCr die einzelnen Monate 2027 \xFCbernehmen?",
           "Pakete werden angeh\xE4ngt. Vorhandene Anliegen und Termine bleiben erhalten."
+        ],
+        [
+          "Plane \u201EFrieden\u201C, Eintrag 2, vom 1. bis 31. Dezember 2026 f\xFCr das zweite lichtreiche Geheimnis.",
+          "Die Hochzeit zu Kana",
+          "Eintrag 2 \xB7 1.\u201331. Dezember 2026 \xB7 Lichtreiche II. Soll ich das so speichern?",
+          "WebMCP pr\xFCft den Titel und \xE4ndert nach deiner Best\xE4tigung nur diesen Eintrag."
         ]
       ]
     },
@@ -4002,6 +4008,12 @@
           "Check the package first",
           "I\u2019ll check the language and ask before adding the twelve intentions. Would you like the dates for each month of 2027 too?",
           "Packages are appended. Existing intentions and dates stay in place."
+        ],
+        [
+          "For \u201CPeace\u201D, entry 2, set 1\u201331 December 2026 and the second Luminous Mystery.",
+          "The Wedding at Cana",
+          "Entry 2 \xB7 1\u201331 December 2026 \xB7 Luminous II. Shall I save this schedule?",
+          "WebMCP verifies the title and updates just this entry after you confirm."
         ]
       ]
     },
@@ -4038,6 +4050,12 @@
           "Najpierw sprawd\u017A pakiet",
           "Sprawdz\u0119 j\u0119zyk i poprosz\u0119 o zgod\u0119 na dodanie dwunastu intencji. Czy ustawi\u0107 te\u017C daty na kolejne miesi\u0105ce 2027 roku?",
           "Pakiety s\u0105 dodawane na ko\u0144cu. Dotychczasowe intencje i daty pozostaj\u0105 bez zmian."
+        ],
+        [
+          "Dla intencji \u201EPok\xF3j\u201D, numer 2, ustaw okres od 1 do 31 grudnia 2026 i drug\u0105 tajemnic\u0119 \u015Bwiat\u0142a.",
+          "Wesele w Kanie Galilejskiej",
+          "Wpis 2 \xB7 1\u201331 grudnia 2026 \xB7 Druga tajemnica \u015Bwiat\u0142a. Zapisa\u0107?",
+          "WebMCP sprawdza tytu\u0142 i po potwierdzeniu zmienia tylko ten wpis."
         ]
       ]
     },
@@ -4074,6 +4092,12 @@
           "V\xE9rification du pack",
           "Je v\xE9rifie la langue et demande confirmation avant d\u2019ajouter les douze intentions. Voulez-vous aussi les dates de chaque mois de 2027 ?",
           "Les packs sont ajout\xE9s \xE0 la suite. Vos intentions et dates sont conserv\xE9es."
+        ],
+        [
+          "Pour \xAB Paix \xBB, entr\xE9e 2, choisis la p\xE9riode du 1er au 31 d\xE9cembre 2026 et le deuxi\xE8me myst\xE8re lumineux.",
+          "Les noces de Cana",
+          "Entr\xE9e 2 \xB7 1er\u201331 d\xE9cembre 2026 \xB7 Deuxi\xE8me myst\xE8re lumineux. Enregistrer ?",
+          "WebMCP v\xE9rifie le titre et modifie uniquement cette entr\xE9e apr\xE8s confirmation."
         ]
       ]
     },
@@ -4110,6 +4134,12 @@
           "Primero se comprueba el paquete",
           "Comprobar\xE9 el idioma y pedir\xE9 confirmaci\xF3n para a\xF1adir las doce intenciones. \xBFQuieres las fechas de cada mes de 2027?",
           "Los paquetes se a\xF1aden al final. Se conservan las intenciones y fechas anteriores."
+        ],
+        [
+          "Asigna a \xABPaz\xBB, entrada 2, el segundo misterio luminoso del 1 al 31 de diciembre de 2026.",
+          "Las bodas de Can\xE1",
+          "Entrada 2 \xB7 1\u201331 de diciembre de 2026 \xB7 Segundo misterio luminoso. \xBFLo guardo?",
+          "WebMCP comprueba el t\xEDtulo y solo cambia esta entrada cuando confirmas."
         ]
       ]
     },
@@ -4146,6 +4176,12 @@
           "Primeiro, verificar o pacote",
           "Vou verificar o idioma e pedir confirma\xE7\xE3o para adicionar as doze inten\xE7\xF5es. Quer as datas de cada m\xEAs de 2027?",
           "Os pacotes s\xE3o adicionados no fim. As inten\xE7\xF5es e datas existentes s\xE3o mantidas."
+        ],
+        [
+          "Para \xABPaz\xBB, entrada 2, escolhe o segundo mist\xE9rio luminoso de 1 a 31 de dezembro de 2026.",
+          "As bodas de Can\xE1",
+          "Entrada 2 \xB7 1\u201331 de dezembro de 2026 \xB7 Segundo mist\xE9rio luminoso. Guardar?",
+          "O WebMCP verifica o t\xEDtulo e altera apenas esta entrada ap\xF3s a confirma\xE7\xE3o."
         ]
       ]
     }
