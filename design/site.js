@@ -4175,8 +4175,12 @@
       const slides = Array.from(stack.children);
       index = (position + slides.length) % slides.length;
       slides.forEach((card, i) => {
-        card.setAttribute("aria-hidden", String(index !== i));
-        card.inert = index !== i;
+        const offset = (i - index + slides.length) % slides.length;
+        const slot = offset === 0 ? "center" : offset === 1 ? "right" : offset === slides.length - 1 ? "left" : "back";
+        if (slot === "back") card.dataset.wing = offset <= slides.length / 2 ? "right" : "left";
+        card.dataset.slot = slot;
+        card.setAttribute("aria-hidden", String(slot !== "center"));
+        card.inert = slot === "back";
       });
       tour.querySelector("output").textContent = index + 1 + " / " + slides.length;
       play.textContent = paused ? "\u25B6" : "\u2161";
@@ -4189,6 +4193,10 @@
       paused = true;
       show(index + delta);
     }
+    stack.addEventListener("click", (event) => {
+      const slot = event.target.closest(".sr-chat-slide")?.dataset.slot;
+      if (slot === "left" || slot === "right") step(slot === "right" ? 1 : -1);
+    });
     back.onclick = () => step(-1);
     next.onclick = () => step(1);
     play.onclick = () => {
@@ -4900,12 +4908,12 @@
   // src/companion.ts
   var views = ["home", "device", "history", "statistics"];
   var captions = {
-    de: ["Dein Gebetsverlauf auf dem Smartphone", "Verbinde deinen Rosenkranz per Bluetooth. Sieh nach, welche Geheimnisse du diese Woche gebetet hast und wie viel Zeit du dir daf\xFCr genommen hast.", "Waveshare AMOLED 1.8 V2 \xB7 Live-Ansicht im Hochformat", "Gebetsverlauf", "Statistik", "Vorschau schlie\xDFen"],
-    en: ["Your prayer history on your phone", "Connect your rosary via Bluetooth. See which mysteries you prayed this week and how much time you spent in prayer.", "Waveshare AMOLED 1.8 V2 \xB7 Portrait live view", "Prayer history", "Statistics", "Close preview"],
-    pl: ["Historia modlitwy w telefonie", "Po\u0142\u0105cz r\xF3\u017Caniec przez Bluetooth. Zobacz, kt\xF3re tajemnice rozwa\u017Casz w tym tygodniu i ile czasu po\u015Bwi\u0119casz na modlitw\u0119.", "Waveshare AMOLED 1.8 V2 \xB7 Podgl\u0105d na \u017Cywo w pionie", "Historia modlitwy", "Statystyki", "Zamknij podgl\u0105d"],
-    fr: ["Votre historique de pri\xE8re sur votre t\xE9l\xE9phone", "Connectez votre chapelet par Bluetooth. Retrouvez les myst\xE8res m\xE9dit\xE9s cette semaine et le temps consacr\xE9 \xE0 la pri\xE8re.", "Waveshare AMOLED 1.8 V2 \xB7 Vue en direct au format portrait", "Historique de pri\xE8re", "Statistiques", "Fermer l\u2019aper\xE7u"],
-    es: ["Tu historial de oraci\xF3n en el m\xF3vil", "Conecta tu rosario por Bluetooth. Consulta qu\xE9 misterios has rezado esta semana y cu\xE1nto tiempo has dedicado a la oraci\xF3n.", "Waveshare AMOLED 1.8 V2 \xB7 Vista en directo en vertical", "Historial de oraci\xF3n", "Estad\xEDsticas", "Cerrar vista previa"],
-    pt: ["O seu hist\xF3rico de ora\xE7\xE3o no telem\xF3vel", "Ligue o ros\xE1rio por Bluetooth. Veja os mist\xE9rios que rezou esta semana e quanto tempo dedicou \xE0 ora\xE7\xE3o.", "Waveshare AMOLED 1.8 V2 \xB7 Vista em direto na vertical", "Hist\xF3rico de ora\xE7\xE3o", "Estat\xEDsticas", "Fechar pr\xE9-visualiza\xE7\xE3o"]
+    de: ["Verwalte deinen Smart Rosary auf dem Smartphone", "Verfolge dein Gebet live, plane deine Gebetsanliegen und sieh dir deinen Gebetsverlauf und deine Statistiken an. W\xE4hle Hintergrundbilder aus der Galerie oder \xFCbertrage eigene Fotos. Verbinde dich per Bluetooth, bei unterst\xFCtzten Modellen auch per WLAN oder unter Android per USB.", "Waveshare AMOLED 1.8 V2 \xB7 Live-Ansicht im Hochformat", "Gebetsverlauf", "Statistik", "Vorschau schlie\xDFen"],
+    en: ["Manage your Smart Rosary on your smartphone", "Follow your prayer live, schedule intentions and review your prayer history and statistics. Choose wallpapers from the gallery or upload your own photos. Connect via Bluetooth or, on supported models, via Wi-Fi or USB on Android.", "Waveshare AMOLED 1.8 V2 \xB7 Portrait live view", "Prayer history", "Statistics", "Close preview"],
+    pl: ["Zarz\u0105dzaj Smart Rosary na smartfonie", "\u015Aled\u017A modlitw\u0119 na \u017Cywo, planuj intencje i przegl\u0105daj histori\u0119 oraz statystyki modlitwy. Wybieraj tapety z galerii lub przesy\u0142aj w\u0142asne zdj\u0119cia. Po\u0142\u0105cz si\u0119 przez Bluetooth, a w obs\u0142ugiwanych modelach tak\u017Ce przez Wi-Fi lub przez USB na Androidzie.", "Waveshare AMOLED 1.8 V2 \xB7 Podgl\u0105d na \u017Cywo w pionie", "Historia modlitwy", "Statystyki", "Zamknij podgl\u0105d"],
+    fr: ["G\xE9rez votre Smart Rosary depuis votre smartphone", "Suivez votre pri\xE8re en direct, planifiez vos intentions et consultez votre historique de pri\xE8re et vos statistiques. Choisissez des fonds d\u2019\xE9cran dans la galerie ou envoyez vos propres photos. Connectez-vous par Bluetooth ou, sur les mod\xE8les compatibles, par Wi-Fi ou par USB sous Android.", "Waveshare AMOLED 1.8 V2 \xB7 Vue en direct au format portrait", "Historique de pri\xE8re", "Statistiques", "Fermer l\u2019aper\xE7u"],
+    es: ["Gestiona tu Smart Rosary desde el m\xF3vil", "Sigue tu oraci\xF3n en directo, programa tus intenciones y consulta el historial y las estad\xEDsticas de oraci\xF3n. Elige fondos de pantalla de la galer\xEDa o sube tus propias fotos. Con\xE9ctate por Bluetooth y, en modelos compatibles, tambi\xE9n por Wi-Fi o por USB en Android.", "Waveshare AMOLED 1.8 V2 \xB7 Vista en directo en vertical", "Historial de oraci\xF3n", "Estad\xEDsticas", "Cerrar vista previa"],
+    pt: ["Gira o seu Smart Rosary no telem\xF3vel", "Acompanhe a ora\xE7\xE3o em direto, programe inten\xE7\xF5es e consulte o hist\xF3rico e as estat\xEDsticas de ora\xE7\xE3o. Escolha imagens de fundo da galeria ou envie as suas fotografias. Ligue-se por Bluetooth e, nos modelos compat\xEDveis, tamb\xE9m por Wi-Fi ou por USB no Android.", "Waveshare AMOLED 1.8 V2 \xB7 Vista em direto na vertical", "Hist\xF3rico de ora\xE7\xE3o", "Estat\xEDsticas", "Fechar pr\xE9-visualiza\xE7\xE3o"]
   };
   function companion() {
     const dialog = document.querySelector("#app-preview");

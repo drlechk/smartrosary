@@ -338,8 +338,8 @@
     <section class="sr-story sr-companion" aria-labelledby="app-heading">
       <div>
         <div class="sr-over">Smart Rosary Companion</div>
-        <h2 id="app-heading">Dein Gebetsverlauf auf dem Smartphone</h2>
-        <p id="app-description">Verbinde deinen Rosenkranz per Bluetooth. Sieh nach, welche Geheimnisse du diese Woche gebetet hast und wie viel Zeit du dir dafür genommen hast.</p>
+        <h2 id="app-heading">Verwalte deinen Smart Rosary auf dem Smartphone</h2>
+        <p id="app-description">Verfolge dein Gebet live, plane deine Gebetsanliegen und sieh dir deinen Gebetsverlauf und deine Statistiken an. Wähle Hintergrundbilder aus der Galerie oder übertrage eigene Fotos. Verbinde dich per Bluetooth, bei unterstützten Modellen auch per WLAN oder unter Android per USB.</p>
         <a href="app-de.html" data-i18n="companionApp">Mobile App</a>
         <a href="https://drlechk.github.io/smartrosary-howto/howto/companion.html" data-i18n="appGuide">Anleitung zur App</a>
       </div>
@@ -394,9 +394,10 @@
         <p data-assistant="read">Frag deinen Browser-Assistenten, wie viele Rosenkränze du gebetet hast. Wenn er WebMCP unterstützt, kann er mit deiner Freigabe den Gerätestatus und die Gebetszähler direkt im offenen Dashboard lesen.</p>
         <p data-assistant="draft">Mit ChatGPT, Claude oder Gemini kannst du auch ohne Verbindung ein Anliegen formulieren. Du prüfst den Text und speicherst ihn selbst im Dashboard.</p>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-de.html#webmcp">Zur Anleitung mit Beispielfragen</a>
+        <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Beispiel für deinen KI-Chat">
-        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" aria-hidden="false">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" data-slot="center" aria-hidden="false">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -413,7 +414,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP vergleicht die vier Gruppen vom Jahresbeginn bis heute. Es zählt die Gesätze im gespeicherten Verlauf.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-slot="right" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -430,7 +431,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">Die KI vergleicht alle 20 Geheimnisse und schlägt eines für dein nächstes Gebet vor.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -447,7 +448,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">Die KI nutzt den Gesamtzähler und rechnet aus, wie weit du von deinem persönlichen Ziel entfernt bist.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -464,7 +465,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP liest die letzte Statusmeldung des verbundenen Geräts. Dateien auf der Karte bleiben privat.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -481,7 +482,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">Beispiel für das geplante Paket 2027. Nur vorhandene Pakete lassen sich installieren. Die Übertragung ersetzt alle Anliegen.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-slot="left" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -505,7 +506,6 @@
           <button type="button" data-next="" aria-label="Weiter" title="Weiter">→</button>
           <output aria-hidden="true">1 / 6</output>
         </div>
-        <!-- ai-responsibility -->
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

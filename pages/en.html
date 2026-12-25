@@ -338,8 +338,8 @@
     <section class="sr-story sr-companion" aria-labelledby="app-heading">
       <div>
         <div class="sr-over">Smart Rosary Companion</div>
-        <h2 id="app-heading">Your prayer history on your phone</h2>
-        <p id="app-description">Connect your rosary via Bluetooth. See which mysteries you prayed this week and how much time you spent in prayer.</p>
+        <h2 id="app-heading">Manage your Smart Rosary on your smartphone</h2>
+        <p id="app-description">Follow your prayer live, schedule intentions and review your prayer history and statistics. Choose wallpapers from the gallery or upload your own photos. Connect via Bluetooth or, on supported models, via Wi-Fi or USB on Android.</p>
         <a href="app-en.html" data-i18n="companionApp">Mobile app</a>
         <a href="https://drlechk.github.io/smartrosary-howto/howto/companion.html" data-i18n="appGuide">Mobile app guide</a>
       </div>
@@ -394,9 +394,10 @@
         <p data-assistant="read">Ask your browser assistant how many rosaries you have prayed. With WebMCP support and your permission, it can read device status and prayer counts directly from the open Dashboard.</p>
         <p data-assistant="draft">You can also draft an intention in ChatGPT, Claude or Gemini without connecting your Rosary. Review the text and save it yourself in the Dashboard.</p>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp">See the guide and example prompts</a>
+        <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Example AI conversation">
-        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" aria-hidden="false">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" data-slot="center" aria-hidden="false">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -413,7 +414,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP compares all four groups using the decades recorded since the start of the year.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-slot="right" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -430,7 +431,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">The assistant compares all 20 mysteries and suggests one for your next prayer.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -447,7 +448,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">The assistant uses your lifetime count to calculate how close you are to your goal.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -464,7 +465,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP reads the connected device’s latest status. Files on the card stay private.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -481,7 +482,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">Example for the planned 2027 package. Only listed packages can be installed. The transfer replaces all intentions.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-slot="left" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -505,7 +506,6 @@
           <button type="button" data-next="" aria-label="Next" title="Next">→</button>
           <output aria-hidden="true">1 / 6</output>
         </div>
-        <!-- ai-responsibility -->
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

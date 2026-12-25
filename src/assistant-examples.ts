@@ -249,8 +249,14 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
     const slides = Array.from(stack.children) as HTMLElement[];
     index = (position + slides.length) % slides.length;
     slides.forEach((card,i) => {
-      card.setAttribute('aria-hidden',String(index!==i));
-      card.inert = index!==i;
+      const offset = (i - index + slides.length) % slides.length;
+      const slot = offset === 0 ? 'center' : offset === 1 ? 'right' :
+        offset === slides.length - 1 ? 'left' : 'back';
+      if (slot === 'back') card.dataset.wing = offset <= slides.length / 2 ? 'right' : 'left';
+      card.dataset.slot = slot;
+      // Only announce the current conversation. The flanking cards are visual previews.
+      card.setAttribute('aria-hidden',String(slot !== 'center'));
+      card.inert = slot === 'back';
     });
     tour.querySelector('output')!.textContent = (index+1)+' / '+slides.length;
     play.textContent = paused ? '▶' : 'Ⅱ';
@@ -263,6 +269,10 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
     paused = true;
     show(index+delta);
   }
+  stack.addEventListener('click', event=>{
+    const slot = (event.target as Element).closest<HTMLElement>('.sr-chat-slide')?.dataset.slot;
+    if(slot==='left' || slot==='right')step(slot==='right'?1:-1);
+  });
   back.onclick = ()=>step(-1);
   next.onclick = ()=>step(1);
   play.onclick = ()=>{paused=!paused; show(index);};

@@ -338,8 +338,8 @@
     <section class="sr-story sr-companion" aria-labelledby="app-heading">
       <div>
         <div class="sr-over">Smart Rosary Companion</div>
-        <h2 id="app-heading">Tu historial de oración en el móvil</h2>
-        <p id="app-description">Conecta tu rosario por Bluetooth. Consulta qué misterios has rezado esta semana y cuánto tiempo has dedicado a la oración.</p>
+        <h2 id="app-heading">Gestiona tu Smart Rosary desde el móvil</h2>
+        <p id="app-description">Sigue tu oración en directo, programa tus intenciones y consulta el historial y las estadísticas de oración. Elige fondos de pantalla de la galería o sube tus propias fotos. Conéctate por Bluetooth y, en modelos compatibles, también por Wi-Fi o por USB en Android.</p>
         <a href="app-es.html" data-i18n="companionApp">App móvil</a>
         <a href="https://drlechk.github.io/smartrosary-howto/howto/companion.html" data-i18n="appGuide">Guía de la aplicación</a>
       </div>
@@ -394,9 +394,10 @@
         <p data-assistant="read">Pregunta al asistente del navegador cuántos rosarios has rezado. Si admite WebMCP y le das permiso, puede leer el estado del dispositivo y los contadores de oraciones en el panel abierto.</p>
         <p data-assistant="draft">También puedes redactar una intención con ChatGPT, Claude o Gemini sin conectar el rosario. Revisa el texto y guárdalo tú mismo en el panel.</p>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-es.html#webmcp">Ver la guía y los ejemplos</a>
+        <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Ejemplo de conversación con IA">
-        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" aria-hidden="false">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" data-slot="center" aria-hidden="false">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -413,7 +414,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP compara los cuatro grupos a partir de las decenas registradas desde principios de año.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-slot="right" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -430,7 +431,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">El asistente compara los 20 misterios y propone uno para tu próxima oración.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -447,7 +448,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">El asistente usa el contador total para calcular cuánto te falta para alcanzar tu meta.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -464,7 +465,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP lee el último estado del dispositivo conectado. Los archivos de la tarjeta siguen siendo privados.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -481,7 +482,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">Ejemplo para el paquete previsto de 2027. Solo se instalan paquetes del catálogo. El envío sustituye todas las intenciones.</p>
-          </div><div class="sr-chat-slide" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-slot="left" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -505,7 +506,6 @@
           <button type="button" data-next="" aria-label="Siguiente" title="Siguiente">→</button>
           <output aria-hidden="true">1 / 6</output>
         </div>
-        <!-- ai-responsibility -->
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

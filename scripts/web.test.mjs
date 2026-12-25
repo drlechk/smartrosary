@@ -1080,6 +1080,8 @@ test('device, app and dashboard tours keep localized captions, working controls 
     const {window:w} = new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{runScripts:'outside-only'});
     const doc = w.document;
     try {
+      assert.match(doc.querySelector('#app-heading').textContent,/Smart Rosary/);
+      assert.match(doc.querySelector('#app-description').textContent,/Bluetooth.*(?:Wi-Fi|WLAN).*(?:USB.*Android|Android.*USB)/);
       assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
       assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
       w.eval(bundle.outputFiles[0].text+'\nui.companion();');
@@ -1089,10 +1091,15 @@ test('device, app and dashboard tours keep localized captions, working controls 
       for(let i=0;i<6;i++) {
         assert.equal(chats.querySelectorAll('.sr-chat-slide[aria-hidden=false]').length,1);
         assert.equal(chats.querySelector('output').textContent,(i+1)+' / 6');
+        for (const slot of ['left','center','right'])
+          assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot='+slot+']').length,1);
+        assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot=back]').length,3);
+        const forward=chats.querySelector('[data-slot=right]');
         captions.add(active().querySelector('[data-assistant=caption]').textContent);
         if(i===0) assert.match(active().textContent,/14.*21.*24.*27/s);
         if(i===4) assert.match(active().textContent,/2027/);
         chats.querySelector('[data-next]').click();
+        assert.equal(active(),forward);
       }
       assert.equal(captions.size,6);
       chats.querySelector('[data-back]').click();
