@@ -1185,7 +1185,12 @@ test('mystery ring keeps the active marker clear of the inner portrait', async (
     </div></div>`);
   try {
     const frame = window.document.querySelector('.sr-shrine');
-    const inset = parseFloat(window.getComputedStyle(frame).padding);
+    const inset = parseFloat(window.getComputedStyle(frame).getPropertyValue('--portrait-gap'));
+    const ring = window.getComputedStyle(frame.querySelector('.halo'));
+    assert.equal(ring.width, ring.height);
+    assert.equal(ring.left, '50%');
+    assert.equal(ring.top, '50%');
+    assert.equal(ring.transform, 'translate(-50%,-50%)');
     const scale = parseFloat(window.getComputedStyle(frame.querySelector('.halo')).width) / 100;
     const stroke = parseFloat(window.getComputedStyle(frame.querySelector('.sr-marker')).strokeWidth);
     // The marker is centred at radius 234 in a 520-unit SVG. The gold rim adds 3px.
@@ -1195,7 +1200,7 @@ test('mystery ring keeps the active marker clear of the inner portrait', async (
       assert.ok(gap >= 7 && gap <= 10, 'portrait gap at ' + width + 'px: ' + gap);
     }
     frame.parentElement.dataset.category = 'mary';
-    assert.equal(parseFloat(window.getComputedStyle(frame).padding) || 0, 0);
+    assert.equal(parseFloat(window.getComputedStyle(frame).getPropertyValue('--portrait-gap')) || 0, 0);
   } finally { window.close(); }
 });
 

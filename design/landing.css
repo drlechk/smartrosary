@@ -26,7 +26,7 @@ a{text-decoration:none;color:inherit}
 .btn{justify-content:center;gap:9px;font-size:15px;min-height:52px;padding:12px 19px;font-weight:750;border-radius:13px;border:1px solid var(--sr-line);background:var(--sr-card)}
 .btn.primary{background:var(--sr-blue);color:var(--sr-on);border-color:transparent;box-shadow:0 6px 16px #035aaf20}
 .sr-product{position:relative;width:min(27%,314px);margin-right:13%;isolation:isolate;flex-shrink:0}
-.sr-product .halo{width:132%;position:absolute;inset:-16%;color:var(--sr-gold);pointer-events:none}
+.sr-product .halo{display:block;position:absolute;left:50%;top:50%;width:132%;height:132%;max-width:none;transform-box:border-box;transform:translate(-50%,-50%);color:var(--sr-gold);pointer-events:none}
 
 /* The welcome panel sets the height. Only the artwork and prayer fade. */
 .sr-hero{position:relative}
@@ -66,7 +66,7 @@ a{text-decoration:none;color:inherit}
 }
 .sr-portrait{position:relative;overflow:hidden;background:#071e42}
 .sr-portrait img{position:absolute;right:0;bottom:0;width:100%;max-width:none;height:auto}
-.sr-shrine .sr-portrait{width:100%;height:100%;border-radius:50%;--seam:10px}
+.sr-shrine .sr-portrait{position:absolute;inset:var(--portrait-gap,0);isolation:isolate;border-radius:50%;--seam:10px}
 .sr-shrine img,.sr-christ img{transition:transform 1s cubic-bezier(.35,.03,.18,1)}
 .sr-shrine img{height:100%}
 /* Feather just the moving seam. The settled picture has no mask. */
@@ -593,7 +593,7 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
 .sr-shrine .sr-active :is(.sr-marker,.sr-engraving) {opacity:1}
 .sr-shrine .sr-active > g {transform:scale(1.02);stroke-width:2.4}
 /* Inset the painting only. The absolute halo keeps its full diameter. */
-.sr-slide[data-category="mysteries"] .sr-shrine {padding:9px}
+.sr-slide[data-category="mysteries"] .sr-shrine {--portrait-gap:9px}
 .sr-slide[data-category="mysteries"] .sr-place {letter-spacing:.1em}
 @media(prefers-reduced-motion:no-preference) {
   .sr-shrine [data-set] > g {transition:transform .32s ease}
