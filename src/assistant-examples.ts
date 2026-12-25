@@ -35,7 +35,7 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Installiere die offiziellen Gebetsanliegen des Papstes für 2027, falls das Paket verfügbar ist.",
         "Erst das Paket prüfen",
         "Ich prüfe den Katalog für 2027. Wenn das passende Paket fehlt, bleibt deine Liste unverändert. Sonst bitte ich dich vor dem Ersetzen um Bestätigung.",
-        "Beispiel für das geplante Paket 2027. Nur vorhandene Pakete lassen sich installieren. Die Übertragung ersetzt alle Anliegen."
+        "Wähle für 2027 eine der sieben Sprachen. Jedes Paket enthält zwölf Monatsanliegen. Die Übertragung ersetzt alle Anliegen."
       ]
     ]
   },
@@ -71,7 +71,7 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Install the Pope’s official prayer intentions for 2027 if the package is available.",
         "Check the package first",
         "I’ll check the 2027 catalogue. If there is no match, your list stays as it is. Otherwise I’ll ask you to confirm before replacing it.",
-        "Example for the planned 2027 package. Only listed packages can be installed. The transfer replaces all intentions."
+        "Choose one of seven languages for 2027. Each package contains twelve monthly intentions. The transfer replaces all intentions."
       ]
     ]
   },
@@ -107,7 +107,7 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Zainstaluj oficjalne papieskie intencje modlitewne na rok 2027, jeśli pakiet jest dostępny.",
         "Najpierw sprawdź pakiet",
         "Sprawdzę katalog na rok 2027. Jeśli nie ma właściwego pakietu, lista pozostanie bez zmian. Jeśli jest, poproszę o potwierdzenie przed zastąpieniem listy.",
-        "Przykład dla planowanego pakietu na 2027 rok. Instalować można tylko pakiety z katalogu. Wysłanie zastępuje wszystkie intencje."
+        "Wybierz jeden z siedmiu języków na rok 2027. Każdy pakiet zawiera dwanaście intencji miesięcznych. Wysłanie zastępuje wszystkie intencje."
       ]
     ]
   },
@@ -143,7 +143,7 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Installe les intentions de prière officielles du pape pour 2027 si le pack est disponible.",
         "Vérification du pack",
         "Je vérifie le catalogue pour 2027. Sans le bon pack, votre liste reste intacte. Sinon, je vous demanderai de confirmer son remplacement.",
-        "Exemple pour le pack prévu en 2027. Seuls les packs du catalogue sont disponibles. L’envoi remplace toutes les intentions."
+        "Choisissez l’une des sept langues pour 2027. Chaque pack contient douze intentions mensuelles. L’envoi remplace toutes les intentions."
       ]
     ]
   },
@@ -179,7 +179,7 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Instala las intenciones de oración oficiales del papa para 2027 si está disponible el paquete.",
         "Primero se comprueba el paquete",
         "Voy a consultar el catálogo de 2027. Si falta el paquete, tu lista seguirá intacta. Si está disponible, te pediré confirmación antes de reemplazarla.",
-        "Ejemplo para el paquete previsto de 2027. Solo se instalan paquetes del catálogo. El envío sustituye todas las intenciones."
+        "Elige uno de los siete idiomas para 2027. Cada paquete contiene doce intenciones mensuales. El envío sustituye todas las intenciones."
       ]
     ]
   },
@@ -215,7 +215,7 @@ const examples: Partial<Record<Locale,Collection>> = {
         "Instala as intenções oficiais de oração do Papa para 2027 se o pacote estiver disponível.",
         "Primeiro, verificar o pacote",
         "Vou consultar o catálogo de 2027. Se o pacote não estiver disponível, a lista ficará intacta. Caso contrário, pedirei confirmação antes de a substituir.",
-        "Exemplo para o pacote previsto para 2027. Só é possível instalar pacotes do catálogo. O envio substitui todas as intenções."
+        "Escolhe uma das sete línguas para 2027. Cada pacote contém doze intenções mensais. O envio substitui todas as intenções."
       ]
     ]
   }

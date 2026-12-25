@@ -3965,7 +3965,7 @@
           "Installiere die offiziellen Gebetsanliegen des Papstes f\xFCr 2027, falls das Paket verf\xFCgbar ist.",
           "Erst das Paket pr\xFCfen",
           "Ich pr\xFCfe den Katalog f\xFCr 2027. Wenn das passende Paket fehlt, bleibt deine Liste unver\xE4ndert. Sonst bitte ich dich vor dem Ersetzen um Best\xE4tigung.",
-          "Beispiel f\xFCr das geplante Paket 2027. Nur vorhandene Pakete lassen sich installieren. Die \xDCbertragung ersetzt alle Anliegen."
+          "W\xE4hle f\xFCr 2027 eine der sieben Sprachen. Jedes Paket enth\xE4lt zw\xF6lf Monatsanliegen. Die \xDCbertragung ersetzt alle Anliegen."
         ]
       ]
     },
@@ -4001,7 +4001,7 @@
           "Install the Pope\u2019s official prayer intentions for 2027 if the package is available.",
           "Check the package first",
           "I\u2019ll check the 2027 catalogue. If there is no match, your list stays as it is. Otherwise I\u2019ll ask you to confirm before replacing it.",
-          "Example for the planned 2027 package. Only listed packages can be installed. The transfer replaces all intentions."
+          "Choose one of seven languages for 2027. Each package contains twelve monthly intentions. The transfer replaces all intentions."
         ]
       ]
     },
@@ -4037,7 +4037,7 @@
           "Zainstaluj oficjalne papieskie intencje modlitewne na rok 2027, je\u015Bli pakiet jest dost\u0119pny.",
           "Najpierw sprawd\u017A pakiet",
           "Sprawdz\u0119 katalog na rok 2027. Je\u015Bli nie ma w\u0142a\u015Bciwego pakietu, lista pozostanie bez zmian. Je\u015Bli jest, poprosz\u0119 o potwierdzenie przed zast\u0105pieniem listy.",
-          "Przyk\u0142ad dla planowanego pakietu na 2027 rok. Instalowa\u0107 mo\u017Cna tylko pakiety z katalogu. Wys\u0142anie zast\u0119puje wszystkie intencje."
+          "Wybierz jeden z siedmiu j\u0119zyk\xF3w na rok 2027. Ka\u017Cdy pakiet zawiera dwana\u015Bcie intencji miesi\u0119cznych. Wys\u0142anie zast\u0119puje wszystkie intencje."
         ]
       ]
     },
@@ -4073,7 +4073,7 @@
           "Installe les intentions de pri\xE8re officielles du pape pour 2027 si le pack est disponible.",
           "V\xE9rification du pack",
           "Je v\xE9rifie le catalogue pour 2027. Sans le bon pack, votre liste reste intacte. Sinon, je vous demanderai de confirmer son remplacement.",
-          "Exemple pour le pack pr\xE9vu en 2027. Seuls les packs du catalogue sont disponibles. L\u2019envoi remplace toutes les intentions."
+          "Choisissez l\u2019une des sept langues pour 2027. Chaque pack contient douze intentions mensuelles. L\u2019envoi remplace toutes les intentions."
         ]
       ]
     },
@@ -4109,7 +4109,7 @@
           "Instala las intenciones de oraci\xF3n oficiales del papa para 2027 si est\xE1 disponible el paquete.",
           "Primero se comprueba el paquete",
           "Voy a consultar el cat\xE1logo de 2027. Si falta el paquete, tu lista seguir\xE1 intacta. Si est\xE1 disponible, te pedir\xE9 confirmaci\xF3n antes de reemplazarla.",
-          "Ejemplo para el paquete previsto de 2027. Solo se instalan paquetes del cat\xE1logo. El env\xEDo sustituye todas las intenciones."
+          "Elige uno de los siete idiomas para 2027. Cada paquete contiene doce intenciones mensuales. El env\xEDo sustituye todas las intenciones."
         ]
       ]
     },
@@ -4145,7 +4145,7 @@
           "Instala as inten\xE7\xF5es oficiais de ora\xE7\xE3o do Papa para 2027 se o pacote estiver dispon\xEDvel.",
           "Primeiro, verificar o pacote",
           "Vou consultar o cat\xE1logo de 2027. Se o pacote n\xE3o estiver dispon\xEDvel, a lista ficar\xE1 intacta. Caso contr\xE1rio, pedirei confirma\xE7\xE3o antes de a substituir.",
-          "Exemplo para o pacote previsto para 2027. S\xF3 \xE9 poss\xEDvel instalar pacotes do cat\xE1logo. O envio substitui todas as inten\xE7\xF5es."
+          "Escolhe uma das sete l\xEDnguas para 2027. Cada pacote cont\xE9m doze inten\xE7\xF5es mensais. O envio substitui todas as inten\xE7\xF5es."
         ]
       ]
     }
