@@ -34,8 +34,8 @@ const examples: Partial<Record<Locale,Collection>> = {
       [
         "Installiere die offiziellen Gebetsanliegen des Papstes für 2027, falls das Paket verfügbar ist.",
         "Erst das Paket prüfen",
-        "Ich prüfe den Katalog für 2027. Wenn das passende Paket fehlt, bleibt deine Liste unverändert. Sonst bitte ich dich vor dem Ersetzen um Bestätigung.",
-        "Wähle für 2027 eine der sieben Sprachen. Jedes Paket enthält zwölf Monatsanliegen. Die Übertragung ersetzt alle Anliegen."
+        "Ich prüfe die Sprache und frage nach, bevor ich die zwölf Anliegen hinzufüge. Soll ich auch die Termine für die einzelnen Monate 2027 übernehmen?",
+        "Pakete werden angehängt. Vorhandene Anliegen und Termine bleiben erhalten."
       ]
     ]
   },
@@ -70,8 +70,8 @@ const examples: Partial<Record<Locale,Collection>> = {
       [
         "Install the Pope’s official prayer intentions for 2027 if the package is available.",
         "Check the package first",
-        "I’ll check the 2027 catalogue. If there is no match, your list stays as it is. Otherwise I’ll ask you to confirm before replacing it.",
-        "Choose one of seven languages for 2027. Each package contains twelve monthly intentions. The transfer replaces all intentions."
+        "I’ll check the language and ask before adding the twelve intentions. Would you like the dates for each month of 2027 too?",
+        "Packages are appended. Existing intentions and dates stay in place."
       ]
     ]
   },
@@ -106,8 +106,8 @@ const examples: Partial<Record<Locale,Collection>> = {
       [
         "Zainstaluj oficjalne papieskie intencje modlitewne na rok 2027, jeśli pakiet jest dostępny.",
         "Najpierw sprawdź pakiet",
-        "Sprawdzę katalog na rok 2027. Jeśli nie ma właściwego pakietu, lista pozostanie bez zmian. Jeśli jest, poproszę o potwierdzenie przed zastąpieniem listy.",
-        "Wybierz jeden z siedmiu języków na rok 2027. Każdy pakiet zawiera dwanaście intencji miesięcznych. Wysłanie zastępuje wszystkie intencje."
+        "Sprawdzę język i poproszę o zgodę na dodanie dwunastu intencji. Czy ustawić też daty na kolejne miesiące 2027 roku?",
+        "Pakiety są dodawane na końcu. Dotychczasowe intencje i daty pozostają bez zmian."
       ]
     ]
   },
@@ -142,8 +142,8 @@ const examples: Partial<Record<Locale,Collection>> = {
       [
         "Installe les intentions de prière officielles du pape pour 2027 si le pack est disponible.",
         "Vérification du pack",
-        "Je vérifie le catalogue pour 2027. Sans le bon pack, votre liste reste intacte. Sinon, je vous demanderai de confirmer son remplacement.",
-        "Choisissez l’une des sept langues pour 2027. Chaque pack contient douze intentions mensuelles. L’envoi remplace toutes les intentions."
+        "Je vérifie la langue et demande confirmation avant d’ajouter les douze intentions. Voulez-vous aussi les dates de chaque mois de 2027 ?",
+        "Les packs sont ajoutés à la suite. Vos intentions et dates sont conservées."
       ]
     ]
   },
@@ -178,8 +178,8 @@ const examples: Partial<Record<Locale,Collection>> = {
       [
         "Instala las intenciones de oración oficiales del papa para 2027 si está disponible el paquete.",
         "Primero se comprueba el paquete",
-        "Voy a consultar el catálogo de 2027. Si falta el paquete, tu lista seguirá intacta. Si está disponible, te pediré confirmación antes de reemplazarla.",
-        "Elige uno de los siete idiomas para 2027. Cada paquete contiene doce intenciones mensuales. El envío sustituye todas las intenciones."
+        "Comprobaré el idioma y pediré confirmación para añadir las doce intenciones. ¿Quieres las fechas de cada mes de 2027?",
+        "Los paquetes se añaden al final. Se conservan las intenciones y fechas anteriores."
       ]
     ]
   },
@@ -214,8 +214,8 @@ const examples: Partial<Record<Locale,Collection>> = {
       [
         "Instala as intenções oficiais de oração do Papa para 2027 se o pacote estiver disponível.",
         "Primeiro, verificar o pacote",
-        "Vou consultar o catálogo de 2027. Se o pacote não estiver disponível, a lista ficará intacta. Caso contrário, pedirei confirmação antes de a substituir.",
-        "Escolhe uma das sete línguas para 2027. Cada pacote contém doze intenções mensais. O envio substitui todas as intenções."
+        "Vou verificar o idioma e pedir confirmação para adicionar as doze intenções. Quer as datas de cada mês de 2027?",
+        "Os pacotes são adicionados no fim. As intenções e datas existentes são mantidas."
       ]
     ]
   }
