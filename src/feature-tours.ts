@@ -5,7 +5,7 @@ const app = ['device','statistics','photo','wallpaper','card','wifi','history'] 
 const companionViews = [
   'device','statistics','history','remote','intentions-editor','intention-schedule',
   'wallpaper','photo','prayer-wallpapers','mystery-pack','card','files','backup',
-  'wifi','connection','downloads','home'
+  'wifi','connection','usb-connect','usb-board','downloads','home'
 ] as const;
 const dashboard = [
   'overview','upload','settings','history','history-editor','avg',
@@ -41,6 +41,8 @@ const copy: Partial<Record<Locale, Copy>> = {
       "files": "Suche im internen Speicher und auf der SD-Karte nach Dateien und verwalte deine Bilder.",
       "backup": "Sichere deine Daten und wähle bei Bedarf eine frühere Sicherung zum Wiederherstellen aus.",
       "connection": "Verbinde dich über Bluetooth oder wähle einen bereits gekoppelten Rosenkranz aus.",
+      "usb-connect": "Android · USB-Verbindung nutzen · Schließe den Rosary an und erlaube den USB-Zugriff. Die App trennt dann ihre Funkverbindung. Bestätige USB innerhalb von 25 Sekunden am Rosary.",
+      "usb-board": "Android · Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Nur für ein neues Gerät. Wähle die Ausrichtung des Displays. Die Einrichtung ersetzt alle internen Daten. Für einen eingerichteten Rosary nutze „Updates & Daten“.",
       history: 'Sieh im Verlauf, welche Geheimnisse du an den einzelnen Tagen gebetet hast.',
       device: 'Verfolge in der Live-Ansicht, bei welcher Perle du gerade bist.',
       statistics: 'Vergleiche, wie viel Zeit du dir in den letzten Wochen zum Beten genommen hast.',
@@ -74,6 +76,8 @@ const copy: Partial<Record<Locale, Copy>> = {
       "files": "Search internal storage and the SD card for files and manage your pictures.",
       "backup": "Back up your data and choose a previous backup to restore when needed.",
       "connection": "Connect via Bluetooth or select a rosary you have already paired.",
+      "usb-connect": "Android · Use USB connection · Connect the cable and grant USB access. The app will disconnect its wireless link. Approve USB on the Rosary within 25 seconds.",
+      "usb-board": "Android · Waveshare ESP32-S3 Touch AMOLED 1.8 V2. For a new device only. Choose the display orientation. Setup replaces all internal data. For an existing Rosary, use Updates & Data.",
       history: 'Look back at the mysteries you prayed each day.',
       device: 'See which bead you’re on in Live view.',
       statistics: 'Compare how much time you spent in prayer over the past few weeks.',
@@ -107,6 +111,8 @@ const copy: Partial<Record<Locale, Copy>> = {
       "files": "Wyszukuj pliki w pamięci wewnętrznej i na karcie SD oraz zarządzaj obrazami.",
       "backup": "Utwórz kopię zapasową danych i w razie potrzeby przywróć poprzednią kopię.",
       "connection": "Połącz się przez Bluetooth lub wybierz wcześniej sparowany różaniec.",
+      "usb-connect": "Android · Użyj połączenia USB · Podłącz kabel i zezwól na dostęp USB. Aplikacja rozłączy połączenie bezprzewodowe. Potwierdź USB na różańcu w ciągu 25 sekund.",
+      "usb-board": "Android · Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Tylko dla nowego urządzenia. Wybierz orientację ekranu. Instalacja zastąpi wszystkie dane wewnętrzne. Do aktualizacji użyj sekcji aktualizacji i danych.",
       history: 'Sprawdź w historii, które tajemnice rozważasz w poszczególne dni.',
       device: 'W podglądzie na żywo zobaczysz, przy którym paciorku jesteś.',
       statistics: 'Porównaj, ile czasu poświęcasz na modlitwę w kolejnych tygodniach.',
@@ -140,6 +146,8 @@ const copy: Partial<Record<Locale, Copy>> = {
       "files": "Recherchez des fichiers dans la mémoire interne et sur la carte SD et gérez vos images.",
       "backup": "Sauvegardez vos données et choisissez une sauvegarde à restaurer si nécessaire.",
       "connection": "Connectez-vous par Bluetooth ou choisissez un chapelet déjà associé.",
+      "usb-connect": "Android · Utiliser la connexion USB · Branchez le câble et autorisez l’accès USB. L’application coupera sa liaison sans fil. Confirmez sur le chapelet dans les 25 secondes.",
+      "usb-board": "Android · Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Pour un appareil neuf. Choisissez l’orientation. Toutes les données internes seront remplacées. Pour un chapelet déjà configuré, utilisez les mises à jour.",
       history: 'Retrouvez dans l’historique les mystères médités chaque jour.',
       device: 'Suivez en direct le grain où vous en êtes.',
       statistics: 'Comparez le temps consacré à la prière au fil des semaines.',
@@ -173,6 +181,8 @@ const copy: Partial<Record<Locale, Copy>> = {
       "files": "Busca archivos en la memoria interna y en la tarjeta SD y gestiona tus imágenes.",
       "backup": "Crea una copia de seguridad y elige una copia anterior para restaurar tus datos.",
       "connection": "Conéctate por Bluetooth o elige un rosario que ya hayas vinculado.",
+      "usb-connect": "Android · Usar conexión USB · Conecta el cable y permite el acceso USB. La app cerrará la conexión inalámbrica. Confirma el acceso USB en el rosario en 25 segundos.",
+      "usb-board": "Android · Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Solo para un dispositivo nuevo. Elige la orientación. Se sustituirán todos los datos internos. Para un rosario ya configurado, usa las actualizaciones.",
       history: 'Consulta en el historial qué misterios has rezado cada día.',
       device: 'Sigue en directo la cuenta del rosario en la que estás.',
       statistics: 'Compara el tiempo que has dedicado a la oración en las últimas semanas.',
@@ -206,6 +216,8 @@ const copy: Partial<Record<Locale, Copy>> = {
       "files": "Pesquise ficheiros na memória interna e no cartão SD e faça a gestão das suas imagens.",
       "backup": "Crie uma cópia de segurança e escolha uma cópia anterior para restaurar os dados.",
       "connection": "Ligue-se por Bluetooth ou escolha um terço já emparelhado.",
+      "usb-connect": "Android · Usar ligação USB · Liga o cabo e autoriza o acesso USB. A aplicação fecha a ligação sem fios. Confirma no rosário em 25 segundos.",
+      "usb-board": "Android · Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Apenas para um dispositivo novo. Escolha a orientação. Todos os dados internos serão substituídos. Para um rosário já configurado, utilize as atualizações.",
       history: 'Consulte no histórico os mistérios que rezou em cada dia.',
       device: 'Acompanhe em direto em que conta do terço está.',
       statistics: 'Compare o tempo que dedicou à oração nas últimas semanas.',

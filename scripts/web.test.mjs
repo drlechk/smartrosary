@@ -320,7 +320,7 @@ test('each website language supplies localized highlights, motto, mission and ca
         assert.match(node.textContent, /verkaufen dieses Gerät nicht|do not sell|nie sprzedajemy|ne vendons pas|no vendemos|não vendemos/i);
       }
       if (node.dataset.hardware === 'battery') assert.ok(node.textContent.includes('Included'));
-      if (node.dataset.hardware === 'ready') assert.ok(node.textContent.includes('V2'));
+      if (node.dataset.hardware === 'ready') assert.match(node.textContent,/V2.*Android/);
       if (node.dataset.hardware === 'maleVoice' && ['es','pt'].includes(lang)) {
         assert.equal(node.textContent,'Voz masculina');
         continue;
@@ -1298,7 +1298,7 @@ test('guide selector updates both links and the preview independently of the sit
   } finally { w.close(); }
 });
 
-test('Companion download page rotates seventeen captioned views in each language and theme', async () => {
+test('Companion download page rotates nineteen captioned views in each language and theme', async () => {
   const {JSDOM} = await import('jsdom');
   const {build} = await import('esbuild');
   const bundle = await build({entryPoints:['src/companion.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
@@ -1311,16 +1311,17 @@ test('Companion download page rotates seventeen captioned views in each language
         w.document.documentElement.dataset.srTheme=mode;
         w.document.dispatchEvent(new w.Event('sr-theme'));
         const captions=new Set();
-        for (let i=0;i<17;i++) {
+        for (let i=0;i<19;i++) {
           const image=tour.querySelector('[data-slot=center] img');
           assert.ok(image.src.startsWith('design/companion/'+lang+'-'+mode+'-'));
           assert.ok(existsSync('dist/'+image.src));
           assert.equal(image.alt,tour.querySelector('.sr-tour-caption').textContent);
-          assert.equal(tour.querySelector('output').textContent,(i+1)+' / 17');
+          assert.equal(tour.querySelector('output').textContent,(i+1)+' / 19');
           captions.add(image.alt);
           tour.querySelector('[data-next]').click();
         }
-        assert.equal(captions.size,17);
+        assert.equal(captions.size,19);
+        assert.equal([...captions].filter(c=>c.startsWith("Android · ")).length,2);
       }
     } finally {w.close();}
   }

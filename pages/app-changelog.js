@@ -1,14 +1,80 @@
-window.SmartRosaryAppVersion = "v1.0.58";
-window.SmartRosaryAppBuild = "59";
+window.SmartRosaryAppVersion = "v1.0.59";
+window.SmartRosaryAppBuild = "61";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.58.apk",
-  "size": "69.0 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.59.apk",
+  "size": "69.3 MiB",
   "buildDate": "2026-12-25",
-  "sha256": "e9aff12b7f899b8f74417378c6f78bfe40e8a49be6a5dd179c91938aba2eb082"
+  "sha256": "d488b6ebeb7c65c0c63ebc2817e6066c999cf4e3cf1f0909530a630804aa2ec9"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.59",
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Install via USB on Android · Use the Companion app without a computer. Rectangular Waveshare 1.8 V2 only. All internal data will be permanently erased, including history, intentions, pictures, pairings and settings. The microSD card will not be written to.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Mit Android per USB installieren · Ohne Computer mit der Companion-App. Nur für den rechteckigen Waveshare 1.8 V2. Alle internen Daten werden unwiderruflich gelöscht, auch Verlauf, Anliegen, Bilder, Kopplungen und Einstellungen. Die microSD-Karte wird nicht beschrieben."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Instalacja przez USB na Androidzie · W aplikacji Companion bez komputera. Tylko prostokątny Waveshare 1.8 V2. Wszystkie dane wewnętrzne zostaną bezpowrotnie usunięte, w tym historia, intencje, obrazy, parowania i ustawienia. Karta microSD pozostanie bez zmian."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Installer par USB sous Android · Avec l’application Companion, sans ordinateur. Uniquement pour le Waveshare 1.8 V2 rectangulaire. Toutes les données internes seront définitivement effacées, y compris historique, intentions, images, jumelages et réglages. La carte microSD restera intacte."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Instalar por USB en Android · Usa la aplicación Companion sin ordenador. Solo para el Waveshare 1.8 V2 rectangular. Se borrarán para siempre todos los datos internos, incluidos historial, intenciones, imágenes, vinculaciones y ajustes. La tarjeta microSD no se modificará."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Instalar por USB no Android · Usa a aplicação Companion sem computador. Apenas para o Waveshare 1.8 V2 retangular. Todos os dados internos serão apagados definitivamente, incluindo histórico, intenções, imagens, emparelhamentos e definições. O cartão microSD ficará intacto."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Installa via USB su Android · Usa l’app Companion senza computer. Solo per Waveshare 1.8 V2 rettangolare. Tutti i dati interni saranno eliminati definitivamente, inclusi cronologia, intenzioni, immagini, abbinamenti e impostazioni. La scheda microSD resterà invariata."
+        }
+      }
+    },
+    {
+      "type": "New",
+      "text": "Connections → Use USB connection. Connect the cable and grant USB access. The app will disconnect its wireless link. Approve USB on the Rosary within 25 seconds.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Verbindungen → USB-Verbindung nutzen. Schließe den Rosary an und erlaube den USB-Zugriff. Die App trennt dann ihre Funkverbindung. Bestätige USB innerhalb von 25 Sekunden am Rosary."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Połączenia → Użyj połączenia USB. Podłącz kabel i zezwól na dostęp USB. Aplikacja rozłączy połączenie bezprzewodowe. Potwierdź USB na różańcu w ciągu 25 sekund."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Connexions → Utiliser la connexion USB. Branchez le câble et autorisez l’accès USB. L’application coupera sa liaison sans fil. Confirmez sur le chapelet dans les 25 secondes."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "Conexiones → Usar conexión USB. Conecta el cable y permite el acceso USB. La app cerrará la conexión inalámbrica. Confirma el acceso USB en el rosario en 25 segundos."
+        },
+        "pt": {
+          "type": "Novo",
+          "text": "Ligações → Usar ligação USB. Liga o cabo e autoriza o acesso USB. A aplicação fecha a ligação sem fios. Confirma no rosário em 25 segundos."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Connessioni → Usa la connessione USB. Collega il cavo e consenti l’accesso USB. L’app chiuderà la connessione wireless. Conferma sul rosario entro 25 secondi."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.58",
   "date": "2026-12-25",
