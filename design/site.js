@@ -4600,7 +4600,7 @@
       assistant: {
         "heading": "Der Smart Rosary Skill",
         "intro": "Smart Rosary hat einen eigenen KI-Skill. Binde ihn in deinen KI-Assistenten ein, zum Beispiel in ChatGPT, Claude oder Google Gemini.",
-        "access": "Das Dashboard stellt \xFCber WebMCP f\xFCnf Werkzeuge direkt im Browser bereit. Mit deiner Freigabe kann ein kompatibler Assistent Gebetsstatistiken abrufen oder Anliegen planen. F\xFCr Codex gibt es eine lokale MCP-Br\xFCcke. \xC4nderungen best\xE4tigst du selbst.",
+        "access": "\xDCber WebMCP im Browser kann dein Assistent Anliegen planen, Einstellungen \xE4ndern, SD-Sicherungen anzeigen und den Rosary per Tastendruck oder Touch bedienen. F\xFCr Codex gibt es eine lokale MCP-Br\xFCcke. \xC4nderungen best\xE4tigst du selbst.",
         "preview": "So sieht der Skill in ChatGPT aus",
         "illustration": "Beispielansichten \xB7 Darstellung und Logo k\xF6nnen je nach App variieren.",
         "list": "Unter \u201ESkills\u201C siehst du, ob Smart Rosary aktiviert ist.",
@@ -4654,7 +4654,7 @@
       assistant: {
         "heading": "The Smart Rosary Skill",
         "intro": "Smart Rosary has its own AI skill. Add it to your AI assistant, such as ChatGPT, Claude or Google Gemini.",
-        "access": "The Dashboard provides five WebMCP tools in your browser. With your permission, a compatible assistant can check prayer counts or schedule intentions. Codex can use the local MCP bridge. You confirm each change.",
+        "access": "With WebMCP in your browser, your assistant can schedule intentions, adjust settings, show SD backups and use the Rosary\u2019s buttons or touch controls. Codex can use the local MCP bridge. You confirm each change.",
         "preview": "Using the skill in ChatGPT",
         "illustration": "Illustrative views \xB7 The layout and icon may vary by app.",
         "list": "Check whether Smart Rosary is enabled under Skills.",
@@ -4708,7 +4708,7 @@
       assistant: {
         "heading": "Skill Smart Rosary",
         "intro": "Smart Rosary ma w\u0142asny skill AI. Dodaj go do swojego asystenta, na przyk\u0142ad ChatGPT, Claude lub Google Gemini.",
-        "access": "Panel udost\u0119pnia w przegl\u0105darce pi\u0119\u0107 narz\u0119dzi WebMCP. Za Twoj\u0105 zgod\u0105 zgodny asystent sprawdzi statystyki modlitwy lub zaplanuje intencj\u0119. Codex mo\u017Ce u\u017Cy\u0107 lokalnego mostu MCP. Ka\u017Cd\u0105 zmian\u0119 zatwierdzasz samodzielnie.",
+        "access": "Dzi\u0119ki WebMCP w przegl\u0105darce asystent mo\u017Ce planowa\u0107 intencje, zmienia\u0107 ustawienia, wy\u015Bwietla\u0107 kopie na karcie SD i sterowa\u0107 r\xF3\u017Ca\u0144cem przyciskami lub dotykiem. Codex mo\u017Ce u\u017Cy\u0107 lokalnego mostu MCP. Ka\u017Cd\u0105 zmian\u0119 zatwierdzasz samodzielnie.",
         "preview": "Jak korzysta\u0107 ze skilla w ChatGPT",
         "illustration": "Przyk\u0142adowe widoki \xB7 Wygl\u0105d i ikona zale\u017C\u0105 od aplikacji.",
         "list": "W sekcji Skills sprawdzisz, czy Smart Rosary jest w\u0142\u0105czony.",
@@ -4762,7 +4762,7 @@
       assistant: {
         "heading": "Le Skill Smart Rosary",
         "intro": "Smart Rosary propose son propre skill IA. Ajoutez-le \xE0 votre assistant, par exemple ChatGPT, Claude ou Google Gemini.",
-        "access": "Le tableau de bord propose cinq outils WebMCP dans votre navigateur. Avec votre accord, un assistant compatible peut consulter vos statistiques ou planifier une intention. Une passerelle MCP locale est disponible pour Codex. Vous confirmez chaque modification.",
+        "access": "Avec WebMCP dans le navigateur, votre assistant peut planifier des intentions, modifier les r\xE9glages, afficher les sauvegardes SD et utiliser les touches ou l\u2019\xE9cran tactile du chapelet. Une passerelle MCP locale est disponible pour Codex. Vous confirmez chaque modification.",
         "preview": "Utiliser le skill dans ChatGPT",
         "illustration": "Vues illustratives \xB7 La pr\xE9sentation et l\u2019ic\xF4ne varient selon l\u2019application.",
         "list": "Dans les comp\xE9tences, v\xE9rifiez que Smart Rosary est activ\xE9.",
@@ -4816,7 +4816,7 @@
       assistant: {
         "heading": "El Skill de Smart Rosary",
         "intro": "Smart Rosary tiene su propio skill de IA. A\xF1\xE1delo a tu asistente, por ejemplo ChatGPT, Claude o Google Gemini.",
-        "access": "El panel ofrece cinco herramientas WebMCP en el navegador. Con tu permiso, un asistente compatible puede consultar tus estad\xEDsticas o programar intenciones. Codex puede usar el puente MCP local. T\xFA confirmas cada cambio.",
+        "access": "Con WebMCP en el navegador, tu asistente puede programar intenciones, ajustar opciones, mostrar copias en la SD y usar los botones o la pantalla t\xE1ctil del rosario. Codex puede usar el puente MCP local. T\xFA confirmas cada cambio.",
         "preview": "C\xF3mo usar el skill en ChatGPT",
         "illustration": "Vistas de ejemplo \xB7 El dise\xF1o y el icono pueden variar seg\xFAn la aplicaci\xF3n.",
         "list": "En Habilidades puedes comprobar si Smart Rosary est\xE1 activo.",
@@ -4870,7 +4870,7 @@
       assistant: {
         "heading": "O Skill do Smart Rosary",
         "intro": "O Smart Rosary tem o seu pr\xF3prio skill de IA. Adiciona-o ao teu assistente, como o ChatGPT, o Claude ou o Google Gemini.",
-        "access": "O painel disponibiliza cinco ferramentas WebMCP no navegador. Com a tua autoriza\xE7\xE3o, um assistente compat\xEDvel pode consultar estat\xEDsticas ou agendar inten\xE7\xF5es. O Codex pode usar a ponte MCP local. Confirmas cada altera\xE7\xE3o.",
+        "access": "Com WebMCP no navegador, o assistente pode agendar inten\xE7\xF5es, ajustar defini\xE7\xF5es, mostrar c\xF3pias no cart\xE3o SD e usar os bot\xF5es ou o ecr\xE3 t\xE1til do ter\xE7o. O Codex pode usar a ponte MCP local. Confirmas cada altera\xE7\xE3o.",
         "preview": "Como usar o skill no ChatGPT",
         "illustration": "Exemplos ilustrativos \xB7 O aspeto e o \xEDcone podem variar conforme a aplica\xE7\xE3o.",
         "list": "Em Compet\xEAncias, verifica se o Smart Rosary est\xE1 ativo.",
