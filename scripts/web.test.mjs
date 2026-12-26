@@ -1425,7 +1425,7 @@ test('Living Rosary follows the papal intention in the selected language on all 
         constructor(...args){super(...(args.length?args:[today]));}
       };
       for(const year of [2026,2027])for(let month=0;month<12;month++){
-        today=new RealDate(year,month,1,0,0);
+        today=new RealDate(year,month,year===2027 && month===0 ? 4 : 1,0,0);
         if(year===2026 && month===0)window.eval(data.nextElementSibling.textContent);
         else window.dispatchEvent(new window.Event('pageshow'));
         assert.ok(!section.hidden);
@@ -1448,13 +1448,30 @@ test('Living Rosary follows the papal intention in the selected language on all 
         assert.equal(value('[data-view=prayer] .example-head'),title);
         assert.equal(section.querySelectorAll('.folge [lang="pl"], .example-selection [lang="pl"]').length,0);
         assert.ok(value('h3').includes(label));
-        assert.ok(value('.example-copy').includes(title));
+        const pair=year===2026 ? (month===11 ? [2,2] : null)
+          : [[3,1],[3,2],[3,3],[3,4],[3,5],[4,1],[3,4],[3,5],[4,1],[4,2],[4,3],[4,4]][month];
+        const expected=pair ? ui.groups[pair[0]-1][0]+' '+['I','II','III','IV','V'][pair[1]-1] : '';
+        assert.equal(value('.example-decade'),expected);
+        assert.equal(section.querySelector('.example-copy').hidden,!pair);
+        if(pair){
+          assert.ok(value('.example-copy').includes(title));
+          assert.ok(value('.example-copy').includes(ui.groups[pair[0]-1][pair[1]+1]));
+        }
         assert.ok(value('.example-selection small').includes('13 / 32'));
         assert.equal(value('[data-view=month] [aria-current] span'),title);
         assert.equal(value('.example-text'),desc);
         assert.equal(value('.sinn'),desc);
-        assert.ok(value('.example-copy').includes(value('.example-decade')));
-        assert.equal(value('[data-view=year] [aria-current] small'),value('.example-decade'));
+        for(const view of ['year','month'])
+          assert.equal(section.querySelector('[data-view='+view+'] [aria-current] small')?.textContent ?? '',expected);
+        if(year===2026 && month===11){
+          for(const day of [1,2,3]){
+            today=new RealDate(2027,0,day,23,59,59);
+            window.dispatchEvent(new window.Event('pageshow'));
+            assert.equal(value('.example-text'),desc);
+            assert.equal(value('.example-decade'),expected);
+            assert.equal(value('[data-view=prayer] .example-head'),title);
+          }
+        }
       }
     }finally{window.close();}
   }
