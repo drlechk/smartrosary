@@ -184,12 +184,30 @@ for (const page of ['index','app','privacy']) {
 function calendarData(lang,ui) {
   const catalog=JSON.parse(read(process.argv[4] || '../smartrosary-intentions/intentions-data.json'));
   const adoption=lang==='pl'?'duchowa-adopcja':'duchowa-adopcja-'+lang;
-  const editions=new RegExp('^(pmkdus-\\d{4}(-'+lang+')?|papal-\\d{4}-('+lang+'|pl))$');
+  const editions=new RegExp('^papal-\\d{4}-'+lang+'$');
   const items=catalog.items.filter(({id})=>id===adoption || editions.test(id))
     .map(({id,label,months,entries})=>({id,label,months,entries}));
   if (!items.some(i=>i.id===adoption && i.entries.length===1 && i.entries[0].title))
     throw Error('Missing adoption prayer for '+lang);
-  return JSON.stringify({ui,items}).replaceAll('<','\\u003c');
+  // Only this reviewed 2026 calendar follows the papal intentions.
+  // Never infer that other parish calendars are papal editions.
+  const {papalLabel2026, papal2026, ...labels}=ui;
+  const id='papal-2026-'+lang;
+  if (!items.some(item=>item.id===id)) {
+    const source=catalog.items.find(item=>item.id==='pmkdus-2026');
+    const prayers=lang==='pl' ? source?.entries.map(entry=>entry.desc) : papal2026;
+    if (source?.months?.length!==12 || prayers?.length!==12 ||
+        !prayers.every(text=>typeof text==='string' && text.trim()) ||
+        !source.months.every((key,index)=>key==='2026-'+String(index+1).padStart(2,'0')))
+      throw Error('Incomplete 2026 prayer calendar for '+lang);
+    const format=new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'});
+    const entries=prayers.map((desc,index)=>{
+      const month=format.format(new Date(2026,index,1));
+      return {title:month[0].toLocaleUpperCase(lang)+month.slice(1),desc};
+    });
+    items.push({id,label:papalLabel2026,months:source.months,entries});
+  }
+  return JSON.stringify({ui:labels,items}).replaceAll('<','\\u003c');
 }
 
 function about(locale) {

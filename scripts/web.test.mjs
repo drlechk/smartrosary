@@ -850,7 +850,7 @@ test('search pages are localized before JavaScript, point back to each other and
     assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
     assert.equal(story.querySelectorAll('.rosary-glass > :is(img,.example-screen)').length,5);
     for (const id of ['gemeinde','anliegen','motiv','mitmachen','hinweise']) assert.ok(story.getElementById(id));
-    assert.equal(story.querySelectorAll('details:not(.original)').length,0);
+    assert.equal(story.querySelectorAll('details').length,0);
     story.defaultView.close();
   }
   for (const [,uri] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
@@ -1410,7 +1410,7 @@ test('First-time prayer links are localized before scripts run and keep the devi
   }
 });
 
-test('About uses the selected language across the package list and all three Rosary screens', {skip:!official}, async()=>{
+test('Living Rosary follows the papal intention in the selected language on all three screens', {skip:!official}, async()=>{
   const {JSDOM}=await import('jsdom');
   for(const lang of ['pl','de','fr','es','pt','en']){
     const {window}=new JSDOM(readFileSync('dist/about-'+lang+'.html','utf8'),{runScripts:'outside-only'});
@@ -1429,26 +1429,29 @@ test('About uses the selected language across the package list and all three Ros
         if(year===2026 && month===0)window.eval(data.nextElementSibling.textContent);
         else window.dispatchEvent(new window.Event('pageshow'));
         assert.ok(!section.hidden);
-        const parish=year===2026;
-        const polish=items.find(p=>p.id===(parish?'pmkdus-2026':'papal-2027-pl'));
         const adoption=items.find(p=>p.id===(lang==='pl'?'duchowa-adopcja':'duchowa-adopcja-'+lang));
-        const localized=parish ? null : items.find(p=>p.id==='papal-2027-'+lang);
+        const localized=items.find(p=>p.id==='papal-'+year+'-'+lang);
+        assert.ok(items.every(item=>item===adoption || item.id.startsWith('papal-') && item.id.endsWith('-'+lang)));
+        assert.ok(!section.querySelector('details,.original'));
+        assert.ok(!Object.hasOwn(ui,'original'));
+        assert.doesNotMatch(value('.example-selection'),/PMK|Düsseldorf/);
         const label=new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(today);
-        const title=localized?.entries[month].title ?? label[0].toLocaleUpperCase(lang)+label.slice(1);
-        const desc=localized?.entries[month].desc ?? (lang==='pl'?polish.entries[month].desc:ui.parish2026[month]);
+        const {title,desc}=localized.entries[month];
+        const monthName=new Intl.DateTimeFormat(lang,{month:'long'}).format(today);
+        assert.ok(title.toLocaleLowerCase(lang).startsWith(monthName.toLocaleLowerCase(lang)));
+        assert.ok(title.endsWith(String(year)));
+        assert.equal(localized.months[month],year+'-'+String(month+1).padStart(2,'0'));
         assert.equal(value('.example-selection span'),ui.language);
         assert.equal(value('.example-selection li'),adoption.label+' (1)');
         assert.equal(value('[data-view=year] .example-row span'),adoption.entries[0].title);
         assert.equal(value('[data-view=year] [aria-current] span'),title);
         assert.equal(value('[data-view=prayer] .example-head'),title);
         assert.equal(section.querySelectorAll('.folge [lang="pl"], .example-selection [lang="pl"]').length,0);
-        assert.ok(value('h3').includes(new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(today)));
+        assert.ok(value('h3').includes(label));
         assert.ok(value('.example-copy').includes(title));
         assert.ok(value('.example-selection small').includes('13 / 32'));
         assert.equal(value('[data-view=month] [aria-current] span'),title);
         assert.equal(value('.example-text'),desc);
-        assert.equal(section.querySelector('.original').hidden,lang==='pl');
-        assert.equal(value('.original p'),lang==='pl'?'':polish.entries[month].desc);
         assert.equal(value('.sinn'),desc);
         assert.ok(value('.example-copy').includes(value('.example-decade')));
         assert.equal(value('[data-view=year] [aria-current] small'),value('.example-decade'));
