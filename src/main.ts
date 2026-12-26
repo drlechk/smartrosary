@@ -3,6 +3,7 @@ import { initSharing } from './share';
 import { initHero } from './hero';
 import { initGallery } from './gallery';
 import { voiceSamples } from './voice-samples';
+import { prayerGuides } from './prayer-guides';
 import { hardware } from './hardware';
 import { companion } from './companion';
 import './language-links';
@@ -158,6 +159,7 @@ addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll<HTMLElement>('[data-history]').forEach(node => {
       node.textContent = (historyLabels[lang] ?? historyLabels.en!)[Number(node.dataset.history)] ?? '';
     });
+    prayerGuides(lang);
     const story = product[lang] ?? product.en!;
     document.querySelectorAll<HTMLElement>('[data-product]').forEach(node => {
       node.textContent = story[Number(node.dataset.product)] ?? '';

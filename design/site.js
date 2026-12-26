@@ -3381,6 +3381,92 @@
     };
   }
 
+  // src/prayer-guides.ts
+  var guides = {
+    de: {
+      code: "ge",
+      welcome: "Du betest zum ersten Mal?",
+      rosary: "Rosenkranz",
+      mercy: "Barmherzigkeitsrosenkranz",
+      mercyPath: "de/gebete/barmherzigkeitsrosenkranz.html",
+      peace: "Friedensrosenkranz",
+      steps: "Beginne mit dem Apostolischen Glaubensbekenntnis. Bete dann siebenmal diese Folge aus drei Gebeten. Beginne jeweils mit einem Vaterunser, bete ein \u201EGegr\xFC\xDFet seist du, Maria\u201C und danach ein \u201EEhre sei dem Vater\u201C. Schlie\xDFe mit der Bitte \u201EK\xF6nigin des Friedens, bitte f\xFCr uns.\u201C",
+      context: "Hintergrund zu Medjugorje beim Vatikan"
+    },
+    en: {
+      code: "en",
+      welcome: "Praying for the first time?",
+      rosary: "Rosary",
+      mercy: "Divine Mercy Chaplet",
+      mercyPath: "en/prayers/divine-mercy-chaplet.html",
+      peace: "Chaplet of Peace",
+      steps: "Begin with the Apostles\u2019 Creed. Pray one Our Father, one Hail Mary and one Glory Be, in that order. Pray this set seven times in all. Finish with \u201CQueen of Peace, pray for us.\u201D",
+      context: "Vatican background on Medjugorje"
+    },
+    es: {
+      code: "sp",
+      welcome: "\xBFEs la primera vez que rezas?",
+      rosary: "Rosario",
+      mercy: "Coronilla de la Divina Misericordia",
+      mercyPath: "es/oraciones/coronilla-de-la-divina-misericordia.html",
+      peace: "Coronilla de la paz",
+      steps: "Comienza con el Credo de los Ap\xF3stoles. Reza un padrenuestro, un avemar\xEDa y un gloria, en ese orden. Repite esta serie hasta completar siete. Termina diciendo \xABReina de la Paz, ruega por nosotros\xBB.",
+      context: "El Vaticano sobre Medjugorje"
+    },
+    fr: {
+      code: "fr",
+      welcome: "Vous priez pour la premi\xE8re fois ?",
+      rosary: "Rosaire",
+      mercy: "Chapelet de la Divine Mis\xE9ricorde",
+      mercyPath: "fr/priere/chapelet-de-la-divine-misericorde.html",
+      peace: "Chapelet de la paix",
+      steps: "Commencez par le Symbole des Ap\xF4tres. R\xE9citez un Notre P\xE8re, un Je vous salue Marie et un Gloire au P\xE8re, dans cet ordre. Priez ainsi sept s\xE9ries au total. Terminez par \xAB Reine de la paix, priez pour nous. \xBB",
+      context: "Le Vatican \xE0 propos de Medjugorje"
+    },
+    pl: {
+      code: "pl",
+      welcome: "Modlisz si\u0119 po raz pierwszy?",
+      rosary: "R\xF3\u017Caniec (od nr 29)",
+      mercy: "Koronka do Mi\u0142osierdzia Bo\u017Cego",
+      mercyPath: "pl/kosciol/news/2025-09/koronka-do-milosierdzia-bozego-potezna-modlitwa-grzesznikow.html",
+      peace: "Koronka pokoju",
+      steps: "Zacznij od \u201EWierz\u0119 w Boga\u201D. Nast\u0119pnie odm\xF3w kolejno \u201EOjcze nasz\u201D, \u201EZdrowa\u015B Maryjo\u201D i \u201EChwa\u0142a Ojcu\u201D. Odm\xF3w w sumie siedem takich serii. Na zako\u0144czenie powiedz \u201EKr\xF3lowo Pokoju, m\xF3dl si\u0119 za nami\u201D.",
+      context: "Watykan o Medziugoriu"
+    },
+    pt: {
+      code: "po",
+      welcome: "\xC9 a primeira vez que rezas?",
+      rosary: "Ros\xE1rio",
+      mercy: "Ter\xE7o da Divina Miseric\xF3rdia",
+      mercyPath: "pt/oracoes/terco-da-divina-misericordia.html",
+      peace: "Ter\xE7o da paz",
+      steps: "Come\xE7a com o Credo dos Ap\xF3stolos. Reza um Pai-Nosso, uma Av\xE9-Maria e um Gl\xF3ria ao Pai, por esta ordem. Reza sete s\xE9ries no total. Termina com \xABRainha da Paz, rogai por n\xF3s\xBB.",
+      context: "O Vaticano sobre Medjugorje"
+    }
+  };
+  function prayerGuides(lang) {
+    const panel = document.querySelector(".sr-prayer-guides");
+    if (!panel) return;
+    const locale2 = lang === "it" || lang === "la" ? "en" : lang;
+    const guide = guides[locale2];
+    panel.querySelector("h3").textContent = guide.welcome;
+    panel.querySelector("summary").textContent = guide.peace;
+    panel.querySelector("p").textContent = guide.steps;
+    const rosary = locale2 === "pl" ? "https://www.vatican.va/content/john-paul-ii/pl/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html#:~:text=Zapowied%C5%BA%20tajemnicy" : "https://www.vatican.va/special/rosary/documents/misteri_" + guide.code + ".html";
+    const mercy = "https://www.vaticannews.va/" + guide.mercyPath;
+    const context = "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240919_nota-esperienza-medjugorje_" + guide.code + ".html";
+    const links = panel.querySelectorAll("a");
+    function setLink(index, title, url) {
+      const link = links[index];
+      link.textContent = title;
+      link.href = url;
+      link.hreflang = locale2;
+    }
+    setLink(0, guide.rosary, rosary);
+    setLink(1, guide.mercy, mercy);
+    setLink(2, guide.context, context);
+  }
+
   // src/case-motion.ts
   function caseMotion(image, closed, opened) {
     const last = 35;
@@ -5336,6 +5422,7 @@
       document.querySelectorAll("[data-history]").forEach((node) => {
         node.textContent = (historyLabels[lang] ?? historyLabels.en)[Number(node.dataset.history)] ?? "";
       });
+      prayerGuides(lang);
       const story = product[lang] ?? product.en;
       document.querySelectorAll("[data-product]").forEach((node) => {
         node.textContent = story[Number(node.dataset.product)] ?? "";

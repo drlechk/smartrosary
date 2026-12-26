@@ -1381,7 +1381,36 @@ test('Companion download page rotates nineteen captioned views in each language 
   }
 });
 
-test('About aligns each local month, Polish device and translated prayer', {skip:!official}, async()=>{
+test('First-time prayer links are localized before scripts run and keep the device guide', async()=>{
+  const {JSDOM}=await import('jsdom');
+  for(const [lang,code] of Object.entries({pl:'pl',de:'ge',es:'sp',en:'en',pt:'po',fr:'fr'})){
+    const {window}=new JSDOM(readFileSync('dist/'+lang+'.html','utf8'));
+    try{
+      const section=window.document.querySelector('.sr-highlights + .sr-prayer-guides');
+      assert.ok(section.previousElementSibling.querySelector('[data-product="4"][href$="#rosary"]'));
+      assert.ok(section.querySelector('summary').textContent.trim());
+      assert.ok(section.querySelector('details p').textContent.length>100);
+      const links=Array.from(section.querySelectorAll('a'));
+      assert.equal(links.length,3);
+      for(const link of links){
+        assert.equal(link.hreflang,lang);
+        assert.equal(link.protocol,'https:');
+        assert.ok(link.relList.contains('noreferrer'));
+        assert.ok(link.textContent.trim());
+      }
+      const [rosary,mercy,peace]=links;
+      assert.equal(rosary.hostname,'www.vatican.va');
+      if(lang==='pl')assert.ok(rosary.pathname.includes('/pl/') && rosary.hash.startsWith('#:~:text='));
+      else assert.ok(rosary.pathname.endsWith('/misteri_'+code+'.html'));
+      assert.equal(mercy.hostname,'www.vaticannews.va');
+      assert.ok(mercy.pathname.startsWith('/'+lang+'/'));
+      assert.equal(peace.hostname,'www.vatican.va');
+      assert.ok(peace.pathname.endsWith('medjugorje_'+code+'.html'));
+    }finally{window.close();}
+  }
+});
+
+test('About uses the selected language across the package list and all three Rosary screens', {skip:!official}, async()=>{
   const {JSDOM}=await import('jsdom');
   for(const lang of ['pl','de','fr','es','pt','en']){
     const {window}=new JSDOM(readFileSync('dist/about-'+lang+'.html','utf8'),{runScripts:'outside-only'});
@@ -1401,16 +1430,26 @@ test('About aligns each local month, Polish device and translated prayer', {skip
         else window.dispatchEvent(new window.Event('pageshow'));
         assert.ok(!section.hidden);
         const parish=year===2026;
-        const pack=items.find(p=>p.id===(parish?'pmkdus-2026':'papal-2027-pl'));
-        const {title,desc}=pack.entries[month];
+        const polish=items.find(p=>p.id===(parish?'pmkdus-2026':'papal-2027-pl'));
+        const adoption=items.find(p=>p.id===(lang==='pl'?'duchowa-adopcja':'duchowa-adopcja-'+lang));
+        const localized=parish ? null : items.find(p=>p.id==='papal-2027-'+lang);
+        const label=new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(today);
+        const title=localized?.entries[month].title ?? label[0].toLocaleUpperCase(lang)+label.slice(1);
+        const desc=localized?.entries[month].desc ?? (lang==='pl'?polish.entries[month].desc:ui.parish2026[month]);
+        assert.equal(value('.example-selection span'),ui.language);
+        assert.equal(value('.example-selection li'),adoption.label+' (1)');
+        assert.equal(value('[data-view=year] .example-row span'),adoption.entries[0].title);
+        assert.equal(value('[data-view=year] [aria-current] span'),title);
+        assert.equal(value('[data-view=prayer] .example-head'),title);
+        assert.equal(section.querySelectorAll('.folge [lang="pl"], .example-selection [lang="pl"]').length,0);
         assert.ok(value('h3').includes(new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(today)));
         assert.ok(value('.example-copy').includes(title));
         assert.ok(value('.example-selection small').includes('13 / 32'));
         assert.equal(value('[data-view=month] [aria-current] span'),title);
         assert.equal(value('.example-text'),desc);
-        assert.equal(value('.original p'),desc);
-        const local=parish ? ui.parish2026?.[month] : items.find(p=>p.id==='papal-2027-'+lang).entries[month].desc;
-        assert.equal(value('.sinn'),local||desc);
+        assert.equal(section.querySelector('.original').hidden,lang==='pl');
+        assert.equal(value('.original p'),lang==='pl'?'':polish.entries[month].desc);
+        assert.equal(value('.sinn'),desc);
         assert.ok(value('.example-copy').includes(value('.example-decade')));
         assert.equal(value('[data-view=year] [aria-current] small'),value('.example-decade'));
       }

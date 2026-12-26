@@ -57,7 +57,7 @@ async function translated(html,page,lang) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.innerHTML = sources[i].innerHTML; });
     }
-    for (const selector of ['#smart-assistant','#travel-case','.sr-quick','.sr-tour-buttons','.sr-ai','.sr-language-request','button[data-show-email]']) {
+    for (const selector of ['#smart-assistant','#travel-case','.sr-quick','.sr-tour-buttons','.sr-ai','.sr-prayer-guides','.sr-language-request','button[data-show-email]']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.outerHTML = sources[i].outerHTML; });
     }
@@ -183,10 +183,12 @@ for (const page of ['index','app','privacy']) {
 }
 function calendarData(lang,ui) {
   const catalog=JSON.parse(read(process.argv[4] || '../smartrosary-intentions/intentions-data.json'));
-  const items=catalog.items.filter(({id})=>id==='duchowa-adopcja' ||
-    /^pmkdus-\d{4}$/.test(id) || new RegExp('^papal-\\d{4}-('+lang+'|pl)$').test(id))
+  const adoption=lang==='pl'?'duchowa-adopcja':'duchowa-adopcja-'+lang;
+  const editions=new RegExp('^(pmkdus-\\d{4}(-'+lang+')?|papal-\\d{4}-('+lang+'|pl))$');
+  const items=catalog.items.filter(({id})=>id===adoption || editions.test(id))
     .map(({id,label,months,entries})=>({id,label,months,entries}));
-  if (!items.some(i=>i.id==='duchowa-adopcja' && i.entries.length===1)) throw Error('Missing adoption prayer');
+  if (!items.some(i=>i.id===adoption && i.entries.length===1 && i.entries[0].title))
+    throw Error('Missing adoption prayer for '+lang);
   return JSON.stringify({ui,items}).replaceAll('<','\\u003c');
 }
 

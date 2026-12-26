@@ -108,7 +108,16 @@ python3 -m http.server 8080 --directory dist
 
 Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. CI uploads the static web artifact. Only the official repository deploys the main branch to GitHub Pages through Actions.
 
-The six personal stories and their artwork live in the separate website repository under `smartrosary-story/`. The official workflow imports a pinned revision after the standard tests. For changes, update that source first and then its commit in `.github/workflows/web.yml`. The same workflow pins the calendar in `smartrosary-intentions/intentions-data.json`. The About example uses local calendar dates, a Polish annual package and the Spiritual Adoption prayer. It checks the public catalogue only when the built version lacks that year. To preview locally with the story and intentions repositories alongside this checkout, run `node scripts/search.mjs --story ../drlechk.github.io/smartrosary-story` after the standard build, then `SMARTROSARY_OFFICIAL=1 npm test`. This writes only to `dist/`. Run `npm run build` again to return to the default site.
+The six personal stories and their artwork live in the separate website repository under `smartrosary-story/`. The official workflow imports a pinned revision after the standard tests. For changes, update that source first and then its commit in `.github/workflows/web.yml`. The same workflow pins the calendar in `smartrosary-intentions/intentions-data.json`. The About example uses local dates. The package list, Spiritual Adoption entry, monthly labels and prayer all follow the page language. The story supplies the 2026 parish translations. Later years can use localized parish or papal packages. The Polish text is available separately when present. It checks the public catalogue only when the built version lacks that year. To preview locally with the story and intentions repositories alongside this checkout, run `node scripts/search.mjs --story ../drlechk.github.io/smartrosary-story` after the standard build, then `SMARTROSARY_OFFICIAL=1 npm test`. This writes only to `dist/`. Run `npm run build` again to return to the default site.
+
+## Prayer guides
+
+Keep the device manual link in the first product example. The beginner
+section underneath links to the Holy See for the Rosary and Vatican News
+for the Divine Mercy Chaplet. In Polish, the Rosary link points to paragraph
+29 of Rosarium Virginis Mariae. The Chaplet of Peace opens locally. Its
+Vatican link provides background on Medjugorje. Check all six languages
+in the static output and after switching language.
 
 ## Landing page banner
 
