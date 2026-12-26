@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.60";
-window.SmartRosaryAppBuild = "62";
+window.SmartRosaryAppVersion = "v1.0.61";
+window.SmartRosaryAppBuild = "63";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.60.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.61.apk",
   "size": "70.0 MiB",
   "buildDate": "2026-12-26",
-  "sha256": "68ccd726d3ee0580d3f503da9bb9488bd14fd3ddd45aa3c13f80820607082b96"
+  "sha256": "81118c5fc3f3269c4d7c80f9b573dce669302c80183cf89571c6fbac8b6cd100"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.61",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "New",
+      "text": "Android detects the USB cable on the home screen. Approve access on the phone and Rosary to sync data. Supported AMOLED models can also receive notification tones via USB.",
+      "translations": {
+        "de": {
+          "type": "Neu",
+          "text": "Die Android-App zeigt das USB-Kabel auf der Startseite an. Gib den Zugriff am Handy und am Rosary frei, um Daten zu synchronisieren. Auf unterstützten AMOLED-Modellen kannst du auch Hinweistöne über USB installieren."
+        },
+        "pl": {
+          "type": "Nowość",
+          "text": "Aplikacja na Androidzie wykrywa kabel USB na ekranie głównym. Zatwierdź dostęp na telefonie i różańcu, aby synchronizować dane. Obsługiwane modele AMOLED mogą też odbierać dźwięki powiadomień przez USB."
+        },
+        "fr": {
+          "type": "Nouveauté",
+          "text": "Sur Android, le câble USB apparaît sur l’écran d’accueil. Autorisez l’accès sur le téléphone et le chapelet pour synchroniser les données. Les modèles AMOLED compatibles acceptent aussi les sons de notification par USB."
+        },
+        "es": {
+          "type": "Nuevo",
+          "text": "En Android, la pantalla de inicio muestra el cable USB. Autoriza el acceso en el móvil y el rosario para sincronizar los datos. Los modelos AMOLED compatibles también reciben tonos de aviso por USB."
+        },
+        "it": {
+          "type": "Novità",
+          "text": "Su Android il cavo USB appare nella schermata iniziale. Autorizza l’accesso sul telefono e sul rosario per sincronizzare i dati. I modelli AMOLED compatibili ricevono anche i toni di notifica via USB."
+        },
+        "pt": {
+          "type": "Novidade",
+          "text": "No Android, o ecrã inicial mostra o cabo USB. Autoriza o acesso no telemóvel e no rosário para sincronizar dados. Os modelos AMOLED compatíveis também recebem tons de notificação por USB."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.60",
   "date": "2026-12-26",
