@@ -392,13 +392,31 @@
         <div class="sr-over">WebMCP</div>
         <h2 id="assistant-heading" data-assistant="heading">El Skill de Smart Rosary</h2>
         <p data-assistant="intro">Smart Rosary tiene su propio skill de IA. Añádelo a tu asistente, por ejemplo ChatGPT, Claude o Google Gemini.</p>
-        <p data-assistant="access">Con WebMCP y tu permiso en el panel abierto, tu asistente puede consultar qué misterios rezas con menos frecuencia o programar una intención. Tú confirmas cada cambio.</p>
+        <p data-assistant="access">El panel ofrece cinco herramientas WebMCP en el navegador. Con tu permiso, un asistente compatible puede consultar tus estadísticas o programar intenciones. Codex puede usar el puente MCP local. Tú confirmas cada cambio.</p>
         <a class="btn primary" data-assistant="download" href="https://drlechk.github.io/smartrosary-howto/howto/skills/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip">Descargar el skill (ZIP)</a>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-es.html#webmcp-skill">Guía de configuración y ejemplos</a>
         <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Ejemplo de conversación con IA">
-        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" data-slot="center" aria-hidden="false">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide sr-skill-slide" data-wing="right" data-slot="center" aria-hidden="false">
+            <figure class="sr-dialogue"><figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Cómo usar el skill en ChatGPT</span>
+              </figcaption><img data-skill-view="list" data-mode="light" width="960" height="432" src="design/skill/es-list-light.png" alt=""><img data-skill-view="list" data-mode="dark" width="960" height="432" src="design/skill/es-list-dark.png" alt=""><small>Vistas de ejemplo · El diseño y el icono pueden variar según la aplicación.</small></figure>
+            <p data-assistant="caption">En Habilidades puedes comprobar si Smart Rosary está activo.</p>
+          </div><div class="sr-chat-slide sr-skill-slide" data-wing="right" data-slot="right" aria-hidden="true">
+            <figure class="sr-dialogue"><figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Cómo usar el skill en ChatGPT</span>
+              </figcaption><img data-skill-view="chat" data-mode="light" width="960" height="432" src="design/skill/es-chat-light.png" alt=""><img data-skill-view="chat" data-mode="dark" width="960" height="432" src="design/skill/es-chat-dark.png" alt=""><small>Vistas de ejemplo · El diseño y el icono pueden variar según la aplicación.</small></figure>
+            <p data-assistant="caption">Escribe @ en el chat y elige Smart Rosary para hacer tu pregunta.</p>
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -415,7 +433,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP compara los cuatro grupos a partir de las decenas registradas desde principios de año.</p>
-          </div><div class="sr-chat-slide" data-slot="right" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -449,7 +467,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">El asistente usa el contador total para calcular cuánto te falta para alcanzar tu meta.</p>
-          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -500,7 +518,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP comprueba el título y solo cambia esta entrada cuando confirmas.</p>
-          </div><div class="sr-chat-slide" data-slot="left" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="left" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -522,22 +540,8 @@
           <button type="button" data-back="" aria-label="Anterior" title="Anterior">←</button>
           <button type="button" data-play="" aria-label="Pausa" title="Pausa">Ⅱ</button>
           <button type="button" data-next="" aria-label="Siguiente" title="Siguiente">→</button>
-          <output aria-hidden="true">1 / 7</output>
+          <output aria-hidden="true">1 / 9</output>
         </div>
-      </div>
-      <div class="sr-skill-examples">
-        <h3 data-assistant="preview">Cómo usar el skill en ChatGPT</h3>
-        <p data-assistant="illustration">Vistas de ejemplo · El diseño y el icono pueden variar según la aplicación.</p>
-        <figure>
-          <img data-skill-view="list" data-mode="light" src="design/skill/es-list-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <img data-skill-view="list" data-mode="dark" src="design/skill/es-list-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <figcaption data-assistant="list">En Habilidades puedes comprobar si Smart Rosary está activo.</figcaption>
-        </figure>
-        <figure>
-          <img data-skill-view="chat" data-mode="light" src="design/skill/es-chat-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <img data-skill-view="chat" data-mode="dark" src="design/skill/es-chat-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <figcaption data-assistant="chat">Escribe @ en el chat y elige Smart Rosary para hacer tu pregunta.</figcaption>
-        </figure>
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

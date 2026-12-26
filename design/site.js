@@ -4191,7 +4191,7 @@
     if (!section) return;
     const tour = section.querySelector("#assistant-tour");
     const stack = tour.querySelector(".sr-chat-slides");
-    const template = stack.firstElementChild.cloneNode(true);
+    const template = stack.querySelector(".sr-chat-slide:not(.sr-skill-slide)").cloneNode(true);
     const play = tour.querySelector("[data-play]");
     const back = tour.querySelector("[data-back]");
     const next = tour.querySelector("[data-next]");
@@ -4286,16 +4286,34 @@
         responsibility.textContent = group.responsibility;
         responsibility.href = "about-" + lang + ".html#ki";
       }
-      for (const key of ["heading", "intro", "access", "preview", "illustration", "list", "chat", "download", "link"]) {
+      for (const key of ["heading", "intro", "access", "download", "link"]) {
         section.querySelector("[data-assistant=" + key + "]").textContent = t[key];
       }
-      for (const img of section.querySelectorAll("[data-skill-view]")) {
-        const view2 = img.dataset.skillView;
-        img.src = "design/skill/" + lang + "-" + view2 + "-" + img.dataset.mode + ".png";
-      }
+      const views2 = ["list", "chat"].map((view2) => {
+        const card = template.cloneNode(true);
+        card.classList.add("sr-skill-slide");
+        const figure = card.querySelector("figure");
+        const title = figure.querySelector("figcaption");
+        title.querySelector("[data-assistant=example]").textContent = t.preview;
+        const note = document.createElement("small");
+        note.textContent = t.illustration;
+        const pictures = ["light", "dark"].map((mode) => {
+          const img = document.createElement("img");
+          img.dataset.skillView = view2;
+          img.dataset.mode = mode;
+          img.width = 960;
+          img.height = 432;
+          img.src = "design/skill/" + lang + "-" + view2 + "-" + mode + ".png";
+          img.alt = "";
+          return img;
+        });
+        figure.replaceChildren(title, ...pictures, note);
+        card.querySelector("[data-assistant=caption]").textContent = t[view2];
+        return card;
+      });
       tour.setAttribute("aria-label", t.example);
       const slides = [...group.slides, [t.question, t.title, t.answer, group.draftCaption]];
-      stack.replaceChildren(...slides.map(([question, title, answer, caption], i) => {
+      stack.replaceChildren(...views2, ...slides.map(([question, title, answer, caption], i) => {
         const card = template.cloneNode(true);
         const draft = i === slides.length - 1;
         const data = { example: t.example, question, title, answer, caption, part: draft ? t.part : "", period: draft ? t.period : "" };
@@ -4481,7 +4499,7 @@
       assistant: {
         "heading": "Der Smart Rosary Skill",
         "intro": "Smart Rosary hat einen eigenen KI-Skill. Binde ihn in deinen KI-Assistenten ein, zum Beispiel in ChatGPT, Claude oder Google Gemini.",
-        "access": "\xDCber WebMCP kann dein Assistent mit deiner Freigabe im offenen Dashboard nachsehen, welche Geheimnisse du selten betest, oder ein Anliegen planen. \xC4nderungen best\xE4tigst du selbst.",
+        "access": "Das Dashboard stellt \xFCber WebMCP f\xFCnf Werkzeuge direkt im Browser bereit. Mit deiner Freigabe kann ein kompatibler Assistent Gebetsstatistiken abrufen oder Anliegen planen. F\xFCr Codex gibt es eine lokale MCP-Br\xFCcke. \xC4nderungen best\xE4tigst du selbst.",
         "preview": "So sieht der Skill in ChatGPT aus",
         "illustration": "Beispielansichten \xB7 Darstellung und Logo k\xF6nnen je nach App variieren.",
         "list": "Unter \u201ESkills\u201C siehst du, ob Smart Rosary aktiviert ist.",
@@ -4533,7 +4551,7 @@
       assistant: {
         "heading": "The Smart Rosary Skill",
         "intro": "Smart Rosary has its own AI skill. Add it to your AI assistant, such as ChatGPT, Claude or Google Gemini.",
-        "access": "With WebMCP and your permission in the open Dashboard, your assistant can check which mysteries you pray least often or schedule an intention. You confirm every change.",
+        "access": "The Dashboard provides five WebMCP tools in your browser. With your permission, a compatible assistant can check prayer counts or schedule intentions. Codex can use the local MCP bridge. You confirm each change.",
         "preview": "Using the skill in ChatGPT",
         "illustration": "Illustrative views \xB7 The layout and icon may vary by app.",
         "list": "Check whether Smart Rosary is enabled under Skills.",
@@ -4585,7 +4603,7 @@
       assistant: {
         "heading": "Skill Smart Rosary",
         "intro": "Smart Rosary ma w\u0142asny skill AI. Dodaj go do swojego asystenta, na przyk\u0142ad ChatGPT, Claude lub Google Gemini.",
-        "access": "Dzi\u0119ki WebMCP i Twojej zgodzie w otwartym panelu asystent sprawdzi, kt\xF3re tajemnice odmawiasz najrzadziej, lub zaplanuje intencj\u0119. Ka\u017Cd\u0105 zmian\u0119 zatwierdzasz samodzielnie.",
+        "access": "Panel udost\u0119pnia w przegl\u0105darce pi\u0119\u0107 narz\u0119dzi WebMCP. Za Twoj\u0105 zgod\u0105 zgodny asystent sprawdzi statystyki modlitwy lub zaplanuje intencj\u0119. Codex mo\u017Ce u\u017Cy\u0107 lokalnego mostu MCP. Ka\u017Cd\u0105 zmian\u0119 zatwierdzasz samodzielnie.",
         "preview": "Jak korzysta\u0107 ze skilla w ChatGPT",
         "illustration": "Przyk\u0142adowe widoki \xB7 Wygl\u0105d i ikona zale\u017C\u0105 od aplikacji.",
         "list": "W sekcji Skills sprawdzisz, czy Smart Rosary jest w\u0142\u0105czony.",
@@ -4637,7 +4655,7 @@
       assistant: {
         "heading": "Le Skill Smart Rosary",
         "intro": "Smart Rosary propose son propre skill IA. Ajoutez-le \xE0 votre assistant, par exemple ChatGPT, Claude ou Google Gemini.",
-        "access": "Avec WebMCP et votre accord dans le tableau de bord ouvert, votre assistant peut rep\xE9rer les myst\xE8res que vous priez le moins ou planifier une intention. Vous confirmez chaque modification.",
+        "access": "Le tableau de bord propose cinq outils WebMCP dans votre navigateur. Avec votre accord, un assistant compatible peut consulter vos statistiques ou planifier une intention. Une passerelle MCP locale est disponible pour Codex. Vous confirmez chaque modification.",
         "preview": "Utiliser le skill dans ChatGPT",
         "illustration": "Vues illustratives \xB7 La pr\xE9sentation et l\u2019ic\xF4ne varient selon l\u2019application.",
         "list": "Dans les comp\xE9tences, v\xE9rifiez que Smart Rosary est activ\xE9.",
@@ -4689,7 +4707,7 @@
       assistant: {
         "heading": "El Skill de Smart Rosary",
         "intro": "Smart Rosary tiene su propio skill de IA. A\xF1\xE1delo a tu asistente, por ejemplo ChatGPT, Claude o Google Gemini.",
-        "access": "Con WebMCP y tu permiso en el panel abierto, tu asistente puede consultar qu\xE9 misterios rezas con menos frecuencia o programar una intenci\xF3n. T\xFA confirmas cada cambio.",
+        "access": "El panel ofrece cinco herramientas WebMCP en el navegador. Con tu permiso, un asistente compatible puede consultar tus estad\xEDsticas o programar intenciones. Codex puede usar el puente MCP local. T\xFA confirmas cada cambio.",
         "preview": "C\xF3mo usar el skill en ChatGPT",
         "illustration": "Vistas de ejemplo \xB7 El dise\xF1o y el icono pueden variar seg\xFAn la aplicaci\xF3n.",
         "list": "En Habilidades puedes comprobar si Smart Rosary est\xE1 activo.",
@@ -4741,7 +4759,7 @@
       assistant: {
         "heading": "O Skill do Smart Rosary",
         "intro": "O Smart Rosary tem o seu pr\xF3prio skill de IA. Adiciona-o ao teu assistente, como o ChatGPT, o Claude ou o Google Gemini.",
-        "access": "Com o WebMCP e a tua autoriza\xE7\xE3o no painel aberto, o assistente pode verificar que mist\xE9rios rezas menos vezes ou agendar uma inten\xE7\xE3o. Confirmas cada altera\xE7\xE3o.",
+        "access": "O painel disponibiliza cinco ferramentas WebMCP no navegador. Com a tua autoriza\xE7\xE3o, um assistente compat\xEDvel pode consultar estat\xEDsticas ou agendar inten\xE7\xF5es. O Codex pode usar a ponte MCP local. Confirmas cada altera\xE7\xE3o.",
         "preview": "Como usar o skill no ChatGPT",
         "illustration": "Exemplos ilustrativos \xB7 O aspeto e o \xEDcone podem variar conforme a aplica\xE7\xE3o.",
         "list": "Em Compet\xEAncias, verifica se o Smart Rosary est\xE1 ativo.",

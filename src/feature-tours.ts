@@ -31,7 +31,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     assistant: {
       "heading": "Der Smart Rosary Skill",
       "intro": "Smart Rosary hat einen eigenen KI-Skill. Binde ihn in deinen KI-Assistenten ein, zum Beispiel in ChatGPT, Claude oder Google Gemini.",
-      "access": "Über WebMCP kann dein Assistent mit deiner Freigabe im offenen Dashboard nachsehen, welche Geheimnisse du selten betest, oder ein Anliegen planen. Änderungen bestätigst du selbst.",
+      "access": "Das Dashboard stellt über WebMCP fünf Werkzeuge direkt im Browser bereit. Mit deiner Freigabe kann ein kompatibler Assistent Gebetsstatistiken abrufen oder Anliegen planen. Für Codex gibt es eine lokale MCP-Brücke. Änderungen bestätigst du selbst.",
       "preview": "So sieht der Skill in ChatGPT aus",
       "illustration": "Beispielansichten · Darstellung und Logo können je nach App variieren.",
       "list": "Unter „Skills“ siehst du, ob Smart Rosary aktiviert ist.",
@@ -83,7 +83,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     assistant: {
       "heading": "The Smart Rosary Skill",
       "intro": "Smart Rosary has its own AI skill. Add it to your AI assistant, such as ChatGPT, Claude or Google Gemini.",
-      "access": "With WebMCP and your permission in the open Dashboard, your assistant can check which mysteries you pray least often or schedule an intention. You confirm every change.",
+      "access": "The Dashboard provides five WebMCP tools in your browser. With your permission, a compatible assistant can check prayer counts or schedule intentions. Codex can use the local MCP bridge. You confirm each change.",
       "preview": "Using the skill in ChatGPT",
       "illustration": "Illustrative views · The layout and icon may vary by app.",
       "list": "Check whether Smart Rosary is enabled under Skills.",
@@ -135,7 +135,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     assistant: {
       "heading": "Skill Smart Rosary",
       "intro": "Smart Rosary ma własny skill AI. Dodaj go do swojego asystenta, na przykład ChatGPT, Claude lub Google Gemini.",
-      "access": "Dzięki WebMCP i Twojej zgodzie w otwartym panelu asystent sprawdzi, które tajemnice odmawiasz najrzadziej, lub zaplanuje intencję. Każdą zmianę zatwierdzasz samodzielnie.",
+      "access": "Panel udostępnia w przeglądarce pięć narzędzi WebMCP. Za Twoją zgodą zgodny asystent sprawdzi statystyki modlitwy lub zaplanuje intencję. Codex może użyć lokalnego mostu MCP. Każdą zmianę zatwierdzasz samodzielnie.",
       "preview": "Jak korzystać ze skilla w ChatGPT",
       "illustration": "Przykładowe widoki · Wygląd i ikona zależą od aplikacji.",
       "list": "W sekcji Skills sprawdzisz, czy Smart Rosary jest włączony.",
@@ -187,7 +187,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     assistant: {
       "heading": "Le Skill Smart Rosary",
       "intro": "Smart Rosary propose son propre skill IA. Ajoutez-le à votre assistant, par exemple ChatGPT, Claude ou Google Gemini.",
-      "access": "Avec WebMCP et votre accord dans le tableau de bord ouvert, votre assistant peut repérer les mystères que vous priez le moins ou planifier une intention. Vous confirmez chaque modification.",
+      "access": "Le tableau de bord propose cinq outils WebMCP dans votre navigateur. Avec votre accord, un assistant compatible peut consulter vos statistiques ou planifier une intention. Une passerelle MCP locale est disponible pour Codex. Vous confirmez chaque modification.",
       "preview": "Utiliser le skill dans ChatGPT",
       "illustration": "Vues illustratives · La présentation et l’icône varient selon l’application.",
       "list": "Dans les compétences, vérifiez que Smart Rosary est activé.",
@@ -239,7 +239,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     assistant: {
       "heading": "El Skill de Smart Rosary",
       "intro": "Smart Rosary tiene su propio skill de IA. Añádelo a tu asistente, por ejemplo ChatGPT, Claude o Google Gemini.",
-      "access": "Con WebMCP y tu permiso en el panel abierto, tu asistente puede consultar qué misterios rezas con menos frecuencia o programar una intención. Tú confirmas cada cambio.",
+      "access": "El panel ofrece cinco herramientas WebMCP en el navegador. Con tu permiso, un asistente compatible puede consultar tus estadísticas o programar intenciones. Codex puede usar el puente MCP local. Tú confirmas cada cambio.",
       "preview": "Cómo usar el skill en ChatGPT",
       "illustration": "Vistas de ejemplo · El diseño y el icono pueden variar según la aplicación.",
       "list": "En Habilidades puedes comprobar si Smart Rosary está activo.",
@@ -291,7 +291,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     assistant: {
       "heading": "O Skill do Smart Rosary",
       "intro": "O Smart Rosary tem o seu próprio skill de IA. Adiciona-o ao teu assistente, como o ChatGPT, o Claude ou o Google Gemini.",
-      "access": "Com o WebMCP e a tua autorização no painel aberto, o assistente pode verificar que mistérios rezas menos vezes ou agendar uma intenção. Confirmas cada alteração.",
+      "access": "O painel disponibiliza cinco ferramentas WebMCP no navegador. Com a tua autorização, um assistente compatível pode consultar estatísticas ou agendar intenções. O Codex pode usar a ponte MCP local. Confirmas cada alteração.",
       "preview": "Como usar o skill no ChatGPT",
       "illustration": "Exemplos ilustrativos · O aspeto e o ícone podem variar conforme a aplicação.",
       "list": "Em Competências, verifica se o Smart Rosary está ativo.",

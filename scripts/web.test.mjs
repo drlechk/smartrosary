@@ -1101,23 +1101,24 @@ test('device, app and dashboard tours keep localized captions, working controls 
       const chats=doc.querySelector('#assistant-tour');
       const active=()=>chats.querySelector('.sr-chat-slide[aria-hidden=false]');
       const captions=new Set();
-      for(let i=0;i<7;i++) {
+      for(let i=0;i<9;i++) {
         assert.equal(chats.querySelectorAll('.sr-chat-slide[aria-hidden=false]').length,1);
-        assert.equal(chats.querySelector('output').textContent,(i+1)+' / 7');
+        assert.equal(chats.querySelector('output').textContent,(i+1)+' / 9');
         for (const slot of ['left','center','right'])
           assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot='+slot+']').length,1);
-        assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot=back]').length,4);
+        assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot=back]').length,6);
         const forward=chats.querySelector('[data-slot=right]');
         captions.add(active().querySelector('[data-assistant=caption]').textContent);
-        if(i===0) assert.match(active().textContent,/14.*21.*24.*27/s);
-        if(i===4) assert.match(active().textContent,/2027/);
-        if(i===5) assert.match(active().textContent,/2026.*WebMCP/s);
+        if(i<2)assert.equal(active().querySelector('img').dataset.skillView,['list','chat'][i]);
+        if(i===2) assert.match(active().textContent,/14.*21.*24.*27/s);
+        if(i===6) assert.match(active().textContent,/2027/);
+        if(i===7) assert.match(active().textContent,/2026.*WebMCP/s);
         chats.querySelector('[data-next]').click();
         assert.equal(active(),forward);
       }
-      assert.equal(captions.size,7);
+      assert.equal(captions.size,9);
       chats.querySelector('[data-back]').click();
-      assert.equal(chats.querySelector('output').textContent,'7 / 7');
+      assert.equal(chats.querySelector('output').textContent,'9 / 9');
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));

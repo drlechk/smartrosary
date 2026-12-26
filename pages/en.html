@@ -392,13 +392,31 @@
         <div class="sr-over">WebMCP</div>
         <h2 id="assistant-heading" data-assistant="heading">The Smart Rosary Skill</h2>
         <p data-assistant="intro">Smart Rosary has its own AI skill. Add it to your AI assistant, such as ChatGPT, Claude or Google Gemini.</p>
-        <p data-assistant="access">With WebMCP and your permission in the open Dashboard, your assistant can check which mysteries you pray least often or schedule an intention. You confirm every change.</p>
+        <p data-assistant="access">The Dashboard provides five WebMCP tools in your browser. With your permission, a compatible assistant can check prayer counts or schedule intentions. Codex can use the local MCP bridge. You confirm each change.</p>
         <a class="btn primary" data-assistant="download" href="https://drlechk.github.io/smartrosary-howto/howto/skills/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip">Download the skill (ZIP)</a>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp-skill">Setup guide and example prompts</a>
         <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Example AI conversation">
-        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide" data-slot="center" aria-hidden="false">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide sr-skill-slide" data-wing="right" data-slot="center" aria-hidden="false">
+            <figure class="sr-dialogue"><figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Using the skill in ChatGPT</span>
+              </figcaption><img data-skill-view="list" data-mode="light" width="960" height="432" src="design/skill/en-list-light.png" alt=""><img data-skill-view="list" data-mode="dark" width="960" height="432" src="design/skill/en-list-dark.png" alt=""><small>Illustrative views · The layout and icon may vary by app.</small></figure>
+            <p data-assistant="caption">Check whether Smart Rosary is enabled under Skills.</p>
+          </div><div class="sr-chat-slide sr-skill-slide" data-wing="right" data-slot="right" aria-hidden="true">
+            <figure class="sr-dialogue"><figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Using the skill in ChatGPT</span>
+              </figcaption><img data-skill-view="chat" data-mode="light" width="960" height="432" src="design/skill/en-chat-light.png" alt=""><img data-skill-view="chat" data-mode="dark" width="960" height="432" src="design/skill/en-chat-dark.png" alt=""><small>Illustrative views · The layout and icon may vary by app.</small></figure>
+            <p data-assistant="caption">Type @ in the chat and choose Smart Rosary for your question.</p>
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -415,7 +433,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP compares all four groups using the decades recorded since the start of the year.</p>
-          </div><div class="sr-chat-slide" data-slot="right" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -449,7 +467,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">The assistant uses your lifetime count to calculate how close you are to your goal.</p>
-          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -500,7 +518,7 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">WebMCP verifies the title and updates just this entry after you confirm.</p>
-          </div><div class="sr-chat-slide" data-slot="left" aria-hidden="true">
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="left" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -522,22 +540,8 @@
           <button type="button" data-back="" aria-label="Previous" title="Previous">←</button>
           <button type="button" data-play="" aria-label="Pause" title="Pause">Ⅱ</button>
           <button type="button" data-next="" aria-label="Next" title="Next">→</button>
-          <output aria-hidden="true">1 / 7</output>
+          <output aria-hidden="true">1 / 9</output>
         </div>
-      </div>
-      <div class="sr-skill-examples">
-        <h3 data-assistant="preview">Using the skill in ChatGPT</h3>
-        <p data-assistant="illustration">Illustrative views · The layout and icon may vary by app.</p>
-        <figure>
-          <img data-skill-view="list" data-mode="light" src="design/skill/en-list-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <img data-skill-view="list" data-mode="dark" src="design/skill/en-list-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <figcaption data-assistant="list">Check whether Smart Rosary is enabled under Skills.</figcaption>
-        </figure>
-        <figure>
-          <img data-skill-view="chat" data-mode="light" src="design/skill/en-chat-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <img data-skill-view="chat" data-mode="dark" src="design/skill/en-chat-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <figcaption data-assistant="chat">Type @ in the chat and choose Smart Rosary for your question.</figcaption>
-        </figure>
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

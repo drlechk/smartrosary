@@ -401,19 +401,138 @@
         <div class="sr-over">WebMCP</div>
         <h2 id="assistant-heading" data-assistant="heading">Skill Smart Rosary</h2>
         <p data-assistant="intro">Smart Rosary ma własny skill AI. Dodaj go do swojego asystenta, na przykład ChatGPT, Claude lub Google Gemini.</p>
-        <p data-assistant="access">Dzięki WebMCP i Twojej zgodzie w otwartym panelu asystent sprawdzi, które tajemnice odmawiasz najrzadziej, lub zaplanuje intencję. Każdą zmianę zatwierdzasz samodzielnie.</p>
+        <p data-assistant="access">Panel udostępnia w przeglądarce pięć narzędzi WebMCP. Za Twoją zgodą zgodny asystent sprawdzi statystyki modlitwy lub zaplanuje intencję. Codex może użyć lokalnego mostu MCP. Każdą zmianę zatwierdzasz samodzielnie.</p>
         <a class="btn primary" data-assistant="download" href="https://drlechk.github.io/smartrosary-howto/howto/skills/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip">Pobierz skill (ZIP)</a>
         <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-pl.html#webmcp-skill">Instrukcja i przykładowe pytania</a>
         <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Przykład rozmowy z AI">
-        <div class="sr-chat-slides">
-          <div class="sr-chat-slide">
+        <div class="sr-chat-slides" aria-live="off"><div class="sr-chat-slide sr-skill-slide" data-slot="center" aria-hidden="false">
+            <figure class="sr-dialogue"><figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Jak korzystać ze skilla w ChatGPT</span>
+              </figcaption><img data-skill-view="list" data-mode="light" width="960" height="432" src="design/skill/pl-list-light.png" alt=""><img data-skill-view="list" data-mode="dark" width="960" height="432" src="design/skill/pl-list-dark.png" alt=""><small>Przykładowe widoki · Wygląd i ikona zależą od aplikacji.</small></figure>
+            <p data-assistant="caption">W sekcji Skills sprawdzisz, czy Smart Rosary jest włączony.</p>
+          </div><div class="sr-chat-slide sr-skill-slide" data-slot="right" aria-hidden="true">
+            <figure class="sr-dialogue"><figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Jak korzystać ze skilla w ChatGPT</span>
+              </figcaption><img data-skill-view="chat" data-mode="light" width="960" height="432" src="design/skill/pl-chat-light.png" alt=""><img data-skill-view="chat" data-mode="dark" width="960" height="432" src="design/skill/pl-chat-dark.png" alt=""><small>Przykładowe widoki · Wygląd i ikona zależą od aplikacji.</small></figure>
+            <p data-assistant="caption">Wpisz @ na czacie i wybierz Smart Rosary, aby zadać pytanie.</p>
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
             <figure class="sr-dialogue">
               <figcaption>
                 <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"/>
-                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"/>
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Które tajemnice zdarzało mi się odmawiać najrzadziej od początku roku?</p>
+              <blockquote>
+                <strong data-assistant="title">Tajemnice światła</strong>
+                <p data-assistant="answer">W historii jest 14 dziesiątek tajemnic światła, 21 radosnych, 24 bolesne i 27 chwalebnych.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP porównuje cztery części różańca, licząc dziesiątki zapisane od początku roku.</p>
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Mam dziś czas na jedną dziesiątkę. Którą tajemnicę od początku roku zdarzało mi się rozważać najrzadziej?</p>
+              <blockquote>
+                <strong data-assistant="title">Wesele w Kanie Galilejskiej</strong>
+                <p data-assistant="answer">Druga tajemnica światła pojawia się w historii tylko dwa razy. Może dziś warto ją rozważyć?</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">Asystent porównuje wszystkie 20 tajemnic i proponuje jedną do następnej modlitwy.</p>
+          </div><div class="sr-chat-slide" data-wing="right" data-slot="back" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Ile różańców brakuje mi do stu?</p>
+              <blockquote>
+                <strong data-assistant="title">Jeszcze osiem różańców</strong>
+                <p data-assistant="answer">Licznik wskazuje 92. Jeśli codziennie odmówisz jeden różaniec, osiągniesz cel za osiem dni.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">Asystent korzysta z łącznego licznika i oblicza, ile brakuje do wybranego celu.</p>
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Wychodzę z domu. Ile jest baterii i czy karta SD jest gotowa?</p>
+              <blockquote>
+                <strong data-assistant="title">Bateria 78% · Karta SD gotowa</strong>
+                <p data-assistant="answer">Smart Rosary pokazuje poziom naładowania 78%. Karta SD jest gotowa do użycia.</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP odczytuje ostatni stan połączonego urządzenia. Pliki na karcie pozostają prywatne.</p>
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Zainstaluj oficjalne papieskie intencje modlitewne na rok 2027, jeśli pakiet jest dostępny.</p>
+              <blockquote>
+                <strong data-assistant="title">Najpierw sprawdź pakiet</strong>
+                <p data-assistant="answer">Sprawdzę język i poproszę o zgodę na dodanie dwunastu intencji. Czy ustawić też daty na kolejne miesiące 2027 roku?</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">Pakiety są dodawane na końcu. Dotychczasowe intencje i daty pozostają bez zmian.</p>
+          </div><div class="sr-chat-slide" data-wing="left" data-slot="back" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
+                </svg>
+                <span data-assistant="example">Przykład rozmowy z AI</span>
+              </figcaption>
+              <p data-assistant="question">Dla intencji „Pokój”, numer 2, ustaw okres od 1 do 31 grudnia 2026 i drugą tajemnicę światła.</p>
+              <blockquote>
+                <strong data-assistant="title">Wesele w Kanie Galilejskiej</strong>
+                <p data-assistant="answer">Wpis 2 · 1–31 grudnia 2026 · Druga tajemnica światła. Zapisać?</p>
+                <div class="sr-dialogue-dates" hidden=""><span data-assistant="part"></span><span data-assistant="period"></span></div>
+              </blockquote>
+            </figure>
+            <p data-assistant="caption">WebMCP sprawdza tytuł i po potwierdzeniu zmienia tylko ten wpis.</p>
+          </div><div class="sr-chat-slide" data-slot="left" aria-hidden="true">
+            <figure class="sr-dialogue">
+              <figcaption>
+                <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M12 3C13 13 14 14 23 16C14 17 13 19 12 29C11 19 9 17 2 16C9 14 11 13 12 3Z"></path>
+                  <path d="M25 2Q25 8 30 8Q25 9 25 14Q24 9 19 8Q24 8 25 2Z" fill="currentColor"></path>
                 </svg>
                 <span data-assistant="example">Przykład rozmowy z AI</span>
               </figcaption>
@@ -425,28 +544,13 @@
               </blockquote>
             </figure>
             <p data-assistant="caption">To szkic z czatu. Sprawdź tekst i samodzielnie zapisz intencję w panelu.</p>
-          </div>
-        </div>
+          </div></div>
         <div class="sr-tour-buttons">
-          <button type="button" data-back aria-label="Wstecz">←</button>
-          <button type="button" data-play aria-label="Pauza">Ⅱ</button>
-          <button type="button" data-next aria-label="Dalej">→</button>
-          <output aria-hidden="true">1 / 6</output>
+          <button type="button" data-back="" aria-label="Wstecz" title="Wstecz">←</button>
+          <button type="button" data-play="" aria-label="Pauza" title="Pauza">Ⅱ</button>
+          <button type="button" data-next="" aria-label="Dalej" title="Dalej">→</button>
+          <output aria-hidden="true">1 / 9</output>
         </div>
-      </div>
-      <div class="sr-skill-examples">
-        <h3 data-assistant="preview">Jak korzystać ze skilla w ChatGPT</h3>
-        <p data-assistant="illustration">Przykładowe widoki · Wygląd i ikona zależą od aplikacji.</p>
-        <figure>
-          <img data-skill-view="list" data-mode="light" src="design/skill/pl-list-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <img data-skill-view="list" data-mode="dark" src="design/skill/pl-list-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <figcaption data-assistant="list">W sekcji Skills sprawdzisz, czy Smart Rosary jest włączony.</figcaption>
-        </figure>
-        <figure>
-          <img data-skill-view="chat" data-mode="light" src="design/skill/pl-chat-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <img data-skill-view="chat" data-mode="dark" src="design/skill/pl-chat-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
-          <figcaption data-assistant="chat">Wpisz @ na czacie i wybierz Smart Rosary, aby zadać pytanie.</figcaption>
-        </figure>
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

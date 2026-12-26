@@ -642,24 +642,17 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
   display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:clamp(24px,3vw,44px); align-items:center;
 }
 #smart-assistant .sr-over {display:flex; margin-bottom:16px}
-.sr-skill-examples {
-  grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 24px; max-width:1020px; width:100%; margin:0 auto; text-align:center;
+#assistant-tour .sr-skill-slide figure {
+  display:flex; flex-direction:column; justify-content:space-evenly; gap:14px; padding:14px;
 }
-.sr-skill-examples h3,.sr-skill-examples p {grid-column:1/-1; margin:0}
-.sr-skill-examples h3 {font-size:clamp(20px,2.4vw,27px); text-wrap:balance}
-.sr-skill-examples p {color:var(--sr-muted); font-size:14px; margin-top:5px}
-.sr-skill-examples figure {margin:20px 0 0}
-.sr-skill-examples img {
+.sr-skill-slide img {
   display:block; width:100%; height:auto; border:1px solid var(--sr-line);
-  border-radius:18px; box-shadow:var(--sr-shadow);
+  border-radius:14px; box-shadow:var(--sr-shadow);
 }
-.sr-skill-examples [data-mode=dark],
-html[data-sr-theme=dark] .sr-skill-examples [data-mode=light] {display:none}
-html[data-sr-theme=dark] .sr-skill-examples [data-mode=dark] {display:block}
-.sr-skill-examples figcaption {font-size:15px; color:var(--sr-muted); margin:12px auto 0; line-height:1.55; text-wrap:balance}
-@media(max-width:760px){.sr-skill-examples {grid-template-columns:1fr; max-width:480px}}
-
+.sr-skill-slide small {color:var(--sr-muted); font-size:13px; line-height:1.45; text-align:center; text-wrap:balance}
+.sr-skill-slide [data-mode=dark],
+html[data-sr-theme=dark] .sr-skill-slide [data-mode=light] {display:none}
+html[data-sr-theme=dark] .sr-skill-slide [data-mode=dark] {display:block}
 #smart-assistant > div:first-child p {line-height:1.65; color:var(--sr-muted); max-width:60ch}
 #smart-assistant [data-assistant=download] {
   display:flex; width:fit-content; max-width:100%; margin-bottom:6px; color:var(--sr-on);

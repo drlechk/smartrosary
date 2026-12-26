@@ -265,7 +265,7 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
   if (!section) return;
   const tour = section.querySelector<HTMLElement>('#assistant-tour')!;
   const stack = tour.querySelector<HTMLElement>('.sr-chat-slides')!;
-  const template = stack.firstElementChild!.cloneNode(true) as HTMLElement;
+  const template = stack.querySelector('.sr-chat-slide:not(.sr-skill-slide)')!.cloneNode(true) as HTMLElement;
   const play = tour.querySelector<HTMLButtonElement>('[data-play]')!;
   const back = tour.querySelector<HTMLButtonElement>('[data-back]')!;
   const next = tour.querySelector<HTMLButtonElement>('[data-next]')!;
@@ -349,16 +349,34 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
       responsibility.textContent=group.responsibility;
       responsibility.href='about-'+lang+'.html#ki';
     }
-    for(const key of ['heading','intro','access','preview','illustration','list','chat','download','link'] as const) {
+    for(const key of ['heading','intro','access','download','link'] as const) {
       section.querySelector('[data-assistant='+key+']')!.textContent=t[key];
     }
-    for(const img of section.querySelectorAll<HTMLImageElement>('[data-skill-view]')) {
-      const view=img.dataset.skillView;
-      img.src='design/skill/'+lang+'-'+view+'-'+img.dataset.mode+'.png';
-    }
+    const views=(['list','chat'] as const).map(view=>{
+      const card=template.cloneNode(true) as HTMLElement;
+      card.classList.add('sr-skill-slide');
+      const figure=card.querySelector('figure')!;
+      const title=figure.querySelector('figcaption')!;
+      title.querySelector('[data-assistant=example]')!.textContent=t.preview;
+      const note=document.createElement('small');
+      note.textContent=t.illustration;
+      const pictures=['light','dark'].map(mode=>{
+        const img=document.createElement('img');
+        img.dataset.skillView=view;
+        img.dataset.mode=mode;
+        img.width=960;
+        img.height=432;
+        img.src='design/skill/'+lang+'-'+view+'-'+mode+'.png';
+        img.alt='';
+        return img;
+      });
+      figure.replaceChildren(title,...pictures,note);
+      card.querySelector('[data-assistant=caption]')!.textContent=t[view];
+      return card;
+    });
     tour.setAttribute('aria-label',t.example);
     const slides:Example[]=[...group.slides,[t.question,t.title,t.answer,group.draftCaption]];
-    stack.replaceChildren(...slides.map(([question,title,answer,caption],i)=>{
+    stack.replaceChildren(...views,...slides.map(([question,title,answer,caption],i)=>{
       const card=template.cloneNode(true) as HTMLElement;
       const draft=i===slides.length-1;
       const data={example:t.example,question,title,answer,caption,part:draft?t.part:'',period:draft?t.period:''};
