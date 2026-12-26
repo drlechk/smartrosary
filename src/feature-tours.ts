@@ -48,7 +48,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "period": "1.–31. Mai 2027"
     },
     title: 'Dein Rosenkranz im Browser',
-    body: 'Verbinde den Rosary über Bluetooth oder bei unterstützten Modellen am Computer über USB. Tippe auf dem Rosary links auf „Erlauben“. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.',
+    body: 'Verbinde den Rosary über Bluetooth oder bei unterstützten Modellen am Computer über USB. Tippe auf dem Rosary links auf „Erlauben“. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad. Nach der Bluetooth-Freigabe kannst du den Rosary ab Firmware 2.19 auf unterstützten Modellen auch über WLAN verwalten.',
     open: 'Dashboard öffnen',
     controls: ['Zurück','Weiter','Pause','Abspielen'],
     slides: {
@@ -102,7 +102,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "period": "1–31 May 2027"
     },
     title: 'Your rosary in the browser',
-    body: 'Connect via Bluetooth or, on supported models, via USB on a computer. Tap “Allow” on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.',
+    body: 'Connect via Bluetooth or, on supported models, via USB on a computer. Tap “Allow” on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad. After Bluetooth approval, supported devices running firmware 2.19 or later can also be managed over Wi-Fi.',
     open: 'Open dashboard',
     controls: ['Previous','Next','Pause','Play'],
     slides: {
@@ -156,7 +156,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "period": "1–31 maja 2027"
     },
     title: 'Twój różaniec w przeglądarce',
-    body: 'Połącz się przez Bluetooth lub, w obsługiwanych modelach, przez USB na komputerze. Na ekranie różańca dotknij „Zezwól” po lewej stronie. Użyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie.',
+    body: 'Połącz się przez Bluetooth lub, w obsługiwanych modelach, przez USB na komputerze. Na ekranie różańca dotknij „Zezwól” po lewej stronie. Użyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie. Po zatwierdzeniu połączenia Bluetooth na obsługiwanych modelach z oprogramowaniem od 2.19 możesz zarządzać różańcem przez Wi-Fi.',
     open: 'Otwórz panel',
     controls: ['Wstecz','Dalej','Pauza','Odtwórz'],
     slides: {
@@ -210,7 +210,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "period": "1er–31 mai 2027"
     },
     title: 'Votre chapelet dans le navigateur',
-    body: 'Connectez le chapelet en Bluetooth ou, sur les modèles compatibles, en USB sur ordinateur. Touchez « Autoriser » à gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.',
+    body: 'Connectez le chapelet en Bluetooth ou, sur les modèles compatibles, en USB sur ordinateur. Touchez « Autoriser » à gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad. Après autorisation Bluetooth, vous pouvez aussi gérer le chapelet en Wi-Fi sur les modèles compatibles à partir du micrologiciel 2.19.',
     open: 'Ouvrir le tableau de bord',
     controls: ['Précédent','Suivant','Pause','Lecture'],
     slides: {
@@ -264,7 +264,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "period": "1–31 de mayo de 2027"
     },
     title: 'Tu rosario en el navegador',
-    body: 'Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca «Permitir» a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.',
+    body: 'Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca «Permitir» a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad. Tras autorizar Bluetooth, puedes gestionar el rosario por Wi-Fi en modelos compatibles a partir del firmware 2.19.',
     open: 'Abrir el panel',
     controls: ['Anterior','Siguiente','Pausa','Reproducir'],
     slides: {
@@ -318,7 +318,7 @@ const copy: Partial<Record<Locale, Copy>> = {
       "period": "1–31 de maio de 2027"
     },
     title: 'O seu terço no navegador',
-    body: 'Ligue o terço por Bluetooth ou, nos modelos compatíveis, por USB no computador. Toque em «Permitir» à esquerda no ecrã do terço. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.',
+    body: 'Ligue o terço por Bluetooth ou, nos modelos compatíveis, por USB no computador. Toque em «Permitir» à esquerda no ecrã do terço. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad. Após autorizar o Bluetooth, pode gerir o terço por Wi-Fi nos modelos compatíveis com firmware 2.19 ou posterior.',
     open: 'Abrir o painel',
     controls: ['Anterior','Seguinte','Pausa','Reproduzir'],
     slides: {

@@ -4617,7 +4617,7 @@
         "period": "1.\u201331. Mai 2027"
       },
       title: "Dein Rosenkranz im Browser",
-      body: "Verbinde den Rosary \xFCber Bluetooth oder bei unterst\xFCtzten Modellen am Computer \xFCber USB. Tippe auf dem Rosary links auf \u201EErlauben\u201C. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad.",
+      body: "Verbinde den Rosary \xFCber Bluetooth oder bei unterst\xFCtzten Modellen am Computer \xFCber USB. Tippe auf dem Rosary links auf \u201EErlauben\u201C. Nutze Chrome am Computer oder unter Android und Bluefy auf dem iPhone oder iPad. Nach der Bluetooth-Freigabe kannst du den Rosary ab Firmware 2.19 auf unterst\xFCtzten Modellen auch \xFCber WLAN verwalten.",
       open: "Dashboard \xF6ffnen",
       controls: ["Zur\xFCck", "Weiter", "Pause", "Abspielen"],
       slides: {
@@ -4671,7 +4671,7 @@
         "period": "1\u201331 May 2027"
       },
       title: "Your rosary in the browser",
-      body: "Connect via Bluetooth or, on supported models, via USB on a computer. Tap \u201CAllow\u201D on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad.",
+      body: "Connect via Bluetooth or, on supported models, via USB on a computer. Tap \u201CAllow\u201D on the left of the rosary display. Use Chrome on desktop or Android and Bluefy on iPhone or iPad. After Bluetooth approval, supported devices running firmware 2.19 or later can also be managed over Wi-Fi.",
       open: "Open dashboard",
       controls: ["Previous", "Next", "Pause", "Play"],
       slides: {
@@ -4725,7 +4725,7 @@
         "period": "1\u201331 maja 2027"
       },
       title: "Tw\xF3j r\xF3\u017Caniec w przegl\u0105darce",
-      body: "Po\u0142\u0105cz si\u0119 przez Bluetooth lub, w obs\u0142ugiwanych modelach, przez USB na komputerze. Na ekranie r\xF3\u017Ca\u0144ca dotknij \u201EZezw\xF3l\u201D po lewej stronie. U\u017Cyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie.",
+      body: "Po\u0142\u0105cz si\u0119 przez Bluetooth lub, w obs\u0142ugiwanych modelach, przez USB na komputerze. Na ekranie r\xF3\u017Ca\u0144ca dotknij \u201EZezw\xF3l\u201D po lewej stronie. U\u017Cyj Chrome na komputerze lub Androidzie albo Bluefy na iPhonie lub iPadzie. Po zatwierdzeniu po\u0142\u0105czenia Bluetooth na obs\u0142ugiwanych modelach z oprogramowaniem od 2.19 mo\u017Cesz zarz\u0105dza\u0107 r\xF3\u017Ca\u0144cem przez Wi-Fi.",
       open: "Otw\xF3rz panel",
       controls: ["Wstecz", "Dalej", "Pauza", "Odtw\xF3rz"],
       slides: {
@@ -4779,7 +4779,7 @@
         "period": "1er\u201331 mai 2027"
       },
       title: "Votre chapelet dans le navigateur",
-      body: "Connectez le chapelet en Bluetooth ou, sur les mod\xE8les compatibles, en USB sur ordinateur. Touchez \xAB Autoriser \xBB \xE0 gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad.",
+      body: "Connectez le chapelet en Bluetooth ou, sur les mod\xE8les compatibles, en USB sur ordinateur. Touchez \xAB Autoriser \xBB \xE0 gauche sur le chapelet. Utilisez Chrome sur ordinateur ou Android et Bluefy sur iPhone ou iPad. Apr\xE8s autorisation Bluetooth, vous pouvez aussi g\xE9rer le chapelet en Wi-Fi sur les mod\xE8les compatibles \xE0 partir du micrologiciel 2.19.",
       open: "Ouvrir le tableau de bord",
       controls: ["Pr\xE9c\xE9dent", "Suivant", "Pause", "Lecture"],
       slides: {
@@ -4833,7 +4833,7 @@
         "period": "1\u201331 de mayo de 2027"
       },
       title: "Tu rosario en el navegador",
-      body: "Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca \xABPermitir\xBB a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad.",
+      body: "Conecta el rosario por Bluetooth o, en modelos compatibles, por USB desde el ordenador. Toca \xABPermitir\xBB a la izquierda en el rosario. Usa Chrome en el ordenador o en Android y Bluefy en el iPhone o el iPad. Tras autorizar Bluetooth, puedes gestionar el rosario por Wi-Fi en modelos compatibles a partir del firmware 2.19.",
       open: "Abrir el panel",
       controls: ["Anterior", "Siguiente", "Pausa", "Reproducir"],
       slides: {
@@ -4887,7 +4887,7 @@
         "period": "1\u201331 de maio de 2027"
       },
       title: "O seu ter\xE7o no navegador",
-      body: "Ligue o ter\xE7o por Bluetooth ou, nos modelos compat\xEDveis, por USB no computador. Toque em \xABPermitir\xBB \xE0 esquerda no ecr\xE3 do ter\xE7o. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad.",
+      body: "Ligue o ter\xE7o por Bluetooth ou, nos modelos compat\xEDveis, por USB no computador. Toque em \xABPermitir\xBB \xE0 esquerda no ecr\xE3 do ter\xE7o. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad. Ap\xF3s autorizar o Bluetooth, pode gerir o ter\xE7o por Wi-Fi nos modelos compat\xEDveis com firmware 2.19 ou posterior.",
       open: "Abrir o painel",
       controls: ["Anterior", "Seguinte", "Pausa", "Reproduzir"],
       slides: {
