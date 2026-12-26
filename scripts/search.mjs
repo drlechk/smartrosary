@@ -158,10 +158,10 @@ function storyFooter(html,page,lang) {
 // Content release dates across the published translations. Update only the
 // affected pages, including About when its pinned story or images change.
 const modified = {
-  index: '2026-12-25',
+  index: '2026-12-26',
   app: '2026-12-25',
   privacy: '2026-12-16',
-  about: '2026-12-25'
+  about: '2026-12-26'
 };
 const entry = (page,lang) => '  <url><loc>'+pageUrl(page,lang)+'</loc><lastmod>'+modified[page]+'</lastmod>';
 const entries = [];
@@ -181,6 +181,15 @@ for (const page of ['index','app','privacy']) {
       images.map(path => '<image:image><image:loc>'+base+'design/'+path+'</image:loc></image:image>').join('')+'</url>');
   }
 }
+function calendarData(lang,ui) {
+  const catalog=JSON.parse(read(process.argv[4] || '../smartrosary-intentions/intentions-data.json'));
+  const items=catalog.items.filter(({id})=>id==='duchowa-adopcja' ||
+    /^pmkdus-\d{4}$/.test(id) || new RegExp('^papal-\\d{4}-('+lang+'|pl)$').test(id))
+    .map(({id,label,months,entries})=>({id,label,months,entries}));
+  if (!items.some(i=>i.id==='duchowa-adopcja' && i.entries.length===1)) throw Error('Missing adoption prayer');
+  return JSON.stringify({ui,items}).replaceAll('<','\\u003c');
+}
+
 function about(locale) {
   const lang = locale || 'pl';
   const copy = JSON.parse(read(storyRoot+'/'+lang+'.json'));
@@ -199,9 +208,11 @@ function about(locale) {
   const examImage = home.window.document.querySelector('.sr-photo--exam img').getAttribute('src');
   const baseCss = home.window.document.querySelector('link[href^="design/base.css"]').getAttribute('href');
   home.window.close();
-  const fields = {lang,options,screens,prayers,examImage,prayerCount:copy.prayers.length,locale:locale?' data-locale="'+lang+'"':''};
+  const fields = {lang,options,screens,prayers,examImage,
+    calendarData:calendarData(lang,copy.calendar), calendarScript:read(storyRoot+'/calendar.js'),
+    prayerCount:copy.prayers.length,locale:locale?' data-locale="'+lang+'"':''};
   const html = read(storyRoot+'/template.html').replace(/design\/base\.css(?:\?[^"]*)?"/,baseCss+'"').replace(/{{([\w.]+)}}/g, (_,key) => {
-    const text = key.startsWith('copy.') ? copy[key.slice(5)] : fields[key];
+    const text = key.startsWith('copy.') ? key.split('.').slice(1).reduce((obj,k)=>obj?.[k],copy) : fields[key];
     if (text == null) throw Error('Missing about translation '+key+' in '+lang);
     return text;
   });
@@ -211,7 +222,9 @@ function about(locale) {
 }
 
 if (storyRoot) {
-  cpSync(storyRoot+'/images','dist/design/about',{recursive:true});
+  cpSync(storyRoot+'/images','dist/design/about',{
+    recursive:true,filter:path=>!/\/(auswahl|dezember|duchowa|monatstext)([-.]|$)/.test(path)
+  });
   cpSync(storyRoot+'/about.css','dist/design/about.css');
   for (const lang of [null,...languages]) {
     save(lang ? localized('about',lang) : 'about.html',about(lang));

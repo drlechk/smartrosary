@@ -227,7 +227,7 @@ test('coffee links explain where the money goes in each language', async () => {
         const card = window.document.querySelector('.community');
         assert.doesNotMatch(window.document.querySelector('.prayer-pages').textContent,/(?<!\p{L})(Anna|Annie|Anne|Ana|Annę)(?!\p{L})/iu);
         const example = window.document.querySelector('.folge');
-        assert.match(example.querySelectorAll('figcaption')[2].textContent,/ IV$/);
+        assert.equal(example.querySelectorAll('.example-screen').length,3);
         assert.match(window.document.querySelector('#motiv img').alt,/microSD.*Bluetooth/);
         const {parishName} = await featureExports('parish');
         assert.equal(card.querySelector('h3[lang="pl"]').textContent,parishName.pl);
@@ -848,9 +848,9 @@ test('search pages are localized before JavaScript, point back to each other and
   if (official) {
     const story = new JSDOM(readFileSync('dist/about.html','utf8')).window.document;
     assert.equal(story.querySelector('link[rel=canonical]').href,root+'about.html');
-    assert.equal(story.querySelectorAll('.rosary-glass img').length,5);
+    assert.equal(story.querySelectorAll('.rosary-glass > :is(img,.example-screen)').length,5);
     for (const id of ['gemeinde','anliegen','motiv','mitmachen','hinweise']) assert.ok(story.getElementById(id));
-    assert.equal(story.querySelectorAll('details').length,0);
+    assert.equal(story.querySelectorAll('details:not(.original)').length,0);
     story.defaultView.close();
   }
   for (const [,uri] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
@@ -1378,5 +1378,42 @@ test('Companion download page rotates nineteen captioned views in each language 
         assert.equal([...captions].filter(c=>c.startsWith("Android · ")).length,2);
       }
     } finally {w.close();}
+  }
+});
+
+test('About aligns each local month, Polish device and translated prayer', {skip:!official}, async()=>{
+  const {JSDOM}=await import('jsdom');
+  for(const lang of ['pl','de','fr','es','pt','en']){
+    const {window}=new JSDOM(readFileSync('dist/about-'+lang+'.html','utf8'),{runScripts:'outside-only'});
+    try{
+      const data=window.document.getElementById('monthly-data');
+      const {items,ui}=JSON.parse(data.textContent);
+      const section=window.document.getElementById('beispiel');
+      const value=selector=>section.querySelector(selector).textContent;
+      const RealDate=window.Date;
+      let today;
+      window.Date=class extends RealDate{
+        constructor(...args){super(...(args.length?args:[today]));}
+      };
+      for(const year of [2026,2027])for(let month=0;month<12;month++){
+        today=new RealDate(year,month,1,0,0);
+        if(year===2026 && month===0)window.eval(data.nextElementSibling.textContent);
+        else window.dispatchEvent(new window.Event('pageshow'));
+        assert.ok(!section.hidden);
+        const parish=year===2026;
+        const pack=items.find(p=>p.id===(parish?'pmkdus-2026':'papal-2027-pl'));
+        const {title,desc}=pack.entries[month];
+        assert.ok(value('h3').includes(new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(today)));
+        assert.ok(value('.example-copy').includes(title));
+        assert.ok(value('.example-selection small').includes('13 / 32'));
+        assert.equal(value('[data-view=month] [aria-current] span'),title);
+        assert.equal(value('.example-text'),desc);
+        assert.equal(value('.original p'),desc);
+        const local=parish ? ui.parish2026?.[month] : items.find(p=>p.id==='papal-2027-'+lang).entries[month].desc;
+        assert.equal(value('.sinn'),local||desc);
+        assert.ok(value('.example-copy').includes(value('.example-decade')));
+        assert.equal(value('[data-view=year] [aria-current] small'),value('.example-decade'));
+      }
+    }finally{window.close();}
   }
 });
