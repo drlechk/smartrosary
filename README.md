@@ -157,3 +157,7 @@ covers one language. Button names come from the language fixtures. Each
 edition uses the home page's SVG ring and favicon, 20 portrait screens
 (368 × 448) from the 1.8″ V2 and a link to the same profile in the manual.
 Regenerate the guides after changing the emblem or any featured screen.
+
+## Skill examples
+
+The Skills list and chat images are illustrative, localized renders without account data. With Playwright and Chromium available as for the quick guide, run `node scripts/skill-previews.cjs` to refresh both themes, then `npm run compile`, `npm run build` and `npm test`. The logo comes from the same favicon as the Smart Rosary skill.

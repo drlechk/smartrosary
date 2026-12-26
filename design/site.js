@@ -4280,14 +4280,18 @@
       next.title = labels3[1];
       for (const button of [back, next]) button.setAttribute("aria-label", button.title);
       const guide = section.querySelector("[data-assistant=link]");
-      guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp";
+      guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp-skill";
       const responsibility = section.querySelector("[data-ai-responsibility]");
       if (responsibility) {
         responsibility.textContent = group.responsibility;
         responsibility.href = "about-" + lang + ".html#ki";
       }
-      for (const key of ["heading", "read", "draft", "link"]) {
+      for (const key of ["heading", "intro", "access", "preview", "illustration", "list", "chat", "download", "link"]) {
         section.querySelector("[data-assistant=" + key + "]").textContent = t[key];
+      }
+      for (const img of section.querySelectorAll("[data-skill-view]")) {
+        const view2 = img.dataset.skillView;
+        img.src = "design/skill/" + lang + "-" + view2 + "-" + img.dataset.mode + ".png";
       }
       tour.setAttribute("aria-label", t.example);
       const slides = [...group.slides, [t.question, t.title, t.answer, group.draftCaption]];
@@ -4475,10 +4479,15 @@
   var copy4 = {
     de: {
       assistant: {
-        "heading": "So smart ist dein Rosenkranz",
-        "read": "Frag deinen Browser-Assistenten, wie viele Rosenkr\xE4nze du gebetet hast. Wenn er WebMCP unterst\xFCtzt, kann er mit deiner Freigabe den Ger\xE4testatus und die Gebetsz\xE4hler direkt im offenen Dashboard lesen.",
-        "draft": "Mit ChatGPT, Claude oder Gemini kannst du auch ohne Verbindung ein Anliegen formulieren. Du pr\xFCfst den Text und speicherst ihn selbst im Dashboard.",
-        "link": "Zur Anleitung mit Beispielfragen",
+        "heading": "Der Smart Rosary Skill",
+        "intro": "Smart Rosary hat einen eigenen KI-Skill. Binde ihn in deinen KI-Assistenten ein, zum Beispiel in ChatGPT, Claude oder Google Gemini.",
+        "access": "\xDCber WebMCP kann dein Assistent mit deiner Freigabe im offenen Dashboard nachsehen, welche Geheimnisse du selten betest, oder ein Anliegen planen. \xC4nderungen best\xE4tigst du selbst.",
+        "preview": "So sieht der Skill in ChatGPT aus",
+        "illustration": "Beispielansichten \xB7 Darstellung und Logo k\xF6nnen je nach App variieren.",
+        "list": "Unter \u201ESkills\u201C siehst du, ob Smart Rosary aktiviert ist.",
+        "chat": "Tippe im Chat @ und w\xE4hle Smart Rosary f\xFCr deine Frage aus.",
+        "download": "Skill herunterladen (ZIP)",
+        "link": "Zur Einrichtung mit Beispielfragen",
         "example": "Beispiel f\xFCr deinen KI-Chat",
         "question": "Schreib mir ein kurzes Anliegen f\xFCr einsame Menschen zum zweiten freudenreichen Geheimnis, vom 1. bis 31. Mai 2027.",
         "title": "F\xFCr Menschen, die allein sind",
@@ -4522,10 +4531,15 @@
     },
     en: {
       assistant: {
-        "heading": "What makes your Rosary smart?",
-        "read": "Ask your browser assistant how many rosaries you have prayed. With WebMCP support and your permission, it can read device status and prayer counts directly from the open Dashboard.",
-        "draft": "You can also draft an intention in ChatGPT, Claude or Gemini without connecting your Rosary. Review the text and save it yourself in the Dashboard.",
-        "link": "See the guide and example prompts",
+        "heading": "The Smart Rosary Skill",
+        "intro": "Smart Rosary has its own AI skill. Add it to your AI assistant, such as ChatGPT, Claude or Google Gemini.",
+        "access": "With WebMCP and your permission in the open Dashboard, your assistant can check which mysteries you pray least often or schedule an intention. You confirm every change.",
+        "preview": "Using the skill in ChatGPT",
+        "illustration": "Illustrative views \xB7 The layout and icon may vary by app.",
+        "list": "Check whether Smart Rosary is enabled under Skills.",
+        "chat": "Type @ in the chat and choose Smart Rosary for your question.",
+        "download": "Download the skill (ZIP)",
+        "link": "Setup guide and example prompts",
         "example": "Example AI conversation",
         "question": "Write a short intention for people who are lonely. Use the second Joyful Mystery from 1 to 31 May 2027.",
         "title": "For people who are alone",
@@ -4569,10 +4583,15 @@
     },
     pl: {
       assistant: {
-        "heading": "Co potrafi Smart Rosary?",
-        "read": "Zapytaj asystenta przegl\u0105darki o liczb\u0119 odm\xF3wionych r\xF3\u017Ca\u0144c\xF3w. Je\u015Bli obs\u0142uguje WebMCP, za Twoj\u0105 zgod\u0105 odczyta stan urz\u0105dzenia i liczniki modlitw z otwartego panelu.",
-        "draft": "Mo\u017Cesz te\u017C u\u0142o\u017Cy\u0107 intencj\u0119 w ChatGPT, Claude lub Gemini bez \u0142\u0105czenia r\xF3\u017Ca\u0144ca. Sprawd\u017A tekst i zapisz go samodzielnie w panelu.",
-        "link": "Zobacz instrukcj\u0119 i przyk\u0142adowe pytania",
+        "heading": "Skill Smart Rosary",
+        "intro": "Smart Rosary ma w\u0142asny skill AI. Dodaj go do swojego asystenta, na przyk\u0142ad ChatGPT, Claude lub Google Gemini.",
+        "access": "Dzi\u0119ki WebMCP i Twojej zgodzie w otwartym panelu asystent sprawdzi, kt\xF3re tajemnice odmawiasz najrzadziej, lub zaplanuje intencj\u0119. Ka\u017Cd\u0105 zmian\u0119 zatwierdzasz samodzielnie.",
+        "preview": "Jak korzysta\u0107 ze skilla w ChatGPT",
+        "illustration": "Przyk\u0142adowe widoki \xB7 Wygl\u0105d i ikona zale\u017C\u0105 od aplikacji.",
+        "list": "W sekcji Skills sprawdzisz, czy Smart Rosary jest w\u0142\u0105czony.",
+        "chat": "Wpisz @ na czacie i wybierz Smart Rosary, aby zada\u0107 pytanie.",
+        "download": "Pobierz skill (ZIP)",
+        "link": "Instrukcja i przyk\u0142adowe pytania",
         "example": "Przyk\u0142ad rozmowy z AI",
         "question": "Napisz kr\xF3tk\u0105 intencj\u0119 za osoby samotne do drugiej tajemnicy radosnej, od 1 do 31 maja 2027.",
         "title": "Za osoby samotne",
@@ -4616,10 +4635,15 @@
     },
     fr: {
       assistant: {
-        "heading": "Un chapelet vraiment intelligent",
-        "read": "Demandez \xE0 l\u2019assistant du navigateur combien de chapelets vous avez r\xE9cit\xE9s. S\u2019il prend en charge WebMCP, il peut, avec votre accord, lire l\u2019\xE9tat de l\u2019appareil et les compteurs de pri\xE8res dans le tableau de bord ouvert.",
-        "draft": "Vous pouvez aussi r\xE9diger une intention avec ChatGPT, Claude ou Gemini sans connecter le chapelet. Relisez le texte et enregistrez-le dans le tableau de bord.",
-        "link": "Voir le guide et les exemples",
+        "heading": "Le Skill Smart Rosary",
+        "intro": "Smart Rosary propose son propre skill IA. Ajoutez-le \xE0 votre assistant, par exemple ChatGPT, Claude ou Google Gemini.",
+        "access": "Avec WebMCP et votre accord dans le tableau de bord ouvert, votre assistant peut rep\xE9rer les myst\xE8res que vous priez le moins ou planifier une intention. Vous confirmez chaque modification.",
+        "preview": "Utiliser le skill dans ChatGPT",
+        "illustration": "Vues illustratives \xB7 La pr\xE9sentation et l\u2019ic\xF4ne varient selon l\u2019application.",
+        "list": "Dans les comp\xE9tences, v\xE9rifiez que Smart Rosary est activ\xE9.",
+        "chat": "Tapez @ dans la conversation et choisissez Smart Rosary pour poser votre question.",
+        "download": "T\xE9l\xE9charger le skill (ZIP)",
+        "link": "Installation et exemples de questions",
         "example": "Exemple de discussion avec l\u2019IA",
         "question": "R\xE9dige une courte intention pour les personnes seules, pour le deuxi\xE8me myst\xE8re joyeux, du 1er au 31 mai 2027.",
         "title": "Pour les personnes seules",
@@ -4663,10 +4687,15 @@
     },
     es: {
       assistant: {
-        "heading": "Un rosario realmente inteligente",
-        "read": "Pregunta al asistente del navegador cu\xE1ntos rosarios has rezado. Si admite WebMCP y le das permiso, puede leer el estado del dispositivo y los contadores de oraciones en el panel abierto.",
-        "draft": "Tambi\xE9n puedes redactar una intenci\xF3n con ChatGPT, Claude o Gemini sin conectar el rosario. Revisa el texto y gu\xE1rdalo t\xFA mismo en el panel.",
-        "link": "Ver la gu\xEDa y los ejemplos",
+        "heading": "El Skill de Smart Rosary",
+        "intro": "Smart Rosary tiene su propio skill de IA. A\xF1\xE1delo a tu asistente, por ejemplo ChatGPT, Claude o Google Gemini.",
+        "access": "Con WebMCP y tu permiso en el panel abierto, tu asistente puede consultar qu\xE9 misterios rezas con menos frecuencia o programar una intenci\xF3n. T\xFA confirmas cada cambio.",
+        "preview": "C\xF3mo usar el skill en ChatGPT",
+        "illustration": "Vistas de ejemplo \xB7 El dise\xF1o y el icono pueden variar seg\xFAn la aplicaci\xF3n.",
+        "list": "En Habilidades puedes comprobar si Smart Rosary est\xE1 activo.",
+        "chat": "Escribe @ en el chat y elige Smart Rosary para hacer tu pregunta.",
+        "download": "Descargar el skill (ZIP)",
+        "link": "Gu\xEDa de configuraci\xF3n y ejemplos",
         "example": "Ejemplo de conversaci\xF3n con IA",
         "question": "Redacta una intenci\xF3n breve por las personas que se sienten solas para el segundo misterio gozoso, del 1 al 31 de mayo de 2027.",
         "title": "Por las personas que est\xE1n solas",
@@ -4710,10 +4739,15 @@
     },
     pt: {
       assistant: {
-        "heading": "Um ter\xE7o verdadeiramente inteligente",
-        "read": "Pergunte ao assistente do navegador quantos ter\xE7os rezou. Se for compat\xEDvel com WebMCP e tiver a sua autoriza\xE7\xE3o, pode ler o estado do dispositivo e os contadores de ora\xE7\xF5es no painel aberto.",
-        "draft": "Tamb\xE9m pode escrever uma inten\xE7\xE3o com ChatGPT, Claude ou Gemini sem ligar o ter\xE7o. Reveja o texto e guarde-o no painel.",
-        "link": "Ver o guia e os exemplos",
+        "heading": "O Skill do Smart Rosary",
+        "intro": "O Smart Rosary tem o seu pr\xF3prio skill de IA. Adiciona-o ao teu assistente, como o ChatGPT, o Claude ou o Google Gemini.",
+        "access": "Com o WebMCP e a tua autoriza\xE7\xE3o no painel aberto, o assistente pode verificar que mist\xE9rios rezas menos vezes ou agendar uma inten\xE7\xE3o. Confirmas cada altera\xE7\xE3o.",
+        "preview": "Como usar o skill no ChatGPT",
+        "illustration": "Exemplos ilustrativos \xB7 O aspeto e o \xEDcone podem variar conforme a aplica\xE7\xE3o.",
+        "list": "Em Compet\xEAncias, verifica se o Smart Rosary est\xE1 ativo.",
+        "chat": "Escreve @ na conversa e seleciona Smart Rosary para fazeres a tua pergunta.",
+        "download": "Descarregar o skill (ZIP)",
+        "link": "Configura\xE7\xE3o e exemplos de perguntas",
         "example": "Exemplo de conversa com IA",
         "question": "Escreve uma inten\xE7\xE3o breve pelas pessoas que se sentem s\xF3s, para o segundo mist\xE9rio gozoso, de 1 a 31 de maio de 2027.",
         "title": "Pelas pessoas que est\xE3o s\xF3s",

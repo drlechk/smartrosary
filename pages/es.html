@@ -389,11 +389,12 @@
     </section>
     <section id="smart-assistant" class="sr-story" aria-labelledby="assistant-heading">
       <div>
-        <div class="sr-over">Smart Rosary · WebMCP</div>
-        <h2 id="assistant-heading" data-assistant="heading">Un rosario realmente inteligente</h2>
-        <p data-assistant="read">Pregunta al asistente del navegador cuántos rosarios has rezado. Si admite WebMCP y le das permiso, puede leer el estado del dispositivo y los contadores de oraciones en el panel abierto.</p>
-        <p data-assistant="draft">También puedes redactar una intención con ChatGPT, Claude o Gemini sin conectar el rosario. Revisa el texto y guárdalo tú mismo en el panel.</p>
-        <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-es.html#webmcp">Ver la guía y los ejemplos</a>
+        <div class="sr-over">WebMCP</div>
+        <h2 id="assistant-heading" data-assistant="heading">El Skill de Smart Rosary</h2>
+        <p data-assistant="intro">Smart Rosary tiene su propio skill de IA. Añádelo a tu asistente, por ejemplo ChatGPT, Claude o Google Gemini.</p>
+        <p data-assistant="access">Con WebMCP y tu permiso en el panel abierto, tu asistente puede consultar qué misterios rezas con menos frecuencia o programar una intención. Tú confirmas cada cambio.</p>
+        <a class="btn primary" data-assistant="download" href="https://drlechk.github.io/smartrosary-howto/howto/skills/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip">Descargar el skill (ZIP)</a>
+        <a data-assistant="link" href="https://drlechk.github.io/smartrosary-howto/howto/dashboard-es.html#webmcp-skill">Guía de configuración y ejemplos</a>
         <!-- ai-responsibility -->
       </div>
       <div id="assistant-tour" role="group" aria-label="Ejemplo de conversación con IA">
@@ -523,6 +524,20 @@
           <button type="button" data-next="" aria-label="Siguiente" title="Siguiente">→</button>
           <output aria-hidden="true">1 / 7</output>
         </div>
+      </div>
+      <div class="sr-skill-examples">
+        <h3 data-assistant="preview">Cómo usar el skill en ChatGPT</h3>
+        <p data-assistant="illustration">Vistas de ejemplo · El diseño y el icono pueden variar según la aplicación.</p>
+        <figure>
+          <img data-skill-view="list" data-mode="light" src="design/skill/es-list-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
+          <img data-skill-view="list" data-mode="dark" src="design/skill/es-list-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
+          <figcaption data-assistant="list">En Habilidades puedes comprobar si Smart Rosary está activo.</figcaption>
+        </figure>
+        <figure>
+          <img data-skill-view="chat" data-mode="light" src="design/skill/es-chat-light.png" width="960" height="432" alt="" loading="lazy" decoding="async">
+          <img data-skill-view="chat" data-mode="dark" src="design/skill/es-chat-dark.png" width="960" height="432" alt="" loading="lazy" decoding="async">
+          <figcaption data-assistant="chat">Escribe @ en el chat y elige Smart Rosary para hacer tu pregunta.</figcaption>
+        </figure>
       </div>
     </section>
     <section id="travel-case" class="sr-story" aria-labelledby="case-title">

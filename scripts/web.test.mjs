@@ -13,8 +13,17 @@ test('case preview links directly to the matching guide', () => {
     assert.ok(page.includes('design/travel-case.png'));
     assert.match(page, /id="dashboard-tour"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="smart-assistant"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="travel-case"/);
     const ai = page.split('id="smart-assistant"')[1].split('</section>')[0];
-    for (const label of ['WebMCP','ChatGPT','Claude','Gemini','II','2027','dashboard-'+lang+'.html#webmcp'])
+    for (const label of ['WebMCP','ChatGPT','Claude','Google Gemini','II','2027','dashboard-'+lang+'.html#webmcp-skill'])
       assert.ok(ai.includes(label),lang+' '+label);
+    for(const view of ['list','chat'])for(const mode of ['light','dark']){
+      const path='design/skill/'+lang+'-'+view+'-'+mode+'.png';
+      assert.ok(ai.includes(path));
+      const image=readFileSync('dist/'+path);
+      assert.equal(image.readUInt32BE(16),960);
+      assert.equal(image.readUInt32BE(20),432);
+    }
+    assert.match(ai,/data-assistant="heading">[^<]*Skill/);
+    assert.ok(ai.includes('href="https://drlechk.github.io/smartrosary-howto/howto/skills/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip"'));
     assert.equal(page.split('id="travel-case"').length, 2);
     assert.equal(ai.includes('href="about-'+lang+'.html#ki"'),process.env.SMARTROSARY_OFFICIAL==='1');
     if(process.env.SMARTROSARY_OFFICIAL==='1')assert.ok(readFileSync('dist/about-'+lang+'.html','utf8').includes('id="ki"'));
@@ -1084,7 +1093,11 @@ test('device, app and dashboard tours keep localized captions, working controls 
       assert.match(doc.querySelector('#app-description').textContent,/Bluetooth.*(?:Wi-Fi|WLAN).*(?:USB.*Android|Android.*USB)/);
       assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
       assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
+      const skill=()=>Array.from(doc.querySelectorAll('#smart-assistant > div:first-child [data-assistant]'),
+        el=>[el.textContent,el.getAttribute('href')]);
+      const staticSkill=skill();
       w.eval(bundle.outputFiles[0].text+'\nui.companion();');
+      assert.deepEqual(skill(),staticSkill);
       const chats=doc.querySelector('#assistant-tour');
       const active=()=>chats.querySelector('.sr-chat-slide[aria-hidden=false]');
       const captions=new Set();

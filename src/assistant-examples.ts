@@ -257,8 +257,8 @@ const examples: Partial<Record<Locale,Collection>> = {
   }
 };
 
-type Labels = Record<'heading'|'read'|'draft'|'link'|'example'|'question'|'title'|'answer'|'part'|'period',string>;
-type ChatCopy = {assistant:Labels; controls:[string,string,string,string]};
+export type AssistantLabels = Record<'heading'|'intro'|'access'|'preview'|'illustration'|'list'|'chat'|'download'|'link'|'example'|'question'|'title'|'answer'|'part'|'period',string>;
+type ChatCopy = {assistant:AssistantLabels; controls:[string,string,string,string]};
 
 export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
   const section = document.querySelector<HTMLElement>('#smart-assistant');
@@ -343,14 +343,18 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
     next.title=labels[1];
     for(const button of [back,next])button.setAttribute('aria-label',button.title);
     const guide=section.querySelector<HTMLAnchorElement>('[data-assistant=link]')!;
-    guide.href='https://drlechk.github.io/smartrosary-howto/howto/dashboard-'+lang+'.html#webmcp';
+    guide.href='https://drlechk.github.io/smartrosary-howto/howto/dashboard-'+lang+'.html#webmcp-skill';
     const responsibility=section.querySelector<HTMLAnchorElement>('[data-ai-responsibility]');
     if(responsibility){
       responsibility.textContent=group.responsibility;
       responsibility.href='about-'+lang+'.html#ki';
     }
-    for(const key of ['heading','read','draft','link'] as const) {
+    for(const key of ['heading','intro','access','preview','illustration','list','chat','download','link'] as const) {
       section.querySelector('[data-assistant='+key+']')!.textContent=t[key];
+    }
+    for(const img of section.querySelectorAll<HTMLImageElement>('[data-skill-view]')) {
+      const view=img.dataset.skillView;
+      img.src='design/skill/'+lang+'-'+view+'-'+img.dataset.mode+'.png';
     }
     tour.setAttribute('aria-label',t.example);
     const slides:Example[]=[...group.slides,[t.question,t.title,t.answer,group.draftCaption]];
