@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.59";
-window.SmartRosaryAppBuild = "61";
+window.SmartRosaryAppVersion = "v1.0.60";
+window.SmartRosaryAppBuild = "62";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.59.apk",
-  "size": "69.3 MiB",
-  "buildDate": "2026-12-25",
-  "sha256": "d488b6ebeb7c65c0c63ebc2817e6066c999cf4e3cf1f0909530a630804aa2ec9"
+  "versioned": "downloads/smartrosary-companion-v1.0.60.apk",
+  "size": "70.0 MiB",
+  "buildDate": "2026-12-26",
+  "sha256": "68ccd726d3ee0580d3f503da9bb9488bd14fd3ddd45aa3c13f80820607082b96"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.60",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "With firmware 2.20 or later, the app and Dashboard use the same Wi-Fi network (rosary-xxxx) on supported devices. Approve the connection via Bluetooth. Transfers are encrypted and you don’t need a Wi-Fi password.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "Ab Firmware 2.20 nutzen App und Dashboard auf unterstützten Geräten dasselbe WLAN (rosary-xxxx). Gib die Verbindung über Bluetooth frei. Die Übertragung ist verschlüsselt und du brauchst kein WLAN-Passwort."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "Od wersji oprogramowania 2.20 aplikacja i panel na obsługiwanych urządzeniach korzystają z tej samej sieci Wi-Fi (rosary-xxxx). Zatwierdź połączenie przez Bluetooth. Transmisja jest szyfrowana i nie wymaga hasła do Wi-Fi."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "À partir du micrologiciel 2.20, l’application et le tableau de bord utilisent le même réseau Wi-Fi (rosary-xxxx) sur les appareils compatibles. Autorisez la connexion via Bluetooth. Les transferts sont chiffrés et aucun mot de passe Wi-Fi n’est nécessaire."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "A partir del firmware 2.20, la aplicación y el panel usan la misma red Wi-Fi (rosary-xxxx) en dispositivos compatibles. Autoriza la conexión por Bluetooth. Las transferencias están cifradas y no necesitas contraseña de Wi-Fi."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "A partir do firmware 2.20, a aplicação e o painel usam a mesma rede Wi-Fi (rosary-xxxx) em dispositivos compatíveis. Autoriza a ligação por Bluetooth. As transferências são cifradas e não precisas de palavra-passe de Wi-Fi."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "Dal firmware 2.20, sui dispositivi compatibili l’app e il pannello usano la stessa rete Wi-Fi (rosary-xxxx). Autorizza la connessione tramite Bluetooth. I trasferimenti sono cifrati e non serve una password Wi-Fi."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.59",
   "date": "2026-12-25",
