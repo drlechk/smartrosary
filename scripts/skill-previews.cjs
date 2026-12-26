@@ -1,9 +1,10 @@
-// Illustrative ChatGPT examples only. No account data or network requests.
+// Illustrative skill examples only. No account data or network requests.
 // Run with the same Playwright installation as scripts/quick-guide/render.cjs.
 const fs=require('node:fs');
 const {chromium}=require('playwright');
 const mark='data:image/svg+xml;base64,'+fs.readFileSync('pages/favicon.svg').toString('base64');
 const labels={
+  ...(process.env.INSTALLER_PREVIEWS ? {it:['Installati','Attivo','Pianifica intenzioni e consulta le statistiche di preghiera','']} : {}),
   de:['Installiert','Aktiv','Anliegen planen und Gebetsstatistiken ansehen','Wie viel Akku hat mein Rosenkranz noch?'],
   en:['Installed','On','Plan intentions and check prayer counts','How much battery does my Rosary have left?'],
   pl:['Zainstalowane','Włączony','Planuj intencje i sprawdzaj statystyki modlitwy','Ile baterii zostało w moim różańcu?'],
@@ -13,6 +14,13 @@ const labels={
 };
 const css=`
   *{box-sizing:border-box}
+  .claude{background:light-dark(#faf8f3,#282622)}
+  .claude header{font:600 23px Georgia,serif}
+  .claude header:before{content:"✳";border:none;color:#cd704c;height:auto;width:auto;font:32px Georgia}
+  .claude aside:before{background:radial-gradient(circle at 28px 50%,white 8px,transparent 9px),#b45737}
+  .gemini header:before{content:"✦";border:none;color:#4886ef;height:auto;width:auto;font:32px Georgia}
+  .gemini article{background:light-dark(#f0f4fc,#303340);border:none}
+  .gemini b{color:light-dark(#17439c,#b3ccff);background:light-dark(#d5e4ff,#19386a)}
   body{margin:0;font:16px/1.35 Arial,sans-serif;color:light-dark(#191919,#f5f5f5);background:light-dark(#fff,#212121);
     --muted:light-dark(#626262,#bababa);--border:light-dark(#dedede,#484848);--fill:light-dark(#f3f3f3,#303030);padding:19px 24px}
   header,.row,footer,small,b,aside{display:flex;align-items:center;gap:10px}
@@ -45,10 +53,13 @@ const css=`
         chat:`<header>ChatGPT <i>•••</i></header>
           <article><b><img width="22" src="${mark}">Smart Rosary <span>×</span></b><main>${question}</main><footer>＋ <span>↑</span></footer></article>`
       };
+      panels.claude=panels.list.replace('ChatGPT','Claude');
+      panels.gemini=panels.chat.replace('ChatGPT','Gemini');
       for(const [kind,body] of Object.entries(panels)) for(const mode of ['light','dark']){
-        await page.setContent(`<!doctype html><html lang="${lang}" style="color-scheme:${mode}"><meta charset="utf-8"><style>${css}</style><body>${body}</body></html>`);
+        if(process.env.INSTALLER_PREVIEWS && kind!=='list')continue;
+        await page.setContent(`<!doctype html><html lang="${lang}" style="color-scheme:${mode}"><meta charset="utf-8"><style>${css}</style><body class="${kind}">${body}</body></html>`);
         if(await page.evaluate(()=>document.body.lastElementChild.getBoundingClientRect().bottom>innerHeight-5 || document.body.scrollWidth>innerWidth)) throw Error(lang+' '+kind);
-        await page.screenshot({path:`design/skill/${lang}-${kind}-${mode}.png`});
+        await page.screenshot({path:`${process.env.INSTALLER_PREVIEWS||'design/skill'}/${lang}-${kind}-${mode}.png`});
       }
     }
   }finally{await browser.close();}

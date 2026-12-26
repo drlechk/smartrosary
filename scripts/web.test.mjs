@@ -15,7 +15,7 @@ test('case preview links directly to the matching guide', () => {
     const ai = page.split('id="smart-assistant"')[1].split('</section>')[0];
     for (const label of ['WebMCP','ChatGPT','Claude','Google Gemini','II','2027','dashboard-'+lang+'.html#webmcp-skill'])
       assert.ok(ai.includes(label),lang+' '+label);
-    for(const view of ['list','chat'])for(const mode of ['light','dark']){
+    for(const view of ['list','chat','claude','gemini'])for(const mode of ['light','dark']){
       const path='design/skill/'+lang+'-'+view+'-'+mode+'.png';
       assert.ok(ai.includes(path));
       const image=readFileSync('dist/'+path);
@@ -23,7 +23,7 @@ test('case preview links directly to the matching guide', () => {
       assert.equal(image.readUInt32BE(20),432);
     }
     assert.match(ai,/data-assistant="heading">[^<]*Skill/);
-    assert.ok(ai.includes('href="https://drlechk.github.io/smartrosary-howto/howto/skills/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip"'));
+    assert.ok(ai.includes('href="https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-webmcp.zip" download="smartrosary-webmcp.zip"'));
     assert.equal(page.split('id="travel-case"').length, 2);
     assert.equal(ai.includes('href="about-'+lang+'.html#ki"'),process.env.SMARTROSARY_OFFICIAL==='1');
     if(process.env.SMARTROSARY_OFFICIAL==='1')assert.ok(readFileSync('dist/about-'+lang+'.html','utf8').includes('id="ki"'));
@@ -1101,24 +1101,30 @@ test('device, app and dashboard tours keep localized captions, working controls 
       const chats=doc.querySelector('#assistant-tour');
       const active=()=>chats.querySelector('.sr-chat-slide[aria-hidden=false]');
       const captions=new Set();
-      for(let i=0;i<9;i++) {
+      for(let i=0;i<7;i++) {
         assert.equal(chats.querySelectorAll('.sr-chat-slide[aria-hidden=false]').length,1);
-        assert.equal(chats.querySelector('output').textContent,(i+1)+' / 9');
+        assert.equal(chats.querySelector('output').textContent,(i+1)+' / 7');
         for (const slot of ['left','center','right'])
           assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot='+slot+']').length,1);
-        assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot=back]').length,6);
+        assert.equal(chats.querySelectorAll('.sr-chat-slide[data-slot=back]').length,4);
         const forward=chats.querySelector('[data-slot=right]');
         captions.add(active().querySelector('[data-assistant=caption]').textContent);
-        if(i<2)assert.equal(active().querySelector('img').dataset.skillView,['list','chat'][i]);
-        if(i===2) assert.match(active().textContent,/14.*21.*24.*27/s);
-        if(i===6) assert.match(active().textContent,/2027/);
-        if(i===7) assert.match(active().textContent,/2026.*WebMCP/s);
+        if(i===0) assert.match(active().textContent,/14.*21.*24.*27/s);
+        if(i===4) assert.match(active().textContent,/2027/);
+        if(i===5) assert.match(active().textContent,/2026.*WebMCP/s);
         chats.querySelector('[data-next]').click();
         assert.equal(active(),forward);
       }
-      assert.equal(captions.size,9);
+      assert.equal(captions.size,7);
       chats.querySelector('[data-back]').click();
-      assert.equal(chats.querySelector('output').textContent,'9 / 9');
+      assert.equal(chats.querySelector('output').textContent,'7 / 7');
+      const previews=doc.querySelector('#skill-tour');
+      for(const [i,name] of ['list','chat','claude','gemini'].entries()){
+        assert.equal(previews.querySelector('output').textContent,(i+1)+' / 4');
+        assert.equal(previews.querySelector('[data-slot=center] img').dataset.skillView,name);
+        previews.querySelector('[data-next]').click();
+      }
+      assert.equal(chats.querySelector('output').textContent,'7 / 7');
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));

@@ -642,7 +642,7 @@ html[data-sr-theme="dark"] .sr-waveshare .sr-case {
   display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:clamp(24px,3vw,44px); align-items:center;
 }
 #smart-assistant .sr-over {display:flex; margin-bottom:16px}
-#assistant-tour .sr-skill-slide figure {
+#skill-tour .sr-skill-slide figure {
   display:flex; flex-direction:column; justify-content:space-evenly; gap:14px; padding:14px;
 }
 .sr-skill-slide img {
@@ -688,7 +688,8 @@ html[data-sr-theme=dark] .sr-skill-slide [data-mode=dark] {display:block}
   .sr-dialogue [data-assistant=question] {margin-left:4%}
 }
 
-#assistant-tour {min-width:0; text-align:center; container-type:inline-size}
+#skill-tour {grid-column:1/-1;width:min(100%,880px);margin-inline:auto}
+:is(#assistant-tour,#skill-tour) {min-width:0; text-align:center; container-type:inline-size}
 .sr-chat-slides {
   --chat-width:64%;
   --chat-offset:38%;

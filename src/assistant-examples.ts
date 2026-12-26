@@ -257,15 +257,10 @@ const examples: Partial<Record<Locale,Collection>> = {
   }
 };
 
-export type AssistantLabels = Record<'heading'|'intro'|'access'|'preview'|'illustration'|'list'|'chat'|'download'|'link'|'example'|'question'|'title'|'answer'|'part'|'period',string>;
+export type AssistantLabels = Record<'heading'|'intro'|'access'|'preview'|'illustration'|'list'|'chat'|'claude'|'gemini'|'download'|'link'|'example'|'question'|'title'|'answer'|'part'|'period',string>;
 type ChatCopy = {assistant:AssistantLabels; controls:[string,string,string,string]};
 
-export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
-  const section = document.querySelector<HTMLElement>('#smart-assistant');
-  if (!section) return;
-  const tour = section.querySelector<HTMLElement>('#assistant-tour')!;
-  const stack = tour.querySelector<HTMLElement>('.sr-chat-slides')!;
-  const template = stack.querySelector('.sr-chat-slide:not(.sr-skill-slide)')!.cloneNode(true) as HTMLElement;
+function carousel(tour: HTMLElement, stack: HTMLElement, initial: ChatCopy['controls']) {
   const play = tour.querySelector<HTMLButtonElement>('[data-play]')!;
   const back = tour.querySelector<HTMLButtonElement>('[data-back]')!;
   const next = tour.querySelector<HTMLButtonElement>('[data-next]')!;
@@ -274,7 +269,7 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
   let visible = false;
   let index = 0;
   let timer: number | undefined;
-  let labels = copy.en!.controls;
+  let labels = initial;
   function schedule() {
     window.clearTimeout(timer);
     if (!paused && visible && !document.hidden && !document.querySelector('dialog[open]')) {
@@ -334,14 +329,29 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
   document.addEventListener('visibilitychange',schedule);
   document.addEventListener('close',schedule,true);
   reduced?.addEventListener?.('change',()=>{paused=!!reduced.matches;show(index);});
+  return (controls: ChatCopy['controls'])=>{
+    labels=controls;
+    back.title=labels[0];
+    next.title=labels[1];
+    for(const button of [back,next])button.setAttribute('aria-label',button.title);
+    show(index);
+  };
+}
+
+export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
+  const section = document.querySelector<HTMLElement>('#smart-assistant');
+  if (!section) return;
+  const tour = section.querySelector<HTMLElement>('#assistant-tour')!;
+  const stack = tour.querySelector<HTMLElement>('.sr-chat-slides')!;
+  const template = stack.querySelector('.sr-chat-slide:not(.sr-skill-slide)')!.cloneNode(true) as HTMLElement;
+  const previews=section.querySelector<HTMLElement>('#skill-tour')!;
+  const images=previews.querySelector<HTMLElement>('.sr-chat-slides')!;
+  const updateChat=carousel(tour,stack,copy.en!.controls);
+  const updatePreviews=carousel(previews,images,copy.en!.controls);
   translated(value=>{
     const lang=examples[value] && copy[value]?value:'en';
     const group=examples[lang]!;
     const t=copy[lang]!.assistant;
-    labels=copy[lang]!.controls;
-    back.title=labels[0];
-    next.title=labels[1];
-    for(const button of [back,next])button.setAttribute('aria-label',button.title);
     const guide=section.querySelector<HTMLAnchorElement>('[data-assistant=link]')!;
     guide.href='https://drlechk.github.io/smartrosary-howto/howto/dashboard-'+lang+'.html#webmcp-skill';
     const responsibility=section.querySelector<HTMLAnchorElement>('[data-ai-responsibility]');
@@ -352,12 +362,13 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
     for(const key of ['heading','intro','access','download','link'] as const) {
       section.querySelector('[data-assistant='+key+']')!.textContent=t[key];
     }
-    const views=(['list','chat'] as const).map(view=>{
+    const views=(['list','chat','claude','gemini'] as const).map(view=>{
       const card=template.cloneNode(true) as HTMLElement;
       card.classList.add('sr-skill-slide');
       const figure=card.querySelector('figure')!;
       const title=figure.querySelector('figcaption')!;
-      title.querySelector('[data-assistant=example]')!.textContent=t.preview;
+      title.querySelector('[data-assistant=example]')!.textContent=t.preview.replace('ChatGPT',
+        view==='claude'?'Claude':view==='gemini'?'Google Gemini':'ChatGPT');
       const note=document.createElement('small');
       note.textContent=t.illustration;
       const pictures=['light','dark'].map(mode=>{
@@ -376,7 +387,9 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
     });
     tour.setAttribute('aria-label',t.example);
     const slides:Example[]=[...group.slides,[t.question,t.title,t.answer,group.draftCaption]];
-    stack.replaceChildren(...views,...slides.map(([question,title,answer,caption],i)=>{
+    previews.setAttribute('aria-label',t.heading);
+    images.replaceChildren(...views);
+    stack.replaceChildren(...slides.map(([question,title,answer,caption],i)=>{
       const card=template.cloneNode(true) as HTMLElement;
       const draft=i===slides.length-1;
       const data={example:t.example,question,title,answer,caption,part:draft?t.part:'',period:draft?t.period:''};
@@ -384,6 +397,7 @@ export function assistantExamples(copy:Partial<Record<Locale,ChatCopy>>) {
       card.querySelector<HTMLElement>('.sr-dialogue-dates')!.hidden=!draft;
       return card;
     }));
-    show(index);
+    updateChat(copy[lang]!.controls);
+    updatePreviews(copy[lang]!.controls);
   });
 }

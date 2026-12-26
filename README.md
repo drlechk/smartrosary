@@ -161,3 +161,5 @@ Regenerate the guides after changing the emblem or any featured screen.
 ## Skill examples
 
 The Skills list and chat images are illustrative, localized renders without account data. With Playwright and Chromium available as for the quick guide, run `node scripts/skill-previews.cjs` to refresh both themes, then `npm run compile`, `npm run build` and `npm test`. The logo comes from the same favicon as the Smart Rosary skill.
+
+The chat carousel and the ChatGPT, Claude and Gemini examples use independent controls. Downloads go directly to the latest [MCP release](https://github.com/drlechk/smartrosary-mcp/releases/latest). To refresh the Installer's example images, set `INSTALLER_PREVIEWS` to its `design/skill` directory when running the same render script.

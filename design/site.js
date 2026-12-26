@@ -4186,12 +4186,7 @@
       ]
     }
   };
-  function assistantExamples(copy5) {
-    const section = document.querySelector("#smart-assistant");
-    if (!section) return;
-    const tour = section.querySelector("#assistant-tour");
-    const stack = tour.querySelector(".sr-chat-slides");
-    const template = stack.querySelector(".sr-chat-slide:not(.sr-skill-slide)").cloneNode(true);
+  function carousel(tour, stack, initial) {
     const play = tour.querySelector("[data-play]");
     const back = tour.querySelector("[data-back]");
     const next = tour.querySelector("[data-next]");
@@ -4200,7 +4195,7 @@
     let visible = false;
     let index = 0;
     let timer;
-    let labels3 = copy5.en.controls;
+    let labels3 = initial;
     function schedule() {
       window.clearTimeout(timer);
       if (!paused && visible && !document.hidden && !document.querySelector("dialog[open]")) {
@@ -4271,14 +4266,28 @@
       paused = !!reduced.matches;
       show(index);
     });
+    return (controls2) => {
+      labels3 = controls2;
+      back.title = labels3[0];
+      next.title = labels3[1];
+      for (const button of [back, next]) button.setAttribute("aria-label", button.title);
+      show(index);
+    };
+  }
+  function assistantExamples(copy5) {
+    const section = document.querySelector("#smart-assistant");
+    if (!section) return;
+    const tour = section.querySelector("#assistant-tour");
+    const stack = tour.querySelector(".sr-chat-slides");
+    const template = stack.querySelector(".sr-chat-slide:not(.sr-skill-slide)").cloneNode(true);
+    const previews = section.querySelector("#skill-tour");
+    const images = previews.querySelector(".sr-chat-slides");
+    const updateChat = carousel(tour, stack, copy5.en.controls);
+    const updatePreviews = carousel(previews, images, copy5.en.controls);
     translated((value) => {
       const lang = examples[value] && copy5[value] ? value : "en";
       const group = examples[lang];
       const t = copy5[lang].assistant;
-      labels3 = copy5[lang].controls;
-      back.title = labels3[0];
-      next.title = labels3[1];
-      for (const button of [back, next]) button.setAttribute("aria-label", button.title);
       const guide = section.querySelector("[data-assistant=link]");
       guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp-skill";
       const responsibility = section.querySelector("[data-ai-responsibility]");
@@ -4289,12 +4298,15 @@
       for (const key of ["heading", "intro", "access", "download", "link"]) {
         section.querySelector("[data-assistant=" + key + "]").textContent = t[key];
       }
-      const views2 = ["list", "chat"].map((view2) => {
+      const views2 = ["list", "chat", "claude", "gemini"].map((view2) => {
         const card = template.cloneNode(true);
         card.classList.add("sr-skill-slide");
         const figure = card.querySelector("figure");
         const title = figure.querySelector("figcaption");
-        title.querySelector("[data-assistant=example]").textContent = t.preview;
+        title.querySelector("[data-assistant=example]").textContent = t.preview.replace(
+          "ChatGPT",
+          view2 === "claude" ? "Claude" : view2 === "gemini" ? "Google Gemini" : "ChatGPT"
+        );
         const note = document.createElement("small");
         note.textContent = t.illustration;
         const pictures = ["light", "dark"].map((mode) => {
@@ -4313,7 +4325,9 @@
       });
       tour.setAttribute("aria-label", t.example);
       const slides = [...group.slides, [t.question, t.title, t.answer, group.draftCaption]];
-      stack.replaceChildren(...views2, ...slides.map(([question, title, answer, caption], i) => {
+      previews.setAttribute("aria-label", t.heading);
+      images.replaceChildren(...views2);
+      stack.replaceChildren(...slides.map(([question, title, answer, caption], i) => {
         const card = template.cloneNode(true);
         const draft = i === slides.length - 1;
         const data = { example: t.example, question, title, answer, caption, part: draft ? t.part : "", period: draft ? t.period : "" };
@@ -4321,7 +4335,8 @@
         card.querySelector(".sr-dialogue-dates").hidden = !draft;
         return card;
       }));
-      show(index);
+      updateChat(copy5[lang].controls);
+      updatePreviews(copy5[lang].controls);
     });
   }
 
@@ -4504,6 +4519,8 @@
         "illustration": "Beispielansichten \xB7 Darstellung und Logo k\xF6nnen je nach App variieren.",
         "list": "Unter \u201ESkills\u201C siehst du, ob Smart Rosary aktiviert ist.",
         "chat": "Tippe im Chat @ und w\xE4hle Smart Rosary f\xFCr deine Frage aus.",
+        "claude": "Aktiviere Smart Rosary in der Skill-Liste von Claude.",
+        "gemini": "W\xE4hle in Gemini den importierten Smart Rosary Skill f\xFCr deine Frage aus.",
         "download": "Skill herunterladen (ZIP)",
         "link": "Zur Einrichtung mit Beispielfragen",
         "example": "Beispiel f\xFCr deinen KI-Chat",
@@ -4556,6 +4573,8 @@
         "illustration": "Illustrative views \xB7 The layout and icon may vary by app.",
         "list": "Check whether Smart Rosary is enabled under Skills.",
         "chat": "Type @ in the chat and choose Smart Rosary for your question.",
+        "claude": "Enable Smart Rosary in the Claude skills list.",
+        "gemini": "Select the imported Smart Rosary skill for your question in Gemini.",
         "download": "Download the skill (ZIP)",
         "link": "Setup guide and example prompts",
         "example": "Example AI conversation",
@@ -4608,6 +4627,8 @@
         "illustration": "Przyk\u0142adowe widoki \xB7 Wygl\u0105d i ikona zale\u017C\u0105 od aplikacji.",
         "list": "W sekcji Skills sprawdzisz, czy Smart Rosary jest w\u0142\u0105czony.",
         "chat": "Wpisz @ na czacie i wybierz Smart Rosary, aby zada\u0107 pytanie.",
+        "claude": "W\u0142\u0105cz Smart Rosary na li\u015Bcie umiej\u0119tno\u015Bci w Claude.",
+        "gemini": "Wybierz zaimportowan\u0105 umiej\u0119tno\u015B\u0107 Smart Rosary w Gemini, aby zada\u0107 pytanie.",
         "download": "Pobierz skill (ZIP)",
         "link": "Instrukcja i przyk\u0142adowe pytania",
         "example": "Przyk\u0142ad rozmowy z AI",
@@ -4660,6 +4681,8 @@
         "illustration": "Vues illustratives \xB7 La pr\xE9sentation et l\u2019ic\xF4ne varient selon l\u2019application.",
         "list": "Dans les comp\xE9tences, v\xE9rifiez que Smart Rosary est activ\xE9.",
         "chat": "Tapez @ dans la conversation et choisissez Smart Rosary pour poser votre question.",
+        "claude": "Activez Smart Rosary dans la liste des comp\xE9tences de Claude.",
+        "gemini": "S\xE9lectionnez la comp\xE9tence Smart Rosary import\xE9e dans Gemini pour poser votre question.",
         "download": "T\xE9l\xE9charger le skill (ZIP)",
         "link": "Installation et exemples de questions",
         "example": "Exemple de discussion avec l\u2019IA",
@@ -4712,6 +4735,8 @@
         "illustration": "Vistas de ejemplo \xB7 El dise\xF1o y el icono pueden variar seg\xFAn la aplicaci\xF3n.",
         "list": "En Habilidades puedes comprobar si Smart Rosary est\xE1 activo.",
         "chat": "Escribe @ en el chat y elige Smart Rosary para hacer tu pregunta.",
+        "claude": "Activa Smart Rosary en la lista de habilidades de Claude.",
+        "gemini": "Selecciona la habilidad Smart Rosary importada en Gemini para hacer tu pregunta.",
         "download": "Descargar el skill (ZIP)",
         "link": "Gu\xEDa de configuraci\xF3n y ejemplos",
         "example": "Ejemplo de conversaci\xF3n con IA",
@@ -4764,6 +4789,8 @@
         "illustration": "Exemplos ilustrativos \xB7 O aspeto e o \xEDcone podem variar conforme a aplica\xE7\xE3o.",
         "list": "Em Compet\xEAncias, verifica se o Smart Rosary est\xE1 ativo.",
         "chat": "Escreve @ na conversa e seleciona Smart Rosary para fazeres a tua pergunta.",
+        "claude": "Ativa o Smart Rosary na lista de compet\xEAncias do Claude.",
+        "gemini": "Seleciona a compet\xEAncia Smart Rosary importada no Gemini para fazeres a tua pergunta.",
         "download": "Descarregar o skill (ZIP)",
         "link": "Configura\xE7\xE3o e exemplos de perguntas",
         "example": "Exemplo de conversa com IA",
