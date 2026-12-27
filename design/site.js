@@ -5106,8 +5106,8 @@
           link.search = "?lang=" + lang + "&device=esp32-s3-touch-amoled-1-8-portrait";
         } else if (isHome) {
           const words = home();
-          document.querySelector("#automation-title").textContent = words[5];
-          document.querySelector("#automation-example").textContent = words[6 + 2 * index];
+          const separator = lang === "fr" ? "\u202F: " : ": ";
+          document.querySelector("#automation-title").textContent = words[5] + separator + words[6 + 2 * index];
           document.querySelector("#automation-copy").textContent = words[7 + 2 * index];
           const element2 = document.querySelector("#automation-link");
           element2.href = "https://drlechk.github.io/smartrosary-ha/" + lang + ".html#" + examples2[index];

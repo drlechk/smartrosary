@@ -68,6 +68,9 @@ async function translated(html,page,lang) {
     for (const selector of ['.sr-hand img','.sr-handed img','.sr-train','.sr-evening','.sr-exam','.sr-road img','.sr-display','.sr-phones img','.sr-dashboards img','.sr-rosaries img']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => {
+        // The entire Home Assistant tour was copied above. Its index shifts
+        // when the live Dashboard adds its offscreen slides.
+        if (el.closest('#automation-tour')) return;
         el.alt = sources[i].alt;
         el.src = sources[i].getAttribute('src');
       });
