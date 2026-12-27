@@ -188,7 +188,6 @@
     screen.alt = alt;
     screen.src = "design/home-assistant/" + lang + "-" + theme + ".webp";
     section.querySelector(".sr-panel").href = screen.getAttribute("src");
-    document.querySelector("#desktop-page").href = "https://drlechk.github.io/smartrosary-desktop-app/" + lang + ".html";
   }
   document.addEventListener("sr-theme", smartHome);
 
@@ -5409,6 +5408,13 @@
       }
       if (anchor.getAttribute("href")?.startsWith("#")) continue;
       const url = new URL(anchor.href, location.href);
+      if (url.origin === "https://drlechk.github.io" && url.pathname.startsWith("/smartrosary-desktop-app/")) {
+        const language = lang === "it" || lang === "la" ? "en" : lang;
+        url.pathname = "/smartrosary-desktop-app/" + language + ".html";
+        url.searchParams.delete("lang");
+        if (anchor.href !== url.href) anchor.href = url.href;
+        continue;
+      }
       const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
       const local2 = root.dataset.site === "landing-page" && url.origin === location.origin;
       if (!(published || local2) || !/(?:\/|\.html)$/.test(url.pathname)) continue;

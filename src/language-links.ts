@@ -11,6 +11,13 @@ function localizeLinks() {
     }
     if (anchor.getAttribute('href')?.startsWith('#')) continue;
     const url = new URL(anchor.href, location.href);
+    if (url.origin === 'https://drlechk.github.io' && url.pathname.startsWith('/smartrosary-desktop-app/')) {
+      const language = lang === 'it' || lang === 'la' ? 'en' : lang;
+      url.pathname = '/smartrosary-desktop-app/' + language + '.html';
+      url.searchParams.delete('lang');
+      if (anchor.href !== url.href) anchor.href = url.href;
+      continue;
+    }
     const published = url.hostname === 'drlechk.github.io' &&
       /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
     const local = root.dataset.site === 'landing-page' && url.origin === location.origin;

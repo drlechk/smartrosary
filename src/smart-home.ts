@@ -118,6 +118,5 @@ export function smartHome(){
   screen.alt=alt;
   screen.src='design/home-assistant/'+lang+'-'+theme+'.webp';
   section.querySelector<HTMLAnchorElement>('.sr-panel')!.href=screen.getAttribute('src')!;
-  document.querySelector<HTMLAnchorElement>('#desktop-page')!.href='https://drlechk.github.io/smartrosary-desktop-app/'+lang+'.html';
 }
 document.addEventListener('sr-theme',smartHome);

@@ -457,7 +457,7 @@ test('visible project directory precedes the legal footer and offers localized d
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(links).size,official?20:19);
   assert.doesNotMatch(page, /smartrosary-intentions\//);
-  for(const path of ['smartrosary-desktop-app/releases','app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+  for(const path of ['smartrosary-desktop-app/pl.html','app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
     'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
@@ -1128,7 +1128,10 @@ test('device, app and dashboard tours keep localized captions, working controls 
       assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
       assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
       const desktop = doc.querySelector('#dashboard + #companion-app + #desktop-app');
-      assert.equal(desktop.href,'https://github.com/drlechk/smartrosary-desktop-app/releases');
+      assert.equal(desktop.href,'https://drlechk.github.io/smartrosary-desktop-app/'+lang+'.html');
+      assert.equal(doc.querySelector('#desktop-page').href,desktop.href);
+      assert.equal(doc.querySelector('#desktop-action').textContent,desktop.textContent);
+      assert.equal(doc.querySelectorAll('a[href="'+desktop.href+'"]').length,4);
       assert.equal(doc.querySelector('#dashboard-action + #desktop-action').href,desktop.href);
       assert.equal(doc.querySelector('.sr-sitemap [data-i18n="desktopApp"]').href,desktop.href);
       assert.ok(desktop.textContent.trim());
