@@ -22,6 +22,22 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Read the current device tour from the manual
+        if: github.repository == 'drlechk/smartrosary'
+        uses: actions/checkout@v4
+        with:
+          repository: drlechk/smartrosary-howto
+          ref: main
+          path: .manual
+          sparse-checkout: howto/screens
+          persist-credentials: false
+      - name: Refresh the static firmware label and offline screenshots
+        if: github.repository == 'drlechk/smartrosary'
+        run: |
+          curl -fsSL --retry 3 https://drlechk.github.io/smartrosary-web-installer/manifest.json -o .manual/manifest.json
+          node scripts/sync-rosary.mjs .manual/manifest.json .manual/howto/screens
+          npm run compile
+          npm run build
       - name: Fetch the project story only for the original site
         if: github.repository == 'drlechk/smartrosary'
         uses: actions/checkout@v4

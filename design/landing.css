@@ -263,6 +263,9 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 #hardware-title,#handedness {scroll-margin-top:5.5rem}
 .sr-intro-actions .sr-actions {flex:none}
 .sr-companion {display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:5%}
+#rosary-preview .sr-over {display:flex; gap:0; flex-wrap:wrap}
+#rosary-preview .sr-over::before {margin-right:14px}
+#rosary-version {margin-left:.5em; letter-spacing:.08em}
 .sr-companion h2 {margin-top:16px}
 .sr-companion p {line-height:1.7; color:var(--sr-muted); max-width:40ch}
 .sr-phones {display:flex; align-items:center; justify-content:space-between; padding-block:16px}

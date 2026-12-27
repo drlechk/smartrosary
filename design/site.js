@@ -4557,6 +4557,21 @@
       }
     }
   };
+  async function publishedVersion() {
+    try {
+      const response = await fetch("/smartrosary-web-installer/manifest.json", {
+        cache: "no-cache",
+        signal: AbortSignal.timeout(6e3)
+      });
+      if (!response.ok) return;
+      const { version } = await response.json();
+      if (typeof version === "string" && /^v[1-9]\d*\.\d{2}$/.test(version)) return version.slice(1);
+    } catch {
+    }
+  }
+  function portraitUrl(lang, view2, version) {
+    return "/smartrosary-howto/howto/screens/" + lang + "/portrait/" + view2 + ".webp?v=" + version;
+  }
 
   // src/feature-tours.ts
   var app = ["device", "statistics", "photo", "wallpaper", "card", "wifi", "history"];
@@ -4943,7 +4958,7 @@
       }, load2 = function(i) {
         const { view: view2, img } = cards2[i];
         const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
-        const src = isRosary ? "design/rosary/" + lang + "-" + view2 + ".webp" : "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
+        const src = isRosary ? ready.has(lang) ? portraitUrl(lang, view2, published) : "design/rosary/" + lang + "-" + view2 + ".webp" : "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
         if (img.getAttribute("src") !== src) img.src = src;
         img.alt = label(view2);
         return img;
@@ -5024,6 +5039,27 @@
       let requested = 0;
       let generation = 0;
       let lang = "en";
+      let published = "";
+      let nearTour = false;
+      const ready = /* @__PURE__ */ new Set();
+      const pendingSets = /* @__PURE__ */ new Set();
+      async function preparePortraits(language) {
+        if (!published || !nearTour || ready.has(language) || pendingSets.has(language)) return;
+        pendingSets.add(language);
+        try {
+          await Promise.all(rosaryScreens.map(async (view2) => {
+            const image = new Image();
+            image.src = portraitUrl(language, view2, published);
+            await image.decode();
+            if (image.naturalWidth !== 368 || image.naturalHeight !== 448) throw Error(view2);
+          }));
+          ready.add(language);
+          if (lang === language) refresh2();
+        } catch {
+        } finally {
+          pendingSets.delete(language);
+        }
+      }
       let visible = false;
       let paused = !!reduced?.matches;
       let timer;
@@ -5102,7 +5138,26 @@
       translated((value) => {
         lang = copy4[value] ? value : "en";
         refresh2();
+        if (isRosary) void preparePortraits(lang);
       });
+      if (isRosary && location.origin === "https://drlechk.github.io" && typeof window.fetch === "function") {
+        const label2 = document.querySelector("#rosary-version");
+        if (!label2) continue;
+        void publishedVersion().then((version) => {
+          if (!version) return;
+          label2.textContent = published = version;
+          void preparePortraits(lang);
+        });
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            nearTour = true;
+            void preparePortraits(lang);
+          }, { rootMargin: "600px" });
+          observer.observe(root);
+        } else nearTour = true;
+      }
     }
   }
 

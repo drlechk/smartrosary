@@ -1,5 +1,5 @@
 import { assistantExamples, type AssistantLabels } from './assistant-examples';
-import { rosaryScreens, rosaryCopy } from './rosary-tour';
+import { rosaryScreens, rosaryCopy, publishedVersion, portraitUrl } from './rosary-tour';
 import { translated, type Locale } from './theme';
 
 const app = ['device','statistics','photo','wallpaper','card','wifi','history'] as const;
@@ -394,6 +394,29 @@ export function featureTours(dialog: HTMLDialogElement) {
     let requested = 0;
     let generation = 0;
     let lang: Locale = 'en';
+    let published = '';
+    let nearTour = false;
+    const ready = new Set<string>();
+    const pendingSets = new Set<string>();
+    async function preparePortraits(language: Locale) {
+      if (!published || !nearTour || ready.has(language) || pendingSets.has(language)) return;
+      pendingSets.add(language);
+      try {
+        // Keep navigation and zoom on the local set until all twelve screens decode.
+        await Promise.all(rosaryScreens.map(async view => {
+          const image = new Image();
+          image.src = portraitUrl(language,view,published);
+          await image.decode();
+          if (image.naturalWidth !== 368 || image.naturalHeight !== 448) throw Error(view);
+        }));
+        ready.add(language);
+        if (lang === language) refresh();
+      } catch {
+        // A missing screen or an incomplete deployment leaves the local tour intact.
+      } finally {
+        pendingSets.delete(language);
+      }
+    }
     let visible = false;
     let paused = !!reduced?.matches;
     let timer: number | undefined;
@@ -408,7 +431,8 @@ export function featureTours(dialog: HTMLDialogElement) {
     function load(i: number) {
       const {view,img} = cards[i]!;
       const mode = document.documentElement.dataset.srTheme === 'dark' ? 'dark' : 'light';
-      const src = isRosary ? 'design/rosary/'+lang+'-'+view+'.webp'
+      const src = isRosary ? (ready.has(lang) ? portraitUrl(lang,view,published)
+        : 'design/rosary/'+lang+'-'+view+'.webp')
         : 'design/'+(isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+view+'.webp';
       if (img.getAttribute('src') !== src) img.src = src;
       img.alt = label(view);
@@ -530,6 +554,28 @@ export function featureTours(dialog: HTMLDialogElement) {
     document.addEventListener('visibilitychange',schedule);
     document.addEventListener('sr-theme',refresh);
     reduced?.addEventListener?.('change',() => {paused = !!reduced.matches;refresh();});
-    translated(value => {lang = copy[value] ? value : 'en';refresh();});
+    translated(value => {
+      lang = copy[value] ? value : 'en';
+      refresh();
+      if (isRosary) void preparePortraits(lang);
+    });
+    if (isRosary && location.origin === 'https://drlechk.github.io' && typeof window.fetch === 'function') {
+      const label = document.querySelector('#rosary-version');
+      if (!label) continue;
+      void publishedVersion().then(version => {
+        if (!version) return;
+        label.textContent = published = version;
+        void preparePortraits(lang);
+      });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          nearTour = true;
+          void preparePortraits(lang);
+        }, {rootMargin:'600px'});
+        observer.observe(root);
+      } else nearTour = true;
+    }
   }
 }

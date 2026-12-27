@@ -55,12 +55,12 @@
   </script>
   <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=prayers-1">
+  <link rel="stylesheet" href="design/landing.css?v=rosary-tour-1">
   <link rel="stylesheet" href="design/base.css?v=recess-1">
   <link rel="stylesheet" href="design/companion.css?v=counter-1">
   <link rel="stylesheet" href="design/discover.css?v=gallery-12">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=prayers-1"></script>
+  <script defer="" src="design/site.js?v=rosary-tour-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -119,6 +119,7 @@
           <p><span data-product="0">O Smart Rosary é um rosário digital que cabe na palma da mão. Escolha um mistério e avance uma conta de cada vez com o botão. O telemóvel pode ficar no bolso.</span> <a href="#hardware-title" data-hardware="requirements">Do que preciso?</a></p>
           <div class="sr-actions">
             <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span data-welcome="3" data-i18n="dashboard">Abrir painel</span></a>
+            <a class="btn" id="desktop-app" href="https://github.com/drlechk/smartrosary-desktop-app" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M8 21h8"></path></svg><span data-i18n="desktopApp">Aplicação para computador</span></a>
             <a class="btn" id="companion-app" href="app-pt.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp">App móvel</span></a>
           </div>
     </div>
@@ -329,7 +330,7 @@
     </section>
     <section class="sr-story sr-companion" id="rosary-preview" aria-labelledby="rosary-heading">
       <div>
-        <div class="sr-over">Smart Rosary 2.10</div>
+        <div class="sr-over">Smart Rosary <span id="rosary-version">2.20</span></div>
         <h2 id="rosary-heading">Conhece o rosário</h2>
         <p id="rosary-copy">Escolhe um mistério, lê a tua intenção e consulta o que já rezaste. Vê a nova interface do rosário retangular.</p>
         <a id="rosary-action" href="https://drlechk.github.io/smartrosary-howto/howto/guide-pt.html?device=esp32-s3-touch-amoled-1-8-portrait#nav">Abrir o manual</a>
@@ -381,6 +382,7 @@
         <h2 id="dashboard-heading">O seu terço no navegador</h2>
         <p id="dashboard-copy">Ligue o terço por Bluetooth ou, nos modelos compatíveis, por USB no computador. Toque em «Permitir» à esquerda no ecrã do terço. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad. Após autorizar o Bluetooth, pode gerir o terço por Wi-Fi nos modelos compatíveis com firmware 2.19 ou posterior.</p>
         <a id="dashboard-action" href="https://drlechk.github.io/smartrosary-dashboard/">Abrir o painel</a>
+        <a id="desktop-action" href="https://github.com/drlechk/smartrosary-desktop-app"><span data-i18n="desktopApp">Aplicação para computador</span> (GitHub)</a>
         <div class="sr-browsers">
           <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Chrome</a>
           <a href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener noreferrer">Bluefy</a>
@@ -776,6 +778,7 @@
         <h3 data-i18n="toolsGroup">Ferramentas</h3>
         <ul>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/" data-i18n="dashboard">Painel</a></li>
+          <li><a href="https://github.com/drlechk/smartrosary-desktop-app" data-i18n="desktopApp">Aplicação para computador</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle" data-history="0">Editor de histórico</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#intentionsTitle" data-i18n="intentionsLibrary">Intenções de oração</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" data-i18n="intentionsEditor">Editor de intenções</a></li>
@@ -835,6 +838,7 @@
           tagline: 'Twój inteligentny asystent modlitwy.',
           dashboard: 'Panel (Dashboard)',
           companionApp: 'Aplikacja mobilna',
+          desktopApp: 'Aplikacja na komputer',
           installer: 'Instalator / Aktualizacje FW',
           intentionsEditor: 'Edytor intencji',
           howto: 'Instrukcje',
@@ -884,6 +888,7 @@
           tagline: 'Your smart prayer assistant.',
           dashboard: 'Dashboard',
           companionApp: 'Mobile app',
+          desktopApp: 'Desktop app',
           installer: 'Installer / Firmware Updates',
           intentionsEditor: 'Intentions editor',
           howto: 'How-to',
@@ -933,6 +938,7 @@
           tagline: 'Ihr intelligenter Gebetsassistent.',
           dashboard: 'Dashboard',
           companionApp: 'Mobile App',
+          desktopApp: 'Desktop-App',
           installer: 'Installer / Firmware-Updates',
           intentionsEditor: 'Anliegen-Editor',
           howto: 'Anleitung',
@@ -982,6 +988,7 @@
           tagline: 'Votre assistant de prière intelligent.',
           dashboard: 'Tableau de bord',
           companionApp: 'Application mobile',
+          desktopApp: 'Application de bureau',
           installer: 'Installateur / Mises à jour du firmware',
           intentionsEditor: 'Éditeur d’intentions',
           howto: 'Guide',
@@ -1031,6 +1038,7 @@
           tagline: 'Tu asistente inteligente de oración.',
           dashboard: 'Panel',
           companionApp: 'App móvil',
+          desktopApp: 'Aplicación de escritorio',
           installer: 'Instalador / Actualizaciones de firmware',
           intentionsEditor: 'Editor de intenciones',
           howto: 'Guía',
@@ -1080,6 +1088,7 @@
           tagline: 'O seu assistente inteligente de oração.',
           dashboard: 'Painel',
           companionApp: 'App móvel',
+          desktopApp: 'Aplicação para computador',
           installer: 'Instalador / Atualizações de firmware',
           intentionsEditor: 'Editor de intenções',
           howto: 'Guia',

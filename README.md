@@ -45,6 +45,10 @@ The language list under the product highlights shows the eight device menu and p
 
 The [hands-free prayer section](https://drlechk.github.io/smartrosary/#voices) links to the voice setup chapter and plays the opening of the Hail Mary on request. The sample language defaults to the site language. Check both speakers for all eight languages when updating the audio catalogue. The player reads `chatterbox/<language>-<speaker>/030.mp3` from Smart Rosary Audio.
 
+The device tour reads the [published firmware version](https://drlechk.github.io/smartrosary-web-installer/manifest.json) as text. It uses the portrait screens from the [device manual](https://github.com/drlechk/smartrosary-howto/tree/main/howto/screens) for the selected language. Only a fully decoded set replaces the local screenshots. The version remains visible on phones and in both themes.
+
+Run `node scripts/sync-rosary.mjs` with the installer and manual checked out alongside this repository, then `npm run compile` and `npm run build` to refresh the offline copy. The official build runs this step with the published installer manifest and the current manual. The live page checks again at load time, so later firmware releases reach visitors without waiting for another site build.
+
 The travel case below the Dashboard uses a local copy of the case guide's `src/case-motion.ts` and `design/case-motion.webp`. Update them together with the two transparent endpoint previews after a geometry change. The animation loads on demand and is skipped for reduced motion.
 
 The project motto and device caption follow the selected website language in `src/hardware.ts`. The transparent Waveshare mockup uses two separate local WebP files. When the firmware UI or the painted Fátima wallpaper changes, refresh `design/rosary-portrait.webp` from the 368 × 448 portrait simulator with no mystery selected, bead 12 and the clock at 12:00. Set the image’s `?v=` in `index.html` to the first ten hex digits of its SHA-256 digest. The enclosing glass and perspective are handled by `design/landing.css`.
@@ -78,6 +82,7 @@ Open [the local site](http://localhost:8000/). After source changes run `npm run
 The site links to hosted SmartRosary services such as:
 
 - Dashboard: `https://drlechk.github.io/smartrosary-dashboard/`
+- [Desktop app for macOS, Windows and Linux](https://github.com/drlechk/smartrosary-desktop-app)
 - Web installer: `https://drlechk.github.io/smartrosary-web-installer/`
 - Intentions editor: `https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle`
 - History editor: `https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle`

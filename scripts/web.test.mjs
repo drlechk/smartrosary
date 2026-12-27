@@ -455,9 +455,9 @@ test('visible project directory precedes the legal footer and offers localized d
   assert.ok(start > page.indexOf('</main>') && end > start);
   const map = page.slice(start,end);
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(new Set(links).size,official?19:18);
+  assert.equal(new Set(links).size,official?20:19);
   assert.doesNotMatch(page, /smartrosary-intentions\//);
-  for(const path of ['app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+  for(const path of ['smartrosary-desktop-app','app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
     'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
@@ -1081,6 +1081,34 @@ test('each visible USB-C port gets the same recessed finish in both themes', () 
   assert.match(base, /\.photo\.sr-photo--exam::after\s*\{\s*background:var\(--socket-shade\)/);
 });
 
+test('the device tour uses the installer version without rounding or accepting invalid data', async () => {
+  const {JSDOM} = await import('jsdom');
+  const bundle = await build({entryPoints:['src/rosary-tour.ts'],bundle:true,write:false,format:'iife',globalName:'ui'});
+  const {window:w} = new JSDOM(readFileSync('dist/index.html','utf8'),{runScripts:'outside-only'});
+  try {
+    const api = w.eval(bundle.outputFiles[0].text+'\nui');
+    const label = w.document.querySelector('#rosary-preview #rosary-version').textContent;
+    assert.match(label,/^\d+\.\d{2}$/);
+    for(const lang of Object.keys(api.rosaryCopy)) {
+      assert.ok(readFileSync('dist/'+lang+'.html','utf8').includes('id="rosary-version">'+label+'</span>'));
+    }
+    for (const version of ['v2.01','v2.20','v2.99','v3.00','v2.2.0','v2.2','2.1','<script>',null]) {
+      let request;
+      w.fetch = async (url,options) => {
+        request=[url,options.cache];
+        return {ok:true,json:async()=>({version})};
+      };
+      const actual=await api.publishedVersion();
+      assert.deepEqual(request,['/smartrosary-web-installer/manifest.json','no-cache']);
+      assert.equal(actual,['v2.01','v2.20','v2.99','v3.00'].includes(version)?version.slice(1):undefined);
+    }
+    w.fetch = async () => { throw Error('offline'); };
+    assert.equal(await api.publishedVersion(),undefined);
+    w.fetch = async () => ({ok:false,json:async()=>({version:'v9.99'})});
+    assert.equal(await api.publishedVersion(),undefined);
+  } finally {w.close();}
+});
+
 test('device, app and dashboard tours keep localized captions, working controls and light and dark screenshots', async () => {
   const {JSDOM} = await import('jsdom');
   const {build} = await import('esbuild');
@@ -1093,6 +1121,12 @@ test('device, app and dashboard tours keep localized captions, working controls 
       assert.match(doc.querySelector('#app-description').textContent,/Bluetooth.*(?:Wi-Fi|WLAN).*(?:USB.*Android|Android.*USB)/);
       assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
       assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
+      const desktop = doc.querySelector('#dashboard + #desktop-app');
+      assert.equal(desktop.href,'https://github.com/drlechk/smartrosary-desktop-app');
+      assert.equal(doc.querySelector('#dashboard-action + #desktop-action').href,desktop.href);
+      assert.equal(doc.querySelector('.sr-sitemap [data-i18n="desktopApp"]').href,desktop.href);
+      assert.ok(desktop.textContent.trim());
+      assert.equal(doc.querySelector('#desktop-action span').textContent,desktop.textContent);
       const skill=()=>Array.from(doc.querySelectorAll('#smart-assistant > div:first-child [data-assistant]'),
         el=>[el.textContent,el.getAttribute('href')]);
       const staticSkill=skill();

@@ -122,3 +122,21 @@ export const rosaryCopy = {
     }
   }
 } as const;
+
+// Preserve two firmware digits, including trailing zeros such as 2.20 and 3.00.
+export async function publishedVersion(): Promise<string | undefined> {
+  try {
+    const response = await fetch('/smartrosary-web-installer/manifest.json', {
+      cache:'no-cache', signal:AbortSignal.timeout(6000)
+    });
+    if (!response.ok) return;
+    const {version} = await response.json();
+    if (typeof version === 'string' && /^v[1-9]\d*\.\d{2}$/.test(version)) return version.slice(1);
+  } catch {
+    // The static label remains available offline.
+  }
+}
+
+export function portraitUrl(lang:string, view:string, version:string) {
+  return '/smartrosary-howto/howto/screens/'+lang+'/portrait/'+view+'.webp?v='+version;
+}
