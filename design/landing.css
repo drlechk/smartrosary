@@ -778,9 +778,14 @@ html[data-sr-theme=dark] .sr-skill-slide [data-mode=dark] {display:block}
 .sr-chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:18px 4%;border-block:1px solid var(--sr-line)}
 .sr-chapters a{color:var(--sr-blue);font-weight:700;font-size:15px;padding:9px 14px;border-radius:22px}
 .sr-chapters a:hover,.sr-chapters a:focus-visible{background:var(--sr-soft);text-decoration:underline}
-.sr-automations #automation-example{margin:24px 0 0;font-size:21px}
-.sr-automations #automation-copy{line-height:1.6;color:var(--sr-muted);min-height:6.4em}
+#smart-home .sr-automations{grid-column:1/-1;min-width:0;text-align:center}
+.sr-automations #automation-title{font:normal clamp(27px,3vw,38px)/1.14 Baskerville,Georgia,serif;margin:0 0 24px}
+.sr-automations #automation-example{margin:18px 0 6px;font-size:21px}
+.sr-automations #automation-copy{line-height:1.55;margin:0 auto;max-width:65ch;min-height:3.1em}
+#automation-tour{max-width:800px;margin:auto}
+#automation-tour .sr-tour-caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#automation-tour .sr-tour-buttons{margin-top:16px}
 #automation-tour .sr-frames{aspect-ratio:1.62;--front:60%;--offset:45%;--side:.66}
 #automation-tour .sr-tour-caption{min-height:0;margin:12px auto;font-weight:700;color:var(--sr-blue)}
 #automation-tour .sr-frames img{border-radius:10px}
-@media(max-width:640px){.sr-chapters{gap:2px}.sr-chapters a{padding:10px;font-size:14px}.sr-automations #automation-copy{min-height:8em}#automation-tour .sr-frames{aspect-ratio:1.25;--front:76%;--offset:31%}}
+@media(max-width:640px){.sr-chapters{gap:2px}.sr-chapters a{padding:10px;font-size:14px}.sr-automations #automation-copy{min-height:6.2em}#automation-tour .sr-frames{aspect-ratio:1.25;--front:76%;--offset:31%}}

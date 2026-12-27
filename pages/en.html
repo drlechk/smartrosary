@@ -55,12 +55,12 @@
   </script>
   <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=smart-home-2">
+  <link rel="stylesheet" href="design/landing.css?v=smart-home-3">
   <link rel="stylesheet" href="design/base.css?v=recess-1">
   <link rel="stylesheet" href="design/companion.css?v=counter-1">
   <link rel="stylesheet" href="design/discover.css?v=gallery-12">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=smart-home-2"></script>
+  <script defer="" src="design/site.js?v=smart-home-3"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -626,14 +626,8 @@
         <img class="sr-panel-screen" src="design/home-assistant/en-light.webp" loading="lazy" decoding="async" width="1887" height="1050" alt="Wall display with four prayer cards and home controls in Home Assistant">
         <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
       </a>
-    </section>
-    <section class="sr-story sr-companion sr-automations" aria-labelledby="automation-title">
-      <div>
-        <h2 id="automation-title">Home automations</h2>
-        <h3 id="automation-example">Prayer light</h3>
-        <p id="automation-copy">When Home Assistant detects the third luminous mystery, it sets the evening lamp to 35%.</p>
-        <a id="automation-link" href="https://drlechk.github.io/smartrosary-ha/en.html#light">View blueprint</a>
-      </div>
+      <div class="sr-automations" role="group" aria-labelledby="automation-title">
+        <h3 id="automation-title">Home automations</h3>
       <div id="automation-tour" class="sr-tour">
         <div class="sr-frames sr-dashboards">
           <button type="button" data-slot="center" aria-current="true"><img loading="lazy" src="null" alt=""></button>
@@ -643,6 +637,12 @@
         <p class="sr-tour-caption" aria-live="off">Prayer light</p>
         <div class="sr-tour-buttons">
           <button type="button" data-back="" title="Previous" aria-label="Previous">←</button><button type="button" data-play="" title="Pause" aria-label="Pause">Ⅱ</button><button type="button" data-next="" title="Next" aria-label="Next">→</button><output aria-hidden="true">1 / 3</output>
+        </div>
+      </div>
+        <div class="sr-automation-note">
+          <h4 id="automation-example">Prayer light</h4>
+          <p id="automation-copy">When Home Assistant detects the third luminous mystery, it sets the evening lamp to 35%.</p>
+          <a id="automation-link" href="https://drlechk.github.io/smartrosary-ha/en.html#light">View blueprint</a>
         </div>
       </div>
     </section>
