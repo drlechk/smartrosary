@@ -780,7 +780,7 @@ html[data-sr-theme=dark] .sr-skill-slide [data-mode=dark] {display:block}
 .sr-chapters a:hover,.sr-chapters a:focus-visible{background:var(--sr-soft);text-decoration:underline}
 #smart-home .sr-automations{grid-column:1/-1;min-width:0;text-align:center}
 .sr-automations #automation-title{margin:16px 0 6px;font:700 clamp(18px,2.1vw,22px)/1.35 Manrope,system-ui,sans-serif;text-wrap:balance}
-.sr-automations #automation-copy{line-height:1.55;margin:0 auto;max-width:65ch;min-height:3.1em}
+.sr-automations #automation-copy{text-wrap:balance;line-height:1.55;margin:0 auto;max-width:65ch;min-height:3.1em}
 #automation-tour{max-width:800px;margin:auto}
 #automation-tour .sr-tour-caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #automation-tour .sr-tour-buttons{margin-top:16px}

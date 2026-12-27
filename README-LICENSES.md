@@ -44,4 +44,4 @@ The `design/companion/*-device.webp` images are Flutter Live View screenshots wi
 
 ### Home Assistant automation examples
 
-The 36 WebP previews under `design/automations` are screenshots of the local Home Assistant 2026.12 automation editor with the [Smart Rosary blueprints](https://github.com/drlechk/smartrosary-ha/tree/main/blueprints) and simulated devices. The editor follows each locale and theme. Blueprint labels retain their original German text. No household settings or prayer titles are included.
+The 36 WebP previews under `design/automations` are screenshots of the local Home Assistant 2026.12 automation editor with the [Smart Rosary blueprints](https://github.com/drlechk/smartrosary-ha/tree/main/blueprints) and simulated devices. The editor follows each locale and theme. Blueprint labels retain their original German text. The page adds the Home Assistant logo in the top right of the previews and enlarged views using CSS. No household settings or prayer titles are included.
