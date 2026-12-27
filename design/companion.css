@@ -116,8 +116,3 @@ html[data-site] body .card #app-tour .sr-tour-buttons button:hover {
   border-radius:15% / 12.32%;border:none;outline:none;translate:none;box-shadow:none;
 }
 #app-preview.sr-device-zoom {width:min(85vw,64dvh,520px);overflow:visible}
-
-.sr-app-examples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;margin-top:30px}
-html[data-site] body .card .sr-app-examples button{padding:0;border:none;background:none;cursor:zoom-in}
-.sr-app-examples img{display:block;width:100%;height:auto;border-radius:12% / 6%;box-shadow:0 6px 16px #041e4029;border:2px solid #142b44}
-@media(max-width:750px){.sr-app-examples{grid-template-columns:repeat(3,minmax(0,1fr))}}

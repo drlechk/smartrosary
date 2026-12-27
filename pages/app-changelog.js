@@ -1765,7 +1765,7 @@ window.SmartRosaryAppChangelog = [
       { type: "Added", text: "Reproducible Polish App Store screenshot flows for iPhone and 13-inch iPad." },
       { type: "Added", text: "Gitea Actions workflow for version validation, analysis, tests, release APK builds, and downloadable APK artifacts." },
       { type: "Changed", text: "Localized paired-rosary firmware and last-sync labels." },
-      { type: "Changed", text: "Prepared iOS signing, display metadata, encryption declaration, and App Store screenshot support for SmartRosary Companion." },
+      { type: "Changed", text: "Prepared iOS signing, display metadata, encryption declaration, and App Store screenshot support for Smart Rosary Companion." },
       { type: "Changed", text: "Removed obsolete density-specific branding source files." }
     ]
   },
@@ -1773,7 +1773,7 @@ window.SmartRosaryAppChangelog = [
     version: "v1.0.0",
     date: "2026-07-03",
     changes: [
-      { type: "Added", text: "Initial Android and iOS SmartRosary Companion release." },
+      { type: "Added", text: "Initial Android and iOS Smart Rosary Companion release." },
       { type: "Added", text: "BLE pairing, scanning, connection, automatic reconnection, reads, writes, notifications, firmware updates, language installation, and intentions installation." },
       { type: "Added", text: "Home overview, live rosary view, device settings, statistics, history, intentions editor and scheduler, wallpaper upload, backup and restore, remote control, BLE management, and app settings." },
       { type: "Added", text: "Offline per-device caching and aggregate statistics/history for multiple paired rosaries." },

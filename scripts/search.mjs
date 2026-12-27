@@ -113,7 +113,7 @@ function search(html, page, locale, {title,description,alt}) {
     ...(storyRoot && ['index','about'].includes(page) && {author:{
       '@type':'Person', '@id':base+'about.html#author', name:authorName, url:pageUrl('about',locale)
     }}),
-    isPartOf:{'@type':'WebSite','@id':base+'#website',url:base,name:'Smart Rosary',alternateName:'SmartRosary'},
+    isPartOf:{'@type':'WebSite','@id':base+'#website',url:base,name:'Smart Rosary'},
     ...(image && {primaryImageOfPage:{'@type':'ImageObject',...image,caption:alt},image:image.url})
   };
   const meta = (key,value) => '<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+escape(String(value))+'">';

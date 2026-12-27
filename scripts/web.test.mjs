@@ -1403,6 +1403,7 @@ test('Companion download page rotates nineteen captioned views in each language 
     const {window:w} = new JSDOM(readFileSync('dist/app-'+lang+'.html','utf8'),{runScripts:'outside-only'});
     try {
       w.eval(bundle.outputFiles[0].text+'\nui.companion();');
+      assert.equal(w.document.querySelector('.sr-app-examples'),null);
       const tour=w.document.querySelector('#app-tour');
       for (const mode of ['light','dark']) {
         w.document.documentElement.dataset.srTheme=mode;

@@ -222,7 +222,7 @@
       if (!target) return;
       const address = atob("ZHJsZWNoa28=") + "@" + atob("Z21haWwuY29t");
       if (target instanceof HTMLAnchorElement) {
-        target.href = "mailto:" + address + "?subject=SmartRosary%20iOS%20TestFlight";
+        target.href = "mailto:" + address + "?subject=Smart%20Rosary%20iOS%20TestFlight";
         return;
       }
       const link = document.createElement("a");
@@ -5089,12 +5089,6 @@
         }
       }, render2 = function() {
         const t = copy5[lang];
-        for (const [i, image] of thumbnails) {
-          const source = load2(i);
-          image.src = source.src;
-          image.alt = source.alt;
-          image.title = source.alt;
-        }
         const [prev, forward, pause, resume] = t.controls;
         if (isRosary) {
           const device = deviceCopy();
@@ -5166,27 +5160,6 @@
         const img = button.querySelector("img");
         return { view: view2, button, img };
       });
-      const thumbnails = /* @__PURE__ */ new Map();
-      if (isApp && root.classList.contains("app-gallery")) {
-        const strip = document.createElement("div");
-        strip.className = "sr-app-examples";
-        for (const i of [1, 2, 5, 8, 11, 14]) {
-          const button = document.createElement("button");
-          const image = new Image(550, 1143);
-          image.loading = "lazy";
-          thumbnails.set(i, image);
-          button.type = "button";
-          button.append(image);
-          button.onclick = () => {
-            active = image;
-            show(image);
-            dialog.showModal();
-            schedule2();
-          };
-          strip.append(button);
-        }
-        document.querySelector(".changelog")?.after(strip);
-      }
       const caption = root.querySelector(".sr-tour-caption");
       const counter = root.querySelector("output");
       const back = root.querySelector("[data-back]");

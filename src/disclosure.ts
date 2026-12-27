@@ -35,7 +35,7 @@ export function initDisclosures() {
     if (!target) return;
     const address = atob('ZHJsZWNoa28=') + '@' + atob('Z21haWwuY29t');
     if (target instanceof HTMLAnchorElement) {
-      target.href = 'mailto:' + address + '?subject=SmartRosary%20iOS%20TestFlight';
+      target.href = 'mailto:' + address + '?subject=Smart%20Rosary%20iOS%20TestFlight';
       return;
     }
     const link = document.createElement('a');

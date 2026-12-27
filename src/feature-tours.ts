@@ -388,27 +388,6 @@ export function featureTours(dialog: HTMLDialogElement) {
       const img = button.querySelector('img')!;
       return {view,button,img};
     });
-    const thumbnails = new Map<number, HTMLImageElement>();
-    if (isApp && root.classList.contains('app-gallery')) {
-      const strip = document.createElement('div');
-      strip.className = 'sr-app-examples';
-      for (const i of [1,2,5,8,11,14]) {
-        const button = document.createElement('button');
-        const image = new Image(550,1143);
-        image.loading='lazy';
-        thumbnails.set(i,image);
-        button.type='button';
-        button.append(image);
-        button.onclick=()=>{
-          active=image;
-          show(image);
-          dialog.showModal();
-          schedule();
-        };
-        strip.append(button);
-      }
-      document.querySelector('.changelog')?.after(strip);
-    }
     const caption = root.querySelector<HTMLElement>('.sr-tour-caption')!;
     const counter = root.querySelector<HTMLElement>('output')!;
     const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
@@ -474,12 +453,6 @@ export function featureTours(dialog: HTMLDialogElement) {
     }
     function render() {
       const t = copy[lang]!;
-      for (const [i,image] of thumbnails) {
-        const source = load(i);
-        image.src=source.src;
-        image.alt=source.alt;
-        image.title=source.alt;
-      }
       const [prev,forward,pause,resume] = t.controls;
       if (isRosary) {
         const device = deviceCopy();
