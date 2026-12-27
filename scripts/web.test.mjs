@@ -11,7 +11,7 @@ test('case preview links directly to the matching guide', () => {
     const page = readFileSync('dist/'+code+'.html','utf8');
     assert.ok(page.includes('https://drlechk.github.io/smartrosary-case/'+lang+'.html'));
     assert.ok(page.includes('design/travel-case.png'));
-    assert.match(page, /id="dashboard-tour"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="smart-assistant"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="travel-case"/);
+    assert.match(page, /id="dashboard-tour"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="travel-case"(?:(?!<\/section>)[\s\S])*<\/section>\s*<section id="smart-assistant"/);
     const ai = page.split('id="smart-assistant"')[1].split('</section>')[0];
     for (const label of ['WebMCP','ChatGPT','Claude','Google Gemini','II','2027','dashboard-'+lang+'.html#webmcp-skill'])
       assert.ok(ai.includes(label),lang+' '+label);
@@ -416,7 +416,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'assistant-heading', 'case-title', 'handed-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'case-title', 'assistant-heading', 'handed-title', 'home-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -438,7 +438,7 @@ test('the four daily prayer scenes precede the parked-car example', () => {
 test('the header links the story, companion app and three tools and the editor tile remains available', () => {
   const page = readFileSync('dist/index.html','utf8');
   const nav = page.match(/<nav class="sr-nav">([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<a\s/g) ?? []).length,official?5:4);
+  assert.equal((nav.match(/<a\s/g) ?? []).length,official?6:5);
   assert.equal(nav.includes('href="about.html"'),official);
   assert.ok(nav.includes('href="app.html"'));
   assert.ok(page.includes("QyjqcGFo9sU"));
@@ -457,7 +457,7 @@ test('visible project directory precedes the legal footer and offers localized d
   const links = [...map.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(links).size,official?20:19);
   assert.doesNotMatch(page, /smartrosary-intentions\//);
-  for(const path of ['smartrosary-desktop-app','app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
+  for(const path of ['smartrosary-desktop-app/releases','app.html',...(official?['about.html']:[]),'companion.html','dashboard/#historyEditorTitle','web-installer/#otaAudioBox',
     'guide.html#installation','010_onoff.html','011_charging.html','020_nav.html','030_praying.html',
     'dashboard/#intentionsTitle','dashboard/#intentionsEditorTitle','audio/','#voice']){
     assert.ok(links.some(link=>link.endsWith(path)),path);
@@ -894,7 +894,7 @@ test('search pages are localized before JavaScript, point back to each other and
           assert.ok(doc.querySelector('#project-author').textContent.includes(meta.author.name));
           assert.equal(meta.author.url,root+'about-'+lang+'.html');
         }
-        const handed = doc.querySelector('.sr-dashboard + #smart-assistant + #travel-case + .sr-handed');
+        const handed = doc.querySelector('.sr-dashboard + #travel-case + #smart-assistant + .sr-handed');
         assert.match(handed.querySelector('[data-hardware=handedIntro]').textContent,/180°/);
         const rotation = new URL(handed.querySelector('a').href);
         assert.equal(rotation.hash, '#rotation');
@@ -1121,8 +1121,8 @@ test('device, app and dashboard tours keep localized captions, working controls 
       assert.match(doc.querySelector('#app-description').textContent,/Bluetooth.*(?:Wi-Fi|WLAN).*(?:USB.*Android|Android.*USB)/);
       assert.match(doc.querySelector('#dashboard-copy').textContent,/Bluetooth.*Chrome.*Bluefy/);
       assert.match(doc.querySelector('#dashboard-action').href,/smartrosary-dashboard/);
-      const desktop = doc.querySelector('#dashboard + #desktop-app');
-      assert.equal(desktop.href,'https://github.com/drlechk/smartrosary-desktop-app');
+      const desktop = doc.querySelector('#dashboard + #companion-app + #desktop-app');
+      assert.equal(desktop.href,'https://github.com/drlechk/smartrosary-desktop-app/releases');
       assert.equal(doc.querySelector('#dashboard-action + #desktop-action').href,desktop.href);
       assert.equal(doc.querySelector('.sr-sitemap [data-i18n="desktopApp"]').href,desktop.href);
       assert.ok(desktop.textContent.trim());
@@ -1218,7 +1218,7 @@ test('local case preview opens and closes independently of the assembly link', a
     const {window:w}=new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{runScripts:'outside-only'});
     try {
       w.eval(bundle.outputFiles[0].text+';ui.hardware("'+lang+'")');
-      const section=w.document.querySelector('.sr-dashboard + #smart-assistant + #travel-case');
+      const section=w.document.querySelector('.sr-dashboard + #travel-case');
       const button=section.querySelector('button'), img=section.querySelector('img');
       const alt=img.alt, href=section.querySelector('a').href;
       assert.equal(button.hidden,false);

@@ -763,3 +763,14 @@ html[data-sr-theme=dark] .sr-skill-slide [data-mode=dark] {display:block}
   .sr-chat-slide [data-assistant=caption] {transition:opacity .32s ease}
   .sr-chat-slide[aria-hidden=true] [data-assistant=caption] {opacity:0}
 }
+
+#smart-home {display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:clamp(24px,4vw,60px)}
+#smart-home p {line-height:1.7;color:var(--sr-muted)}
+#smart-home a:first-of-type {gap:10px}
+#smart-home .sr-panel {display:block;position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--sr-shadow);cursor:zoom-in}
+#smart-home .sr-panel::after {display:none}
+.sr-panel>img:first-child {display:block;width:100%;height:auto}
+.sr-panel-screen {position:absolute;left:10.87%;top:20.41%;width:58.4%;height:48.74%;opacity:.96;border-radius:1%}
+@media(max-width:800px){#smart-home{grid-template-columns:1fr}}
+.sr-panel .sr-ai {position:absolute;bottom:12px;right:12px;color:#fff;background:rgb(7 24 48 / 80%)}
+@media(max-width:440px){.sr-companion .sr-tour .sr-frames {overflow-clip-margin:12px}}

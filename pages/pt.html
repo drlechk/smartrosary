@@ -55,12 +55,12 @@
   </script>
   <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=rosary-tour-1">
+  <link rel="stylesheet" href="design/landing.css?v=smart-home-1">
   <link rel="stylesheet" href="design/base.css?v=recess-1">
   <link rel="stylesheet" href="design/companion.css?v=counter-1">
   <link rel="stylesheet" href="design/discover.css?v=gallery-12">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=rosary-tour-1"></script>
+  <script defer="" src="design/site.js?v=smart-home-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -71,6 +71,7 @@
         <a href="https://drlechk.github.io/smartrosary-web-installer/" data-destination="installer" data-welcome="4">Instalador web</a>
         <a href="https://drlechk.github.io/smartrosary-howto/" data-destination="howto" data-i18n="howto">Guia</a>
         <a href="app-pt.html" data-i18n="mobileApp">Aplicação móvel</a>
+        <a id="desktop-page" href="https://drlechk.github.io/smartrosary-desktop-app/pt.html" data-i18n="desktopApp">Aplicação para computador</a>
       </nav>
       <div class="sr-tools">
         <button id="sr-mode" type="button" hidden="" aria-label="Theme"></button>
@@ -119,8 +120,8 @@
           <p><span data-product="0">O Smart Rosary é um rosário digital que cabe na palma da mão. Escolha um mistério e avance uma conta de cada vez com o botão. O telemóvel pode ficar no bolso.</span> <a href="#hardware-title" data-hardware="requirements">Do que preciso?</a></p>
           <div class="sr-actions">
             <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span data-welcome="3" data-i18n="dashboard">Abrir painel</span></a>
-            <a class="btn" id="desktop-app" href="https://github.com/drlechk/smartrosary-desktop-app" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M8 21h8"></path></svg><span data-i18n="desktopApp">Aplicação para computador</span></a>
             <a class="btn" id="companion-app" href="app-pt.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp">App móvel</span></a>
+            <a class="btn" id="desktop-app" href="https://github.com/drlechk/smartrosary-desktop-app/releases" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M8 21h8"></path></svg><span data-i18n="desktopApp">Aplicação para computador</span></a>
           </div>
     </div>
     <section class="sr-story sr-scene sr-hand" aria-labelledby="hand-title">
@@ -382,7 +383,7 @@
         <h2 id="dashboard-heading">O seu terço no navegador</h2>
         <p id="dashboard-copy">Ligue o terço por Bluetooth ou, nos modelos compatíveis, por USB no computador. Toque em «Permitir» à esquerda no ecrã do terço. Use o Chrome no computador ou em Android e o Bluefy no iPhone ou iPad. Após autorizar o Bluetooth, pode gerir o terço por Wi-Fi nos modelos compatíveis com firmware 2.19 ou posterior.</p>
         <a id="dashboard-action" href="https://drlechk.github.io/smartrosary-dashboard/">Abrir o painel</a>
-        <a id="desktop-action" href="https://github.com/drlechk/smartrosary-desktop-app"><span data-i18n="desktopApp">Aplicação para computador</span> (GitHub)</a>
+        <a id="desktop-action" href="https://github.com/drlechk/smartrosary-desktop-app/releases"><span data-i18n="desktopApp">Aplicação para computador</span> (GitHub)</a>
         <div class="sr-browsers">
           <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Chrome</a>
           <a href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener noreferrer">Bluefy</a>
@@ -401,6 +402,17 @@
           <button type="button" data-next="" title="Seguinte" aria-label="Seguinte">→</button>
           <output aria-hidden="true">1 / 9</output>
         </div>
+      </div>
+    </section>
+    <section id="travel-case" class="sr-story" aria-labelledby="case-title">
+      <div>
+        <h2 id="case-title" data-hardware="caseTitle">Um estojo de viagem para o seu Smart Rosary</h2>
+        <p data-hardware="caseInfo">Imprima o estojo para o Waveshare 1.8 V2 retangular numa ou duas cores. Veja como unir as três peças com dois pinos de filamento. Também pode encomendar as peças a um serviço de impressão 3D.</p>
+        <a data-hardware="caseGuide" href="https://drlechk.github.io/smartrosary-case/pt.html">Ficheiros e instruções de montagem</a>
+      </div>
+      <div class="sr-case-preview">
+        <img src="design/travel-case.png" width="1440" height="1080" loading="lazy" decoding="async" alt="Estojo azul com fecho branco e monograma de Maria">
+        <button type="button" aria-describedby="case-title" data-open="false">Abrir</button>
       </div>
     </section>
     <section id="smart-assistant" class="sr-story" aria-labelledby="assistant-heading">
@@ -587,17 +599,6 @@
         </div>
       </div>
     </section>
-    <section id="travel-case" class="sr-story" aria-labelledby="case-title">
-      <div>
-        <h2 id="case-title" data-hardware="caseTitle">Um estojo de viagem para o seu Smart Rosary</h2>
-        <p data-hardware="caseInfo">Imprima o estojo para o Waveshare 1.8 V2 retangular numa ou duas cores. Veja como unir as três peças com dois pinos de filamento. Também pode encomendar as peças a um serviço de impressão 3D.</p>
-        <a data-hardware="caseGuide" href="https://drlechk.github.io/smartrosary-case/pt.html">Ficheiros e instruções de montagem</a>
-      </div>
-      <div class="sr-case-preview">
-        <img src="design/travel-case.png" width="1440" height="1080" loading="lazy" decoding="async" alt="Estojo azul com fecho branco e monograma de Maria">
-        <button type="button" aria-describedby="case-title" data-open="false">Abrir</button>
-      </div>
-    </section>
     <section class="sr-story sr-scene sr-handed" id="handedness" aria-labelledby="handed-title">
       <span class="sr-photo sr-photo--pair">
         <img loading="lazy" decoding="async" src="design/waveshare-hands.webp?v=e6de9f8c9d" width="1536" height="1024" alt="À esquerda vê-se Nossa Senhora de Fátima e à direita Jesus Misericordioso. Os botões de ambos os dispositivos ficam virados para o centro.">
@@ -610,6 +611,18 @@
         <p data-hardware="handedFormat">Na instalação do modelo retangular Waveshare, escolha uma de duas versões do firmware. Na vertical, os botões ficam à esquerda ou à direita. Na horizontal, ficam em cima ou em baixo.</p>
         <a href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html?lang=pt&amp;device=esp32-s3-touch-amoled-1-8-portrait#rotation" data-hardware="handedLink">Ver como funciona a rotação automática</a>
       </div>
+    </section>
+    <section id="smart-home" class="sr-story" aria-labelledby="home-title">
+      <div>
+        <h2 id="home-title">Para quem gosta de domótica</h2>
+        <p>Com o Home Assistant, cada familiar pode ver o seu histórico de oração num cartão. Liguem os terços por Bluetooth e escolham em conjunto os cartões a mostrar no painel da família.</p>
+        <a href="https://github.com/drlechk/smartrosary-ha"><img src="design/home-assistant/logo.svg" width="32" height="32" alt=""><span>Configurar o Smart Rosary com HACS</span></a>
+      </div>
+      <a class="sr-panel" href="design/home-assistant/pt-light.webp" target="_blank" rel="noopener noreferrer">
+        <img src="design/home-assistant/panel.webp" loading="lazy" decoding="async" width="1536" height="1024" alt="">
+        <img class="sr-panel-screen" src="design/home-assistant/pt-light.webp" loading="lazy" decoding="async" width="1887" height="1050" alt="Painel de parede com quatro cartões de oração e controlos da casa no Home Assistant">
+        <span class="sr-ai" role="img" aria-label="Ilustração gerada por IA" title="Ilustração gerada por IA">IA</span>
+      </a>
     </section>
     <div class="sr-directory">
       <h2 data-product="11">Configuração e ferramentas</h2>
@@ -778,7 +791,7 @@
         <h3 data-i18n="toolsGroup">Ferramentas</h3>
         <ul>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/" data-i18n="dashboard">Painel</a></li>
-          <li><a href="https://github.com/drlechk/smartrosary-desktop-app" data-i18n="desktopApp">Aplicação para computador</a></li>
+          <li><a href="https://github.com/drlechk/smartrosary-desktop-app/releases" data-i18n="desktopApp">Aplicação para computador</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle" data-history="0">Editor de histórico</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#intentionsTitle" data-i18n="intentionsLibrary">Intenções de oração</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" data-i18n="intentionsEditor">Editor de intenções</a></li>

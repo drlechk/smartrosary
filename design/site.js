@@ -71,8 +71,35 @@
     });
   }
 
-  // src/disclosure.ts
+  // src/smart-home.ts
   var copy = {
+    de: ["F\xFCr Smart-Home-Fans", "Mit Home Assistant kann jedes Familienmitglied den eigenen Gebetsverlauf auf einer Karte sehen. Verbindet eure Rosenkr\xE4nze per Bluetooth und entscheidet gemeinsam, welche Karten ihr auf dem Familien-Dashboard zeigen m\xF6chtet.", "Smart Rosary \xFCber HACS einrichten", "Wanddisplay mit vier Gebetskarten und der Haussteuerung in Home Assistant"],
+    en: ["For smart home enthusiasts", "With Home Assistant, each family member can see their prayer history on a separate card. Pair each rosary via Bluetooth and choose together which cards to share on your family dashboard.", "Set up Smart Rosary with HACS", "Wall display with four prayer cards and home controls in Home Assistant"],
+    pl: ["Dla mi\u0142o\u015Bnik\xF3w inteligentnego domu", "W Home Assistant ka\u017Cdy cz\u0142onek rodziny mo\u017Ce zobaczy\u0107 histori\u0119 swojej modlitwy na osobnej karcie. Po\u0142\u0105czcie r\xF3\u017Ca\u0144ce przez Bluetooth i wsp\xF3lnie wybierzcie karty do rodzinnego panelu.", "Skonfiguruj Smart Rosary przez HACS", "Panel \u015Bcienny z czterema kartami modlitwy i sterowaniem domem w Home Assistant"],
+    fr: ["Pour les passionn\xE9s de domotique", "Avec Home Assistant, chacun peut consulter son historique de pri\xE8re sur une carte. Associez vos chapelets en Bluetooth et choisissez ensemble les cartes \xE0 afficher sur le tableau de bord familial.", "Configurer Smart Rosary avec HACS", "\xC9cran mural avec quatre cartes de pri\xE8re et les commandes de la maison dans Home Assistant"],
+    es: ["Para los amantes de la dom\xF3tica", "Con Home Assistant, cada miembro de la familia puede ver su historial de oraci\xF3n en una tarjeta. Vinculad los rosarios por Bluetooth y elegid juntos qu\xE9 tarjetas compartir en el panel familiar.", "Configurar Smart Rosary con HACS", "Panel de pared con cuatro tarjetas de oraci\xF3n y controles de la casa en Home Assistant"],
+    pt: ["Para quem gosta de dom\xF3tica", "Com o Home Assistant, cada familiar pode ver o seu hist\xF3rico de ora\xE7\xE3o num cart\xE3o. Liguem os ter\xE7os por Bluetooth e escolham em conjunto os cart\xF5es a mostrar no painel da fam\xEDlia.", "Configurar o Smart Rosary com HACS", "Painel de parede com quatro cart\xF5es de ora\xE7\xE3o e controlos da casa no Home Assistant"]
+  };
+  function smartHome() {
+    const section = document.querySelector("#smart-home");
+    if (!section) return;
+    const code = locale();
+    const lang = code === "la" || code === "it" ? "en" : code;
+    const [title, body, label, alt] = copy[lang];
+    section.querySelector("h2").textContent = title;
+    section.querySelector("p").textContent = body;
+    section.querySelector("a span").textContent = label;
+    const screen = section.querySelector(".sr-panel-screen");
+    const theme = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
+    screen.alt = alt;
+    screen.src = "design/home-assistant/" + lang + "-" + theme + ".webp";
+    section.querySelector(".sr-panel").href = screen.getAttribute("src");
+    document.querySelector("#desktop-page").href = "https://drlechk.github.io/smartrosary-desktop-app/" + lang + ".html";
+  }
+  document.addEventListener("sr-theme", smartHome);
+
+  // src/disclosure.ts
+  var copy2 = {
     de: ["KI", "Mit KI erstellte Illustration", "Fehlt deine Sprache?", "E-Mail-Adresse anzeigen", "Schlag uns deine Sprache auf GitHub vor."],
     en: ["AI", "AI-generated illustration", "Is your language missing?", "Show email address", "Suggest your language on GitHub."],
     fr: ["IA", "Illustration g\xE9n\xE9r\xE9e par IA", "Votre langue manque \xE0 la liste\xA0?", "Afficher l\u2019adresse e-mail", "Proposez votre langue sur GitHub."],
@@ -82,7 +109,7 @@
   };
   function initDisclosures() {
     translated((lang) => {
-      const [badge, description, prompt, show, propose] = copy[lang] ?? copy.en;
+      const [badge, description, prompt, show, propose] = copy2[lang] ?? copy2.en;
       for (const mark of document.querySelectorAll(".sr-ai")) {
         mark.textContent = badge;
         mark.title = description;
@@ -290,7 +317,7 @@
     let lang = "pl";
     let attachment;
     let request = 0;
-    async function copy5(field, output) {
+    async function copy6(field, output) {
       try {
         await navigator.clipboard.writeText(field.value);
         output.textContent = labels[lang].done;
@@ -327,8 +354,8 @@
       } catch {
       }
     }
-    get("#sr-copy").onclick = () => copy5(value, status);
-    get("#ig-copy").onclick = () => copy5(caption, igStatus);
+    get("#sr-copy").onclick = () => copy6(value, status);
+    get("#ig-copy").onclick = () => copy6(caption, igStatus);
     get("#sr-instagram").onclick = () => {
       igStatus.textContent = "";
       void prepare2("post");
@@ -731,7 +758,7 @@
   };
 
   // src/wallpapers.ts
-  var copy2 = {
+  var copy3 = {
     de: ["Ein Bild f\xFCr dein Gebet", "Auf dem Weg nach Lourdes oder F\xE1tima? W\xE4hle den Wallfahrtsort als Hintergrund. Wenn du einen Heiligen um F\xFCrsprache bittest, kann dich sein Bild beim Beten begleiten.", "Malerisch", "Grafisch", "Johannes Paul II.", "Im Dashboard ausw\xE4hlen", "Verbinde deinen Rosenkranz und \xF6ffne die Bildergalerie. Dort ist dein Motiv schon ausgew\xE4hlt."],
     pl: ["Obraz do Twojej modlitwy", "Pielgrzymujesz do Lourdes lub Fatimy? Ustaw sanktuarium jako t\u0142o. Gdy prosisz \u015Bwi\u0119tego o wstawiennictwo, jego wizerunek mo\u017Ce Ci towarzyszy\u0107 w modlitwie.", "Malarskie", "Graficzne", "Jan Pawe\u0142 II", "Wybierz w panelu", "Po\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz galeri\u0119 tapet. Tw\xF3j obraz b\u0119dzie ju\u017C zaznaczony."],
     en: ["A picture for your prayer", "On pilgrimage to Lourdes or F\xE1tima? Choose the shrine as your wallpaper. When you ask a saint to intercede for you, their image can accompany your prayer.", "Painted", "Graphic", "John Paul II", "Choose in the dashboard", "Connect your rosary and open the wallpaper gallery. Your picture will already be selected."],
@@ -769,7 +796,7 @@
     if (!section) return;
     rotation?.dispose();
     rotation = void 0;
-    const [title, body, painted, graphic, pope, action, help] = copy2[lang] ?? copy2.en;
+    const [title, body, painted, graphic, pope, action, help] = copy3[lang] ?? copy3.en;
     section.querySelector("h2").textContent = title;
     section.querySelector("p").textContent = body;
     section.querySelector("small").textContent = help;
@@ -3146,7 +3173,7 @@
         marker.classList.toggle("sr-active", marker.dataset.set === motif.mysterySet);
       }
       const [opening, word] = heroTitle(motif, language);
-      const copy5 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
+      const copy6 = element("div", position < 0 ? "sr-copy sr-enter" : "sr-copy");
       const label = element("div", "sr-over");
       label.textContent = "Smart Rosary";
       if (category === "mysteries" && motif.names?.[language]) {
@@ -3169,9 +3196,9 @@
       title.classList.toggle("sr-longest", word.length >= 18);
       title.classList.toggle("sr-extra-long", word.length > 21);
       prayer.textContent = motif.text[language][1];
-      copy5.append(label, title, prayer);
-      if (position < 0) panel.prepend(copy5);
-      else panel.firstElementChild.replaceWith(copy5);
+      copy6.append(label, title, prayer);
+      if (position < 0) panel.prepend(copy6);
+      else panel.firstElementChild.replaceWith(copy6);
       if (position === index) return;
       images.forEach((img, i) => {
         if (windows) {
@@ -3546,7 +3573,7 @@
   }
 
   // src/hardware.ts
-  var copy3 = {
+  var copy4 = {
     de: {
       caseOpen: "\xD6ffnen",
       caseClose: "Schlie\xDFen",
@@ -3951,7 +3978,7 @@
     }
   };
   function hardware(locale2) {
-    const labels3 = copy3[locale2 === "it" || locale2 === "la" ? "en" : locale2];
+    const labels3 = copy4[locale2 === "it" || locale2 === "la" ? "en" : locale2];
     const caseGuide = document.querySelector("#travel-case a");
     if (caseGuide) caseGuide.href = "https://drlechk.github.io/smartrosary-case/" + locale2 + ".html";
     const caseImage = document.querySelector("#travel-case img");
@@ -4360,7 +4387,7 @@
       show(index);
     };
   }
-  function assistantExamples(copy5) {
+  function assistantExamples(copy6) {
     const section = document.querySelector("#smart-assistant");
     if (!section) return;
     const tour = section.querySelector("#assistant-tour");
@@ -4368,12 +4395,12 @@
     const template = stack.querySelector(".sr-chat-slide:not(.sr-skill-slide)").cloneNode(true);
     const previews = section.querySelector("#skill-tour");
     const images = previews.querySelector(".sr-chat-slides");
-    const updateChat = carousel(tour, stack, copy5.en.controls);
-    const updatePreviews = carousel(previews, images, copy5.en.controls);
+    const updateChat = carousel(tour, stack, copy6.en.controls);
+    const updatePreviews = carousel(previews, images, copy6.en.controls);
     translated((value) => {
-      const lang = examples[value] && copy5[value] ? value : "en";
+      const lang = examples[value] && copy6[value] ? value : "en";
       const group = examples[lang];
-      const t = copy5[lang].assistant;
+      const t = copy6[lang].assistant;
       const guide = section.querySelector("[data-assistant=link]");
       guide.href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp-skill";
       const responsibility = section.querySelector("[data-ai-responsibility]");
@@ -4421,8 +4448,8 @@
         card.querySelector(".sr-dialogue-dates").hidden = !draft;
         return card;
       }));
-      updateChat(copy5[lang].controls);
-      updatePreviews(copy5[lang].controls);
+      updateChat(copy6[lang].controls);
+      updatePreviews(copy6[lang].controls);
     });
   }
 
@@ -4610,7 +4637,7 @@
   function trio(index, length) {
     return [index, (index + length - 1) % length, (index + 1) % length];
   }
-  var copy4 = {
+  var copy5 = {
     de: {
       assistant: {
         "heading": "Der Smart Rosary Skill",
@@ -4937,7 +4964,7 @@
     }
   };
   function featureTours(dialog) {
-    assistantExamples(copy4);
+    assistantExamples(copy5);
     const zoom = dialog.querySelector("img");
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let active;
@@ -4968,7 +4995,7 @@
           if (cards2[i].button.inert) load2(i).loading = "eager";
         }
       }, render2 = function() {
-        const t = copy4[lang];
+        const t = copy5[lang];
         const [prev, forward, pause, resume] = t.controls;
         if (isRosary) {
           const device = deviceCopy();
@@ -5065,7 +5092,7 @@
       let timer;
       const wrap = (i) => (i + views2.length) % views2.length;
       const deviceCopy = () => rosaryCopy[lang] ?? rosaryCopy.en;
-      const label = (view2) => ({ ...copy4[lang].slides, ...deviceCopy().slides })[view2];
+      const label = (view2) => ({ ...copy5[lang].slides, ...deviceCopy().slides })[view2];
       async function step(delta) {
         window.clearTimeout(timer);
         const token = ++generation;
@@ -5136,7 +5163,7 @@
         refresh2();
       });
       translated((value) => {
-        lang = copy4[value] ? value : "en";
+        lang = copy5[value] ? value : "en";
         refresh2();
         if (isRosary) void preparePortraits(lang);
       });
@@ -5466,6 +5493,7 @@
     const updateVoices = voiceSamples();
     translated((lang) => {
       if (document.querySelector(".sr-hardware")) hardware(lang);
+      smartHome();
       const list = document.querySelector(".sr-languages ul");
       if (list) {
         const entries = Array.from(list.querySelectorAll("li[lang]"));

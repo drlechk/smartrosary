@@ -64,12 +64,12 @@
   </script>
   <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=rosary-tour-1">
+  <link rel="stylesheet" href="design/landing.css?v=smart-home-1">
   <link rel="stylesheet" href="design/base.css?v=recess-1">
   <link rel="stylesheet" href="design/companion.css?v=counter-1">
   <link rel="stylesheet" href="design/discover.css?v=gallery-12">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer src="design/site.js?v=rosary-tour-1"></script>
+  <script defer src="design/site.js?v=smart-home-1"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -80,6 +80,7 @@
         <a href="https://drlechk.github.io/smartrosary-web-installer/" data-destination="installer" data-welcome="4">Instalator</a>
         <a href="https://drlechk.github.io/smartrosary-howto/" data-destination="howto" data-i18n="howto">Instrukcje</a>
         <a href="app.html" data-i18n="mobileApp">Aplikacja mobilna</a>
+        <a id="desktop-page" href="https://drlechk.github.io/smartrosary-desktop-app/pl.html" data-i18n="desktopApp">Aplikacja na komputer</a>
       </nav>
       <div class="sr-tools">
         <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
@@ -128,8 +129,8 @@
           <p><span data-product="0">Smart Rosary to cyfrowy różaniec, który mieści się w dłoni. Wybierz tajemnicę i przechodź do kolejnych paciorków jednym naciśnięciem przycisku. Telefon może zostać w kieszeni.</span> <a href="#hardware-title" data-hardware="requirements">Czego potrzebuję?</a></p>
           <div class="sr-actions">
             <a class="btn primary" id="dashboard" href="https://drlechk.github.io/smartrosary-dashboard/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span data-welcome="3" data-i18n="dashboard"></span></a>
-            <a class="btn" id="desktop-app" href="https://github.com/drlechk/smartrosary-desktop-app" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></svg><span data-i18n="desktopApp">Aplikacja na komputer</span></a>
             <a class="btn" id="companion-app" href="app.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp"></span></a>
+            <a class="btn" id="desktop-app" href="https://github.com/drlechk/smartrosary-desktop-app/releases" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></svg><span data-i18n="desktopApp">Aplikacja na komputer</span></a>
           </div>
     </div>
     <section class="sr-story sr-scene sr-hand" aria-labelledby="hand-title">
@@ -391,7 +392,7 @@
         <h2 id="dashboard-heading"></h2>
         <p id="dashboard-copy"></p>
         <a id="dashboard-action" href="https://drlechk.github.io/smartrosary-dashboard/"></a>
-        <a id="desktop-action" href="https://github.com/drlechk/smartrosary-desktop-app"><span data-i18n="desktopApp">Aplikacja na komputer</span> (GitHub)</a>
+        <a id="desktop-action" href="https://github.com/drlechk/smartrosary-desktop-app/releases"><span data-i18n="desktopApp">Aplikacja na komputer</span> (GitHub)</a>
         <div class="sr-browsers">
           <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Chrome</a>
           <a href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener noreferrer">Bluefy</a>
@@ -410,6 +411,17 @@
           <button type="button" data-next>→</button>
           <output aria-hidden="true"></output>
         </div>
+      </div>
+    </section>
+    <section id="travel-case" class="sr-story" aria-labelledby="case-title">
+      <div>
+        <h2 id="case-title" data-hardware="caseTitle">Etui podróżne na Smart Rosary</h2>
+        <p data-hardware="caseInfo">Wydrukuj etui do prostokątnego Waveshare 1.8 V2 w jednym lub dwóch kolorach. Zobacz, jak połączyć trzy części dwiema osiami z filamentu. Możesz też zamówić części w drukarni 3D.</p>
+        <a data-hardware="caseGuide" href="https://drlechk.github.io/smartrosary-case/pl.html">Pliki do druku i instrukcja montażu</a>
+      </div>
+      <div class="sr-case-preview">
+        <img src="design/travel-case.png" width="1440" height="1080" loading="lazy" decoding="async" alt="Niebieskie etui z białym zatrzaskiem i monogramem maryjnym">
+        <button type="button" aria-describedby="case-title" hidden="">Otwórz</button>
       </div>
     </section>
     <section id="smart-assistant" class="sr-story" aria-labelledby="assistant-heading">
@@ -596,17 +608,6 @@
         </div>
       </div>
     </section>
-    <section id="travel-case" class="sr-story" aria-labelledby="case-title">
-      <div>
-        <h2 id="case-title" data-hardware="caseTitle">Etui podróżne na Smart Rosary</h2>
-        <p data-hardware="caseInfo">Wydrukuj etui do prostokątnego Waveshare 1.8 V2 w jednym lub dwóch kolorach. Zobacz, jak połączyć trzy części dwiema osiami z filamentu. Możesz też zamówić części w drukarni 3D.</p>
-        <a data-hardware="caseGuide" href="https://drlechk.github.io/smartrosary-case/pl.html">Pliki do druku i instrukcja montażu</a>
-      </div>
-      <div class="sr-case-preview">
-        <img src="design/travel-case.png" width="1440" height="1080" loading="lazy" decoding="async" alt="Niebieskie etui z białym zatrzaskiem i monogramem maryjnym">
-        <button type="button" aria-describedby="case-title" hidden="">Otwórz</button>
-      </div>
-    </section>
     <section class="sr-story sr-scene sr-handed" id="handedness" aria-labelledby="handed-title">
       <span class="sr-photo sr-photo--pair">
         <img loading="lazy" decoding="async" src="design/waveshare-hands.webp?v=e6de9f8c9d" width="1536" height="1024" alt="Na ekranie w lewej dłoni widać Matkę Bożą Fatimską, a w prawej Jezusa Miłosiernego. Przyciski obu różańców są skierowane do środka.">
@@ -619,6 +620,18 @@
         <p data-hardware="handedFormat">Dla prostokątnego modelu Waveshare podczas instalacji wybierasz jedną z dwóch wersji oprogramowania. W pionie przyciski mogą być po lewej lub prawej stronie, a w poziomie u góry lub na dole.</p>
         <a href="https://drlechk.github.io/smartrosary-howto/howto/010_onoff.html?lang=pl&amp;device=esp32-s3-touch-amoled-1-8-portrait#rotation" data-hardware="handedLink">Zobacz, jak działa automatyczny obrót</a>
       </div>
+    </section>
+    <section id="smart-home" class="sr-story" aria-labelledby="home-title">
+      <div>
+        <h2 id="home-title">Dla miłośników inteligentnego domu</h2>
+        <p>W Home Assistant każdy członek rodziny może zobaczyć historię swojej modlitwy na osobnej karcie.</p>
+        <a href="https://github.com/drlechk/smartrosary-ha"><img src="design/home-assistant/logo.svg" width="32" height="32" alt=""><span>Skonfiguruj Smart Rosary przez HACS</span></a>
+      </div>
+      <a class="sr-panel" href="design/home-assistant/pl-light.webp" target="_blank" rel="noopener noreferrer">
+        <img src="design/home-assistant/panel.webp" loading="lazy" decoding="async" width="1536" height="1024" alt="">
+        <img class="sr-panel-screen" src="design/home-assistant/pl-light.webp" loading="lazy" decoding="async" width="1887" height="1050" alt="Panel Home Assistant z czterema kartami modlitwy">
+        <span class="sr-ai" role="img" aria-label="Ilustracja wygenerowana przez AI" title="Ilustracja wygenerowana przez AI">AI</span>
+      </a>
     </section>
     <div class="sr-directory">
       <h2 data-product="11">Konfiguracja i narzędzia</h2>
@@ -787,7 +800,7 @@
         <h3 data-i18n="toolsGroup">Narzędzia</h3>
         <ul>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/" data-i18n="dashboard">Panel</a></li>
-          <li><a href="https://github.com/drlechk/smartrosary-desktop-app" data-i18n="desktopApp">Aplikacja na komputer</a></li>
+          <li><a href="https://github.com/drlechk/smartrosary-desktop-app/releases" data-i18n="desktopApp">Aplikacja na komputer</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle" data-history="0">Edytor historii</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#intentionsTitle" data-i18n="intentionsLibrary">Intencje</a></li>
           <li><a href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" data-i18n="intentionsEditor">Edytor intencji</a></li>

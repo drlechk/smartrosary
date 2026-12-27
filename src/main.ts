@@ -1,3 +1,4 @@
+import { smartHome } from './smart-home';
 import { initDisclosures } from './disclosure';
 import { initSharing } from './share';
 import { initHero } from './hero';
@@ -148,6 +149,7 @@ addEventListener('DOMContentLoaded', () => {
   const updateVoices = voiceSamples();
   translated(lang => {
     if (document.querySelector('.sr-hardware')) hardware(lang);
+    smartHome();
     const list = document.querySelector('.sr-languages ul');
     if (list) {
       const entries = Array.from(list.querySelectorAll<HTMLLIElement>('li[lang]'));

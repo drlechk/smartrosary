@@ -57,7 +57,7 @@ async function translated(html,page,lang) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.innerHTML = sources[i].innerHTML; });
     }
-    for (const selector of ['#smart-assistant','#travel-case','.sr-quick','.sr-tour-buttons','.sr-ai','.sr-prayer-guides','.sr-language-request','button[data-show-email]']) {
+    for (const selector of ['#smart-home','#desktop-page','#smart-assistant','#travel-case','.sr-quick','.sr-tour-buttons','.sr-ai','.sr-prayer-guides','.sr-language-request','button[data-show-email]']) {
       const sources = doc.querySelectorAll(selector);
       target.querySelectorAll(selector).forEach((el,i) => { el.outerHTML = sources[i].outerHTML; });
     }
@@ -138,7 +138,7 @@ function withStoryLinks(html) {
           <a data-i18n="philosophyLink" href="about.html">Więcej o nas i naszej filozofii</a>
         </div>`;
   const responsibility = '<a data-ai-responsibility href="about-pl.html#ki">Korzystaj ze sztucznej inteligencji odpowiedzialnie</a>';
-  return html.replace('<!-- ai-responsibility -->',responsibility).replace('<!-- project-philosophy -->',philosophy).replace(/^( +)(.*data-i18n="mobileApp".*)$/gm, (_,indent,item) =>
+  return html.replace('<!-- ai-responsibility -->',responsibility).replace('<!-- project-philosophy -->',philosophy).replace(/^( +)((?:<li>.*data-i18n="mobileApp"|<a id="desktop-page").*)$/gm, (_,indent,item) =>
     indent+item+'\n'+indent+(item.startsWith('<li>') ? '<li>'+link+'</li>' : link));
 }
 
@@ -161,7 +161,7 @@ const modified = {
   index: '2026-12-27',
   app: '2026-12-25',
   privacy: '2026-12-16',
-  about: '2026-12-26'
+  about: '2026-12-27'
 };
 const entry = (page,lang) => '  <url><loc>'+pageUrl(page,lang)+'</loc><lastmod>'+modified[page]+'</lastmod>';
 const entries = [];
@@ -186,7 +186,7 @@ function calendarData(lang,ui) {
   const adoption=lang==='pl'?'duchowa-adopcja':'duchowa-adopcja-'+lang;
   const editions=new RegExp('^papal-\\d{4}-'+lang+'$');
   const items=catalog.items.filter(({id})=>id===adoption || editions.test(id))
-    .map(({id,label,months,entries})=>({id,label,months,entries}));
+    .map(({id,label,months,entries,sourceUrl})=>({id,label,months,entries,sourceUrl}));
   if (!items.some(i=>i.id===adoption && i.entries.length===1 && i.entries[0].title))
     throw Error('Missing adoption prayer for '+lang);
   // Only this reviewed 2026 calendar follows the papal intentions.

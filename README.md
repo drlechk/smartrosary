@@ -82,7 +82,7 @@ Open [the local site](http://localhost:8000/). After source changes run `npm run
 The site links to hosted SmartRosary services such as:
 
 - Dashboard: `https://drlechk.github.io/smartrosary-dashboard/`
-- [Desktop app for macOS, Windows and Linux](https://github.com/drlechk/smartrosary-desktop-app)
+- [Desktop app for macOS, Windows and Linux](https://drlechk.github.io/smartrosary-desktop-app/)
 - Web installer: `https://drlechk.github.io/smartrosary-web-installer/`
 - Intentions editor: `https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle`
 - History editor: `https://drlechk.github.io/smartrosary-dashboard/#historyEditorTitle`
