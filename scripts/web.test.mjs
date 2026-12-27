@@ -1459,6 +1459,7 @@ test('Living Rosary follows the papal intention in the selected language on all 
   for(const lang of ['pl','de','fr','es','pt','en']){
     const {window}=new JSDOM(readFileSync('dist/about-'+lang+'.html','utf8'),{runScripts:'outside-only'});
     try{
+      assert.doesNotMatch(window.document.querySelector('footer').textContent,/SmartRosary/i,lang);
       const data=window.document.getElementById('monthly-data');
       const {items,ui}=JSON.parse(data.textContent);
       const section=window.document.getElementById('beispiel');
