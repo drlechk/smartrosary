@@ -72,6 +72,98 @@
   }
 
   // src/smart-home.ts
+  var automationCopy = {
+    "de": [
+      "Zum Ger\xE4t",
+      "Im Alltag",
+      "Apps & Dashboard",
+      "Smart Home",
+      "Einrichten",
+      "Automationen f\xFCr zu Hause",
+      "Licht zum Gebet",
+      "Erkennt Home Assistant das dritte lichtreiche Ges\xE4tz, stellt es die Abendlampe auf 35 %.",
+      "Erinnerung um 20 Uhr",
+      "Fehlt heute der Abruf oder ein passender Eintrag zum Tagesanliegen, erscheint eine Erinnerung. Auf Wunsch spricht sie dein Echo.",
+      "Akku unter 20 %",
+      "Unterschreitet der Akku die Grenze, erinnert dich Home Assistant ans Aufladen.",
+      "Vorlage ansehen"
+    ],
+    "en": [
+      "The device",
+      "Daily life",
+      "Apps & dashboard",
+      "Smart home",
+      "Setup",
+      "Home automations",
+      "Prayer light",
+      "When Home Assistant detects the third luminous mystery, it sets the evening lamp to 35%.",
+      "8 pm reminder",
+      "If today\u2019s sync or a matching entry for the daily intention is missing, a reminder appears. You can also have Echo announce it.",
+      "Battery below 20%",
+      "Home Assistant reminds you to charge your rosary when the battery drops below the threshold.",
+      "View blueprint"
+    ],
+    "fr": [
+      "Appareil",
+      "Au quotidien",
+      "Applications",
+      "Domotique",
+      "Installation",
+      "Automatisations \xE0 la maison",
+      "Lumi\xE8re de pri\xE8re",
+      "Quand Home Assistant d\xE9tecte le troisi\xE8me myst\xE8re lumineux, la lampe du soir passe \xE0 35 %.",
+      "Rappel \xE0 20 h",
+      "En l\u2019absence de synchronisation ou de pri\xE8re correspondant \xE0 l\u2019intention du jour, un rappel appara\xEEt. Echo peut aussi le lire.",
+      "Batterie sous 20 %",
+      "Home Assistant te rappelle de recharger ton chapelet d\xE8s que la batterie passe sous le seuil.",
+      "Voir le mod\xE8le"
+    ],
+    "es": [
+      "Dispositivo",
+      "D\xEDa a d\xEDa",
+      "Aplicaciones",
+      "Casa inteligente",
+      "Configuraci\xF3n",
+      "Automatizaciones en casa",
+      "Luz para rezar",
+      "Cuando Home Assistant detecta el tercer misterio luminoso, ajusta la l\xE1mpara al 35 %.",
+      "Recordatorio a las 20:00",
+      "Si faltan datos de hoy o un registro para la intenci\xF3n del d\xEDa, se muestra un aviso. Echo tambi\xE9n puede leerlo.",
+      "Bater\xEDa por debajo del 20 %",
+      "Home Assistant te recuerda cargar el rosario al bajar del l\xEDmite.",
+      "Ver plantilla"
+    ],
+    "pl": [
+      "Urz\u0105dzenie",
+      "Na co dzie\u0144",
+      "Aplikacje",
+      "Inteligentny dom",
+      "Konfiguracja",
+      "Automatyzacje w domu",
+      "\u015Awiat\u0142o do modlitwy",
+      "Po wykryciu trzeciej tajemnicy \u015Bwiat\u0142a Home Assistant ustawia jasno\u015B\u0107 lampy na 35%.",
+      "Przypomnienie o 20:00",
+      "Je\u015Bli brakuje dzisiejszego odczytu lub wpisu pasuj\u0105cego do intencji dnia, pojawi si\u0119 przypomnienie. Mo\u017Ce je te\u017C odczyta\u0107 Echo.",
+      "Bateria poni\u017Cej 20%",
+      "Gdy poziom baterii spadnie poni\u017Cej progu, Home Assistant przypomni o \u0142adowaniu.",
+      "Zobacz schemat"
+    ],
+    "pt": [
+      "Dispositivo",
+      "Dia a dia",
+      "Aplica\xE7\xF5es",
+      "Casa inteligente",
+      "Configurar",
+      "Automa\xE7\xF5es em casa",
+      "Luz para rezar",
+      "Quando o Home Assistant deteta o terceiro mist\xE9rio luminoso, ajusta o candeeiro para 35%.",
+      "Lembrete \xE0s 20:00",
+      "Se faltar uma leitura de hoje ou um registo para a inten\xE7\xE3o do dia, surge um lembrete. O Echo tamb\xE9m o pode ler.",
+      "Bateria abaixo de 20%",
+      "O Home Assistant lembra-te de carregar o ter\xE7o quando a bateria passa abaixo do limite.",
+      "Ver modelo"
+    ]
+  };
   var copy = {
     de: ["F\xFCr Smart-Home-Fans", "Mit Home Assistant kann jedes Familienmitglied den eigenen Gebetsverlauf auf einer Karte sehen. Verbindet eure Rosenkr\xE4nze per Bluetooth und entscheidet gemeinsam, welche Karten ihr auf dem Familien-Dashboard zeigen m\xF6chtet.", "Smart Rosary \xFCber HACS einrichten", "Wanddisplay mit vier Gebetskarten und der Haussteuerung in Home Assistant"],
     en: ["For smart home enthusiasts", "With Home Assistant, each family member can see their prayer history on a separate card. Pair each rosary via Bluetooth and choose together which cards to share on your family dashboard.", "Set up Smart Rosary with HACS", "Wall display with four prayer cards and home controls in Home Assistant"],
@@ -85,6 +177,8 @@
     if (!section) return;
     const code = locale();
     const lang = code === "la" || code === "it" ? "en" : code;
+    const labels3 = automationCopy[lang];
+    document.querySelectorAll(".sr-chapters a").forEach((a, i) => a.textContent = labels3[i]);
     const [title, body, label, alt] = copy[lang];
     section.querySelector("h2").textContent = title;
     section.querySelector("p").textContent = body;
@@ -4985,7 +5079,7 @@
       }, load2 = function(i) {
         const { view: view2, img } = cards2[i];
         const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
-        const src = isRosary ? ready.has(lang) ? portraitUrl(lang, view2, published) : "design/rosary/" + lang + "-" + view2 + ".webp" : "design/" + (isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
+        const src = isRosary ? ready.has(lang) ? portraitUrl(lang, view2, published) : "design/rosary/" + lang + "-" + view2 + ".webp" : "design/" + (isHome ? "automations" : isApp ? "companion" : "dashboard") + "/" + lang + "-" + mode + "-" + view2 + ".webp";
         if (img.getAttribute("src") !== src) img.src = src;
         img.alt = label(view2);
         return img;
@@ -4996,6 +5090,12 @@
         }
       }, render2 = function() {
         const t = copy5[lang];
+        for (const [i, image] of thumbnails) {
+          const source = load2(i);
+          image.src = source.src;
+          image.alt = source.alt;
+          image.title = source.alt;
+        }
         const [prev, forward, pause, resume] = t.controls;
         if (isRosary) {
           const device = deviceCopy();
@@ -5004,6 +5104,14 @@
           const link = document.querySelector("#rosary-action");
           link.textContent = device.open;
           link.search = "?lang=" + lang + "&device=esp32-s3-touch-amoled-1-8-portrait";
+        } else if (isHome) {
+          const words = home();
+          document.querySelector("#automation-title").textContent = words[5];
+          document.querySelector("#automation-example").textContent = words[6 + 2 * index];
+          document.querySelector("#automation-copy").textContent = words[7 + 2 * index];
+          const element2 = document.querySelector("#automation-link");
+          element2.href = "https://drlechk.github.io/smartrosary-ha/" + lang + ".html#" + examples2[index];
+          element2.textContent = words[12];
         } else if (!isApp) {
           document.querySelector("#dashboard-heading").textContent = t.title;
           document.querySelector("#dashboard-copy").textContent = t.body;
@@ -5042,7 +5150,9 @@
       var schedule = schedule2, load = load2, preloadNext = preloadNext2, render = render2, refresh = refresh2;
       const isApp = root.id === "app-tour";
       const isRosary = root.id === "rosary-tour";
-      const views2 = isRosary ? rosaryScreens : !isApp ? dashboard : root.classList.contains("app-gallery") ? companionViews : app;
+      const isHome = root.id === "automation-tour";
+      const examples2 = ["light", "reminder", "battery"];
+      const views2 = isHome ? examples2 : isRosary ? rosaryScreens : !isApp ? dashboard : root.classList.contains("app-gallery") ? companionViews : app;
       const frames = root.querySelector(".sr-frames");
       const initial = frames.querySelectorAll("button");
       const first = trio(0, views2.length);
@@ -5057,6 +5167,27 @@
         const img = button.querySelector("img");
         return { view: view2, button, img };
       });
+      const thumbnails = /* @__PURE__ */ new Map();
+      if (isApp && root.classList.contains("app-gallery")) {
+        const strip = document.createElement("div");
+        strip.className = "sr-app-examples";
+        for (const i of [1, 2, 5, 8, 11, 14]) {
+          const button = document.createElement("button");
+          const image = new Image(550, 1143);
+          image.loading = "lazy";
+          thumbnails.set(i, image);
+          button.type = "button";
+          button.append(image);
+          button.onclick = () => {
+            active = image;
+            show(image);
+            dialog.showModal();
+            schedule2();
+          };
+          strip.append(button);
+        }
+        document.querySelector(".changelog")?.after(strip);
+      }
       const caption = root.querySelector(".sr-tour-caption");
       const counter = root.querySelector("output");
       const back = root.querySelector("[data-back]");
@@ -5092,7 +5223,11 @@
       let timer;
       const wrap = (i) => (i + views2.length) % views2.length;
       const deviceCopy = () => rosaryCopy[lang] ?? rosaryCopy.en;
-      const label = (view2) => ({ ...copy5[lang].slides, ...deviceCopy().slides })[view2];
+      const home = () => automationCopy[lang] ?? automationCopy.en;
+      const label = (view2) => {
+        const t = home();
+        return { ...copy5[lang].slides, ...deviceCopy().slides, light: t[6], reminder: t[8], battery: t[10] }[view2];
+      };
       async function step(delta) {
         window.clearTimeout(timer);
         const token = ++generation;

@@ -416,7 +416,7 @@ test('new visitors can see the rosary and find the required hardware before the 
   const headings = [...page.matchAll(/<h2\b[^>]*?(?:id|data-product)="([^"]+)"/g)];
   assert.deepEqual(headings.map(match => match[1]), [
     'hand-title', 'hardware-title', 'purchase-title', 'product-heading', 'voices-title', 'train-title', 'evening-title', 'exam-title',
-    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'case-title', 'assistant-heading', 'handed-title', 'home-title', '11', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
+    'road-title', 'wallpaper-heading', 'rosary-heading', 'app-heading', 'dashboard-heading', 'case-title', 'assistant-heading', 'handed-title', 'home-title', 'automation-title', 'setup', 'faq-heading', 'quick-title', 'motto-title', 'share-title', 'contribute-title', 'sitemap-title'
   ]);
   const intro = page.slice(0, headings[0].index);
   for (const link of ['href="#hardware-title"', 'id="dashboard"', 'id="companion-app"']) {
@@ -949,6 +949,12 @@ test('search pages are localized before JavaScript, point back to each other and
         assert.ok(doc.querySelector('footer a[href="privacy-'+lang+'.html"]'));
         assert.match(doc.querySelector('#intention a').href, /#intentionsEditorTitle$/);
         assert.equal(doc.querySelectorAll('#statistik .app-views img').length,4);
+        const home = doc.querySelector('#statistik #home-assistant');
+        assert.equal(home.querySelector('a').href,'https://drlechk.github.io/smartrosary-ha/'+lang+'.html');
+        for(const mode of ['light','dark']){
+          const file='design/about/card-'+lang+'-'+mode+'.webp';
+          assert.ok(home.querySelector('img[src="'+file+'"]').alt && existsSync('dist/'+file));
+        }
         const device = doc.querySelector('#statistik .rosary-glass img');
         assert.equal(device.getAttribute('src'),'design/about/history-'+lang+'.webp');
         assert.ok(device.alt && device.closest('[data-shape="landscape"]'));

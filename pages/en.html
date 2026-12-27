@@ -55,12 +55,12 @@
   </script>
   <!-- search:end -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="design/landing.css?v=smart-home-1">
+  <link rel="stylesheet" href="design/landing.css?v=smart-home-2">
   <link rel="stylesheet" href="design/base.css?v=recess-1">
   <link rel="stylesheet" href="design/companion.css?v=counter-1">
   <link rel="stylesheet" href="design/discover.css?v=gallery-12">
   <link rel="stylesheet" href="design/disclosure.css">
-  <script defer="" src="design/site.js?v=smart-home-1"></script>
+  <script defer="" src="design/site.js?v=smart-home-2"></script>
 </head>
 <body>
   <header class="sr-mast">
@@ -123,6 +123,9 @@
             <a class="btn" id="companion-app" href="app-en.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span data-i18n="companionApp">Mobile app</span></a>
             <a class="btn" id="desktop-app" href="https://github.com/drlechk/smartrosary-desktop-app/releases" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M8 21h8"></path></svg><span data-i18n="desktopApp">Desktop app</span></a>
           </div>
+    </div>
+    <div class="sr-chapters">
+      <a href="#hand-title">The device</a><a href="#voices">Daily life</a><a href="#rosary-preview">Apps &amp; dashboard</a><a href="#smart-home">Smart home</a><a href="#setup">Setup</a>
     </div>
     <section class="sr-story sr-scene sr-hand" aria-labelledby="hand-title">
       <div>
@@ -624,8 +627,27 @@
         <span class="sr-ai" role="img" aria-label="AI-generated illustration" title="AI-generated illustration">AI</span>
       </a>
     </section>
+    <section class="sr-story sr-companion sr-automations" aria-labelledby="automation-title">
+      <div>
+        <h2 id="automation-title">Home automations</h2>
+        <h3 id="automation-example">Prayer light</h3>
+        <p id="automation-copy">When Home Assistant detects the third luminous mystery, it sets the evening lamp to 35%.</p>
+        <a id="automation-link" href="https://drlechk.github.io/smartrosary-ha/en.html#light">View blueprint</a>
+      </div>
+      <div id="automation-tour" class="sr-tour">
+        <div class="sr-frames sr-dashboards">
+          <button type="button" data-slot="center" aria-current="true"><img loading="lazy" src="null" alt=""></button>
+          <button type="button" data-slot="left" aria-current="false"><img loading="lazy" src="null" alt=""></button>
+          <button type="button" data-slot="right" aria-current="false"><img loading="lazy" src="null" alt=""></button>
+        </div>
+        <p class="sr-tour-caption" aria-live="off">Prayer light</p>
+        <div class="sr-tour-buttons">
+          <button type="button" data-back="" title="Previous" aria-label="Previous">←</button><button type="button" data-play="" title="Pause" aria-label="Pause">Ⅱ</button><button type="button" data-next="" title="Next" aria-label="Next">→</button><output aria-hidden="true">1 / 3</output>
+        </div>
+      </div>
+    </section>
     <div class="sr-directory">
-      <h2 data-product="11">Set up and manage</h2>
+      <h2 id="setup" data-product="11">Set up and manage</h2>
       <a data-product="12" href="https://drlechk.github.io/smartrosary-howto/howto/guide.html">Open the device manual</a>
     </div>
     <div class="sr-tiles">

@@ -774,3 +774,13 @@ html[data-sr-theme=dark] .sr-skill-slide [data-mode=dark] {display:block}
 @media(max-width:800px){#smart-home{grid-template-columns:1fr}}
 .sr-panel .sr-ai {position:absolute;bottom:12px;right:12px;color:#fff;background:rgb(7 24 48 / 80%)}
 @media(max-width:440px){.sr-companion .sr-tour .sr-frames {overflow-clip-margin:12px}}
+
+.sr-chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:18px 4%;border-block:1px solid var(--sr-line)}
+.sr-chapters a{color:var(--sr-blue);font-weight:700;font-size:15px;padding:9px 14px;border-radius:22px}
+.sr-chapters a:hover,.sr-chapters a:focus-visible{background:var(--sr-soft);text-decoration:underline}
+.sr-automations #automation-example{margin:24px 0 0;font-size:21px}
+.sr-automations #automation-copy{line-height:1.6;color:var(--sr-muted);min-height:6.4em}
+#automation-tour .sr-frames{aspect-ratio:1.62;--front:60%;--offset:45%;--side:.66}
+#automation-tour .sr-tour-caption{min-height:0;margin:12px auto;font-weight:700;color:var(--sr-blue)}
+#automation-tour .sr-frames img{border-radius:10px}
+@media(max-width:640px){.sr-chapters{gap:2px}.sr-chapters a{padding:10px;font-size:14px}.sr-automations #automation-copy{min-height:8em}#automation-tour .sr-frames{aspect-ratio:1.25;--front:76%;--offset:31%}}

@@ -1,3 +1,4 @@
+import { automationCopy } from './smart-home';
 import { assistantExamples, type AssistantLabels } from './assistant-examples';
 import { rosaryScreens, rosaryCopy, publishedVersion, portraitUrl } from './rosary-tour';
 import { translated, type Locale } from './theme';
@@ -368,7 +369,9 @@ export function featureTours(dialog: HTMLDialogElement) {
   for (const root of document.querySelectorAll<HTMLElement>('.sr-tour')) {
     const isApp = root.id === 'app-tour';
     const isRosary = root.id === 'rosary-tour';
-    const views = isRosary ? rosaryScreens : !isApp ? dashboard
+    const isHome = root.id === 'automation-tour';
+    const examples = ['light','reminder','battery'] as const;
+    const views = isHome ? examples : isRosary ? rosaryScreens : !isApp ? dashboard
       : root.classList.contains('app-gallery') ? companionViews : app;
     const frames = root.querySelector<HTMLElement>('.sr-frames')!;
     const initial = frames.querySelectorAll<HTMLButtonElement>('button');
@@ -385,6 +388,27 @@ export function featureTours(dialog: HTMLDialogElement) {
       const img = button.querySelector('img')!;
       return {view,button,img};
     });
+    const thumbnails = new Map<number, HTMLImageElement>();
+    if (isApp && root.classList.contains('app-gallery')) {
+      const strip = document.createElement('div');
+      strip.className = 'sr-app-examples';
+      for (const i of [1,2,5,8,11,14]) {
+        const button = document.createElement('button');
+        const image = new Image(550,1143);
+        image.loading='lazy';
+        thumbnails.set(i,image);
+        button.type='button';
+        button.append(image);
+        button.onclick=()=>{
+          active=image;
+          show(image);
+          dialog.showModal();
+          schedule();
+        };
+        strip.append(button);
+      }
+      document.querySelector('.changelog')?.after(strip);
+    }
     const caption = root.querySelector<HTMLElement>('.sr-tour-caption')!;
     const counter = root.querySelector<HTMLElement>('output')!;
     const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
@@ -427,13 +451,17 @@ export function featureTours(dialog: HTMLDialogElement) {
     }
     const wrap = (i: number) => (i + views.length) % views.length;
     const deviceCopy = () => rosaryCopy[lang as keyof typeof rosaryCopy] ?? rosaryCopy.en;
-    const label = (view:typeof views[number]) => ({...copy[lang]!.slides, ...deviceCopy().slides})[view];
+    const home = () => automationCopy[lang as keyof typeof automationCopy] ?? automationCopy.en;
+    const label = (view:typeof views[number]) => {
+      const t=home();
+      return ({...copy[lang]!.slides,...deviceCopy().slides, light:t[6],reminder:t[8],battery:t[10]})[view];
+    };
     function load(i: number) {
       const {view,img} = cards[i]!;
       const mode = document.documentElement.dataset.srTheme === 'dark' ? 'dark' : 'light';
       const src = isRosary ? (ready.has(lang) ? portraitUrl(lang,view,published)
         : 'design/rosary/'+lang+'-'+view+'.webp')
-        : 'design/'+(isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+view+'.webp';
+        : 'design/'+(isHome ? 'automations' : isApp ? 'companion' : 'dashboard')+'/'+lang+'-'+mode+'-'+view+'.webp';
       if (img.getAttribute('src') !== src) img.src = src;
       img.alt = label(view);
       return img;
@@ -446,6 +474,12 @@ export function featureTours(dialog: HTMLDialogElement) {
     }
     function render() {
       const t = copy[lang]!;
+      for (const [i,image] of thumbnails) {
+        const source = load(i);
+        image.src=source.src;
+        image.alt=source.alt;
+        image.title=source.alt;
+      }
       const [prev,forward,pause,resume] = t.controls;
       if (isRosary) {
         const device = deviceCopy();
@@ -454,6 +488,14 @@ export function featureTours(dialog: HTMLDialogElement) {
         const link = document.querySelector<HTMLAnchorElement>('#rosary-action')!;
         link.textContent = device.open;
         link.search = '?lang='+lang+'&device=esp32-s3-touch-amoled-1-8-portrait';
+      } else if (isHome) {
+        const words=home();
+        document.querySelector('#automation-title')!.textContent=words[5];
+        document.querySelector('#automation-example')!.textContent=words[6+2*index]!;
+        document.querySelector('#automation-copy')!.textContent=words[7+2*index]!;
+        const element=document.querySelector<HTMLAnchorElement>('#automation-link')!;
+        element.href='https://drlechk.github.io/smartrosary-ha/'+lang+'.html#'+examples[index];
+        element.textContent=words[12];
       } else if (!isApp) {
         document.querySelector('#dashboard-heading')!.textContent = t.title;
         document.querySelector('#dashboard-copy')!.textContent = t.body;
