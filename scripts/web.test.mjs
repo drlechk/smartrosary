@@ -880,6 +880,10 @@ test('search pages are localized before JavaScript, point back to each other and
           fr:'chapelet électronique',es:'rosario electrónico',pt:'terço eletrónico'}[lang];
         assert.ok(doc.title.toLowerCase().includes(term),lang);
         assert.ok(doc.querySelector('#product-heading').textContent.toLowerCase().includes(term),lang);
+        assert.ok(meta.description.toLowerCase().includes(lang === 'de' ? 'elektrischer rosenkranz' : term), lang);
+        if (lang === 'de') {
+          assert.match(doc.querySelector('.sr-faq').textContent, /elektronischer Rosary/);
+        }
         assert.equal(doc.querySelector('meta[property="og:title"]').content,doc.title);
         assert.equal(doc.querySelector('meta[name=description]').content,meta.description);
         assert.equal(doc.querySelector('meta[property="og:description"]').content,meta.description);
