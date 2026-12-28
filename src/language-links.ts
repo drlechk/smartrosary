@@ -11,9 +11,10 @@ function localizeLinks() {
     }
     if (anchor.getAttribute('href')?.startsWith('#')) continue;
     const url = new URL(anchor.href, location.href);
-    if (url.origin === 'https://drlechk.github.io' && url.pathname.startsWith('/smartrosary-desktop-app/')) {
+    const app = url.pathname.match(/^\/(smartrosary-desktop-app|smartrosary-ha)\/(?:[a-z]{2}\.html)?$/);
+    if (url.origin === 'https://drlechk.github.io' && app) {
       const language = lang === 'it' || lang === 'la' ? 'en' : lang;
-      url.pathname = '/smartrosary-desktop-app/' + language + '.html';
+      url.pathname = '/' + app[1] + '/' + language + '.html';
       url.searchParams.delete('lang');
       if (anchor.href !== url.href) anchor.href = url.href;
       continue;

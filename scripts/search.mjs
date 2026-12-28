@@ -163,7 +163,7 @@ function storyFooter(html,page,lang) {
 // Content release dates across the published translations. Update only the
 // affected pages, including About when its pinned story or images change.
 const modified = {
-  index: '2026-12-27',
+  index: '2026-12-28',
   app: '2026-12-25',
   privacy: '2026-12-16',
   about: '2026-12-27'

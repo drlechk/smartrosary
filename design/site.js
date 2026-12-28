@@ -182,7 +182,9 @@
     const [title, body, label, alt] = copy[lang];
     section.querySelector("h2").textContent = title;
     section.querySelector("p").textContent = body;
-    section.querySelector("a span").textContent = label;
+    const guide = section.querySelector(".sr-home-guide");
+    guide.href = "https://drlechk.github.io/smartrosary-ha/" + lang + ".html";
+    guide.querySelector("span").textContent = label;
     const screen = section.querySelector(".sr-panel-screen");
     const theme = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
     screen.alt = alt;
@@ -5381,9 +5383,10 @@
       }
       if (anchor.getAttribute("href")?.startsWith("#")) continue;
       const url = new URL(anchor.href, location.href);
-      if (url.origin === "https://drlechk.github.io" && url.pathname.startsWith("/smartrosary-desktop-app/")) {
+      const app2 = url.pathname.match(/^\/(smartrosary-desktop-app|smartrosary-ha)\/(?:[a-z]{2}\.html)?$/);
+      if (url.origin === "https://drlechk.github.io" && app2) {
         const language = lang === "it" || lang === "la" ? "en" : lang;
-        url.pathname = "/smartrosary-desktop-app/" + language + ".html";
+        url.pathname = "/" + app2[1] + "/" + language + ".html";
         url.searchParams.delete("lang");
         if (anchor.href !== url.href) anchor.href = url.href;
         continue;

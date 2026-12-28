@@ -112,7 +112,9 @@ export function smartHome(){
   const [title,body,label,alt]=copy[lang];
   section.querySelector('h2')!.textContent=title;
   section.querySelector('p')!.textContent=body;
-  section.querySelector('a span')!.textContent=label;
+  const guide=section.querySelector<HTMLAnchorElement>('.sr-home-guide')!;
+  guide.href='https://drlechk.github.io/smartrosary-ha/'+lang+'.html';
+  guide.querySelector('span')!.textContent=label;
   const screen=section.querySelector<HTMLImageElement>('.sr-panel-screen')!;
   const theme=document.documentElement.dataset.srTheme==='dark'?'dark':'light';
   screen.alt=alt;

@@ -894,6 +894,10 @@ test('search pages are localized before JavaScript, point back to each other and
           assert.ok(doc.querySelector('#project-author').textContent.includes(meta.author.name));
           assert.equal(meta.author.url,root+'about-'+lang+'.html');
         }
+        const guide = 'https://drlechk.github.io/smartrosary-ha/'+lang+'.html';
+        assert.equal(doc.querySelector('#smart-home .sr-home-guide').href,guide);
+        assert.equal(doc.querySelector('#automation-link').href,guide+'#light');
+        assert.equal(doc.querySelector('a[href^="https://github.com/drlechk/smartrosary-ha"]'),null);
         const handed = doc.querySelector('.sr-dashboard + #travel-case + #smart-assistant + .sr-handed');
         assert.match(handed.querySelector('[data-hardware=handedIntro]').textContent,/180°/);
         const rotation = new URL(handed.querySelector('a').href);
