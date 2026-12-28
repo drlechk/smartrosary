@@ -1,3 +1,4 @@
+import keywords from './keywords.json';
 import { smartHome } from './smart-home';
 import { initDisclosures } from './disclosure';
 import { initSharing } from './share';
@@ -10,6 +11,21 @@ import { companion } from './companion';
 import './language-links';
 import { mobileMenu } from './mobile-menu';
 import { enableTheme, translated, type Locale } from './theme';
+
+// Localized pages switch their canonical URL without reloading. The shared
+// entry points keep the full multilingual list generated at build time.
+function updateKeywords(lang: Locale) {
+  if (!document.documentElement.dataset.locale || lang === 'it' || lang === 'la') return;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name=keywords]');
+  if (!meta || meta.content === keywords[lang]) return;
+  meta.content = keywords[lang];
+  const schema = document.querySelector<HTMLScriptElement>('script[type="application/ld+json"]');
+  if (schema?.textContent) {
+    const data = JSON.parse(schema.textContent);
+    data.keywords = meta.content;
+    schema.textContent = JSON.stringify(data);
+  }
+}
 
 type Story = readonly [string, string, string, string, string, string, string, string, string, string, string, string, string];
 const product: Partial<Record<Locale,Story>> = {
@@ -149,6 +165,7 @@ addEventListener('DOMContentLoaded', () => {
   const updateVoices = voiceSamples();
   translated(lang => {
     if (document.querySelector('.sr-hardware')) hardware(lang);
+    updateKeywords(lang);
     smartHome();
     const list = document.querySelector('.sr-languages ul');
     if (list) {

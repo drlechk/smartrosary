@@ -1,6 +1,16 @@
 // Generated from src/main.ts. Run npm run compile after editing.
 "use strict";
 (() => {
+  // src/keywords.json
+  var keywords_default = {
+    en: "Digital Rosary, Electronic Rosary, Electric Rosary, Smart Rosary",
+    de: "Digitaler Rosenkranz, Elektronischer Rosenkranz, Elektrischer Rosenkranz, Smarter Rosenkranz, Intelligenter Rosenkranz, Smart Rosary",
+    pl: "R\xF3\u017Caniec cyfrowy, R\xF3\u017Caniec elektroniczny, R\xF3\u017Caniec elektryczny, R\xF3\u017Caniec inteligentny, Smart Rosary",
+    fr: "Chapelet num\xE9rique, Chapelet \xE9lectronique, Chapelet \xE9lectrique, Chapelet intelligent, Smart Rosary",
+    es: "Rosario digital, Rosario electr\xF3nico, Rosario el\xE9ctrico, Rosario inteligente, Smart Rosary",
+    pt: "Ter\xE7o digital, Ter\xE7o eletr\xF3nico, Ter\xE7o el\xE9trico, Ter\xE7o inteligente, Smart Rosary"
+  };
+
   // src/theme.ts
   var modes = {
     en: ["Light mode", "Dark mode"],
@@ -5472,6 +5482,18 @@
   }
 
   // src/main.ts
+  function updateKeywords(lang) {
+    if (!document.documentElement.dataset.locale || lang === "it" || lang === "la") return;
+    const meta = document.querySelector("meta[name=keywords]");
+    if (!meta || meta.content === keywords_default[lang]) return;
+    meta.content = keywords_default[lang];
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema?.textContent) {
+      const data = JSON.parse(schema.textContent);
+      data.keywords = meta.content;
+      schema.textContent = JSON.stringify(data);
+    }
+  }
   var product = {
     de: [
       "Smart Rosary ist ein digitaler Rosenkranz f\xFCr unterwegs. W\xE4hle ein Geheimnis und gehe mit jedem Tastendruck eine Perle weiter. Dein Smartphone kann in der Tasche bleiben.",
@@ -5610,6 +5632,7 @@
     const updateVoices = voiceSamples();
     translated((lang) => {
       if (document.querySelector(".sr-hardware")) hardware(lang);
+      updateKeywords(lang);
       smartHome();
       const list = document.querySelector(".sr-languages ul");
       if (list) {

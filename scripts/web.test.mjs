@@ -1370,6 +1370,33 @@ test('guide selector defaults to the page language after the FAQ', async () => {
   }
 });
 
+test('localized product and Companion keywords follow language changes without a reload', async () => {
+  const {JSDOM} = await import('jsdom');
+  for (const prefix of ['', 'app-']) {
+    const file = prefix+'en.html';
+    const {window:w} = new JSDOM(readFileSync('dist/'+file,'utf8'), {
+      url:'https://drlechk.github.io/smartrosary/'+file, runScripts:'outside-only'
+    });
+    try {
+      const doc = w.document;
+      w.matchMedia = () => ({matches:false,addEventListener(){}});
+      if (prefix) w.eval(readFileSync('dist/app-changelog.js','utf8'));
+      w.eval(doc.querySelector('body script:not([src])').textContent);
+      w.eval(readFileSync('dist/design/site.js','utf8'));
+      await new Promise(resolve => w.addEventListener('load',resolve,{once:true}));
+      const picker = doc.querySelector('#lang');
+      for (const lang of ['de','es','fr','pl','pt','en']) {
+        picker.value = lang;
+        picker.dispatchEvent(new w.Event('change',{bubbles:true}));
+        await Promise.resolve();
+        const expected = readFileSync('dist/'+prefix+lang+'.html','utf8').match(/<meta name="keywords" content="([^"]+)"/)[1];
+        assert.equal(doc.querySelector('meta[name=keywords]').content,expected);
+        assert.equal(JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent).keywords,expected);
+      }
+    } finally { w.close(); }
+  }
+});
+
 test('guide selector updates both links and the preview independently of the site language', async () => {
   const {JSDOM} = await import('jsdom');
   const {window:w} = new JSDOM(readFileSync('dist/index.html','utf8'), {

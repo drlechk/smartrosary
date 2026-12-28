@@ -3,6 +3,8 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 
 const base = 'https://drlechk.github.io/smartrosary/';
 const languages = ['pl','en','de','fr','es','pt'];
+const keywords = JSON.parse(readFileSync('src/keywords.json','utf8'));
+const defaultKeywords = [...new Set(languages.flatMap(lang => keywords[lang].split(', ')))].join(', ');
 const locales = { pl:'pl_PL', en:'en_US', de:'de_DE', fr:'fr_FR', es:'es_ES', pt:'pt_PT' };
 const read = file => readFileSync(file, 'utf8');
 const pageSource = file => 'pages/' + file;
@@ -104,12 +106,14 @@ async function translated(html,page,lang) {
 function search(html, page, locale, {title,description,alt}) {
   const lang = locale || 'pl';
   const url = pageUrl(page,locale);
+  const terms = ['index','app'].includes(page) ? (locale ? keywords[locale] : defaultKeywords) : null;
   const image = page === 'index' ? {url:base+'design/smartrosary-hand-pl.jpg',width:1200,height:800} :
     page === 'about' ? {url:base+'design/about/werkbank.webp',width:1536,height:1024} :
     page === 'app' ? {url:base+'design/companion/'+lang+'-light-statistics.webp',width:550,height:1143} : null;
   const data = {
     '@context':'https://schema.org','@type':'WebPage',url,name:title,description,
     inLanguage:locale || languages,
+    ...(terms && {keywords:terms}),
     ...(storyRoot && ['index','about'].includes(page) && {author:{
       '@type':'Person', '@id':base+'about.html#author', name:authorName, url:pageUrl('about',locale)
     }}),
@@ -120,6 +124,7 @@ function search(html, page, locale, {title,description,alt}) {
   const head = [
     '<title>'+escape(title)+'</title>',
     '<meta id="meta-description" name="description" content="'+escape(description)+'">',
+    ...(terms ? [meta('keywords',terms)] : []),
     '<link rel="canonical" href="'+url+'">',
     ...[...languages,'x-default'].map(l => '<link rel="alternate" hreflang="'+l+'" href="'+pageUrl(page,l==='x-default'?null:l)+'">'),
     meta('robots','index,follow,max-image-preview:large'),
