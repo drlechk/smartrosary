@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.61";
-window.SmartRosaryAppBuild = "63";
+window.SmartRosaryAppVersion = "v1.0.62";
+window.SmartRosaryAppBuild = "64";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.61.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.62.apk",
   "size": "70.0 MiB",
-  "buildDate": "2026-12-26",
-  "sha256": "81118c5fc3f3269c4d7c80f9b573dce669302c80183cf89571c6fbac8b6cd100"
+  "buildDate": "2026-12-29",
+  "sha256": "8aa09be24911e1cf6d9823c9a08a466b25d18a497a31e4a0c751f0a5fee80f3c"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.62",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "The Wi-Fi switch stays on while the app connects. Unchanged language files no longer trigger a download prompt when server timestamps change.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "Der WLAN-Schalter bleibt während des Verbindungsaufbaus eingeschaltet. Geänderte Zeitstempel auf dem Server lösen für unveränderte Sprachdateien keine neue Downloadabfrage mehr aus."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "Przełącznik Wi-Fi pozostaje włączony podczas łączenia. Zmiana daty na serwerze nie powoduje już ponownego pytania o pobranie niezmienionych plików językowych."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "Le bouton Wi-Fi reste activé pendant la connexion. Un changement de date sur le serveur ne déclenche plus de demande de téléchargement pour les fichiers de langue inchangés."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "El interruptor wifi permanece activado durante la conexión. Un cambio de fecha en el servidor ya no solicita otra descarga de los archivos de idioma sin cambios."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "O interruptor Wi-Fi mantém-se ativo enquanto a ligação é estabelecida. Uma alteração da data no servidor já não pede uma nova transferência dos ficheiros de idioma inalterados."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "L’interruttore Wi-Fi resta attivo durante la connessione. Se cambia solo la data sul server, l’app non chiede più di scaricare di nuovo gli stessi file di lingua."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.61",
   "date": "2026-12-26",
