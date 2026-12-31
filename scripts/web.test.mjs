@@ -228,7 +228,10 @@ test('coffee links explain where the money goes in each language', async () => {
         assert.doesNotMatch(window.document.querySelector('.prayer-pages').textContent,/(?<!\p{L})(Anna|Annie|Anne|Ana|Annę)(?!\p{L})/iu);
         const example = window.document.querySelector('.folge');
         assert.equal(example.querySelectorAll('.example-screen').length,3);
-        assert.match(window.document.querySelector('#motiv img').alt,/microSD.*Bluetooth/);
+        const display = window.document.querySelector('#motiv img');
+        const bead = {de:'weiß',en:'white',es:'blanca',fr:'blanche',pl:'biały',pt:'branca'};
+        assert.ok(display.alt.toLocaleLowerCase(lang).includes(bead[lang]),lang);
+        assert.doesNotMatch(display.alt,/microSD|Bluetooth/);
         const {parishName} = await featureExports('parish');
         assert.equal(card.querySelector('h3[lang="pl"]').textContent,parishName.pl);
         assert.equal(card.querySelector('.parish-translation').textContent,'('+parishName[lang]+')');
@@ -497,6 +500,23 @@ test('cached landing markup still resolves real screenshots and accessible label
   }
 });
 
+function displayAsset(file) {
+  const digest = createHash('sha256').update(readFileSync('dist/design/'+file)).digest('hex');
+  return file+'?v='+digest.slice(0,10);
+}
+
+test('official About and landing pages load the current device renders', {skip:!official}, () => {
+  const css = readFileSync('dist/design/about.css','utf8');
+  for (const lang of ['pl','de','en','fr','pt','es','']) {
+    const home = readFileSync('dist/'+(lang || 'index')+'.html','utf8');
+    const about = readFileSync('dist/about'+(lang ? '-'+lang : '')+'.html','utf8');
+    assert.ok(home.includes('href="design/'+displayAsset('landing.css')+'"'));
+    assert.ok(about.includes('href="design/'+displayAsset('about.css')+'"'));
+    assert.ok(about.includes('src="design/'+displayAsset('about/pmk.png')+'"'));
+    assert.ok(css.includes('url("'+displayAsset('displays/exam-'+(lang||'pl')+'.webp')+'")'));
+  }
+});
+
 test('each photo has a separate localized device screen for every page language', () => {
   const css = readFileSync('dist/design/landing.css','utf8');
   const html = readFileSync('dist/index.html','utf8');
@@ -506,7 +526,7 @@ test('each photo has a separate localized device screen for every page language'
     const rules = css.split('html:lang(' + language + ') {')[1].split('}')[0];
     const screens = ['hand','train','evening','exam','car'].map(scene => {
       const file = 'displays/' + scene + '-' + language + '.webp';
-      assert.ok(rules.includes('--sr-' + scene + ':url("' + file + '")'));
+      assert.ok(rules.includes('--sr-' + scene + ':url("' + (official ? displayAsset(file) : file) + '")'));
       assert.ok(css.includes('--sr-display:var(--sr-' + scene + ')'));
       return createHash('sha256').update(readFileSync('dist/design/'+file)).digest('hex');
     });

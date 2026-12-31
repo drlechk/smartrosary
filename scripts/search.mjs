@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
@@ -23,6 +24,22 @@ function save(file, content) {
   else if (!check) writeFileSync(pageSource(file), content);
   else if (read(pageSource(file)) !== content) throw Error('Run npm run compile to refresh ' + pageSource(file));
 }
+
+// The public site combines the story and product displays from two repos.
+// Refresh both the screen URL and the referring stylesheet when a capture changes.
+function versioned(file) {
+  const digest = createHash('sha256').update(readFileSync('dist/design/'+file)).digest('hex');
+  return file+'?v='+digest.slice(0,10);
+}
+function displayStylesheet(file) {
+  const css = read('dist/design/'+file);
+  const updated = css.replace(/url\("(displays\/[a-z-]+\.webp)(?:\?v=[a-f0-9]+)?"\)/g,
+    (_,screen) => 'url("'+versioned(screen)+'")');
+  writeFileSync('dist/design/'+file, updated);
+  return 'design/'+versioned(file);
+}
+const landingStyle = storyRoot && displayStylesheet('landing.css');
+let aboutStyle;
 
 const localized = (page, lang) => (page === 'index' ? '' : page+'-') + lang+'.html';
 const pageUrl = (page, lang) => base + (lang ? localized(page,lang) : page === 'index' ? '' : page+'.html');
@@ -171,14 +188,15 @@ const modified = {
   index: '2026-12-31',
   app: '2026-12-31',
   privacy: '2026-12-16',
-  about: '2026-12-27'
+  about: '2026-12-31'
 };
 const entry = (page,lang) => '  <url><loc>'+pageUrl(page,lang)+'</loc><lastmod>'+modified[page]+'</lastmod>';
 const entries = [];
 for (const page of ['index','app','privacy']) {
   const file = page+'.html';
   const source = read(pageSource(file));
-  const html = storyRoot && page === 'index' ? withStoryLinks(source) : source;
+  const html = storyRoot && page === 'index' ? withStoryLinks(source)
+    .replace(/design\/landing\.css(?:\?[^"]*)?"/, landingStyle+'"') : source;
   for (const lang of languages) {
     const rendered = await translated(html,page,lang);
     if (lang==='pl') save(file,search(storyFooter(html,page,null),page,null,rendered));
@@ -241,7 +259,10 @@ function about(locale) {
   const fields = {lang,options,screens,prayers,examImage,
     calendarData:calendarData(lang,copy.calendar), calendarScript:read(storyRoot+'/calendar.js'),
     prayerCount:copy.prayers.length,locale:locale?' data-locale="'+lang+'"':''};
-  const html = read(storyRoot+'/template.html').replace(/design\/base\.css(?:\?[^"]*)?"/,baseCss+'"').replace(/{{([\w.]+)}}/g, (_,key) => {
+  const html = read(storyRoot+'/template.html')
+    .replace('design/about/pmk.png','design/'+versioned('about/pmk.png'))
+    .replace('design/about.css',aboutStyle)
+    .replace(/design\/base\.css(?:\?[^"]*)?"/,baseCss+'"').replace(/{{([\w.]+)}}/g, (_,key) => {
     const text = key.startsWith('copy.') ? key.split('.').slice(1).reduce((obj,k)=>obj?.[k],copy) : fields[key];
     if (text == null) throw Error('Missing about translation '+key+' in '+lang);
     return text;
@@ -256,6 +277,7 @@ if (storyRoot) {
     recursive:true,filter:path=>!/\/(auswahl|dezember|duchowa|monatstext)([-.]|$)/.test(path)
   });
   cpSync(storyRoot+'/about.css','dist/design/about.css');
+  aboutStyle = displayStylesheet('about.css');
   for (const lang of [null,...languages]) {
     save(lang ? localized('about',lang) : 'about.html',about(lang));
     entries.push(entry('about',lang)+
