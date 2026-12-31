@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.64";
-window.SmartRosaryAppBuild = "66";
+window.SmartRosaryAppVersion = "v1.0.65";
+window.SmartRosaryAppBuild = "68";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.64.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.65.apk",
   "size": "70.2 MiB",
   "buildDate": "2026-12-31",
-  "sha256": "12fa37199376731425a2d06d38f660232d78f8eb769007627fba04543f4146df"
+  "sha256": "e299f967272d2f01a96bf68ed8e0370421fb4464c9813314f24dacbcbc858721"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.65",
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "The app sends up to four firmware blocks at a time over compatible Wi-Fi connections and checks each acknowledgement. It avoids resending a block if a Bluetooth timeout leaves delivery uncertain.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "Die App sendet über kompatible WLAN-Verbindungen bis zu vier Firmwareblöcke auf einmal und prüft jede Bestätigung einzeln. Bei einer unklaren Bluetooth-Zeitüberschreitung sendet sie den Block nicht erneut."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "W zgodnych sieciach Wi-Fi aplikacja wysyła do czterech bloków oprogramowania naraz i sprawdza każde potwierdzenie osobno. Jeśli po przekroczeniu czasu oczekiwania Bluetooth wynik jest nieznany, aplikacja nie ponawia wysyłki bloku."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "Avec une connexion Wi-Fi compatible, l’application envoie jusqu’à quatre blocs du micrologiciel à la fois et vérifie chaque confirmation. En cas de délai Bluetooth dépassé, elle évite de renvoyer un bloc dont la réception reste incertaine."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "En conexiones Wi-Fi compatibles, la aplicación envía hasta cuatro bloques de firmware a la vez y comprueba cada confirmación. Si se agota el tiempo de espera de Bluetooth y la recepción es incierta, evita reenviar el bloque."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "Em ligações Wi-Fi compatíveis, a aplicação envia até quatro blocos de firmware de cada vez e verifica cada confirmação. Se o tempo de espera do Bluetooth expirar e a receção for incerta, evita reenviar o bloco."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "Con le connessioni Wi-Fi compatibili, l’app invia fino a quattro blocchi del firmware per volta e verifica ogni conferma. Se scade il tempo di attesa Bluetooth e la ricezione è incerta, evita di inviare di nuovo il blocco."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.64",
   "date": "2026-12-31",
