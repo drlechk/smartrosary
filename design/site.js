@@ -249,37 +249,37 @@
   // src/share-cards.ts
   var cards = {
     "de": {
-      "image": "smartrosary-de-0f560f3698.jpg",
+      "image": "smartrosary-de-e764b9c6dd.jpg",
       "title": "Smart Rosary \u2013 Digitaler Rosenkranz",
       "message": "Smart Rosary f\xFChrt dich Perle f\xFCr Perle durch das Gebet. Das Ger\xE4t funktioniert auch ohne Smartphone. Hier findest du die kostenlose Software und die Anleitung.",
       "alt": "Smart Rosary und das Ringdiagramm zur Verteilung der Geheimnisse in der App im Dunkelmodus."
     },
     "en": {
-      "image": "smartrosary-en-bca981eabe.jpg",
+      "image": "smartrosary-en-85b0b53941.jpg",
       "title": "Smart Rosary \u2013 Digital rosary",
       "message": "Smart Rosary guides you through prayer, one bead at a time. It works without a phone. Get the free software and setup guide.",
       "alt": "Smart Rosary and the doughnut chart showing the breakdown of mysteries in the app in dark mode."
     },
     "pl": {
-      "image": "smartrosary-pl-02408ad462.jpg",
+      "image": "smartrosary-pl-5f27062a28.jpg",
       "title": "Smart Rosary \u2013 Cyfrowy r\xF3\u017Caniec",
       "message": "Smart Rosary prowadzi Ci\u0119 przez modlitw\u0119, paciorek po paciorku. Dzia\u0142a r\xF3wnie\u017C bez telefonu. Pobierz bezp\u0142atne oprogramowanie i zobacz, jak je zainstalowa\u0107.",
       "alt": "Smart Rosary i wykres pier\u015Bcieniowy z podzia\u0142em tajemnic w aplikacji w trybie ciemnym."
     },
     "fr": {
-      "image": "smartrosary-fr-43ebb0fa60.jpg",
+      "image": "smartrosary-fr-48dbce5fb9.jpg",
       "title": "Smart Rosary \u2013 Chapelet num\xE9rique",
       "message": "Smart Rosary vous accompagne dans la pri\xE8re, grain apr\xE8s grain, m\xEAme sans t\xE9l\xE9phone. D\xE9couvrez le logiciel gratuit et le guide d\u2019installation.",
       "alt": "Smart Rosary et le diagramme en anneau de la r\xE9partition des myst\xE8res dans l\u2019application en mode sombre."
     },
     "es": {
-      "image": "smartrosary-es-1fe53c539a.jpg",
+      "image": "smartrosary-es-803a05ee53.jpg",
       "title": "Smart Rosary \u2013 Rosario digital",
       "message": "Smart Rosary te acompa\xF1a en la oraci\xF3n, cuenta a cuenta, incluso sin tel\xE9fono. Descubre el software gratuito y la gu\xEDa de instalaci\xF3n.",
       "alt": "Smart Rosary y el gr\xE1fico de anillo con la distribuci\xF3n de los misterios en la aplicaci\xF3n en modo oscuro."
     },
     "pt": {
-      "image": "smartrosary-pt-6332514eb2.jpg",
+      "image": "smartrosary-pt-c2397d8aa3.jpg",
       "title": "Smart Rosary \u2013 Ter\xE7o digital",
       "message": "O Smart Rosary acompanha a sua ora\xE7\xE3o, conta a conta, mesmo sem telem\xF3vel. Conhe\xE7a o software gratuito e o guia de instala\xE7\xE3o.",
       "alt": "Smart Rosary e o gr\xE1fico em anel com a distribui\xE7\xE3o dos mist\xE9rios na aplica\xE7\xE3o em modo escuro."
@@ -4569,6 +4569,9 @@
     "menu",
     "statsHistory",
     "menuSettings",
+    "quick",
+    "quickBrightness",
+    "gallery",
     "theme",
     "touch",
     "sd"
@@ -4588,6 +4591,9 @@
         "menu": "Vom Gebetsbildschirm f\xFChrt ein Wisch nach oben zum Men\xFC.",
         "statsHistory": "Die Balken zeigen dir, was du an den einzelnen Tagen gebetet hast.",
         "menuSettings": "\xD6ffne die Einstellungen f\xFCr Anzeige, Ton oder Energie und passe den Rosary an deinen Alltag an.",
+        "quick": "Ziehe auf dem Gebetsbildschirm den oberen Griff herunter. Ziehe direkt am Kreis oder tippe ihn f\xFCr einen gr\xF6\xDFeren Regler an. Je nach Modell kannst du Ton, Hinweist\xF6ne, Vorlesen oder Vibration umschalten. Wische zum Schlie\xDFen nach oben.",
+        "quickBrightness": "Der Regler zeigt 0 bis 100 %. Bei 0 % bleiben 10 % Displayhelligkeit erhalten, damit du den Bildschirm noch siehst. Wische nach rechts, um zur\xFCckzukehren.",
+        "gallery": "Tippe auf \u201EHintergrund\u201C. Bl\xE4ttere seitlich oder ziehe den Seitenregler. Tippe auf das gew\xFCnschte Bild oder wische nach oben, um das bisherige Bild zu behalten.",
         "theme": "H\xF6re dir die installierten Klangthemen an, bevor du eines ausw\xE4hlst.",
         "touch": "Kalibriere den Touchscreen, wenn er auf Ber\xFChrungen ungenau reagiert.",
         "sd": "Pr\xFCfe den freien Platz auf deiner microSD-Karte und verwalte sie direkt am Rosary."
@@ -4607,6 +4613,9 @@
         "menu": "Swipe up from the prayer screen to open the menu.",
         "statsHistory": "The bars show which prayers you prayed each day.",
         "menuSettings": "Adjust the display, sound and power settings to suit your routine.",
+        "quick": "On the prayer screen, pull the top grip down. Drag a circle to adjust the value or tap it for a larger slider. Depending on the model you can toggle sound, cues, reading or vibration. Swipe up to close.",
+        "quickBrightness": "The slider shows 0\u2013100%. At 0% the panel still runs at 10% so the screen remains visible. Swipe right to go back.",
+        "gallery": "Tap Background. Swipe sideways or drag the page slider. Tap a thumbnail to choose it or swipe up to leave the picture unchanged.",
         "theme": "Listen to the installed sound themes before choosing one.",
         "touch": "Calibrate the touchscreen if it stops responding accurately to taps.",
         "sd": "Check the free space on your microSD card and manage it on the Rosary."
@@ -4626,6 +4635,9 @@
         "menu": "Przesu\u0144 palcem w g\xF3r\u0119 na ekranie modlitwy, aby otworzy\u0107 menu.",
         "statsHistory": "S\u0142upki pokazuj\u0105, jakie modlitwy by\u0142y odmawiane w poszczeg\xF3lne dni.",
         "menuSettings": "Dostosuj ustawienia wy\u015Bwietlacza, d\u017Awi\u0119ku i zasilania do swoich potrzeb.",
+        "quick": "Na ekranie modlitwy poci\u0105gnij g\xF3rny uchwyt w d\xF3\u0142. Przesu\u0144 palcem po kole lub dotknij go, aby otworzy\u0107 du\u017Cy suwak. Zale\u017Cnie od modelu mo\u017Cesz w\u0142\u0105czy\u0107 d\u017Awi\u0119k, sygna\u0142y, czytanie lub wibracje. Przesu\u0144 w g\xF3r\u0119, aby zamkn\u0105\u0107.",
+        "quickBrightness": "Suwak pokazuje 0\u2013100%. Przy 0% ekran zachowuje jasno\u015B\u0107 10%, aby pozosta\u0142 widoczny. Przesu\u0144 w prawo, aby wr\xF3ci\u0107.",
+        "gallery": "Dotknij t\u0142a. Przesuwaj palcem na boki lub u\u017Cyj suwaka stron. Dotknij miniatury, aby j\u0105 wybra\u0107, albo przesu\u0144 w g\xF3r\u0119, aby zachowa\u0107 bie\u017C\u0105ce t\u0142o.",
         "theme": "Ods\u0142uchaj zainstalowane motywy d\u017Awi\u0119kowe i wybierz ulubiony.",
         "touch": "Skalibruj ekran dotykowy, je\u015Bli przestanie precyzyjnie reagowa\u0107 na dotyk.",
         "sd": "Sprawd\u017A ilo\u015B\u0107 wolnego miejsca i zarz\u0105dzaj kart\u0105 microSD na r\xF3\u017Ca\u0144cu."
@@ -4645,6 +4657,9 @@
         "menu": "Balayez l\u2019\xE9cran de pri\xE8re vers le haut pour ouvrir le menu.",
         "statsHistory": "Les barres indiquent les pri\xE8res r\xE9cit\xE9es chaque jour.",
         "menuSettings": "Adaptez l\u2019affichage, le son et l\u2019alimentation \xE0 vos habitudes.",
+        "quick": "Sur l\u2019\xE9cran de pri\xE8re, tirez la poign\xE9e sup\xE9rieure vers le bas. Faites glisser le doigt sur le cercle ou touchez-le pour agrandir le curseur. Selon le mod\xE8le, activez le son, les signaux, la lecture ou les vibrations. Balayez vers le haut pour fermer.",
+        "quickBrightness": "Le curseur indique 0 \xE0 100 %. \xC0 0 %, l\u2019\xE9cran conserve une luminosit\xE9 de 10 % pour rester visible. Balayez vers la droite pour revenir.",
+        "gallery": "Touchez le fond. Balayez de c\xF4t\xE9 ou d\xE9placez le curseur de page. Touchez une miniature pour la choisir ou balayez vers le haut pour conserver le fond actuel.",
         "theme": "\xC9coutez les th\xE8mes sonores install\xE9s avant de faire votre choix.",
         "touch": "\xC9talonnez l\u2019\xE9cran tactile si vos gestes deviennent impr\xE9cis.",
         "sd": "V\xE9rifiez l\u2019espace libre et g\xE9rez votre carte microSD sur le chapelet."
@@ -4664,6 +4679,9 @@
         "menu": "Desliza hacia arriba en la pantalla de oraci\xF3n para abrir el men\xFA.",
         "statsHistory": "Las barras muestran qu\xE9 has rezado cada d\xEDa.",
         "menuSettings": "Adapta la pantalla, el sonido y el consumo de energ\xEDa a tu rutina.",
+        "quick": "En la pantalla de oraci\xF3n, baja el tirador superior. Desliza el dedo sobre el c\xEDrculo o t\xF3calo para ampliar el control. Seg\xFAn el modelo, activa el sonido, los avisos, la lectura o la vibraci\xF3n. Desliza hacia arriba para cerrar.",
+        "quickBrightness": "El control indica del 0 al 100 %. Al 0 %, la pantalla conserva un brillo del 10 % para seguir visible. Desliza hacia la derecha para volver.",
+        "gallery": "Toca el fondo. Desliza hacia los lados o mueve el control de p\xE1gina. Toca una miniatura para elegirla o desliza hacia arriba para conservar el fondo actual.",
         "theme": "Escucha los temas de sonido instalados antes de elegir uno.",
         "touch": "Calibra la pantalla t\xE1ctil si deja de responder con precisi\xF3n.",
         "sd": "Consulta el espacio libre y gestiona la tarjeta microSD desde el rosario."
@@ -4683,6 +4701,9 @@
         "menu": "Desliza para cima no ecr\xE3 de ora\xE7\xE3o para abrir o menu.",
         "statsHistory": "As barras mostram o que rezaste em cada dia.",
         "menuSettings": "Ajusta o ecr\xE3, o som e a energia \xE0 tua rotina.",
+        "quick": "No ecr\xE3 de ora\xE7\xE3o, puxe a pega superior para baixo. Deslize o dedo sobre o c\xEDrculo ou toque para ampliar o controlo. Conforme o modelo, ative o som, os avisos, a leitura ou a vibra\xE7\xE3o. Deslize para cima para fechar.",
+        "quickBrightness": "O controlo indica 0 a 100 %. A 0 %, o ecr\xE3 mant\xE9m 10 % de brilho para continuar vis\xEDvel. Deslize para a direita para voltar.",
+        "gallery": "Toque no fundo. Deslize para os lados ou mova o controlo de p\xE1gina. Toque numa miniatura para a escolher ou deslize para cima para manter o fundo atual.",
         "theme": "Ouve os temas sonoros instalados antes de escolher um.",
         "touch": "Calibra o ecr\xE3 t\xE1til se deixar de responder com precis\xE3o.",
         "sd": "Consulta o espa\xE7o livre e gere o cart\xE3o microSD no ros\xE1rio."

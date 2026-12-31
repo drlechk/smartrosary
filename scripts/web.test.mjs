@@ -1179,7 +1179,7 @@ test('device, app and dashboard tours keep localized captions, working controls 
       for (const mode of ['light','dark']) {
         doc.documentElement.dataset.srTheme=mode;
         doc.dispatchEvent(new w.Event('sr-theme'));
-        for (const [id,size] of [['app-tour',7],['dashboard-tour',9],['rosary-tour',12]]) {
+        for (const [id,size] of [['app-tour',7],['dashboard-tour',9],['rosary-tour',15]]) {
           const tour = doc.getElementById(id);
           const slot = name => tour.querySelector('[data-slot="'+name+'"] img');
           const start = slot('center').src;

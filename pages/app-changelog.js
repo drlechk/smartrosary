@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.62";
-window.SmartRosaryAppBuild = "64";
+window.SmartRosaryAppVersion = "v1.0.63";
+window.SmartRosaryAppBuild = "65";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.62.apk",
-  "size": "70.0 MiB",
-  "buildDate": "2026-12-29",
-  "sha256": "8aa09be24911e1cf6d9823c9a08a466b25d18a497a31e4a0c751f0a5fee80f3c"
+  "versioned": "downloads/smartrosary-companion-v1.0.63.apk",
+  "size": "70.2 MiB",
+  "buildDate": "2026-12-31",
+  "sha256": "1be8d792d218df6ab431f54395efc4c4829684de601aedcc97a8885e049a53b4"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.63",
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "Home and Live view now show the firmware 2.30 rosary. The current bead is white, large beads have a contrasting color, and the mystery caption scrolls on the device preview. Android USB setup includes the new firmware catalog.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "Startseite und Live-Ansicht zeigen den Rosenkranz der Firmware 2.30. Die aktuelle Perle ist weiß ausgefüllt, große Zwischenperlen tragen eine Kontrastfarbe und lange Geheimnistexte laufen in der Live-Ansicht durch. Die USB-Einrichtung für Android enthält den neuen Firmwarekatalog."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "Ekran główny i podgląd na żywo pokazują różaniec z wersji 2.30. Bieżący paciorek jest biały, duże mają kontrastowy kolor, a długi tekst tajemnicy przewija się w podglądzie. Konfiguracja USB na Androidzie zawiera nowy katalog oprogramowania."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "L’accueil et la vue en direct reprennent le chapelet du micrologiciel 2.30. Le grain actuel est blanc, les gros grains sont contrastés et le texte du mystère défile. La configuration USB sur Android inclut le nouveau catalogue."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "Inicio y la vista en vivo muestran el rosario del firmware 2.30. La cuenta actual es blanca, las grandes contrastan y el texto del misterio se desplaza. La configuración USB de Android incluye el nuevo catálogo."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "O início e a vista em direto mostram o terço do firmware 2.30. A conta atual é branca, as grandes têm uma cor contrastante e o texto do mistério desliza. A configuração USB no Android inclui o novo catálogo."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "La schermata iniziale e la vista dal vivo mostrano il rosario del firmware 2.30. Il grano attuale è bianco, quelli grandi hanno un colore contrastante e il testo del mistero scorre. La configurazione USB su Android include il nuovo catalogo."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.62",
   "date": "2026-12-29",
