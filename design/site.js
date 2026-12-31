@@ -249,37 +249,37 @@
   // src/share-cards.ts
   var cards = {
     "de": {
-      "image": "smartrosary-de-e764b9c6dd.jpg",
+      "image": "smartrosary-de-fb19a7bc1e.jpg",
       "title": "Smart Rosary \u2013 Digitaler Rosenkranz",
       "message": "Smart Rosary f\xFChrt dich Perle f\xFCr Perle durch das Gebet. Das Ger\xE4t funktioniert auch ohne Smartphone. Hier findest du die kostenlose Software und die Anleitung.",
       "alt": "Smart Rosary und das Ringdiagramm zur Verteilung der Geheimnisse in der App im Dunkelmodus."
     },
     "en": {
-      "image": "smartrosary-en-85b0b53941.jpg",
+      "image": "smartrosary-en-34f67d586d.jpg",
       "title": "Smart Rosary \u2013 Digital rosary",
       "message": "Smart Rosary guides you through prayer, one bead at a time. It works without a phone. Get the free software and setup guide.",
       "alt": "Smart Rosary and the doughnut chart showing the breakdown of mysteries in the app in dark mode."
     },
     "pl": {
-      "image": "smartrosary-pl-5f27062a28.jpg",
+      "image": "smartrosary-pl-ac166c0fe0.jpg",
       "title": "Smart Rosary \u2013 Cyfrowy r\xF3\u017Caniec",
       "message": "Smart Rosary prowadzi Ci\u0119 przez modlitw\u0119, paciorek po paciorku. Dzia\u0142a r\xF3wnie\u017C bez telefonu. Pobierz bezp\u0142atne oprogramowanie i zobacz, jak je zainstalowa\u0107.",
       "alt": "Smart Rosary i wykres pier\u015Bcieniowy z podzia\u0142em tajemnic w aplikacji w trybie ciemnym."
     },
     "fr": {
-      "image": "smartrosary-fr-48dbce5fb9.jpg",
+      "image": "smartrosary-fr-3bf13daeda.jpg",
       "title": "Smart Rosary \u2013 Chapelet num\xE9rique",
       "message": "Smart Rosary vous accompagne dans la pri\xE8re, grain apr\xE8s grain, m\xEAme sans t\xE9l\xE9phone. D\xE9couvrez le logiciel gratuit et le guide d\u2019installation.",
       "alt": "Smart Rosary et le diagramme en anneau de la r\xE9partition des myst\xE8res dans l\u2019application en mode sombre."
     },
     "es": {
-      "image": "smartrosary-es-803a05ee53.jpg",
+      "image": "smartrosary-es-36aa4bfa6d.jpg",
       "title": "Smart Rosary \u2013 Rosario digital",
       "message": "Smart Rosary te acompa\xF1a en la oraci\xF3n, cuenta a cuenta, incluso sin tel\xE9fono. Descubre el software gratuito y la gu\xEDa de instalaci\xF3n.",
       "alt": "Smart Rosary y el gr\xE1fico de anillo con la distribuci\xF3n de los misterios en la aplicaci\xF3n en modo oscuro."
     },
     "pt": {
-      "image": "smartrosary-pt-c2397d8aa3.jpg",
+      "image": "smartrosary-pt-1e85b48d22.jpg",
       "title": "Smart Rosary \u2013 Ter\xE7o digital",
       "message": "O Smart Rosary acompanha a sua ora\xE7\xE3o, conta a conta, mesmo sem telem\xF3vel. Conhe\xE7a o software gratuito e o guia de instala\xE7\xE3o.",
       "alt": "Smart Rosary e o gr\xE1fico em anel com a distribui\xE7\xE3o dos mist\xE9rios na aplica\xE7\xE3o em modo escuro."

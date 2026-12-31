@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.63";
-window.SmartRosaryAppBuild = "65";
+window.SmartRosaryAppVersion = "v1.0.64";
+window.SmartRosaryAppBuild = "66";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.63.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.64.apk",
   "size": "70.2 MiB",
   "buildDate": "2026-12-31",
-  "sha256": "1be8d792d218df6ab431f54395efc4c4829684de601aedcc97a8885e049a53b4"
+  "sha256": "12fa37199376731425a2d06d38f660232d78f8eb769007627fba04543f4146df"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.64",
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "Live view · 2.31 — The current bead has a solid white center with an evenly spaced white ring. The cross and beads now have a flat finish without black outlines.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "2.31 · Die aktuelle Perle hat einen weißen Kern und einen gleichmäßig zentrierten weißen Ring. Kreuz und Perlen erscheinen flach und ohne schwarze Außenkontur."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "2.31 · Biały pierścień otacza środek bieżącego paciorka w równej odległości. Krzyż i paciorki mają teraz płaski wygląd bez czarnych obwódek."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "2.31 · Un anneau blanc entoure à distance égale le centre blanc du grain actuel. La croix et les grains apparaissent à plat, sans contour noir."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "2.31 · Un anillo blanco rodea a una distancia uniforme el centro blanco de la cuenta actual. La cruz y las cuentas se muestran sin sombras ni bordes negros."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "2.31 · Um anel branco envolve a uma distância uniforme o centro branco da conta atual. A cruz e as contas aparecem sem sombras nem contornos pretos."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "2.31 · Un anello bianco circonda a distanza uniforme il centro bianco del grano attuale. Croce e grani appaiono senza ombre né contorni neri."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.63",
   "date": "2026-12-31",
