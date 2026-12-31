@@ -57,7 +57,7 @@ pair(route(m[0],m[2]),settings[1],shot('menuSettings'),shot('menuSettingsMid'))+
 heading(settings[2])+pair(m[3]+' · '+m[4],storage[0],shot('wifiOff'),shot('sd'))+footer(3)+'</article>'+
 '<article class="p2 prayers">'+header+'<h1>'+pray[0]+'</h1>'+
 pair(swipe[6],pray[1],shot('intentionsList'),shot('intentions'))+
-pair(tip[0],pray[2],shot('more'),shot('mercy'))+
+pair(pray[4],pray[2],shot('more'),shot('mercy'))+
 pair(s[1],pray[3],shot('audioOn'),shot('auto'))+footer(4)+'</article></body></html>';
 const name='smart-rosary-'+lang;
 const file=path.join(temp,name+'.html');

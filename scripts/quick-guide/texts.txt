@@ -10,7 +10,7 @@ Wähle Tag, Woche, Monat oder Jahr. Wische im Diagramm nach links für frühere 
 Ausführliche Anleitung|Scanne den Code oder tippe hier.
 Tippe im Menü oben rechts auf „{settings}“.|Unter „Anliegen“ blendest du abgelaufene Einträge aus. Ein Enddatum im Planer schaltet den Filter ein.|Verbindung und Speicher
 Schalte WLAN bei Bedarf ein. Folge den Angaben auf deinem Display. Unter „SD-Karte“ siehst du den freien Platz und kannst eine Sicherung anlegen.
-Beim Beten|Wische nach links und tippe auf ein gespeichertes Anliegen. Lies den Text und tippe auf „{pray}“. Mit einem Wisch nach rechts kommst du zurück zur Liste.|Wische nach rechts zu den Geheimnissen und in der Liste nach oben. Wähle die Barmherzigkeitskorone und tippe auf „{pray}“. Die Perlen zeigen dir den Fortschritt.|Öffne auf Geräten mit Lautsprecher „{sound}“. Aktiviere unter „{voice}“ die Stimme und stelle die Lautstärke ein. Unter „{play}“ kannst du die Perlen automatisch weiterschalten lassen.
+Beim Beten|Wische nach links und tippe auf ein gespeichertes Anliegen. Lies den Text und tippe auf „{pray}“. Mit einem Wisch nach rechts kommst du zurück zur Liste.|Wische nach rechts zu den Geheimnissen und in der Liste nach oben. Wähle die Barmherzigkeitskorone und tippe auf „{pray}“. Die Perlen zeigen dir den Fortschritt.|Öffne auf Geräten mit Lautsprecher „{sound}“. Aktiviere unter „{voice}“ die Stimme und stelle die Lautstärke ein. Unter „{play}“ kannst du die Perlen automatisch weiterschalten lassen.|Weitere Gebete
 en
 Printable quick start guide|Press the device button briefly to turn on your rosary. Wait for the beads to appear.
 From the prayer screen|Swipe up|Swipe right|Swipe left|Swipe down|Mysteries|Intentions|Next image
@@ -23,7 +23,7 @@ Choose day, week, month or year. Swipe left across the chart to see earlier peri
 Full user guide|Scan the code or tap here.
 Tap “{settings}” at the top right of the menu.|Under Intentions, hide expired entries. Adding an end date in the scheduler turns on this filter.|Connection and storage
 Switch on Wi-Fi when needed and follow the instructions on your display. Open SD card to check free space or make a backup.
-While you pray|Swipe left and tap a saved intention. Read it and tap “{pray}”. Swipe right to return to the list.|Swipe right to Mysteries and scroll up through the list. Choose a chaplet and tap “{pray}”. The beads show your progress.|On models with a speaker, open “{sound}”. Enable “{voice}” and set the volume. Under “{play}” you can have the beads advance automatically.
+While you pray|Swipe left and tap a saved intention. Read it and tap “{pray}”. Swipe right to return to the list.|Swipe right to Mysteries and scroll up through the list. Choose a chaplet and tap “{pray}”. The beads show your progress.|On models with a speaker, open “{sound}”. Enable “{voice}” and set the volume. Under “{play}” you can have the beads advance automatically.|More prayers
 pl
 Skrócona instrukcja do druku|Naciśnij krótko przycisk urządzenia, aby włączyć różaniec. Poczekaj, aż pojawią się paciorki.
 Na ekranie modlitwy|W górę|W prawo|W lewo|W dół|Tajemnice|Intencje|Kolejny obraz
@@ -36,7 +36,7 @@ Wybierz dzień, tydzień, miesiąc lub rok. Przesuń wykres w lewo, by zobaczyć
 Pełna instrukcja|Zeskanuj kod lub dotknij tutaj.
 W prawym górnym rogu menu wybierz „{settings}”.|W sekcji Intencje ukryjesz wygasłe wpisy. Dodanie daty końcowej w harmonogramie włącza ten filtr.|Łączność i pamięć
 W razie potrzeby włącz Wi-Fi i postępuj zgodnie ze wskazówkami na ekranie. W menu karty SD sprawdzisz wolne miejsce i utworzysz kopię zapasową.
-Podczas modlitwy|Przesuń palcem w lewo i dotknij zapisanej intencji. Przeczytaj ją i wybierz „{pray}”. Przesuń palcem w prawo, aby wrócić do listy.|Przesuń palcem w prawo do tajemnic, a potem w górę na liście. Wybierz koronkę i dotknij „{pray}”. Paciorki wskazują postęp.|Na urządzeniu z głośnikiem otwórz „{sound}”. Włącz głos w opcji „{voice}” i ustaw głośność. W sekcji „{play}” możesz włączyć automatyczne przesuwanie paciorków.
+Podczas modlitwy|Przesuń palcem w lewo i dotknij zapisanej intencji. Przeczytaj ją i wybierz „{pray}”. Przesuń palcem w prawo, aby wrócić do listy.|Przesuń palcem w prawo do tajemnic, a potem w górę na liście. Wybierz koronkę i dotknij „{pray}”. Paciorki wskazują postęp.|Na urządzeniu z głośnikiem otwórz „{sound}”. Włącz głos w opcji „{voice}” i ustaw głośność. W sekcji „{play}” możesz włączyć automatyczne przesuwanie paciorków.|Inne modlitwy
 fr
 Guide de démarrage à imprimer|Appuyez brièvement sur le bouton pour allumer le chapelet. Attendez que les grains apparaissent.
 Sur l’écran de prière|Vers le haut|Vers la droite|Vers la gauche|Vers le bas|Mystères|Intentions|Image suivante
@@ -49,7 +49,7 @@ Choisissez le jour, la semaine, le mois ou l’année. Balayez le graphique vers
 Guide complet|Scannez le code ou touchez ici.
 Touchez « {settings} » en haut à droite du menu.|Sous Intentions, masquez les entrées expirées. Une date de fin dans le calendrier active le filtre.|Connexion et stockage
 Activez le Wi-Fi si nécessaire et suivez les indications à l’écran. Le menu de la carte SD permet de vérifier l’espace libre et de créer une sauvegarde.
-Pendant la prière|Balayez vers la gauche et touchez une intention enregistrée. Lisez-la et touchez « {pray} ». Balayez vers la droite pour revenir à la liste.|Balayez vers la droite pour voir les mystères, puis vers le haut dans la liste. Choisissez un chapelet et touchez « {pray} ». Les grains indiquent votre progression.|Sur les modèles avec haut-parleur, ouvrez « {sound} ». Activez la voix sous « {voice} » et réglez le volume. Sous « {play} », vous pouvez activer l’avancement automatique des grains.
+Pendant la prière|Balayez vers la gauche et touchez une intention enregistrée. Lisez-la et touchez « {pray} ». Balayez vers la droite pour revenir à la liste.|Balayez vers la droite pour voir les mystères, puis vers le haut dans la liste. Choisissez un chapelet et touchez « {pray} ». Les grains indiquent votre progression.|Sur les modèles avec haut-parleur, ouvrez « {sound} ». Activez la voix sous « {voice} » et réglez le volume. Sous « {play} », vous pouvez activer l’avancement automatique des grains.|Autres prières
 es
 Guía de inicio rápido para imprimir|Pulsa brevemente el botón para encender el rosario. Espera a que aparezcan las cuentas.
 Desde la pantalla de oración|Hacia arriba|A la derecha|A la izquierda|Hacia abajo|Misterios|Intenciones|Imagen siguiente
@@ -62,7 +62,7 @@ Elige día, semana, mes o año. Desliza el gráfico a la izquierda para ver per�
 Guía completa|Escanea el código o toca aquí.
 Toca «{settings}» en la esquina superior derecha del menú.|En Intenciones, oculta las que hayan vencido. Al fijar una fecha de fin se activa el filtro.|Conexión y almacenamiento
 Activa el wifi cuando lo necesites y sigue las indicaciones de la pantalla. En el menú de la tarjeta SD puedes consultar el espacio libre y hacer una copia de seguridad.
-Durante la oración|Desliza hacia la izquierda y toca una intención guardada. Léela y toca «{pray}». Desliza hacia la derecha para volver a la lista.|Desliza hacia la derecha para ver los misterios y luego hacia arriba en la lista. Elige una coronilla y toca «{pray}». Las cuentas indican tu progreso.|En los modelos con altavoz, abre «{sound}». Activa la voz en «{voice}» y ajusta el volumen. En «{play}» puedes activar el avance automático de las cuentas.
+Durante la oración|Desliza hacia la izquierda y toca una intención guardada. Léela y toca «{pray}». Desliza hacia la derecha para volver a la lista.|Desliza hacia la derecha para ver los misterios y luego hacia arriba en la lista. Elige una coronilla y toca «{pray}». Las cuentas indican tu progreso.|En los modelos con altavoz, abre «{sound}». Activa la voz en «{voice}» y ajusta el volumen. En «{play}» puedes activar el avance automático de las cuentas.|Otras oraciones
 pt
 Guia de início rápido para imprimir|Prime brevemente o botão para ligar o rosário. Aguarda até aparecerem as contas.
 No ecrã de oração|Para cima|Para a direita|Para a esquerda|Para baixo|Mistérios|Intenções|Imagem seguinte
@@ -75,7 +75,7 @@ Escolhe dia, semana, mês ou ano. Desliza o gráfico para a esquerda para ver pe
 Guia completo|Lê o código ou toca aqui.
 Toca em «{settings}» no canto superior direito do menu.|Em Intenções, oculte as que já terminaram. Ao definir uma data de fim, ativa o filtro.|Ligação e armazenamento
 Ativa o Wi-Fi quando precisares e segue as indicações no ecrã. No menu do cartão SD podes consultar o espaço livre e fazer uma cópia de segurança.
-Durante a oração|Desliza para a esquerda e toca numa intenção guardada. Lê o texto e toca em «{pray}». Desliza para a direita para voltares à lista.|Desliza para a direita para veres os mistérios e depois para cima na lista. Escolhe uma coroa e toca em «{pray}». As contas mostram o teu progresso.|Nos modelos com altifalante, abre «{sound}». Ativa a voz em «{voice}» e ajusta o volume. Em «{play}» podes ativar o avanço automático das contas.
+Durante a oração|Desliza para a esquerda e toca numa intenção guardada. Lê o texto e toca em «{pray}». Desliza para a direita para voltares à lista.|Desliza para a direita para veres os mistérios e depois para cima na lista. Escolhe uma coroa e toca em «{pray}». As contas mostram o teu progresso.|Nos modelos com altifalante, abre «{sound}». Ativa a voz em «{voice}» e ajusta o volume. Em «{play}» podes ativar o avanço automático das contas.|Outras orações
 it
 Guida rapida da stampare|Premi brevemente il pulsante per accendere il rosario. Attendi che appaiano i grani.
 Dalla schermata di preghiera|Verso l’alto|A destra|A sinistra|Verso il basso|Misteri|Intenzioni|Immagine seguente
@@ -88,7 +88,7 @@ Scegli giorno, settimana, mese o anno. Scorri il grafico a sinistra per i period
 Guida completa|Scansiona il codice o tocca qui.
 Tocca «{settings}» in alto a destra nel menu.|In Intenzioni puoi nascondere le voci scadute. Se imposti una data di fine, il filtro si attiva.|Connessione e memoria
 Attiva il Wi-Fi quando serve e segui le indicazioni sullo schermo. Nel menu della scheda SD puoi controllare lo spazio libero e creare una copia di sicurezza.
-Durante la preghiera|Scorri verso sinistra e tocca un’intenzione salvata. Leggila e tocca «{pray}». Scorri verso destra per tornare all’elenco.|Scorri verso destra per vedere i misteri e poi verso l’alto nell’elenco. Scegli una coroncina e tocca «{pray}». I grani mostrano a che punto sei.|Sui modelli con altoparlante, apri «{sound}». Attiva la voce in «{voice}» e regola il volume. In «{play}» puoi attivare l’avanzamento automatico dei grani.
+Durante la preghiera|Scorri verso sinistra e tocca un’intenzione salvata. Leggila e tocca «{pray}». Scorri verso destra per tornare all’elenco.|Scorri verso destra per vedere i misteri e poi verso l’alto nell’elenco. Scegli una coroncina e tocca «{pray}». I grani mostrano a che punto sei.|Sui modelli con altoparlante, apri «{sound}». Attiva la voce in «{voice}» e regola il volume. In «{play}» puoi attivare l’avanzamento automatico dei grani.|Altre preghiere
 la
 Brevis institutio imprimenda|Breviter preme bullam ut Rosarium accendas. Exspecta dum grana appareant.
 In imagine precationis|Sursum|Dextrorsum|Sinistrorsum|Deorsum|Mysteria|Intentiones|Alia imago
@@ -101,4 +101,4 @@ Elige diem, hebdomadam, mensem vel annum. Trahe sinistrorsum ad tempora praeteri
 Institutio plena|Lege codicem aut tange hic.
 In indice supra ad dextram tange «{settings}».|In intentionibus exactas celare potes. Si diem finalem statuis, hae sponte celantur.|Conexio et memoria
 Si opus est, Wi-Fi activa et sequere quae in ecrano indicantur. In indice chartae SD spatium liberum inspice et exemplar serva.
-Dum oras|Trahe sinistrorsum et tange intentionem servatam. Lege eam et tange «{pray}». Trahe dextrorsum ut ad indicem redeas.|Trahe dextrorsum ad mysteria, deinde sursum in indice. Elige coronam et tange «{pray}». Grana indicant quousque perveneris.|Si instrumentum vocem reddit, aperi «{sound}». Sub «{voice}» vocem activa et sonum tempera. Sub «{play}» efficere potes ut grana sua sponte procedant.
+Dum oras|Trahe sinistrorsum et tange intentionem servatam. Lege eam et tange «{pray}». Trahe dextrorsum ut ad indicem redeas.|Trahe dextrorsum ad mysteria, deinde sursum in indice. Elige coronam et tange «{pray}». Grana indicant quousque perveneris.|Si instrumentum vocem reddit, aperi «{sound}». Sub «{voice}» vocem activa et sonum tempera. Sub «{play}» efficere potes ut grana sua sponte procedant.|Aliae preces
