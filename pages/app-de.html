@@ -377,14 +377,14 @@
           </h2>
           <span class="status" data-i18n="available">Verfügbar</span>
           <p class="meta" data-i18n="androidText">Laden Sie die APK herunter und installieren Sie sie auf Ihrem Handy. Einen neuen rechteckigen Waveshare 1.8 V2 können Sie mit USB-OTG und einem Datenkabel ohne Computer einrichten.</p>
-          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.66.apk" download="" data-i18n="downloadApk">APK herunterladen</a>
+          <a class="btn primary" id="apkDownload" href="downloads/smartrosary-companion-v1.0.67.apk" download="" data-i18n="downloadApk">APK herunterladen</a>
           <p class="meta"><a data-i18n="usbGuide" href="https://drlechk.github.io/smartrosary-web-installer/?setup=android">Mit Android per USB installieren</a></p>
           <p class="meta">
             <span data-i18n="versionLabel">Version</span>:
-            <strong id="appVersion">v1.0.66</strong>
+            <strong id="appVersion">v1.0.67</strong>
             ·
             <span data-i18n="sizeLabel">Größe</span>:
-            <span id="apkSize">70.2 MiB</span>
+            <span id="apkSize">72.7 MiB</span>
           </p>
           <p class="meta">
             <span data-i18n="buildDateLabel">Build-Datum</span>:
@@ -392,7 +392,7 @@
           </p>
           <p class="meta">
             <span data-i18n="shaLabel">SHA-256</span>:
-            <code id="apkSha">997b3fa842ac67309e7a543d37b0e76207a90983336db0bd8196491f78988070</code>
+            <code id="apkSha">48cc6980a7000ad7827f23dba826a91c41c2cdc047175d3bc93a308a0ec9278a</code>
           </p>
         </article>
 
@@ -447,7 +447,7 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script src="app-changelog.js?v=1.0.66"></script>
+  <script src="app-changelog.js?v=1.0.67"></script>
   <script>
     (function () {
       const DEFAULT = 'pl';
@@ -680,7 +680,7 @@
         const download = $('#apkDownload');
         if (download && apk.versioned) download.href = apk.versioned;
         const version = $('#appVersion');
-        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.66';
+        if (version) version.textContent = window.SmartRosaryAppVersion || 'v1.0.67';
         const size = $('#apkSize');
         if (size && apk.size) size.textContent = apk.size;
         const buildDate = $('#apkBuildDate');

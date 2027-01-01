@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.66";
-window.SmartRosaryAppBuild = "69";
+window.SmartRosaryAppVersion = "v1.0.67";
+window.SmartRosaryAppBuild = "70";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.66.apk",
-  "size": "70.2 MiB",
+  "versioned": "downloads/smartrosary-companion-v1.0.67.apk",
+  "size": "72.7 MiB",
   "buildDate": "2027-01-01",
-  "sha256": "997b3fa842ac67309e7a543d37b0e76207a90983336db0bd8196491f78988070"
+  "sha256": "48cc6980a7000ad7827f23dba826a91c41c2cdc047175d3bc93a308a0ec9278a"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.67",
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "Companion checks Wi-Fi acknowledgements and can install firmware over USB on Android with a compatible 1.8-inch Rosary running 2.34 or later. Preview and select up to three sounds, then filter intentions by language.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "Companion prüft WLAN-Bestätigungen. Mit Android und einem 1,8-Zoll-Rosary ab Firmware 2.34 kannst du Updates per USB installieren. Höre Töne vor, wähle bis zu drei aus und filtere Gebetsanliegen nach Sprache."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "Aplikacja sprawdza potwierdzenia Wi-Fi. Na Androidzie z Rosary 1,8 cala od wersji 2.34 można aktualizować oprogramowanie przez USB. Odsłuchaj i wybierz do trzech dźwięków oraz filtruj intencje według języka."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "Companion vérifie les confirmations Wi-Fi. Sur Android, installez les mises à jour par USB avec un Rosary de 1,8 pouce à partir de la version 2.34. Écoutez et choisissez jusqu’à trois sons et filtrez les intentions par langue."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "Companion comprueba las confirmaciones wifi. En Android se puede actualizar por USB un Rosary de 1,8 pulgadas con firmware 2.34 o posterior. Escucha y elige hasta tres sonidos y filtra las intenciones por idioma."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "O Companion verifica as confirmações por Wi-Fi. No Android podes atualizar por USB o Rosary de 1,8 polegadas com firmware 2.34 ou posterior. Ouve e escolhe até três sons e filtra as intenções por idioma."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "Companion verifica le conferme Wi-Fi. Su Android puoi aggiornare tramite USB i Rosary da 1,8 pollici con firmware 2.34 o successivo. Ascolta e scegli fino a tre suoni e filtra le intenzioni per lingua."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.66",
   "date": "2027-01-01",
