@@ -1,14 +1,50 @@
-window.SmartRosaryAppVersion = "v1.0.65";
-window.SmartRosaryAppBuild = "68";
+window.SmartRosaryAppVersion = "v1.0.66";
+window.SmartRosaryAppBuild = "69";
 window.SmartRosaryAppApk = {
   "latest": "downloads/smartrosary-companion-latest.apk",
-  "versioned": "downloads/smartrosary-companion-v1.0.65.apk",
+  "versioned": "downloads/smartrosary-companion-v1.0.66.apk",
   "size": "70.2 MiB",
-  "buildDate": "2026-12-31",
-  "sha256": "e299f967272d2f01a96bf68ed8e0370421fb4464c9813314f24dacbcbc858721"
+  "buildDate": "2027-01-01",
+  "sha256": "997b3fa842ac67309e7a543d37b0e76207a90983336db0bd8196491f78988070"
 };
 
 window.SmartRosaryAppChangelog = [
+{
+  "version": "v1.0.66",
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "Improved",
+      "text": "2.33 · The four opening beads follow the spacing of the outer loop. A larger cross with gently rounded corners sits just above the first bead, without rays.",
+      "translations": {
+        "de": {
+          "type": "Verbessert",
+          "text": "2.33 · Die vier Einführungsperlen haben denselben Abstand wie die Perlen im äußeren Kranz. Das größere Kreuz hat leicht abgerundete Ecken und sitzt ohne Strahlenkranz direkt über der ersten Perle."
+        },
+        "pl": {
+          "type": "Ulepszenie",
+          "text": "2.33 · Cztery początkowe paciorki mają takie same odstępy jak paciorki w pętli. Większy krzyż z lekko zaokrąglonymi rogami znajduje się tuż nad pierwszym paciorkiem i nie ma już promieni."
+        },
+        "fr": {
+          "type": "Amélioration",
+          "text": "2.33 · Les quatre grains d’introduction sont espacés comme ceux de la boucle. La croix, plus grande et aux coins légèrement arrondis, se trouve juste au-dessus du premier grain, sans rayons."
+        },
+        "es": {
+          "type": "Mejora",
+          "text": "2.33 · Las cuatro cuentas iniciales tienen la misma separación que las del aro. La cruz es más grande, tiene las esquinas ligeramente redondeadas y aparece sin rayos justo encima de la primera cuenta."
+        },
+        "pt": {
+          "type": "Melhoria",
+          "text": "2.33 · As quatro contas iniciais têm o mesmo espaçamento das contas do círculo. A cruz é maior, tem cantos ligeiramente arredondados e aparece sem raios logo acima da primeira conta."
+        },
+        "it": {
+          "type": "Miglioramento",
+          "text": "2.33 · I quattro grani iniziali hanno la stessa distanza dei grani della corona. La croce è più grande, ha gli angoli leggermente arrotondati e si trova appena sopra il primo grano, senza raggi."
+        }
+      }
+    }
+  ]
+},
 {
   "version": "v1.0.65",
   "date": "2026-12-31",
