@@ -413,29 +413,32 @@
     { path: "film/pl/without-quotes/", directPath: "wa/pl/film/bez-cytatow/", label: "Bez dodatkowych cytat\xF3w" }
   ];
   var filmCopy = {
-    pl: ["Film \u201EM\xF3dlmy si\u0119\u201D", "Obejrzyj film \u201EM\xF3dlmy si\u0119\u201D", "Udost\u0119pnij film przez WhatsApp"],
-    de: ["Film \u201ELasst uns beten\u201C", "Film ansehen", "\xDCber WhatsApp teilen"],
-    en: ["Film \xB7 Let us pray", "Watch the film", "Share on WhatsApp"],
-    fr: ["Film \xB7 Prions", "Voir le film", "Partager sur WhatsApp"],
-    it: ["Film \xB7 Preghiamo", "Guarda il film", "Condividi su WhatsApp"],
-    es: ["V\xEDdeo \xB7 Oremos", "Ver el v\xEDdeo", "Compartir por WhatsApp"],
-    pt: ["Filme \xB7 Oremos", "Ver o filme", "Partilhar no WhatsApp"]
+    pl: ["M\xF3dlmy si\u0119.", "Wsz\u0119dzie.", "Obejrzyj film \u201EM\xF3dlmy si\u0119\u201D", "Udost\u0119pnij film przez WhatsApp"],
+    de: ["Lasst uns beten.", "\xDCberall.", "Film ansehen", "\xDCber WhatsApp teilen"],
+    en: ["Let us pray.", "Everywhere.", "Watch the film", "Share on WhatsApp"],
+    fr: ["Prions.", "Partout.", "Voir le film", "Partager sur WhatsApp"],
+    it: ["Preghiamo.", "Ovunque.", "Guarda il film", "Condividi su WhatsApp"],
+    es: ["Oremos.", "En todas partes.", "Ver el v\xEDdeo", "Compartir por WhatsApp"],
+    pt: ["Oremos.", "Em toda a parte.", "Ver o filme", "Partilhar no WhatsApp"]
   };
   function showFilms(links, locale2) {
     links.replaceChildren();
     links.hidden = locale2 === "la";
     if (locale2 === "la") return;
     links.lang = locale2;
-    const [title, action, share] = filmCopy[locale2];
+    const [title, everywhere, action, share] = filmCopy[locale2];
     const heading = document.createElement("h3");
-    heading.textContent = title;
+    const secondLine = document.createElement("em");
+    secondLine.textContent = everywhere;
+    heading.append(title, document.createElement("br"), secondLine);
     links.append(heading);
+    const fullTitle = title + " " + everywhere;
     const editions = locale2 === "pl" ? filmEditions : [{ path: "film/" + locale2 + "/with-quotes/", label: action }];
     for (const { path, label } of editions) {
       const row = document.createElement("div");
       const play = document.createElement("a");
       play.href = document.location.protocol === "file:" ? path + "index.html" : path;
-      play.setAttribute("aria-label", locale2 === "pl" ? action + " \xB7 " + label : action + " \xB7 " + title);
+      play.setAttribute("aria-label", locale2 === "pl" ? "Obejrzyj film \xB7 " + fullTitle + " \xB7 " + label : action + " \xB7 " + fullTitle);
       play.textContent = label;
       const send = document.createElement("a");
       send.href = "https://wa.me/?text=" + encodeURIComponent(base + path);

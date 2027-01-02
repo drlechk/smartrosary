@@ -1604,9 +1604,9 @@ test('the two Polish film links share distinct static players and use the candle
     assert.ok(bytes.length<600000 && bytes.readUInt16BE()===0xffd8);
     const player = document.querySelector('video[controls][playsinline]');
     const [hevc, avc] = player.querySelectorAll('source');
-    assert.equal(hevc.src,url+'modlmy-sie-hevc.mp4?v=7');
+    assert.equal(hevc.src,url+'modlmy-sie-hevc.mp4?v=8');
     assert.equal(hevc.type,'video/mp4; codecs="hvc1.1.6.L93.90, mp4a.40.2"');
-    assert.equal(avc.src,url+'modlmy-sie.mp4?v=7');
+    assert.equal(avc.src,url+'modlmy-sie.mp4?v=8');
     assert.equal(avc.type,'video/mp4');
     const light=readFileSync('dist/'+path+'modlmy-sie-hevc.mp4');
     assert.equal(light.toString('ascii',4,8),'ftyp');
@@ -1657,6 +1657,7 @@ test('the two Polish film links share distinct static players and use the candle
     if(lang==='la') continue;
     const url=base+'film/'+lang+'/with-quotes/';
     assert.equal(actions.lang,lang);
+    assert.ok(actions.querySelector("h3 br + em").textContent.endsWith("."));
     assert.equal(links[0].firstElementChild.href,url);
     assert.equal(new URL(links[0].lastElementChild.href).searchParams.get('text'),url);
   }
@@ -1681,6 +1682,9 @@ test('film share icons follow the credits and only share the selected language a
       const home=doc.querySelector('article footer > a.home-link');
       assert.equal(home.href,base+(lang==='it'?'wa/it/':lang+'.html'));
       assert.equal(doc.documentElement.lang,lang);
+      const closingWords = {"pl": "Wszędzie.", "de": "Überall.", "en": "Everywhere.", "fr": "Partout.", "it": "Ovunque.", "es": "En todas partes.", "pt": "Em toda a parte."};
+      assert.equal(doc.querySelector('h1 br + em').textContent,closingWords[lang]);
+      assert.ok(doc.querySelector('meta[property="og:title"]').content.includes(closingWords[lang]));
       assert.equal(doc.querySelector('link[rel=canonical]').href,url);
       assert.equal(doc.querySelector('meta[property="og:url"]').content,url);
       const image=doc.querySelector('meta[property="og:image"]').content;
@@ -1690,7 +1694,7 @@ test('film share icons follow the credits and only share the selected language a
       const sources=doc.querySelectorAll('video source');
       assert.equal(sources.length,2);
       for(const src of sources){
-        assert.ok(src.src.startsWith(url) && src.src.endsWith('.mp4?v=7'));
+        assert.ok(src.src.startsWith(url) && src.src.endsWith('.mp4?v=8'));
         assert.ok(existsSync('dist/'+src.src.slice(base.length).split('?')[0]));
       }
       const translations=doc.querySelectorAll('.film-languages a');

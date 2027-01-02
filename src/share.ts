@@ -71,13 +71,13 @@ export const filmEditions = [
 ] as const;
 
 const filmCopy = {
-  pl:['Film „Módlmy się”','Obejrzyj film „Módlmy się”','Udostępnij film przez WhatsApp'],
-  de:['Film „Lasst uns beten“','Film ansehen','Über WhatsApp teilen'],
-  en:['Film · Let us pray','Watch the film','Share on WhatsApp'],
-  fr:['Film · Prions','Voir le film','Partager sur WhatsApp'],
-  it:['Film · Preghiamo','Guarda il film','Condividi su WhatsApp'],
-  es:['Vídeo · Oremos','Ver el vídeo','Compartir por WhatsApp'],
-  pt:['Filme · Oremos','Ver o filme','Partilhar no WhatsApp'],
+  pl:['Módlmy się.','Wszędzie.','Obejrzyj film „Módlmy się”','Udostępnij film przez WhatsApp'],
+  de:['Lasst uns beten.','Überall.','Film ansehen','Über WhatsApp teilen'],
+  en:['Let us pray.','Everywhere.','Watch the film','Share on WhatsApp'],
+  fr:['Prions.','Partout.','Voir le film','Partager sur WhatsApp'],
+  it:['Preghiamo.','Ovunque.','Guarda il film','Condividi su WhatsApp'],
+  es:['Oremos.','En todas partes.','Ver el vídeo','Compartir por WhatsApp'],
+  pt:['Oremos.','Em toda a parte.','Ver o filme','Partilhar no WhatsApp'],
 } as const;
 
 function showFilms(links:HTMLElement, locale: keyof typeof filmCopy | 'la') {
@@ -85,16 +85,19 @@ function showFilms(links:HTMLElement, locale: keyof typeof filmCopy | 'la') {
   links.hidden = locale === 'la';
   if (locale === 'la') return;
   links.lang = locale;
-  const [title, action, share] = filmCopy[locale];
+  const [title, everywhere, action, share] = filmCopy[locale];
   const heading = document.createElement('h3');
-  heading.textContent = title;
+  const secondLine = document.createElement('em');
+  secondLine.textContent = everywhere;
+  heading.append(title, document.createElement('br'), secondLine);
   links.append(heading);
+  const fullTitle = title+' '+everywhere;
   const editions = locale === 'pl' ? filmEditions : [{path:'film/'+locale+'/with-quotes/', label:action}];
   for (const {path,label} of editions) {
     const row = document.createElement('div');
     const play = document.createElement('a');
     play.href = document.location.protocol === 'file:' ? path+'index.html' : path;
-    play.setAttribute('aria-label',locale === 'pl' ? action+' · '+label : action+' · '+title);
+    play.setAttribute('aria-label',locale === 'pl' ? 'Obejrzyj film · '+fullTitle+' · '+label : action+' · '+fullTitle);
     play.textContent = label;
     const send = document.createElement('a');
     send.href = 'https://wa.me/?text='+encodeURIComponent(base+path);
