@@ -16,7 +16,8 @@ function showFile() {
 }
 film.addEventListener('play', useControls);
 film.addEventListener('error', showFile);
-film.querySelector('source').addEventListener('error', showFile);
+// Skipping HEVC is normal on devices without a decoder. Wait for the last source.
+film.querySelector('source:last-of-type').addEventListener('error', showFile);
 play.addEventListener('click', () => {
   useControls();
   film.focus();

@@ -1603,7 +1603,14 @@ test('the two Polish film links share distinct static players and use the candle
     assert.equal(meta('image'),base+'film/pl/modlmy-sie-'+createHash('sha256').update(bytes).digest('hex').slice(0,10)+'.jpg');
     assert.ok(bytes.length<600000 && bytes.readUInt16BE()===0xffd8);
     const player = document.querySelector('video[controls][playsinline]');
-    assert.equal(player.querySelector('source').src,meta('video'));
+    const [hevc, avc] = player.querySelectorAll('source');
+    assert.equal(hevc.src,url+'modlmy-sie-hevc.mp4');
+    assert.equal(hevc.type,'video/mp4; codecs="hvc1.1.6.L93.90, mp4a.40.2"');
+    assert.equal(avc.src,meta('video'));
+    assert.equal(avc.type,'video/mp4');
+    const light=readFileSync('dist/'+path+'modlmy-sie-hevc.mp4');
+    assert.equal(light.toString('ascii',4,8),'ftyp');
+    assert.ok(light.indexOf('hvc1')>0 && light.indexOf('moov')>0 && light.indexOf('moov')<light.indexOf('mdat'));
     assert.equal(meta('video'),url+'modlmy-sie.mp4');
     assert.ok(existsSync('dist/'+player.poster.slice(base.length)));
     const movie=readFileSync('dist/'+path+'modlmy-sie.mp4');
@@ -1628,7 +1635,9 @@ test('the two Polish film links share distinct static players and use the candle
     assert.equal(direct.querySelector('meta[http-equiv="refresh"],meta[property="og:video"]'),null);
     const directPlayer = direct.querySelector('video[controls][playsinline]');
     assert.equal(directPlayer.poster,player.poster);
-    assert.equal(directPlayer.querySelector('source').src,meta('video'));
+    assert.ok(light.length<movie.length/2);
+    const sources = el => Array.from(el.querySelectorAll('source'),s=>[s.src,s.type]);
+    assert.deepEqual(sources(directPlayer),sources(player));
     assert.equal(directPlayer.muted,false);
     for(const asset of [direct.querySelector('script').src,direct.querySelector('link[rel=stylesheet]').href])
       assert.ok(existsSync('dist/'+asset.slice(base.length)));
