@@ -66,8 +66,8 @@ export function shareLinks(lang:Language) {
 
 // Keep a stable, crawlable address for each Polish cut.
 export const filmEditions = [
-  { path:'film/pl/with-quotes/', sharePath:'wa/pl/film/z-cytatami/', label:'Z cytatami' },
-  { path:'film/pl/without-quotes/', sharePath:'wa/pl/film/bez-cytatow/', label:'Bez dodatkowych cytatów' }
+  { path:'film/pl/with-quotes/', directPath:'wa/pl/film/z-cytatami/', label:'Z cytatami' },
+  { path:'film/pl/without-quotes/', directPath:'wa/pl/film/bez-cytatow/', label:'Bez dodatkowych cytatów' }
 ] as const;
 
 function filmActions() {
@@ -77,14 +77,14 @@ function filmActions() {
   const heading = document.createElement('h3');
   heading.textContent = 'Film „Módlmy się”';
   links.append(heading);
-  for (const {path,sharePath,label} of filmEditions) {
+  for (const {path,label} of filmEditions) {
     const row = document.createElement('div');
     const play = document.createElement('a');
     play.href = document.location.protocol === 'file:' ? path+'index.html' : path;
     play.setAttribute('aria-label','Obejrzyj film „Módlmy się” · '+label);
     play.textContent = label;
     const send = document.createElement('a');
-    send.href = 'https://wa.me/?text='+encodeURIComponent(base+sharePath);
+    send.href = 'https://wa.me/?text='+encodeURIComponent(base+path);
     send.target = '_blank';
     send.rel = 'noopener noreferrer';
     send.setAttribute('aria-label','Udostępnij film przez WhatsApp · '+label);

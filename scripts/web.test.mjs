@@ -1589,7 +1589,7 @@ test('the two Polish film links share distinct static players and use the candle
   const rows = actions.querySelectorAll('div');
   assert.equal(rows.length,2);
   const movies = new Set();
-  for (const [i,{path,sharePath,label}] of filmEditions.entries()) {
+  for (const [i,{path,directPath,label}] of filmEditions.entries()) {
     assert.equal(path,'film/pl/'+['with-quotes','without-quotes'][i]+'/');
     const url = base+path;
     const { document } = new JSDOM(readFileSync('dist/'+path+'index.html','utf8'),{url}).window;
@@ -1606,22 +1606,24 @@ test('the two Polish film links share distinct static players and use the candle
     const [hevc, avc] = player.querySelectorAll('source');
     assert.equal(hevc.src,url+'modlmy-sie-hevc.mp4');
     assert.equal(hevc.type,'video/mp4; codecs="hvc1.1.6.L93.90, mp4a.40.2"');
-    assert.equal(avc.src,meta('video'));
+    assert.equal(avc.src,url+'modlmy-sie.mp4');
     assert.equal(avc.type,'video/mp4');
     const light=readFileSync('dist/'+path+'modlmy-sie-hevc.mp4');
     assert.equal(light.toString('ascii',4,8),'ftyp');
     assert.ok(light.indexOf('hvc1')>0 && light.indexOf('moov')>0 && light.indexOf('moov')<light.indexOf('mdat'));
-    assert.equal(meta('video'),url+'modlmy-sie.mp4');
+    assert.equal(meta('type'),'website');
+    assert.equal(meta('image:secure_url'),meta('image'));
+    assert.equal(document.querySelector('meta[property="og:video"]'),null);
     assert.ok(existsSync('dist/'+player.poster.slice(base.length)));
     const movie=readFileSync('dist/'+path+'modlmy-sie.mp4');
     assert.equal(movie.toString('ascii',4,8),'ftyp');
     movies.add(createHash('sha256').update(movie).digest('hex'));
     const share = new URL(document.querySelector('a.send').href);
     assert.equal(share.origin,'https://wa.me');
-    const directURL = base+sharePath;
-    assert.equal(sharePath,'wa/pl/film/'+['z-cytatami','bez-cytatow'][i]+'/');
-    assert.equal(share.searchParams.get('text'),directURL);
-    const html = readFileSync('dist/'+sharePath+'index.html','utf8');
+    const directURL = base+directPath;
+    assert.equal(directPath,'wa/pl/film/'+['z-cytatami','bez-cytatow'][i]+'/');
+    assert.equal(share.searchParams.get('text'),url);
+    const html = readFileSync('dist/'+directPath+'index.html','utf8');
     const direct = new JSDOM(html,{url:directURL}).window.document;
     const tag = name => direct.head.querySelector('meta[property="og:'+name+'"]').content;
     assert.ok(Buffer.byteLength(direct.head.outerHTML)<300000);
@@ -1650,4 +1652,44 @@ test('the two Polish film links share distinct static players and use the candle
   await new Promise(resolve=>setTimeout(resolve,0));
   assert.equal(actions.hidden,true);
   window.close();
+});
+
+test('film share icons follow the credits and only share the current Polish edition', async () => {
+  const { JSDOM } = await import('jsdom');
+  const base='https://drlechk.github.io/smartrosary/';
+  for (const slug of ['with-quotes','without-quotes']) {
+    const path='film/pl/'+slug+'/';
+    const url=base+path;
+    const {window:w}=new JSDOM(readFileSync('dist/'+path+'index.html','utf8'),{url,runScripts:'outside-only'});
+    try {
+      let copied, shared;
+      Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});
+      w.navigator.share=async obj=>{shared=obj;};
+      w.eval(readFileSync('dist/film/player.js','utf8'));
+      const doc=w.document;
+      const nav=doc.querySelector('article details + footer nav');
+      const items=Object.fromEntries(Array.from(nav.children,el=>[el.dataset.social,el]));
+      assert.deepEqual(Object.keys(items),['whatsapp','facebook','instagram','telegram','pinterest','linkedin',
+        'threads','bluesky','x','reddit','email','copy','native']);
+      assert.equal(doc.querySelectorAll('a[href^="https://wa.me/"]').length,1);
+      const params={whatsapp:'text',facebook:'u',telegram:'url',pinterest:'url',linkedin:'url',
+        threads:'text',bluesky:'text',x:'url',reddit:'url',email:'body'};
+      for(const [id,key] of Object.entries(params)) {
+        const link=new URL(items[id].href);
+        assert.equal(link.searchParams.get(key).split('\n').at(-1),url,id);
+      }
+      for(const item of Object.values(items)){
+        assert.ok(item.getAttribute('aria-label'));
+        const img=item.querySelector('img');
+        if(img) assert.ok(existsSync('dist/'+img.src.slice(base.length)),img.src);
+      }
+      assert.equal(new URL(items.pinterest.href).searchParams.get('media'),doc.querySelector('meta[property="og:image"]').content);
+      assert.equal(items.instagram.getAttribute('aria-haspopup'),'dialog');
+      assert.equal(doc.querySelector('dialog input').value,url);
+      assert.equal(doc.querySelector('dialog a[download]').href,doc.querySelector('video').poster);
+      items.copy.click();items.native.click();
+      assert.equal(copied,url);
+      assert.equal(shared.url,url);
+    } finally {w.close();}
+  }
 });

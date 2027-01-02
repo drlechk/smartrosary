@@ -409,8 +409,8 @@
     };
   }
   var filmEditions = [
-    { path: "film/pl/with-quotes/", sharePath: "wa/pl/film/z-cytatami/", label: "Z cytatami" },
-    { path: "film/pl/without-quotes/", sharePath: "wa/pl/film/bez-cytatow/", label: "Bez dodatkowych cytat\xF3w" }
+    { path: "film/pl/with-quotes/", directPath: "wa/pl/film/z-cytatami/", label: "Z cytatami" },
+    { path: "film/pl/without-quotes/", directPath: "wa/pl/film/bez-cytatow/", label: "Bez dodatkowych cytat\xF3w" }
   ];
   function filmActions() {
     const links = document.createElement("div");
@@ -419,14 +419,14 @@
     const heading = document.createElement("h3");
     heading.textContent = "Film \u201EM\xF3dlmy si\u0119\u201D";
     links.append(heading);
-    for (const { path, sharePath, label } of filmEditions) {
+    for (const { path, label } of filmEditions) {
       const row = document.createElement("div");
       const play = document.createElement("a");
       play.href = document.location.protocol === "file:" ? path + "index.html" : path;
       play.setAttribute("aria-label", "Obejrzyj film \u201EM\xF3dlmy si\u0119\u201D \xB7 " + label);
       play.textContent = label;
       const send = document.createElement("a");
-      send.href = "https://wa.me/?text=" + encodeURIComponent(base + sharePath);
+      send.href = "https://wa.me/?text=" + encodeURIComponent(base + path);
       send.target = "_blank";
       send.rel = "noopener noreferrer";
       send.setAttribute("aria-label", "Udost\u0119pnij film przez WhatsApp \xB7 " + label);
