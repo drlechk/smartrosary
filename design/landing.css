@@ -252,7 +252,7 @@ html[data-site] .sr-head { width:100%; flex-wrap:nowrap; }
 
 .sr-intro-actions {
   width:min(1180px,90%); display:flex; gap:24px; align-items:center; justify-content:space-between;
-  margin:22px auto 0; padding:22px 26px; border:1px solid var(--sr-line); border-radius:18px;
+  margin:22px auto; padding:22px 26px; border:1px solid var(--sr-line); border-radius:18px;
   background:var(--sr-card); box-shadow:var(--sr-shadow);
 }
 .sr-intro-actions p {font-size:17px; line-height:1.6; margin:0; max-width:60ch}
