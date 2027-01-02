@@ -1576,3 +1576,49 @@ test('Living Rosary follows the papal intention in the selected language on all 
     }finally{window.close();}
   }
 });
+
+test('the two Polish film links share distinct static players and use the candle preview', async () => {
+  const { JSDOM } = await import('jsdom');
+  const { filmEditions } = await featureExports('share');
+  const base = 'https://drlechk.github.io/smartrosary/';
+  const {window} = new JSDOM(readFileSync('dist/pl.html','utf8'),{runScripts:'outside-only',url:base+'pl.html'});
+  const bundle = await build({entryPoints:['src/share.ts'],bundle:true,write:false,format:'iife',globalName:'sharing'});
+  window.eval(bundle.outputFiles[0].text+'\nsharing.initSharing();');
+  const actions = window.document.querySelector('.sr-film-links');
+  assert.equal(actions.hidden,false);
+  const rows = actions.querySelectorAll('div');
+  assert.equal(rows.length,2);
+  const movies = new Set();
+  for (const [i,{path,label}] of filmEditions.entries()) {
+    assert.equal(path,'film/pl/'+['with-quotes','without-quotes'][i]+'/');
+    const url = base+path;
+    const { document } = new JSDOM(readFileSync('dist/'+path+'index.html','utf8'),{url}).window;
+    const meta = name => document.querySelector('meta[property="og:'+name+'"]').content;
+    assert.equal(meta('url'),url);
+    assert.ok(meta('title').includes(label));
+    assert.equal(document.querySelector('link[rel=canonical]').href,url);
+    assert.equal(meta('image:width'),'1080');
+    assert.equal(meta('image:height'),'1350');
+    const bytes=readFileSync('dist/film/pl/'+basename(meta('image')));
+    assert.equal(meta('image'),base+'film/pl/modlmy-sie-'+createHash('sha256').update(bytes).digest('hex').slice(0,10)+'.jpg');
+    assert.ok(bytes.length<600000 && bytes.readUInt16BE()===0xffd8);
+    const player = document.querySelector('video[controls][playsinline]');
+    assert.equal(player.querySelector('source').src,meta('video'));
+    assert.equal(meta('video'),url+'modlmy-sie.mp4');
+    assert.ok(existsSync('dist/'+player.poster.slice(base.length)));
+    const movie=readFileSync('dist/'+path+'modlmy-sie.mp4');
+    assert.equal(movie.toString('ascii',4,8),'ftyp');
+    movies.add(createHash('sha256').update(movie).digest('hex'));
+    const share = new URL(document.querySelector('a.send').href);
+    assert.equal(share.origin,'https://wa.me');
+    assert.equal(share.searchParams.get('text'),url);
+    assert.equal(rows[i].firstElementChild.href,url);
+    assert.equal(rows[i].lastElementChild.href,share.href);
+    assert.equal(document.querySelector('.other').href,base+filmEditions[1-i].path+'index.html');
+  }
+  assert.equal(movies.size,2);
+  window.document.documentElement.lang='de';
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(actions.hidden,true);
+  window.close();
+});

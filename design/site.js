@@ -408,6 +408,38 @@
       email: query("mailto:", { subject: title, body: text })
     };
   }
+  var filmEditions = [
+    { path: "film/pl/with-quotes/", label: "Z cytatami" },
+    { path: "film/pl/without-quotes/", label: "Bez dodatkowych cytat\xF3w" }
+  ];
+  function filmActions() {
+    const links = document.createElement("div");
+    links.className = "sr-film-links";
+    links.lang = "pl";
+    const heading = document.createElement("h3");
+    heading.textContent = "Film \u201EM\xF3dlmy si\u0119\u201D";
+    links.append(heading);
+    for (const { path, label } of filmEditions) {
+      const row = document.createElement("div");
+      const play = document.createElement("a");
+      play.href = document.location.protocol === "file:" ? path + "index.html" : path;
+      play.setAttribute("aria-label", "Obejrzyj film \u201EM\xF3dlmy si\u0119\u201D \xB7 " + label);
+      play.textContent = label;
+      const send = document.createElement("a");
+      send.href = "https://wa.me/?text=" + encodeURIComponent(base + path);
+      send.target = "_blank";
+      send.rel = "noopener noreferrer";
+      send.setAttribute("aria-label", "Udost\u0119pnij film przez WhatsApp \xB7 " + label);
+      const icon = document.createElement("img");
+      icon.src = "design/share/whatsapp.svg";
+      icon.alt = "";
+      icon.width = icon.height = 21;
+      send.append(icon, "WhatsApp");
+      row.append(play, send);
+      links.append(row);
+    }
+    return links;
+  }
   function initSharing() {
     const section = document.querySelector("#share");
     if (!section) return;
@@ -419,6 +451,8 @@
     const igStatus = get("dialog [role=status]");
     const value = get("#sr-copy-value");
     const caption = get("textarea");
+    const film = filmActions();
+    get(".sr-networks").after(film);
     let lang = "pl";
     let attachment;
     let request = 0;
@@ -496,6 +530,7 @@
       section.querySelectorAll("[data-share-label]").forEach((node) => {
         node.textContent = t[node.dataset.shareLabel];
       });
+      film.hidden = lang !== "pl";
       const urls = shareLinks(lang);
       section.querySelectorAll("[data-social]").forEach((a) => {
         a.href = urls[a.dataset.social];

@@ -168,3 +168,15 @@ body:has(:is(.sr-gallery,#sr-instagram-dialog)[open]) {overflow:hidden}
 .sr-view[open] {overflow-y:auto}
 .sr-stage {min-height:min-content}
 .sr-stage img {max-height:min(51dvh,520px)}
+
+.sr-film-links {width:min(100%,420px);display:grid;gap:8px;margin:6px auto}
+.sr-film-links h3 {margin:0 0 4px;font:normal 23px/1.2 Baskerville,Georgia,serif;color:var(--sr-ink)}
+.sr-film-links>div {display:grid;grid-template-columns:1fr 132px;gap:8px}
+.sr-film-links a {text-decoration:none}
+.sr-film-links a:first-child {justify-content:flex-start;text-align:left;gap:12px;padding-inline:16px}
+.sr-film-links a:first-child::before {content:"";flex:none;border:6px solid transparent;border-left:10px solid var(--sr-blue);border-right:0}
+html[data-sr-theme="dark"] .sr-film-links img {filter:brightness(1.45)}
+@media(max-width:400px) {
+  .sr-film-links>div {grid-template-columns:1fr 119px}
+  .sr-film-links a:first-child {gap:8px;padding-inline:10px}
+}

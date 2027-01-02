@@ -64,6 +64,41 @@ export function shareLinks(lang:Language) {
   };
 }
 
+// Keep a stable, crawlable address for each Polish cut.
+export const filmEditions = [
+  { path:'film/pl/with-quotes/', label:'Z cytatami' },
+  { path:'film/pl/without-quotes/', label:'Bez dodatkowych cytatów' }
+] as const;
+
+function filmActions() {
+  const links = document.createElement('div');
+  links.className = 'sr-film-links';
+  links.lang = 'pl';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Film „Módlmy się”';
+  links.append(heading);
+  for (const {path,label} of filmEditions) {
+    const row = document.createElement('div');
+    const play = document.createElement('a');
+    play.href = document.location.protocol === 'file:' ? path+'index.html' : path;
+    play.setAttribute('aria-label','Obejrzyj film „Módlmy się” · '+label);
+    play.textContent = label;
+    const send = document.createElement('a');
+    send.href = 'https://wa.me/?text='+encodeURIComponent(base+path);
+    send.target = '_blank';
+    send.rel = 'noopener noreferrer';
+    send.setAttribute('aria-label','Udostępnij film przez WhatsApp · '+label);
+    const icon = document.createElement('img');
+    icon.src = 'design/share/whatsapp.svg';
+    icon.alt = '';
+    icon.width = icon.height = 21;
+    send.append(icon,'WhatsApp');
+    row.append(play,send);
+    links.append(row);
+  }
+  return links;
+}
+
 export function initSharing() {
   const section = document.querySelector<HTMLElement>('#share');
   if (!section) return;
@@ -75,6 +110,8 @@ export function initSharing() {
   const igStatus = get('dialog [role=status]');
   const value = get<HTMLInputElement>('#sr-copy-value');
   const caption = get<HTMLTextAreaElement>('textarea');
+  const film = filmActions();
+  get('.sr-networks').after(film);
   let lang:Language = 'pl';
   let attachment:File | undefined;
   let request = 0;
@@ -154,6 +191,7 @@ export function initSharing() {
     section.querySelectorAll<HTMLElement>('[data-share-label]').forEach(node => {
       node.textContent=t[node.dataset.shareLabel as keyof typeof t];
     });
+    film.hidden = lang !== 'pl';
     const urls = shareLinks(lang);
     section.querySelectorAll<HTMLAnchorElement>('[data-social]').forEach(a => {
       a.href=urls[a.dataset.social as keyof typeof urls];

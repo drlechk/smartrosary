@@ -9,7 +9,7 @@ try {
   await mkdir(out);
 
   // Keep the published paths flat and only ship explicitly selected pages.
-  const pageFiles = ['sitemap.xml', 'google9a3c2cd464231675.html', 'wa', 'favicon.svg', 'app-changelog.js', ...pages];
+  const pageFiles = ['sitemap.xml', 'google9a3c2cd464231675.html', 'wa', 'film', 'favicon.svg', 'app-changelog.js', ...pages];
   const sharedFiles = ['package.json', 'package-lock.json', 'LICENSE', 'README-LICENSES.md', 'design'];
   for (const [source, files] of [['pages', pageFiles], ['', sharedFiles]]) {
     for (const name of files) {
