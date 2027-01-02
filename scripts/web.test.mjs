@@ -1604,9 +1604,9 @@ test('the two Polish film links share distinct static players and use the candle
     assert.ok(bytes.length<600000 && bytes.readUInt16BE()===0xffd8);
     const player = document.querySelector('video[controls][playsinline]');
     const [hevc, avc] = player.querySelectorAll('source');
-    assert.equal(hevc.src,url+'modlmy-sie-hevc.mp4?v=6');
+    assert.equal(hevc.src,url+'modlmy-sie-hevc.mp4?v=7');
     assert.equal(hevc.type,'video/mp4; codecs="hvc1.1.6.L93.90, mp4a.40.2"');
-    assert.equal(avc.src,url+'modlmy-sie.mp4?v=6');
+    assert.equal(avc.src,url+'modlmy-sie.mp4?v=7');
     assert.equal(avc.type,'video/mp4');
     const light=readFileSync('dist/'+path+'modlmy-sie-hevc.mp4');
     assert.equal(light.toString('ascii',4,8),'ftyp');
