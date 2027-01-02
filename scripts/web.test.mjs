@@ -1589,7 +1589,7 @@ test('the two Polish film links share distinct static players and use the candle
   const rows = actions.querySelectorAll('div');
   assert.equal(rows.length,2);
   const movies = new Set();
-  for (const [i,{path,label}] of filmEditions.entries()) {
+  for (const [i,{path,sharePath,label}] of filmEditions.entries()) {
     assert.equal(path,'film/pl/'+['with-quotes','without-quotes'][i]+'/');
     const url = base+path;
     const { document } = new JSDOM(readFileSync('dist/'+path+'index.html','utf8'),{url}).window;
@@ -1611,7 +1611,27 @@ test('the two Polish film links share distinct static players and use the candle
     movies.add(createHash('sha256').update(movie).digest('hex'));
     const share = new URL(document.querySelector('a.send').href);
     assert.equal(share.origin,'https://wa.me');
-    assert.equal(share.searchParams.get('text'),url);
+    const directURL = base+sharePath;
+    assert.equal(sharePath,'wa/pl/film/'+['z-cytatami','bez-cytatow'][i]+'/');
+    assert.equal(share.searchParams.get('text'),directURL);
+    const html = readFileSync('dist/'+sharePath+'index.html','utf8');
+    const direct = new JSDOM(html,{url:directURL}).window.document;
+    const tag = name => direct.head.querySelector('meta[property="og:'+name+'"]').content;
+    assert.ok(Buffer.byteLength(direct.head.outerHTML)<300000);
+    assert.equal(tag('url'),directURL);
+    assert.equal(direct.querySelector('link[rel=canonical]').href,directURL);
+    assert.equal(tag('type'),'website');
+    assert.ok(tag('title').includes(label));
+    assert.ok(tag('description').length>0 && tag('description').length<=80);
+    for(const key of ['image','image:width','image:height','image:type']) assert.equal(tag(key),meta(key));
+    assert.equal(tag('image:secure_url'),meta('image'));
+    assert.equal(direct.querySelector('meta[http-equiv="refresh"],meta[property="og:video"]'),null);
+    const directPlayer = direct.querySelector('video[controls][playsinline]');
+    assert.equal(directPlayer.poster,player.poster);
+    assert.equal(directPlayer.querySelector('source').src,meta('video'));
+    assert.equal(directPlayer.muted,false);
+    for(const asset of [direct.querySelector('script').src,direct.querySelector('link[rel=stylesheet]').href])
+      assert.ok(existsSync('dist/'+asset.slice(base.length)));
     assert.equal(rows[i].firstElementChild.href,url);
     assert.equal(rows[i].lastElementChild.href,share.href);
     assert.equal(document.querySelector('.other').href,base+filmEditions[1-i].path+'index.html');

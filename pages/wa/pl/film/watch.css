@@ -1,0 +1,14 @@
+:root {color-scheme:dark; background:#05090c}
+body {margin:0; display:grid; place-items:center; height:100vh; height:100dvh}
+main {position:relative; width:min(100vw,56.25vh); width:min(100vw,56.25dvh); aspect-ratio:9/16}
+video {display:block; width:100%; height:100%; object-fit:contain}
+button {position:absolute; inset:0; padding:0; border:0; background:transparent; color:#fff3dc; cursor:pointer}
+button:focus-visible {outline:3px solid #f3cf92; outline-offset:-4px}
+button span,main>a {
+  position:absolute; bottom:max(6%,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  white-space:nowrap; padding:.78rem 1.25rem; border-radius:2rem;
+  font:600 1rem/1.3 system-ui,sans-serif; background:#0a0c0ed9;
+  border:1px solid #f0d7a375; color:#fff3dc;
+}
+button span {display:flex; align-items:center; gap:.45rem}
+button:hover span,button:focus-visible span {border-color:#f0d7a3}

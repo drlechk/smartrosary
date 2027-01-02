@@ -18,7 +18,7 @@ const statusText = document.querySelector('[role=status]');
 const address = document.querySelector('.actions input');
 copy.hidden = false;
 copy.addEventListener('click', async () => {
-  const url = document.querySelector('link[rel=canonical]').href;
+  const url = new URL(document.querySelector('a.send').href).searchParams.get('text');
   try {
     await navigator.clipboard.writeText(url);
     address.hidden = true;
