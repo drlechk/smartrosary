@@ -1648,17 +1648,27 @@ test('the two Polish film links share distinct static players and use the candle
     assert.equal(document.querySelector('.other').href,base+filmEditions[1-i].path+'index.html');
   }
   assert.equal(movies.size,2);
-  window.document.documentElement.lang='de';
-  await new Promise(resolve=>setTimeout(resolve,0));
-  assert.equal(actions.hidden,true);
+  for(const lang of ['de','en','fr','it','es','pt','la','pl']) {
+    window.document.documentElement.lang=lang;
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert.equal(actions.hidden,lang==='la');
+    const links=actions.querySelectorAll('div');
+    assert.equal(links.length,lang==='pl'?2:lang==='la'?0:1);
+    if(lang==='la') continue;
+    const url=base+'film/'+lang+'/with-quotes/';
+    assert.equal(actions.lang,lang);
+    assert.equal(links[0].firstElementChild.href,url);
+    assert.equal(new URL(links[0].lastElementChild.href).searchParams.get('text'),url);
+  }
   window.close();
 });
 
-test('film share icons follow the credits and only share the current Polish edition', async () => {
+test('film share icons follow the credits and only share the selected language and edition', async () => {
   const { JSDOM } = await import('jsdom');
   const base='https://drlechk.github.io/smartrosary/';
-  for (const slug of ['with-quotes','without-quotes']) {
-    const path='film/pl/'+slug+'/';
+  const languages=['de','en','it','es','fr','pt','pl'];
+  for (const lang of languages) for (const slug of lang==='pl'?['with-quotes','without-quotes']:['with-quotes']) {
+    const path='film/'+lang+'/'+slug+'/';
     const url=base+path;
     const {window:w}=new JSDOM(readFileSync('dist/'+path+'index.html','utf8'),{url,runScripts:'outside-only'});
     try {
@@ -1669,7 +1679,26 @@ test('film share icons follow the credits and only share the current Polish edit
       const doc=w.document;
       const nav=doc.querySelector('article details + footer nav');
       const home=doc.querySelector('article footer > a.home-link');
-      assert.equal(home.href,base+'pl.html');
+      assert.equal(home.href,base+(lang==='it'?'wa/it/':lang+'.html'));
+      assert.equal(doc.documentElement.lang,lang);
+      assert.equal(doc.querySelector('link[rel=canonical]').href,url);
+      assert.equal(doc.querySelector('meta[property="og:url"]').content,url);
+      const image=doc.querySelector('meta[property="og:image"]').content;
+      assert.ok(image.startsWith(base+'film/'+lang+'/'));
+      assert.ok(existsSync('dist/'+image.slice(base.length)));
+      assert.ok(existsSync('dist/'+doc.querySelector('video').poster.slice(base.length)));
+      const sources=doc.querySelectorAll('video source');
+      assert.equal(sources.length,2);
+      for(const src of sources){
+        assert.ok(src.src.startsWith(url) && src.src.endsWith('.mp4?v=7'));
+        assert.ok(existsSync('dist/'+src.src.slice(base.length).split('?')[0]));
+      }
+      const translations=doc.querySelectorAll('.film-languages a');
+      assert.equal(translations.length,languages.length-1);
+      for(const item of translations){
+        assert.ok(languages.includes(item.lang) && item.lang!==lang);
+        assert.equal(item.href,base+'film/'+item.lang+'/with-quotes/');
+      }
       assert.ok(nav.compareDocumentPosition(home) & w.Node.DOCUMENT_POSITION_FOLLOWING);
       assert.equal(doc.querySelector('script[src$="fullscreen.js"]').src,base+'film/fullscreen.js');
       const items=Object.fromEntries(Array.from(nav.children,el=>[el.dataset.social,el]));
@@ -1692,6 +1721,8 @@ test('film share icons follow the credits and only share the current Polish edit
       assert.equal(doc.querySelector('dialog input').value,url);
       assert.equal(doc.querySelector('dialog a[download]').href,doc.querySelector('video').poster);
       items.copy.click();items.native.click();
+      await new Promise(resolve=>setTimeout(resolve,0));
+      assert.equal(doc.querySelector(".film-share [role=status]").textContent,doc.body.dataset.done || "Skopiowano link do filmu.");
       assert.equal(copied,url);
       assert.equal(shared.url,url);
     } finally {w.close();}

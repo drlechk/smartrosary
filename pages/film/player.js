@@ -1,3 +1,4 @@
+const filmLabels = document.body.dataset;
 const video = document.querySelector('video');
 const start = document.querySelector('#watch');
 const showControls = () => {
@@ -62,13 +63,13 @@ function manualCopy(container) {
   field.hidden = false;
   field.focus();
   field.select();
-  container.querySelector('[role=status]').textContent = 'Skopiuj zaznaczony link do filmu.';
+  container.querySelector('[role=status]').textContent = filmLabels.manual || 'Skopiuj zaznaczony link do filmu.';
 }
 async function copyFilm(container) {
   try {
     await navigator.clipboard.writeText(filmUrl);
     container.querySelector('input').hidden = true;
-    container.querySelector('[role=status]').textContent = 'Skopiowano link do filmu.';
+    container.querySelector('[role=status]').textContent = filmLabels.done || 'Skopiowano link do filmu.';
   } catch {
     manualCopy(container);
   }
@@ -86,10 +87,10 @@ icon('bluesky','Bluesky',query('https://bsky.app/intent/compose',{text:message})
 icon('x','X',query('https://x.com/intent/tweet',{url:filmUrl,text:title}));
 icon('reddit','Reddit',query('https://www.reddit.com/submit',{url:filmUrl,title}));
 icon('email','E-mail',query('mailto:',{subject:title,body:message}));
-icon('copy','Kopiuj link',()=>copyFilm(footer)).className='copy';
+icon('copy',filmLabels.copy || 'Kopiuj link',()=>copyFilm(footer)).className='copy';
 instagram.querySelector('.ig-copy').addEventListener('click',()=>copyFilm(instagram));
 if (typeof navigator.share === 'function') {
-  icon('native','Inne aplikacje',async()=>{
+  icon('native',filmLabels.more || 'Inne aplikacje',async()=>{
     try { await navigator.share({title,url:filmUrl}); }
     catch (error) { if (error.name !== 'AbortError') manualCopy(footer); }
   });

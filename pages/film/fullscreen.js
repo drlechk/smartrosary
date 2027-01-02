@@ -13,7 +13,7 @@ const filmScreen = (() => {
     exit.type = 'button';
     exit.className = 'exit-film';
     exit.textContent = '×';
-    exit.setAttribute('aria-label','Zamknij pełny ekran');
+    exit.setAttribute('aria-label',document.body.dataset.exit || 'Zamknij pełny ekran');
     root.classList.add('film-expanded');
     if (article) article.inert = true;
     document.body.append(exit);

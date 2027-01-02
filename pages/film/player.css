@@ -81,3 +81,8 @@
     .home-link{margin-top:4px;min-height:36px}
     .frame{align-self:flex-start;position:sticky;top:6vh}
   }
+
+  .film-languages{margin:14px 0 0;color:#d9c198}
+  .film-languages nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+  .film-languages a{display:inline-flex;align-items:center;min-height:36px;color:#fff4d9}
+  @media(max-width:720px){.film-languages nav{justify-content:center}}

@@ -412,24 +412,36 @@
     { path: "film/pl/with-quotes/", directPath: "wa/pl/film/z-cytatami/", label: "Z cytatami" },
     { path: "film/pl/without-quotes/", directPath: "wa/pl/film/bez-cytatow/", label: "Bez dodatkowych cytat\xF3w" }
   ];
-  function filmActions() {
-    const links = document.createElement("div");
-    links.className = "sr-film-links";
-    links.lang = "pl";
+  var filmCopy = {
+    pl: ["Film \u201EM\xF3dlmy si\u0119\u201D", "Obejrzyj film \u201EM\xF3dlmy si\u0119\u201D", "Udost\u0119pnij film przez WhatsApp"],
+    de: ["Film \u201ELasst uns beten\u201C", "Film ansehen", "\xDCber WhatsApp teilen"],
+    en: ["Film \xB7 Let us pray", "Watch the film", "Share on WhatsApp"],
+    fr: ["Film \xB7 Prions", "Voir le film", "Partager sur WhatsApp"],
+    it: ["Film \xB7 Preghiamo", "Guarda il film", "Condividi su WhatsApp"],
+    es: ["V\xEDdeo \xB7 Oremos", "Ver el v\xEDdeo", "Compartir por WhatsApp"],
+    pt: ["Filme \xB7 Oremos", "Ver o filme", "Partilhar no WhatsApp"]
+  };
+  function showFilms(links, locale2) {
+    links.replaceChildren();
+    links.hidden = locale2 === "la";
+    if (locale2 === "la") return;
+    links.lang = locale2;
+    const [title, action, share] = filmCopy[locale2];
     const heading = document.createElement("h3");
-    heading.textContent = "Film \u201EM\xF3dlmy si\u0119\u201D";
+    heading.textContent = title;
     links.append(heading);
-    for (const { path, label } of filmEditions) {
+    const editions = locale2 === "pl" ? filmEditions : [{ path: "film/" + locale2 + "/with-quotes/", label: action }];
+    for (const { path, label } of editions) {
       const row = document.createElement("div");
       const play = document.createElement("a");
       play.href = document.location.protocol === "file:" ? path + "index.html" : path;
-      play.setAttribute("aria-label", "Obejrzyj film \u201EM\xF3dlmy si\u0119\u201D \xB7 " + label);
+      play.setAttribute("aria-label", locale2 === "pl" ? action + " \xB7 " + label : action + " \xB7 " + title);
       play.textContent = label;
       const send = document.createElement("a");
       send.href = "https://wa.me/?text=" + encodeURIComponent(base + path);
       send.target = "_blank";
       send.rel = "noopener noreferrer";
-      send.setAttribute("aria-label", "Udost\u0119pnij film przez WhatsApp \xB7 " + label);
+      send.setAttribute("aria-label", share + " \xB7 " + label);
       const icon = document.createElement("img");
       icon.src = "design/share/whatsapp.svg";
       icon.alt = "";
@@ -438,7 +450,6 @@
       row.append(play, send);
       links.append(row);
     }
-    return links;
   }
   function initSharing() {
     const section = document.querySelector("#share");
@@ -451,7 +462,8 @@
     const igStatus = get("dialog [role=status]");
     const value = get("#sr-copy-value");
     const caption = get("textarea");
-    const film = filmActions();
+    const film = document.createElement("div");
+    film.className = "sr-film-links";
     get(".sr-networks").after(film);
     let lang = "pl";
     let attachment;
@@ -530,7 +542,7 @@
       section.querySelectorAll("[data-share-label]").forEach((node) => {
         node.textContent = t[node.dataset.shareLabel];
       });
-      film.hidden = lang !== "pl";
+      showFilms(film, locale2);
       const urls = shareLinks(lang);
       section.querySelectorAll("[data-social]").forEach((a) => {
         a.href = urls[a.dataset.social];
