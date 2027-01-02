@@ -9,8 +9,9 @@ start.hidden = false;
 video.addEventListener('play', showControls);
 start.addEventListener('click', () => {
   showControls();
-  video.focus();
+  video.focus({preventScroll:true});
   video.play().catch(() => video.controls = true);
+  if (typeof filmScreen !== 'undefined') filmScreen.start(video);
 });
 
 // Use the same edition URL in the browser, on disk and in every share sheet.

@@ -20,12 +20,17 @@ film.addEventListener('error', showFile);
 film.querySelector('source:last-of-type').addEventListener('error', showFile);
 play.addEventListener('click', () => {
   useControls();
-  film.focus();
+  film.focus({preventScroll:true});
   film.play().catch(() => film.error ? showFile() : useControls());
+  if (typeof filmScreen !== 'undefined') filmScreen.start(film);
 });
 
 // Keep the music audible. If autoplay is blocked, one tap starts the film.
-if (navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (typeof filmScreen !== 'undefined' && filmScreen.handheld) {
+  // Mobile fullscreen needs a tap, even if the device would allow autoplay.
+  if (!navigator.connection?.saveData) film.preload = 'metadata';
+  showPoster();
+} else if (navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) {
   showPoster();
 } else {
   film.play().catch(showPoster);

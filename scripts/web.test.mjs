@@ -1668,6 +1668,10 @@ test('film share icons follow the credits and only share the current Polish edit
       w.eval(readFileSync('dist/film/player.js','utf8'));
       const doc=w.document;
       const nav=doc.querySelector('article details + footer nav');
+      const home=doc.querySelector('article footer > a.home-link');
+      assert.equal(home.href,base+'pl.html');
+      assert.ok(nav.compareDocumentPosition(home) & w.Node.DOCUMENT_POSITION_FOLLOWING);
+      assert.equal(doc.querySelector('script[src$="fullscreen.js"]').src,base+'film/fullscreen.js');
       const items=Object.fromEntries(Array.from(nav.children,el=>[el.dataset.social,el]));
       assert.deepEqual(Object.keys(items),['whatsapp','facebook','instagram','telegram','pinterest','linkedin',
         'threads','bluesky','x','reddit','email','copy','native']);

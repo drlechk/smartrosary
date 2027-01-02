@@ -1,0 +1,12 @@
+video:is(:fullscreen, :-webkit-full-screen),html.film-expanded video {
+  width:100%;height:100%;object-fit:contain;aspect-ratio:auto;
+  border-radius:0;box-shadow:none;background:#000;
+}
+html.film-expanded,html.film-expanded body {overflow:hidden;overscroll-behavior:none}
+html.film-expanded video {position:fixed;inset:0;z-index:10;height:100vh;height:100dvh}
+button.exit-film {
+  position:fixed;inset:auto;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));
+  z-index:11;width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid #fff4;border-radius:50%;background:#0009;color:white;
+  font:normal 28px/1 system-ui,sans-serif;cursor:pointer;padding:0;
+}
