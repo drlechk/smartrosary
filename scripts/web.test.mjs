@@ -686,7 +686,7 @@ test('sharing uses localized destinations, captions and the published artwork', 
   assert.match(page, /<section id="share"[\s\S]*?<\/section>\s*<section class="sr-story sr-contribute"/);
   const icons = page.split('<div class="sr-networks">')[1].split('</div>')[0];
   const controls = [...icons.matchAll(/<(?:a|button) ([^>]+)>(.*?)<\/(?:a|button)>/g)];
-  assert.equal(controls.length,14);
+  assert.equal(controls.length,13);
   for (const [,attributes,body] of controls) {
     assert.match(attributes,/aria-label="[^"]+"|data-icon-label="[^"]+"/);
     assert.equal(body.replace(/<[^>]+>/g,''),'');
@@ -702,7 +702,7 @@ test('sharing uses localized destinations, captions and the published artwork', 
     assert.deepEqual(Object.keys(share).sort(), [...platforms].sort());
     for (const href of Object.values(share)) assert.ok(decodeURIComponent(href).includes(target));
     for (const property of ['og:image','twitter:image']) assert.ok(html.includes('="'+property+'" content="'+target+card.image+'"'));
-    assert.equal(new URL(share.whatsapp).searchParams.get('text'),card.message+'\n'+target);
+    assert.ok(!('whatsapp' in share));
     assert.equal(new URL(share.facebook).searchParams.get('u'),target);
     assert.equal(new URL(share.pinterest).searchParams.get('media'),'https://drlechk.github.io/smartrosary/design/share/pin-'+lang+'.jpg');
     for (const format of ['pin','post','story']) {
@@ -1584,10 +1584,24 @@ test('the two Polish film links share distinct static players and use the candle
   const {window} = new JSDOM(readFileSync('dist/pl.html','utf8'),{runScripts:'outside-only',url:base+'pl.html'});
   const bundle = await build({entryPoints:['src/share.ts'],bundle:true,write:false,format:'iife',globalName:'sharing'});
   window.eval(bundle.outputFiles[0].text+'\nsharing.initSharing();');
-  const actions = window.document.querySelector('.sr-film-links');
-  assert.equal(actions.hidden,false);
-  const rows = actions.querySelectorAll('div');
-  assert.equal(rows.length,2);
+  const film = window.document.querySelector('.sr-road + a.sr-film-link');
+  assert.equal(film.nextElementSibling.id,'wallpapers');
+  assert.equal(film.hidden,false);
+  assert.equal(film.href,base+filmEditions[0].path);
+  assert.equal(window.document.querySelector('#share .sr-film-links'),null);
+  for(const lang of ['pl','de','en','fr','es','pt']){
+    const {window:w}=new JSDOM(readFileSync('dist/'+lang+'.html','utf8'),{url:base+lang+'.html'});
+    const doc=w.document;
+    const entry=doc.querySelector('.sr-road + a.sr-film-link');
+    assert.equal(entry.getAttribute('href'),'film/'+lang+'/with-quotes/');
+    assert.equal(entry.hreflang,lang);
+    assert.equal(entry.nextElementSibling.id,'wallpapers');
+    assert.equal(doc.querySelectorAll('a[href*="film/"]').length,1);
+    assert.equal(doc.querySelector('[data-social="whatsapp"],a[href*="wa.me/"]'),null);
+    assert.ok(doc.querySelector('[data-social="facebook"]'));
+    assert.ok(existsSync('dist/'+entry.querySelector('img').getAttribute('src')));
+    w.close();
+  }
   const movies = new Set();
   for (const [i,{path,directPath,label}] of filmEditions.entries()) {
     assert.equal(path,'film/pl/'+['with-quotes','without-quotes'][i]+'/');
@@ -1643,23 +1657,18 @@ test('the two Polish film links share distinct static players and use the candle
     assert.equal(directPlayer.muted,false);
     for(const asset of [direct.querySelector('script').src,direct.querySelector('link[rel=stylesheet]').href])
       assert.ok(existsSync('dist/'+asset.slice(base.length)));
-    assert.equal(rows[i].firstElementChild.href,url);
-    assert.equal(rows[i].lastElementChild.href,share.href);
     assert.equal(document.querySelector('.other').href,base+filmEditions[1-i].path+'index.html');
   }
   assert.equal(movies.size,2);
   for(const lang of ['de','en','fr','it','es','pt','la','pl']) {
     window.document.documentElement.lang=lang;
     await new Promise(resolve=>setTimeout(resolve,0));
-    assert.equal(actions.hidden,lang==='la');
-    const links=actions.querySelectorAll('div');
-    assert.equal(links.length,lang==='pl'?2:lang==='la'?0:1);
+    assert.equal(film.hidden,lang==='la');
     if(lang==='la') continue;
-    const url=base+'film/'+lang+'/with-quotes/';
-    assert.equal(actions.lang,lang);
-    assert.ok(actions.querySelector("h3 br + em").textContent.endsWith("."));
-    assert.equal(links[0].firstElementChild.href,url);
-    assert.equal(new URL(links[0].lastElementChild.href).searchParams.get('text'),url);
+    assert.equal(film.lang,lang);
+    assert.ok(film.querySelector('br + em').textContent.endsWith('.'));
+    assert.equal(film.href,base+'film/'+lang+'/with-quotes/');
+    assert.equal(window.document.querySelector('a[href*="wa.me/"]'),null);
   }
   window.close();
 });
